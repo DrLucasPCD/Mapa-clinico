@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-11-27T18:57:08.832Z",
+  "lastChecked": "2026-11-28T17:30:43.149Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -28,6 +28,15 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43001215/",
       "authors": "Talal Khan MA, Ali Chishti SS, Ullah U",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43105589",
+      "title": "Five-Year Diagnostic Delay in Lateral Elbow Glomangioma Causing Persistent Focal Pain: A Diagnostic Algorithm.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43105589/",
+      "authors": "Kattan M, Elyousfi A, Abdulaziz A",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -172,15 +181,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42844360/",
       "authors": "De Temmerman J, Van Den Berghe T, Cordier F",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42822153",
-      "title": "Case Report : Streptococcus equi subspecies zooepidemicus bacteriemia and spondylodiscitis following direct contact with a horse.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42822153/",
-      "authors": "Potvin É, De Rico L",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
