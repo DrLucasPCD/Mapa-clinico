@@ -1,8 +1,44 @@
 {
-  "lastChecked": "2026-11-28T17:30:43.149Z",
+  "lastChecked": "2026-11-29T17:48:22.409Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43106884",
+      "title": "Bizarre parasitic leiomyoma mimicking ovarian malignancy with severe hydroureteronephrosis in an 84-year-old woman: a case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106884/",
+      "authors": "Lataifeh J, Amaireh EA, Lataifeh L",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43106992",
+      "title": "Beyond limb ischemia thromboembolic stroke as the sentinel manifestation of cervical rib-associated arterial thoracic outlet syndrome.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106992/",
+      "authors": "Siddique MT, Alamro N, Tariq N",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43106958",
+      "title": "Right axillary artery delivery of an iliac branch endoprosthesis for innominate bifurcation preservation during modified thoracic branch endoprosthesis total arch repair.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106958/",
+      "authors": "King RW, Shaw B, Shi R",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43106862",
+      "title": "Spontaneous mycotic popliteal artery pseudoaneurysm following intravesical Bacillus Calmette-Guérin therapy.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43106862/",
+      "authors": "Tabesh A, Wong-On-Wing A, Pak A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43034734",
       "title": "From flossing to fracturing-Subintimal lithotripsy for recoil stenosis modification before interwoven stent implantation.",
@@ -22,12 +58,12 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
-      "id": "43001215",
-      "title": "Giant splenic arteriovenous shunt with arterial and venous aneurysmal dilatation causing portal hypertension and gastric varices.",
-      "date": "2027 Feb",
+      "id": "43107137",
+      "title": "Adolescent calyceal nephrogenic adenoma: Laser ablation triumphs over urothelial carcinoma mimicry.",
+      "date": "2027 Jan",
       "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43001215/",
-      "authors": "Talal Khan MA, Ali Chishti SS, Ullah U",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43107137/",
+      "authors": "Bourimi C, Mesbahi S, Ziani I",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -181,42 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42844360/",
       "authors": "De Temmerman J, Van Den Berghe T, Cordier F",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42815744",
-      "title": "Cardiac paroxysmal orthodeoxia syndrome: A comprehensive process of this challenging disease starting from the clinical suspicion till the therapeutic procedure.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42815744/",
-      "authors": "Youssef P, Broussous F",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42896046",
-      "title": "Pacak-Zhuang syndrome with EPAS1 p.Pro531Leu somatic variant: one case report and literature review.",
-      "date": "2026 Dec 31",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42896046/",
-      "authors": "Li X, Song S, Wang L",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43077651",
-      "title": "Clinical Reasoning: A 7-Year-Old Boy With Left-Sided Involuntary Movements.",
-      "date": "2026 Dec 22",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43077651/",
-      "authors": "Gebert JT, Evans BE, Aduru C",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42987243",
-      "title": "Pearls & Oy-sters: Trace Visualization of the Central Retinal Artery: A Favorable Sign for Late-Window Endovascular Therapy in Central Retinal Artery Occlusion.",
-      "date": "2026 Dec 8",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42987243/",
-      "authors": "Du Y, Qi Z, Cong L",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
