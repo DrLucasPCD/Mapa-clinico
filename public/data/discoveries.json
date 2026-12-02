@@ -1,8 +1,26 @@
 {
-  "lastChecked": "2026-11-30T22:30:11.815Z",
+  "lastChecked": "2026-12-02T06:52:53.881Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43116133",
+      "title": "Biomarker-negative necrotizing pancreatitis during severe influenza B infection in pregnancy: a case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43116133/",
+      "authors": "Lajtman E, Galková K, Bakoš M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43115541",
+      "title": "Severe uterine necrosis following postpartum uterine artery embolization requiring hysterectomy: two case reports.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43115541/",
+      "authors": "van Welie N, Kastelein AW, de Boer B",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43106884",
       "title": "Bizarre parasitic leiomyoma mimicking ovarian malignancy with severe hydroureteronephrosis in an 84-year-old woman: a case report.",
@@ -55,6 +73,24 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43001225/",
       "authors": "Sebastian Lopez-McCormick J, Montoya C, Kably I",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43115820",
+      "title": "Pseudoprogression of liver metastases and mixed response in primary gastric melanoma treated with nivolumab: A case report.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43115820/",
+      "authors": "Seyama Y, Sugaya A, Fujihara M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43115641",
+      "title": "Conus medullaris teratoma in an adult: A case report and literature review.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43115641/",
+      "authors": "Ren T, Song L, Chen X",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -181,42 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42878805/",
       "authors": "Lundberg J, Hoda ST, Khodarahmi I",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42870064",
-      "title": "A rare case of bilateral cuboid-navicular coalitions.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42870064/",
-      "authors": "Zheng C, Zhang J, Simeone FJ",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42862319",
-      "title": "Primary leiomyosarcoma arising adjacent to a femoral stem following total hip arthroplasty: a case report with radiologic and histopathological correlation.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42862319/",
-      "authors": "Shiraishi S, Fujiwara T, Hamai S",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42850403",
-      "title": "CIC-rearranged sarcoma of the arm presenting as a soft tissue mass with regional lymphadenopathy and tumor thrombus.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42850403/",
-      "authors": "Saini M, Chandola S, Rastogi S",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42844360",
-      "title": "Atypical spindle cell/pleomorphic lipomatous tumor with sarcomatous transformation during recurrence.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42844360/",
-      "authors": "De Temmerman J, Van Den Berghe T, Cordier F",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
