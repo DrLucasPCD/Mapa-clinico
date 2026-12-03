@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-02T06:52:53.881Z",
+  "lastChecked": "2026-12-03T11:33:01.525Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -55,6 +55,15 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43106862/",
       "authors": "Tabesh A, Wong-On-Wing A, Pak A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43050871",
+      "title": "Granulomatous hepatitis following intravesical BCG: clinical insights from a favorable response to corticosteroid monotherapy.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43050871/",
+      "authors": "Shi W, Qian J, Wang G",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -208,15 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42895635/",
       "authors": "Muñoz JP, Escobedo S",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42878805",
-      "title": "IgG4-related disease of the pelvic floor musculature mimicking neoplasm: a case report with imaging-pathologic correlation.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42878805/",
-      "authors": "Lundberg J, Hoda ST, Khodarahmi I",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
