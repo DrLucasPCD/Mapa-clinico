@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-03T11:33:01.525Z",
+  "lastChecked": "2026-12-04T17:55:39.029Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -82,6 +82,33 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43001225/",
       "authors": "Sebastian Lopez-McCormick J, Montoya C, Kably I",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43129396",
+      "title": "Hypercalcemia due to adrenal insufficiency secondary to immune checkpoint inhibitor therapy for breast cancer.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43129396/",
+      "authors": "Sultan R, Bai V, Worsh C",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43129352",
+      "title": "Euglycemic diabetic ketoacidosis with immune checkpoint inhibitor-induced adrenocorticotropic hormone deficiency.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43129352/",
+      "authors": "Nishiura A, Tanaka S, Shintani M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43128953",
+      "title": "Sellar xanthogranuloma and postoperative adipsic arginine vasopressin deficiency-a rare combination in one patient.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43128953/",
+      "authors": "Leibnitz S, Roethlisberger M, Schneider M",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -190,33 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43041956/",
       "authors": "Li L, Wang P, Qi Y",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42914833",
-      "title": "Disseminated cryptococcosis with extensive cutaneous involvement in a previously healthy adult: a rare case report.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42914833/",
-      "authors": "Ferreira JM, Silva RM, Leite VRB",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42898351",
-      "title": "Capitate Reconstruction Using the Second Metatarsal Head for Avascular Necrosis: Long-Term Clinical Validation of an Anatomically Matched Osteochondral Reconstruction.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42898351/",
-      "authors": "Kuno H",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42895635",
-      "title": "S1 radiculopathy presenting as progressive unilateral calf hypertrophy.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42895635/",
-      "authors": "Muñoz JP, Escobedo S",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
