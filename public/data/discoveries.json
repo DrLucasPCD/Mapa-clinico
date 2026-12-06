@@ -1,8 +1,17 @@
 {
-  "lastChecked": "2026-12-05T17:56:50.831Z",
+  "lastChecked": "2026-12-06T17:51:08.825Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43141380",
+      "title": "Delayed vulvo-vaginal haematoma and post-partum haemorrhage from vaginal birth-related rupture of the obturator artery successfully treated by arterial embolization: a case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43141380/",
+      "authors": "Forster S, Gardner H, Foley E",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43116133",
       "title": "Biomarker-negative necrotizing pancreatitis during severe influenza B infection in pregnancy: a case report.",
@@ -28,6 +37,15 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43106884/",
       "authors": "Lataifeh J, Amaireh EA, Lataifeh L",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43141455",
+      "title": "Endovascular management of a giant celiac artery aneurysm with a tapered covered stent and coil embolization.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43141455/",
+      "authors": "Chen C, Hu X, He Y",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -73,6 +91,42 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43034734/",
       "authors": "Ong JW, Hong Q, Chan DYS",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43144018",
+      "title": "Late thoracic metastatic recurrence of cellular congenital mesoblastic nephroma: A case report.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43144018/",
+      "authors": "Alzeer MA, Almushayqih MH, Ahmed JA",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43143701",
+      "title": "Os Danielis: A novel sesamoid-like ossicle of the plantar fascia at the midfoot.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43143701/",
+      "authors": "Daniel EC",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43141393",
+      "title": "Intracranial solitary fibrous tumor/hemangiopericytoma mimicking meningioma and high-grade glioma: A case report.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43141393/",
+      "authors": "Benhjar F, Mouhib N, Haloui A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43141040",
+      "title": "Double aortic arch mimicking refractory asthma and cow's milk protein allergy in a young child: A multimodality imaging case report.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43141040/",
+      "authors": "Sedky Y, Farag Y, Hussein RS",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -163,60 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43080889/",
       "authors": "Dahi I, Van Dorpe J, Verly E",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43068108",
-      "title": "Aberrant Artery Contributing to Thoracic Outlet Syndrome.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43068108/",
-      "authors": "Tan L, Gehrmann E, Radwan T",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43061356",
-      "title": "Late diagnosis of Zinner syndrome despite preserved fertility: A case report.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43061356/",
-      "authors": "Tran KN, Phan TNP, Ngo LT",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43048071",
-      "title": "New-onset depersonalization-derealization syndrome following semaglutide therapy.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43048071/",
-      "authors": "Prasad S, Sharma A, Sharma A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43047958",
-      "title": "Occult virilization: an elusive ovarian steroid cell tumor.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43047958/",
-      "authors": "Krishnasamy Naido SN, Khinder S, Dudek A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43041956",
-      "title": "Collecting duct carcinoma of the kidney presenting as hydronephrosis with renal calculi: A case report.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43041956/",
-      "authors": "Li L, Wang P, Qi Y",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "42914833",
-      "title": "Disseminated cryptococcosis with extensive cutaneous involvement in a previously healthy adult: a rare case report.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42914833/",
-      "authors": "Ferreira JM, Silva RM, Leite VRB",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
