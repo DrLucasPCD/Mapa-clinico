@@ -35,6 +35,8 @@ jobs:
       - name: Traduzir títulos e legendas para português do Brasil
         if: steps.captions.outputs.pending == 'true'
         env:
+          # The runner uses CPU inference; the pinned ONNX package bundles CPU binaries.
+          ONNXRUNTIME_NODE_INSTALL_CUDA: 'skip'
           MAPA_TRANSLATION_CACHE: ${{ runner.temp }}/mapa-visual-translation-models
         run: |
           npm ci --prefix scripts/visual-translation
