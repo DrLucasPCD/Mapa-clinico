@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-06T17:51:08.825Z",
+  "lastChecked": "2026-12-07T22:50:31.520Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -49,15 +49,6 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
-      "id": "43106992",
-      "title": "Beyond limb ischemia thromboembolic stroke as the sentinel manifestation of cervical rib-associated arterial thoracic outlet syndrome.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43106992/",
-      "authors": "Siddique MT, Alamro N, Tariq N",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
       "id": "43106958",
       "title": "Right axillary artery delivery of an iliac branch endoprosthesis for innominate bifurcation preservation during modified thoracic branch endoprosthesis total arch repair.",
       "date": "2027 Feb",
@@ -82,15 +73,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43050871/",
       "authors": "Shi W, Qian J, Wang G",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43034734",
-      "title": "From flossing to fracturing-Subintimal lithotripsy for recoil stenosis modification before interwoven stent implantation.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43034734/",
-      "authors": "Ong JW, Hong Q, Chan DYS",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -127,6 +109,24 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43141040/",
       "authors": "Sedky Y, Farag Y, Hussein RS",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43131459",
+      "title": "Clinical Reasoning: A 22-Year-Old Woman With Cachexia and Neuropathy.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43131459/",
+      "authors": "Konnakkaparambil DD, Viswanathan LG, Janardhanan A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43131453",
+      "title": "Clinical Reasoning: A 44-Year-Old Female With Acute Hemiparesis and Thunderclap Headache.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43131453/",
+      "authors": "Rael S, Bates MC, Graepel SA",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
