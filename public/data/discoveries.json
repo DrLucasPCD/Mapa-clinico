@@ -1,8 +1,17 @@
 {
-  "lastChecked": "2026-12-08T21:20:56.358Z",
+  "lastChecked": "2026-12-10T00:04:12.653Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43156436",
+      "title": "Cerebral venous sinus thrombosis masquerading as late postpartum eclampsia: a case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43156436/",
+      "authors": "Massanga E, Solanki MV, Mwagobele L",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43141380",
       "title": "Delayed vulvo-vaginal haematoma and post-partum haemorrhage from vaginal birth-related rupture of the obturator artery successfully treated by arterial embolization: a case report.",
@@ -208,15 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43080936/",
       "authors": "Gasparyan L, Joseph S, Guber HA",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43080889",
-      "title": "Vertebral fractures unmasking Cushing disease: an unexpected argument for secondary osteoporosis screening.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43080889/",
-      "authors": "Dahi I, Van Dorpe J, Verly E",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
