@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08T21:31:54+00:00",
+  "checkedAt": "2026-12-10T00:18:56+00:00",
   "items": [
     {
       "id": "PMC13826094-tc",
@@ -16,6 +16,23 @@
       "translation": {
         "title": "Diverticulite Cecal Solitária Apendicite Aguda Diagnosticada por Tomografia Computada e Gerenciada Não pera: Um Relatório de Caso",
         "caption": "TC de contraste na apresentação mostrando diverticulite cecal solitária. A TC de fase venosa do portal nos planos sagital (A), coronal (B) e axial (C) demonstra uma saliência sacular contendo gás decorrente da parede posterior do ceco (setas), com enfileiramento de gordura pericecal circundante. Nenhum abscesso ou pneumoperitônio foi identificado. Tomografia computadorizada."
+      }
+    },
+    {
+      "id": "PMC13836601-tc",
+      "pmcid": "PMC13836601",
+      "title": "Delayed recurrent intramuscular collection following rectus abdominis fat transfer: a case report",
+      "authors": "Moukawam E, Hankach Z, Rayyes Y, Kachi R, El Khoury J.",
+      "date": "2026-12-02",
+      "modality": "TC",
+      "label": "Figure 1.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13836601.1/ICRP_A_2770921_F0001_C.webp",
+      "caption": "CT scan of the abdomen and pelvis (coronal, sagittal, and axial planes) obtained on postoperative day 18, demonstrating a 7.1 × 4.1 × 9.9 cm intramuscular fluid collection within the right rectus abdominis muscle (red arrows, labeled ‘Collection’, placed at the radiologist’s measurement points). The collection showed indeterminate density (20–30 Hounsfield units, between simple fluid and blood), without internal gas, active extravasation, fascial disruption, or communication with the subcutaneous space.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13836601/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Adiado a coleta intramuscular recorrente após transferência de gordura recto abdominal: um relatório de caso",
+        "caption": "TC de abdome e pelve (planos coronal, sagital e axial) obtidos no pós-operatório 18, demonstrando uma coleta de fluido intramuscular de 7,1  4,1 x 9,9 cm dentro do músculo reto abdominal direito (setas vermelhas, rotuladas de \"Coleção\", colocadas nos pontos de medição do radiologista). A coleção mostrou densidade indeterminada (20-30 unidades de Hounsfield, entre fluido simples e sangue), sem gás interno, extravasamento ativo, interrupção fascial ou comunicação com o espaço subcutâneo."
       }
     },
     {
@@ -339,23 +356,6 @@
       "translation": {
         "title": "Pérolas, rosarias e caudas de cometas: um relatório de caso com imagem de multimodalidade de adenomiomatose da vesícula biliar",
         "caption": "Imagem ultra-sônica de adenomiomatose da vesícula biliar. (A) O ultrassom transabdominal em modo B demonstra espessamento da parede localizada no fundo da vesícula biliar com múltiplos focos ecogênicos punctatos produzindo artefatos característicos de reverberação em forma de V (setas), representando cristais de colesterol dentro dos seios de Rokitansky-Aschoff. (B) A imagem de Doppler colorido da mesma lesão mostra artefatos brilhantes proeminentes (sinais coloridos) decorrentes dos focos ecogênicos, um achado altamente específico para a adenomiomatose."
-      }
-    },
-    {
-      "id": "PMC13817892-tc",
-      "pmcid": "PMC13817892",
-      "title": "Pearls, rosaries, and comet tails: a case report with multimodality imaging portrait of gallbladder adenomyomatosis",
-      "authors": "Büdeyri I, Masthoff M, Groba SR, Mühl S, Trebicka J, Pascher A, Ramspott JP.",
-      "date": "2026-11-30",
-      "modality": "TC",
-      "label": "Figure 4",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13817892.1/rjag1087f4.webp",
-      "caption": "Contrast-enhanced CT of gallbladder adenomyomatosis. (A) Late arterial phase, (B) portal venous phase, and (C) late venous phase CT demonstrate focal wall thickening of the gallbladder fundus with smooth outer contours. Panel A shows enhanced proliferative mucosal epithelium (asterisk) and diffuse gray dots representing Rokitansky-Aschoff sinuses within the hypodense hypertrophied muscle coat (arrows, rosary sign, or cotton ball sign). No liver invasion or regional lymphadenopathy is evident.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13817892/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Pérolas, rosarias e caudas de cometas: um relatório de caso com imagem de multimodalidade de adenomiomatose da vesícula biliar",
-        "caption": "TC de adenomiomatose da vesícula biliar. (A) fase arterial tardia, (B) fase venosa portal, e (C) fase venoso tardio TC demonstram espessamento da parede focal do fundo da vesícula biliar com contornos externos suaves. O painel A mostra epitélio proliferativo da mucosa (asterisco) e pontos cinza difusos representando os seios de Rokitansky-Aschoff dentro do revestimento muscular hipertrofiado da hipodense (setas, sinal de rosaria ou sinal de bola de algodão). Nenhuma invasão hepática ou linfadenopatia regional é evidente."
       }
     },
     {
