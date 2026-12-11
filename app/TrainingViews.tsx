@@ -237,6 +237,7 @@ export type ReviewDestination =
   | { kind: 'case'; id: string }
   | { kind: 'curriculum'; id: string }
   | { kind: 'visual'; id: VisualId }
+  | { kind: 'integrated'; id: 'image' | 'localization' }
   | { kind: 'plantao'; review: PlantaoReview };
 
 export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestination) => void }) {
@@ -262,7 +263,13 @@ export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestinati
     } else if (item.kind === 'visual') {
       const task = [...visualTasks, atlasVisualTask].find(entry => entry.id === item.id);
       if (task) entries.push({ label: task.title, detail: 'Treino visual', destination: { kind: 'visual', id: task.id } });
-    } else {
+    } else if (item.kind === 'integrated') {
+      if (item.id === 'image' || item.id === 'localization') entries.push({
+        label: item.id === 'image' ? 'AVC · localizar o achado na TC' : 'AVC · lateralidade e território',
+        detail: 'Caso integrado',
+        destination: { kind: 'integrated', id: item.id },
+      });
+    } else if (item.kind === 'plantao') {
       const pendingCase = resolvePlantaoReview(item.id);
       if (pendingCase) {
         const { scenario, review } = pendingCase;
