@@ -47,3 +47,8 @@
 .mpr-orientation.top { top:4px; left:50%; translate:-50% 0; }
 .mpr-orientation.bottom { bottom:4px; left:50%; translate:-50% 0; }
 .lesion-modes { border:0; margin:0; padding:0; min-inline-size:0; }
+.acquisition-precision { padding: 10px; border: 1px solid #305665; border-radius: 8px; margin-block: 10px; }
+.acquisition-precision > strong { display: block; margin-bottom: 6px; }
+.acquisition-nav { margin-block: 9px; flex-wrap: wrap; align-items: end; }
+.acquisition-nav label { display: grid; gap: 4px; }
+.acquisition-nav input { min-height: 42px; max-width: 100%; }

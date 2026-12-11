@@ -7,6 +7,7 @@ type Props = {
   total: number;
   onSlice: (index: number) => void;
   canExport: boolean;
+  onFocus?: () => void;
 };
 
 export default function LesionControls({
@@ -15,6 +16,7 @@ export default function LesionControls({
   total,
   onSlice,
   canExport,
+  onFocus,
 }: Props) {
   const [copies, setCopies] = useState(1);
   const reviewIndex =
@@ -135,6 +137,7 @@ export default function LesionControls({
         {study.mask.size > 0 && (
           <div className="lesion-review">
             <div className="lesion-actions">
+              {onFocus && <button type="button" onClick={onFocus}>Levar a mira à região marcada</button>}
               <strong>
                 Corte adquirido {slice + 1} / {total}
               </strong>

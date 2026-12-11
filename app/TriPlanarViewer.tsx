@@ -6,6 +6,8 @@ import { brushSpacing, lesionColor, type BrushPoint, type LesionSurface } from '
 import { useLesionStudy } from './useLesionStudy';
 import LesionControls from './LesionControls';
 import { canExportDicomSeg } from './dicom-seg-export';
+import AcquisitionPrecision from './AcquisitionPrecision';
+import { representativeLesionVoxel } from './acquired-planes';
 
 type Props = {
   spatialView?: ReactNode;
@@ -191,7 +193,22 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
     return () => listeners.forEach(([canvas, navigate]) => canvas.removeEventListener('wheel', navigate));
   }, [cursor, geometry, measureMode, onActivePlane, onPatientPoint, onSlice, series]);
 
-  if (!geometry) return <><p className="plane-status">Reconstruções ortogonais indisponíveis: a série precisa de ao menos dois cortes paralelos, regulares e com geometria DICOM completa.</p>{spatialView}</>;
+  const focusAcquired = (index: number) => {
+    onActivePlane?.('source'); onSlice(index); setMeasureStart(null); setMeasureEnd(null);
+    const point = pixelCenter(series.slices[index], cursor.row, cursor.column);
+    if (point) onPatientPoint(point);
+  };
+  const focusLesion = () => {
+    const voxel = representativeLesionVoxel(mask, series);
+    if (!voxel) return;
+    study.setTool('navigate'); study.setShown(true);
+    setMeasureMode(false); setMeasureStart(null); setMeasureEnd(null);
+    setPosition({ row: voxel.row, column: voxel.column });
+    onActivePlane?.('source'); onSlice(voxel.slice);
+    const point = pixelCenter(series.slices[voxel.slice], voxel.row, voxel.column);
+    if (point) onPatientPoint(point);
+  };
+  if (!geometry) return <>{!ultrasound && <AcquisitionPrecision series={series} index={safeSlice} onSlice={focusAcquired} mpr={false} />}<p className="plane-status">Reconstruções ortogonais indisponíveis: a série precisa de ao menos dois cortes paralelos, regulares e com geometria DICOM completa.</p>{spatialView}</>;
   const first = series.slices[0];
   const ratios: Record<MprView, number> = {
     source: series.columns * first.pixelSpacing![1] / (series.rows * first.pixelSpacing![0]),
@@ -202,14 +219,11 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
   const location = pixelCenter(series.slices[cursor.slice], cursor.row, cursor.column);
   return <section className="mpr-viewer" aria-label="Reconstruções multiplanares sincronizadas">
     <header><small>RECONSTRUÇÃO MULTIPLANAR</small><h3>Três planos sincronizados</h3><p>Clique para mover a mira. Role o mouse sobre uma imagem para navegar pelos cortes daquele plano; as três vistas e o volume 3D acompanham.</p></header>
-    {location && <div className="mpr-coordinate">
-      <strong>{ultrasound ? 'Mira no volume' : 'Mira no exame · LPS'}</strong>
-      {location.map((value, i) => <span key={i}>{'XYZ'[i]} {value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mm</span>)}
-      {!ultrasound && <span>R/L · direita/esquerda, A/P · anterior/posterior, I/S · inferior/superior</span>}
-    </div>}
+    {!ultrasound ? <AcquisitionPrecision series={series} index={safeSlice} location={location} onSlice={focusAcquired} mpr />
+      : location && <div className="mpr-coordinate"><strong>Mira no volume</strong>{location.map((value, i) => <span key={i}>{'XYZ'[i]} {value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mm</span>)}</div>}
     <div className="mpr-measure-tools"><button aria-pressed={measureMode && tool === 'navigate'} onClick={() => { study.setTool('navigate'); setMeasureMode(value => tool !== 'navigate' || !value); setMeasureStart(null); setMeasureEnd(null); }}>{measureMode && tool === 'navigate' ? '✓ Medir distância' : 'Medir distância'}</button>{measureStart && <button onClick={() => { setMeasureStart(null); setMeasureEnd(null); }}>Limpar medida</button>}<output>{distance !== null ? `${distance.toFixed(1)} mm entre os pontos` : measureMode && tool === 'navigate' ? 'Clique em dois pontos no mesmo plano.' : 'Geometria DICOM em milímetros.'}</output></div>
     {onLesionSurface && <LesionControls study={study} slice={safeSlice} total={series.slices.length} canExport={exportable}
-      onSlice={index => { onActivePlane?.('source'); onSlice(index); }} />}
+      onSlice={focusAcquired} onFocus={focusLesion} />}
     <div className="mpr-grid">{views.map(view => {
       const size = viewDimensions(series, view);
       const [dx, dy] = brushSpacing(series, view, geometry.stepMm);
