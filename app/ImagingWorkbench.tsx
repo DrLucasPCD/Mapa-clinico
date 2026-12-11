@@ -16,7 +16,7 @@ import CaseJourney from './CaseJourney';
 import type { OverlayClip, OverlaySystem } from './registered-overlay';
 
 type AtlasPoint = {point:number[]; label:string; variant:'male'|'female'};
-type Props = { atlasPoint?: AtlasPoint | null; modelVariant?: 'male'|'female'; dicomFiles?: string[]; casePreview?: ClinicalCase; period?: number; onLocateCase?: () => void; onSelectCase?: (id: string) => void; onFocusStructure?: (id: string, label: string) => void; onPreviewModality?: (modality: 'TC'|'RM'|'RX') => void; onSlice: (location: AtlasGuide | null) => void };
+type Props = { caseEmbedded?: boolean; atlasPoint?: AtlasPoint | null; modelVariant?: 'male'|'female'; dicomFiles?: string[]; casePreview?: ClinicalCase; period?: number; onLocateCase?: () => void; onSelectCase?: (id: string) => void; onFocusStructure?: (id: string, label: string) => void; onPreviewModality?: (modality: 'TC'|'RM'|'RX') => void; onSlice: (location: AtlasGuide | null) => void };
 const CardiacCineViewer = lazy(() => import('./CardiacCineViewer'));
 const PatientVolume = lazy(() => import('./PatientVolume'));
 const PatientSlices = lazy(() => import('./PatientSlices'));
@@ -33,7 +33,7 @@ function intensityRange(series: DicomSeries) {
   return [low, high] as const;
 }
 
-export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, period = 2, onLocateCase, onSelectCase, onFocusStructure, onPreviewModality, atlasPoint, modelVariant = 'male' }: Props) {
+export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, period = 2, onLocateCase, onSelectCase, onFocusStructure, onPreviewModality, atlasPoint, modelVariant = 'male', caseEmbedded = false }: Props) {
   const [series, setSeries] = useState<DicomSeries[]>([]);
   const [seriesIndex, setSeriesIndex] = useState(0);
   const [sliceIndex, setSliceIndex] = useState(0);
@@ -279,7 +279,8 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
   );
 
   return <section className="imaging-workbench" aria-label="Leitor local de DICOM">
-    <header><small>DO CORPO À IMAGEM</small><h2>Atlas e imagens integrados</h2><p>Explore o caso e a anatomia lado a lado. Importe DICOM para ver os cortes e o volume. Fases cardíacas compatíveis habilitam o cine.</p></header>
+    {caseEmbedded ? <p>Examine uma série DICOM local sem trocar de tela. O arquivo que você importar é independente da tomografia didática acima.</p> :
+      <header><small>DO CORPO À IMAGEM</small><h2>Atlas e imagens integrados</h2><p>Explore o caso e a anatomia lado a lado. Importe DICOM para ver os cortes e o volume. Fases cardíacas compatíveis habilitam o cine.</p></header>}
     <div className="image-tools">
       <label className="dicom-upload">Importar exame de TC / RM<input aria-label="Selecionar arquivos DICOM" type="file" multiple onChange={(event) => { void openFiles(event.target.files); event.target.value = ''; }} /></label>
       {loading && <span>Processando localmente…</span>}
@@ -364,7 +365,7 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
           </>} />
       </Suspense>
       <RadiologyStudyGuide ct={current.modality === 'CT'} onWindow={(level, span) => { setCenter(level); setWidth(span); }} />
-      <section className="overlay-panel" aria-label="Sobreposição anatômica registrada">
+      {!caseEmbedded && <section className="overlay-panel" aria-label="Sobreposição anatômica registrada">
         <h3>Sobreposição neurovascular 3D</h3>
         <p role="status" className="plane-status">
           {registration ? 'Atlas com ajuste aproximado por marcos no visor espacial.'
@@ -376,7 +377,7 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
         </div>
         {anatomicalPlanes && <label>Recorte anatômico<select aria-label="Plano de recorte da sobreposição" value={overlayClip} onChange={(event) => setOverlayClip(event.target.value as OverlayClip)}><option value="volume">Volume completo</option><option value="axial">Lâmina axial</option><option value="coronal">Lâmina coronal</option><option value="sagital">Lâmina sagital</option></select></label>}
         {registration && <p className="plane-status">Mova a mira nas reconstruções para deslocar o recorte selecionado.</p>}
-      </section>
+      </section>}
       <details className="advanced-imaging"><summary>Superfície de alta densidade · ajustes</summary><div className="segmentation-panel">
         <h3>Superfície 3D da TC</h3>
         <p>Separa voxels de alta densidade, como osso. Contraste e outros materiais também podem aparecer. A superfície acompanha as coordenadas dos cortes; não identifica órgãos automaticamente.</p>
@@ -388,9 +389,9 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
         {segmentationError && <p role="alert">{segmentationError}</p>}
         {surface && <p>Superfície gerada · {(surface.indices.length/3).toLocaleString('pt-BR')} triângulos. Amostragem limitada a 128 voxels por eixo; detalhes pequenos podem se fundir ou aumentar.</p>}
       </div></details>
-      <LandmarkPanel series={current} atlasPoint={atlasPoint} targetPoint={targetPoint} modelVariant={modelVariant} onRegistration={setRegistration} />
+      {!caseEmbedded && <><LandmarkPanel series={current} atlasPoint={atlasPoint} targetPoint={targetPoint} modelVariant={modelVariant} onRegistration={setRegistration} />
       <label>Região de referência no atlas<select aria-label="Selecionar região no atlas" value={region} onChange={(event) => setRegion(event.target.value as Region)}><option value="head">Cabeça</option><option value="thorax">Tórax</option><option value="abdomen">Abdome</option><option value="body">Corpo</option></select></label>
-      <p className="plane-status">No visor 3D do exame, os cortes seguem a posição registrada no DICOM. Para projetar o plano no corpo genérico do Atlas, ajuste os marcos correspondentes. A correspondência anatômica no Atlas é aproximada.</p>
+      <p className="plane-status">No visor 3D do exame, os cortes seguem a posição registrada no DICOM. Para projetar o plano no corpo genérico do Atlas, ajuste os marcos correspondentes. A correspondência anatômica no Atlas é aproximada.</p></>}
       </>}
     </>}
   </section>;

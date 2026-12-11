@@ -65,25 +65,7 @@
   .workspace-home, .workspace-integrated { padding-inline: 8px; }
 }
 
-.integrated-imaging-return {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  min-height: 44px;
-  max-width: calc(100% - 24px);
-  margin: 10px 12px 4px;
-  padding: 6px 12px;
-  border: 1px solid #9fc4c7;
-  border-radius: 8px;
-  color: #105961;
-  background: #edf8f7;
-  font-weight: 700;
-  text-align: left;
-}
-.integrated-imaging-return svg { flex: none; }
-.integrated-imaging-return:hover { background: #e0f1f1; }
-.integrated-imaging-return:focus-visible { outline: 3px solid #04518b; outline-offset: 2px; }
-@media (max-width: 850px) {
-  .workspace-imaging.imaging-from-integrated .case-column { order: -1; }
-}
+.study-waypoint { grid-column:1/-1; order:-2; display:flex; align-items:center; gap:.65rem; flex-wrap:wrap; min-width:0; padding:4px 8px; border:1px solid #c3d8df; border-radius:.6rem; background:#f6fbfc; }
+.study-waypoint button { display:flex; align-items:center; gap:.45rem; color:#14536c; min-height:44px; padding:0 .35rem; font-weight:650; text-align:left; }
+.study-waypoint button:focus-visible { outline:2px solid #097c88; outline-offset:2px; }
+.study-waypoint span { font-size:.88rem; color:#365868; overflow-wrap:anywhere; }

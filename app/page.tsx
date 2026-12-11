@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import {
   Activity,
@@ -63,6 +63,7 @@ import type { PathStep } from './study-paths';
 import './training.css';
 import type { LabScale } from './lab3d-data';
 import type { BrainScenarioId } from './brain-function';
+import { recordWorkspace, type WorkspaceStop } from './workspace-trail';
 import StudyHome from './StudyHome';
 import { initialStudyRoute, integratedProgress, integratedProgressKey, type IntegratedProgress, type IntegratedReviewStep } from './study-home-state';
 
@@ -110,7 +111,6 @@ export default function App() {
   const [initialRoute] = useState(() => initialStudyRoute(typeof window === 'undefined' ? '' : window.location.hash));
   const [workspaceMode, setWorkspaceMode] = useState<Workspace>(initialRoute.workspace);
   const [integratedReviewStep, setIntegratedReviewStep] = useState<IntegratedReviewStep | undefined>(initialRoute.reviewStep);
-  const [imagingFromIntegrated, setImagingFromIntegrated] = useState(false);
   const [labMode, setLabMode] = useState<'ecg' | '3d'>(initialRoute.brainPreset ? '3d' : 'ecg');
   const [labScope, setLabScope] = useState<LabScale>(initialRoute.brainPreset ? 'brain' : 'heart');
   const [brainPreset, setBrainPreset] = useState<BrainScenarioId | undefined>(initialRoute.brainPreset);
@@ -118,6 +118,7 @@ export default function App() {
   const [pathEntry, setPathEntry] = useState<{ id: string; step: PathStep; question?: number }>();
   const [studyTopic, setStudyTopic] = useState<string>();
   const [openCaseQuestion, setOpenCaseQuestion] = useState(false);
+  const [plantaoVisited, setPlantaoVisited] = useState(initialRoute.workspace === 'plantao');
   const [plantaoAtlas, setPlantaoAtlas] = useState(false);
   const [plantaoReview, setPlantaoReview] = useState<PlantaoReview>();
   const [visualTask, setVisualTask] = useState<VisualId | null>(null);
@@ -162,6 +163,56 @@ export default function App() {
   const [drawer, setDrawer] = useState<Drawer>(null),
     [mobileNav, setMobileNav] = useState(false),
     [saved, setSaved] = useState<string[]>([]);
+  const workspaceTitles: Record<Workspace, string> = {
+    home: 'Início', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
+    study: studyTab === 'quiz' ? 'Questões' : studyTab === 'vessels' ? 'Artérias e territórios' : 'Roteiro', imaging: 'Imagens',
+    ultrasound: ultrasoundMode === 'echo' ? 'Ecocardiografia' : 'Ultrassom', paths: 'Percurso de estudo',
+    plantao: 'Plantão', lab: labMode === 'ecg' ? 'Laboratório de ECG' : labScope === 'brain' ? 'Encéfalo 3D' : 'Laboratório 3D',
+    visual: 'Treino visual', library: 'Casos e prática', review: 'Minha revisão',
+  };
+  // Preserve the opening context across areas. The trail is a breadcrumb, not
+  // a repository for imported DICOM data or a promise to preserve every widget.
+  const workspaceState = { workspaceMode, caseId, caseView, studyTab, studyTopic, pathEntry, integratedReviewStep,
+    labMode, labScope, brainPreset, plantaoReview, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
+    selected, name, isolatedId, modelVariant, system, cut, plane, explode, motion, ankleMotion, ankleInversion, layoutMode,
+    transparency, hidden, region, pathology, beating };
+  type StudyStop = WorkspaceStop<typeof workspaceState>;
+  const workspaceStop: StudyStop = {
+    key: workspaceMode + ':' + (workspaceMode === 'case' ? caseView + ':' + caseId
+      : workspaceMode === 'ultrasound' ? ultrasoundMode
+      : workspaceMode === 'study' ? studyTab : ''),
+    title: workspaceTitles[workspaceMode],
+    state: workspaceState,
+  };
+  const workspaceBefore = useRef(workspaceStop);
+  const returning = useRef(false);
+  const [workspaceTrail, setWorkspaceTrail] = useState<readonly StudyStop[]>([]);
+  useEffect(() => {
+    const before = workspaceBefore.current;
+    workspaceBefore.current = workspaceStop;
+    if (before.key === workspaceStop.key) return;
+    if (returning.current) { returning.current = false; return; }
+    if (workspaceStop.state.workspaceMode === 'home') { setWorkspaceTrail([]); return; }
+    setWorkspaceTrail(items => recordWorkspace(items, before, workspaceStop));
+  });
+  const previousWorkspace = workspaceTrail.at(-1);
+  function returnToStudy() {
+    if (!previousWorkspace) { openStudyHome(); return; }
+    const point = previousWorkspace.state;
+    returning.current = true;
+    setWorkspaceTrail(items => items.slice(0, -1));
+    setWorkspaceMode(point.workspaceMode);
+    setCaseId(point.caseId); setCaseView(point.caseView); setStudyTab(point.studyTab); setStudyTopic(point.studyTopic);
+    setPathEntry(point.pathEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setLabScope(point.labScope);
+    setBrainPreset(point.brainPreset); setPlantaoReview(point.plantaoReview); setPlantaoAtlas(point.plantaoAtlas);
+    setVisualTask(point.visualTask); setVisualSelection(point.visualSelection); setUltrasoundMode(point.ultrasoundMode); setUltrasoundCase(point.ultrasoundCase);
+    setSelected(point.selected); setName(point.name); setIsolatedId(point.isolatedId); setModelVariant(point.modelVariant); setSystem(point.system);
+    setCut(point.cut); setPlane(point.plane); setExplode(point.explode); setMotion(point.motion); setAnkleMotion(point.ankleMotion);
+    setAnkleInversion(point.ankleInversion); setLayoutMode(point.layoutMode); setTransparency(point.transparency); setHidden(point.hidden);
+    setRegion(point.region); setPathology(point.pathology); setBeating(point.beating);
+    setDrawer(null); setMobileNav(false); setSlice(null); setAtlasPoint(null);
+    window.scrollTo({ top: 0 });
+  }
   useEffect(() => {
     const close = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -303,14 +354,12 @@ export default function App() {
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
     }
     setWorkspaceMode('home');
-    setImagingFromIntegrated(false);
     setMobileNav(false);
     setDrawer(null);
     window.scrollTo({ top: 0 });
   }
   function openIntegrated(reviewStep?: IntegratedReviewStep) {
     setIntegratedReviewStep(reviewStep);
-    setImagingFromIntegrated(false);
     setWorkspaceMode('integrated');
     setMobileNav(false);
     setDrawer(null);
@@ -318,6 +367,7 @@ export default function App() {
   }
   function openTraining(view: 'plantao' | 'lab' | 'visual' | 'library' | 'review', review?: PlantaoReview) {
     if (view === 'plantao') {
+      setPlantaoVisited(true);
       setPlantaoAtlas(false);
       setPlantaoReview(review);
     }
@@ -357,18 +407,10 @@ export default function App() {
   }
   function openImaging() {
     setWorkspaceMode('imaging');
-    setImagingFromIntegrated(false);
     setMobileNav(false);
     resetAtlas();
   }
-  function openIntegratedImaging() {
-    setCaseId('2604');
-    openImaging();
-    setImagingFromIntegrated(true);
-    requestAnimationFrame(() => {
-      document.getElementById('imaging-return-to-integrated')?.focus({ preventScroll: true });
-    });
-  }
+
   function openNavDrawer(panel: Drawer) {
     setDrawer(panel);
     setMobileNav(false);
@@ -384,7 +426,8 @@ export default function App() {
     setVisualRevision(value => value + 1);
   }
   function openLibraryCase(item: LibraryCase) {
-    if (item.destination === 'case') openCase(item.id);
+    if (item.id === '2604') openIntegrated();
+    else if (item.destination === 'case') openCase(item.id);
     else if (item.destination === 'path') openPaths({ id: 'joelho', step: 'Caso' });
     else openUltrasound(item.id);
   }
@@ -548,7 +591,11 @@ export default function App() {
             </div>
           </details>
         </nav>
-        <main className={`dashboard-stage workspace-${workspaceMode}${workspaceMode === 'imaging' && imagingFromIntegrated ? ' imaging-from-integrated' : ''}${trainingWorkspace ? ' workspace-training' : ''}${showAtlas && trainingWorkspace ? ' training-with-atlas' : ''}`}>
+        <main className={`dashboard-stage workspace-${workspaceMode}${trainingWorkspace ? ' workspace-training' : ''}${showAtlas && trainingWorkspace ? ' training-with-atlas' : ''}`}>
+          {workspaceMode !== 'home' && <div className="study-waypoint" aria-label="Local atual e retorno">
+            <button type="button" onClick={returnToStudy}><ArrowLeft size={16} aria-hidden="true" /> {previousWorkspace && previousWorkspace.state.workspaceMode !== 'home' ? `Voltar: ${previousWorkspace.title}` : 'Voltar ao início'}</button>
+            <span aria-current="page">{workspaceStop.title}</span>
+          </div>}
           {showAtlas && (atlasExercise ? (
             <section className="atlas-column training-atlas" id="atlas-panel" aria-label="Modelo do joelho sem rótulos">
               <Suspense fallback={<p className="atlas-loading">Preparando joelho 3D…</p>}>
@@ -844,16 +891,22 @@ export default function App() {
             {workspaceMode === 'paths' && <a className="path-atlas-return" href="#study-paths">Voltar ao percurso</a>}
           </section>)}
           <section className="case-column">
-            {workspaceMode === 'imaging' && imagingFromIntegrated && <button
-              className="integrated-imaging-return" id="imaging-return-to-integrated" type="button"
-              onClick={() => openIntegrated(integratedReviewStep)}>
-              <ArrowLeft size={17} aria-hidden="true" /> Voltar ao caso de AVC
-            </button>}
+            {plantaoVisited && <div hidden={workspaceMode !== 'plantao'}><Suspense fallback={<p className="training-screen">Carregando plantão…</p>}>
+              <Plantao key={plantaoReview ? plantaoReview.caseId + '/' + (plantaoReview.clinical ? 'clinical/' : '') + plantaoReview.decision : 'full'} review={plantaoReview} visible={workspaceMode === 'plantao'}
+                onAtlas={(id, label) => {
+                  focusPathStructure(id, label, true);
+                  requestAnimationFrame(() => document.getElementById('atlas-panel')?.scrollIntoView({ block: 'nearest' }));
+                }}
+                onCloseAtlas={() => setPlantaoAtlas(false)}
+                onUltrasound={() => openUltrasound('27525')}
+                onIntegrated={() => openIntegrated()}
+                onVisual={id => { chooseVisual(id); openTraining('visual'); }} />
+            </Suspense></div>}
             {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} onCase={() => openIntegrated()}
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
             : workspaceMode === 'integrated' ? <Suspense fallback={<p className="training-screen" role="status">Abrindo o caso de AVC…</p>}>
-              <IntegratedClinicalCase key={integratedReviewStep ?? 'session'} onExit={openStudyHome}
-                reviewStep={integratedReviewStep} onOpenImaging={openIntegratedImaging} onBrainFunction={() => openFunctionalBrain('stroke')} />
+              <IntegratedClinicalCase key={integratedReviewStep ?? 'session'}
+                reviewStep={integratedReviewStep} period={n} />
             </Suspense>
             : workspaceMode === 'lab' ? <section className="integrated-lab" aria-labelledby="integrated-lab-title">
               <header className="integrated-lab-header">
@@ -872,28 +925,19 @@ export default function App() {
                     onAtlas={scope => focusPathStructure(scope === 'heart' ? 'heart' : 'cerebrum', scope === 'heart' ? 'Coração' : 'Encéfalo', true)} />}
               </Suspense>
             </section>
-            : workspaceMode === 'plantao' ? <Suspense fallback={<p className="training-screen">Carregando plantão…</p>}>
-              <Plantao key={plantaoReview ? plantaoReview.caseId + '/' + (plantaoReview.clinical ? 'clinical/' : '') + plantaoReview.decision : 'full'} review={plantaoReview}
-                onAtlas={(id, label) => {
-                  focusPathStructure(id, label, true);
-                  requestAnimationFrame(() => document.getElementById('atlas-panel')?.scrollIntoView({ block: 'nearest' }));
-                }}
-                onCloseAtlas={() => setPlantaoAtlas(false)}
-                onUltrasound={() => openUltrasound('27525')}
-                onVisual={id => { chooseVisual(id); openTraining('visual'); }} />
-            </Suspense>
+            : workspaceMode === 'plantao' ? null
             : workspaceMode === 'visual' || workspaceMode === 'library' || workspaceMode === 'review' ? (
               <Suspense fallback={<p className="training-screen">Carregando área de estudo…</p>}>
                 {workspaceMode === 'visual' ? <VisualTraining taskId={visualTask} setTaskId={chooseVisual}
                     atlasSelection={visualSelection} selectAtlas={setVisualSelection} atlasRevision={visualRevision} />
-                  : workspaceMode === 'library' ? <CaseLibrary onOpen={openLibraryCase} />
+                  : workspaceMode === 'library' ? <CaseLibrary onOpen={openLibraryCase} onIntegrated={() => openIntegrated()} onPractice={mode => openTraining(mode)} />
                   : <ReviewCenter onOpen={openReview} />}
               </Suspense>
             )
             : workspaceMode === 'paths' ? (
               <StudyPaths period={n} entry={pathEntry} modelVariant={modelVariant} onLocate={focusPathStructure}
                 onOpenBiliary={() => openUltrasound('27525')}
-                onOpenStroke={() => openCase('2604')} />
+                onOpenStroke={() => openIntegrated()} />
             ) : workspaceMode === 'study' ? <StudyPanel key={studyTopic ?? 'browse'} initialTopic={studyTopic} modelVariant={modelVariant} period={n} onLocate={focusStructure} initialTab={studyTab} /> : workspaceMode === 'imaging' ? <ImagingWorkbench onSlice={setSlice} casePreview={activeCase} period={n} onLocateCase={locate} onSelectCase={setCaseId} onFocusStructure={(id, label) => { if (modelVariant === 'female') setModelVariant('male'); focusStructure(id, label); }} onPreviewModality={modality => { const match = cases.find(item => item.modality === modality); if (match) setCaseId(match.id); }} dicomFiles={activeCase.acquisition?.kind === 'dicom-series' ? activeCase.acquisition.files : undefined} atlasPoint={atlasPoint} modelVariant={modelVariant} /> : workspaceMode === 'ultrasound' ? (echoWorkspace ? <Suspense fallback={<p role="status">Preparando simulador de eco…</p>}><EchoSimulator /></Suspense> : <UltrasoundSimulator key={ultrasoundCase} initialCaseId={ultrasoundCase} onSelectRegion={syncUltrasoundRegion} />) : <>
             <div className="case-switcher">
               <Select

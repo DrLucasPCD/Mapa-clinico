@@ -292,3 +292,6 @@
 .plantao-spoken-response p { flex: 1 1 190px; }
 .visual-original-caption { margin-block: 7px; }
 .plantao-complementary { padding: 8px 10px; border: 1px solid var(--training-border); border-radius: 8px; background: var(--training-soft); }
+
+.library-study-entry { margin-block: .8rem 1.2rem; }
+.library-study-entry button { min-height:44px; }

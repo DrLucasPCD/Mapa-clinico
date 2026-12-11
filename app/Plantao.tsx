@@ -83,12 +83,14 @@ type Links = {
   onCloseAtlas: () => void;
   onUltrasound: () => void;
   onVisual: (id: VisualId) => void;
+  onIntegrated?: () => void;
 };
 
 export default function Plantao({
   review,
+  visible: workspaceVisible = true,
   ...links
-}: Links & { review?: PlantaoReview }) {
+}: Links & { review?: PlantaoReview; visible?: boolean }) {
   const [selection, setSelection] = useState<string | null>(
     review?.caseId ?? null,
   );
@@ -171,6 +173,7 @@ export default function Plantao({
           <PlantaoSession
             key={scenario.id}
             scenario={scenario}
+            visible={workspaceVisible}
             review={activeReview}
             onBack={() => openCase(null)}
             onGenerate={
@@ -253,10 +256,13 @@ function PlantaoSession({
   onCloseAtlas,
   onUltrasound,
   onVisual,
+  onIntegrated,
+  visible,
   autoVoice,
   onAutoVoiceChange,
 }: Links & {
   scenario: PlantaoScenario;
+  visible: boolean;
   review?: PlantaoReview;
   onBack: () => void;
   onGenerate?: () => void;
@@ -306,6 +312,7 @@ function PlantaoSession({
       audio?.pause();
     };
   }, []);
+  useEffect(() => { if (!visible) { cancelConversation(); stopVoice(); } }, [visible]);
   const { interview, visual, atlas } = scenario;
   const plan = getClinicalPlan(scenario);
   const decisions = clinical ? plan.decisions : scenario.decisions;
@@ -330,7 +337,7 @@ function PlantaoSession({
 
   async function playVoice(key: string, text: string) {
     const audio = player.current;
-    if (!audio) return;
+    if (!visible || !audio) return;
     stopVoice();
     const request = voiceRequest.current;
     setActiveVoice(key);
@@ -713,6 +720,8 @@ function PlantaoSession({
                   Gerar outro caso clínico <ArrowRight size={16} />
                 </button>
               )}
+              {scenario.id.split('~')[0] === 'stroke' && onIntegrated && <button
+                className="training-secondary" onClick={onIntegrated}>Continuar com TC e encéfalo 3D</button>}
               {visual && (
                 <button
                   className="training-secondary"

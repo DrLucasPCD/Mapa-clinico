@@ -7,7 +7,7 @@
 .brain-function small { color:#c1d9e4; }
 .brain-function a { color:#a1f0e6; text-decoration:underline; }
 .brain-function button,.brain-function select { border:1px solid #7597a7; background:#193b4c; color:inherit; border-radius:.55rem; min-height:44px; padding:.35rem .6rem; }
-.brain-function button[aria-pressed=true] { border-color:#79ebd8; background:#285666; font-weight:700; }
+.lab3d-inspector .brain-function button[aria-pressed=true] { color:#f3fffe; border-color:#79ebd8; background:#285666; font-weight:700; }
 .brain-function button:disabled { opacity:.55; }
 .brain-function :focus-visible,.brain-mode-toggle :focus-visible { outline:2px solid #45acb6; outline-offset:3px; }
 .brain-function-scenarios,.brain-function-nav,.brain-function-sites { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0; align-items:center; }

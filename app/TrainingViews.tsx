@@ -182,7 +182,7 @@ function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
   );
 }
 
-export function CaseLibrary({ onOpen }: { onOpen: (item: LibraryCase) => void }) {
+export function CaseLibrary({ onOpen, onIntegrated, onPractice }: { onOpen: (item: LibraryCase) => void; onIntegrated?: () => void; onPractice?: (mode: 'plantao' | 'visual') => void }) {
   const [query, setQuery] = useState('');
   const [system, setSystem] = useState('');
   const [modality, setModality] = useState('');
@@ -201,6 +201,11 @@ export function CaseLibrary({ onOpen }: { onOpen: (item: LibraryCase) => void })
       <header className="training-header"><span className="training-icon"><Library size={23} /></span>
         <div><h2 id="library-title">Biblioteca de casos</h2><p>Encontre um caso por sintoma, sistema ou modalidade.</p></div>
       </header>
+      {(onIntegrated || onPractice) && <div className="training-actions library-study-entry" aria-label="Começar uma sessão de estudo">
+        {onIntegrated && <button className="training-primary" type="button" onClick={onIntegrated}>AVC: caso integrado</button>}
+        {onPractice && <><button className="training-secondary" type="button" onClick={() => onPractice('plantao')}>Treinar no Plantão</button>
+          <button className="training-secondary" type="button" onClick={() => onPractice('visual')}>Praticar imagem e anatomia</button></>}
+      </div>}
       <div className="library-filters">
         <label>Sintoma ou tema<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Ex.: febre, trauma ou dor abdominal" /></label>
         {filters.map(filter => <label key={filter.key}>{filter.name}<select value={filter.value} onChange={event => filter.set(event.target.value)}>

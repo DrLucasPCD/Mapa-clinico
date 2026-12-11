@@ -33,6 +33,7 @@ import type { BrainOverlayState } from './brain-function';
 export type LabPart = { id: string; name: string; layer: string; metadata?: AnatomyMetadata; color: string };
 type Props = {
   scope: LabScale;
+  inactive?: boolean;
   molecule: Molecule;
   view: LabView;
   layers: string[];
@@ -497,6 +498,7 @@ export default function Lab3dScene(props: Props) {
     function draw(now: number) {
       frame = requestAnimationFrame(draw);
       const p = current.current;
+      if (p.inactive) { previous = now; return; }
       const delta =
         previous && p.playing ? Math.min(0.06, (now - previous) / 1000) : 0;
       absolute += delta;

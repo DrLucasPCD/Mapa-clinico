@@ -8,7 +8,7 @@ export default function BrainFunctionPanel({ state, setState, selection, onFocus
   setState: (updater: (previous: BrainOverlayState) => BrainOverlayState) => void;
   selection: string;
   onFocus: (mesh: string) => void;
-  onStroke: () => void;
+  onStroke?: () => void;
   onNeuron: () => void;
   hiddenOverlay: boolean;
 }) {
@@ -72,7 +72,7 @@ export default function BrainFunctionPanel({ state, setState, selection, onFocus
     <p className="brain-function-note">{scenario.caveat} <a href={scenario.source.url} target="_blank" rel="noreferrer">{scenario.source.label} ↗</a></p>
     <div className="brain-function-nav">
       <button type="button" onClick={onNeuron}>Ver a escala do neurônio</button>
-      {state.scenario === 'stroke' && <button type="button" onClick={onStroke}>Abrir caso integrado de AVC</button>}
+      {state.scenario === 'stroke' && onStroke && <button type="button" onClick={onStroke}>Abrir caso integrado de AVC</button>}
     </div>
   </section>;
 }

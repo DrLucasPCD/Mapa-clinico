@@ -102,7 +102,10 @@ export default function Lab3D({
   onAtlas,
   period,
   initialBrainScenario,
-}: Destination & { initialBrainScenario?: BrainScenarioId; scope: LabScale; setScope: (value: LabScale) => void; period?: number }) {
+  caseEmbedded = false,
+  caseVisible = true,
+}: Destination & { caseEmbedded?: boolean; caseVisible?: boolean; initialBrainScenario?: BrainScenarioId; scope: LabScale; setScope: (value: LabScale) => void; period?: number }) {
+  const [caseAdvanced, setCaseAdvanced] = useState(false);
   const [brainMode, setBrainMode] = useState(Boolean(initialBrainScenario));
   const brainBeforeNeuron = useRef<typeof initialBrainState | null>(null);
   const [brainState, setBrainState] = useState(() => ({ ...initialBrainState, scenario: initialBrainScenario ?? 'normal' }));
@@ -325,8 +328,8 @@ export default function Lab3D({
   );
 
   return (
-    <section className="training-screen lab3d" aria-labelledby="lab3d-title">
-      <header className="lab3d-header">
+    <section className={caseEmbedded ? "lab3d lab3d-embedded" : "training-screen lab3d"} aria-label="Anatomia 3D">
+      {!caseEmbedded && <><header className="lab3d-header">
         <span className="lab3d-mark">
           <Layers size={29} />
         </span>
@@ -349,7 +352,7 @@ export default function Lab3D({
             {label}
           </button>
         ))}
-      </nav>
+      </nav></>}
       {scope === 'brain' && <div className="brain-mode-toggle" role="group" aria-label="Modo do encéfalo">
         <button type="button" aria-pressed={!brainMode} onClick={() => {
           setBrainMode(false); setBrainState(previous => ({ ...previous, animate: false }));
@@ -399,6 +402,7 @@ export default function Lab3D({
           <div className="lab3d-stage">
             <Lab3dScene
               scope={scope}
+              inactive={!caseVisible}
               molecule={molecule}
               view={view}
               layers={layers}
@@ -503,8 +507,11 @@ export default function Lab3D({
               if (part) setLayers(list => list.includes(part.layer) ? list : [...list, part.layer]);
               setSelected(id); setFocus(n => n + 1); setLockedCamera(false);
             }}
-            onStroke={onStroke} onNeuron={() => { brainBeforeNeuron.current = brainState; switchScope('neuron'); }}
-            hiddenOverlay={Boolean(spread || cut || metricSample || pointCloud)} />}
+            onStroke={caseEmbedded ? undefined : onStroke} onNeuron={() => { brainBeforeNeuron.current = brainState; switchScope('neuron'); }}
+            hiddenOverlay={Boolean(!caseVisible || spread || cut || metricSample || pointCloud)} />}
+          {caseEmbedded && <button type="button" className="lab3d-case-advanced" aria-expanded={caseAdvanced}
+            onClick={() => setCaseAdvanced(value => !value)}>{caseAdvanced ? 'Ocultar controles de anatomia' : 'Camadas e cortes do modelo'}</button>}
+          <div hidden={caseEmbedded && !caseAdvanced}>
           <p>{descriptions[scope][1]}</p>
           {moving && (
             <div className="lab3d-movement">
@@ -728,6 +735,7 @@ export default function Lab3D({
               <p>Nenhuma estrutura visível para esta busca.</p>
             )}
           </div>
+          </div>
         </aside>
       </div>
       {macro && <div className="lab3d-anatomy-profile" tabIndex={-1} ref={profile}>
@@ -739,7 +747,7 @@ export default function Lab3D({
           period={period}
         />
       </div>}
-      <footer className="lab3d-resources">
+      {!caseEmbedded && <footer className="lab3d-resources">
         {scope === 'heart' && (
           <>
             <button onClick={onEcg}>
@@ -808,7 +816,7 @@ export default function Lab3D({
             </a>
           </>
         )}
-      </footer>
+      </footer>}
       <p className="lab3d-caption">
         {scope === 'brain' && pointCloud
           ? 'Pontos amostrados da superfície das malhas do Atlas.'

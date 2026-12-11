@@ -1,15 +1,18 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent } from 'react';
+import type { LabScale } from './lab3d-data';
 import {
-  canonicalId, correctTerritory, getIntegratedStudy, INTEGRATED_RESUME_KEY, strokeAtlas,
-  strokeCase, strokeImage, strokeOrganIds, territoryAnswers, withinStrokeTarget,
+  correctTerritory, getIntegratedStudy, INTEGRATED_RESUME_KEY,
+  strokeCase, strokeImage, territoryAnswers, withinStrokeTarget,
   type SessionStep, type StudyMark, type StudyState,
 } from './integrated-clinical';
 import { recordTrainingReview } from './training-review';
 import './integrated-clinical.css';
 
-const Atlas = lazy(() => import('./Atlas'));
-const defaultReference = canonicalId(strokeAtlas[0].id);
+const Lab = lazy(() => import('./Lab3D'));
+const Imaging = lazy(() => import('./ImagingWorkbench'));
+const ignoreStandalonePlane = () => {};
+type CaseTool = 'images' | 'brain' | 'dicom';
 const stages = ['Caso', 'Imagem', 'Localização', 'Correção'] as const;
 const movements = [
   ['←', 'Esquerda', -1, 0], ['↑', 'Para cima', 0, -1],
@@ -17,16 +20,21 @@ const movements = [
 ] as const;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-export default function IntegratedClinicalCase({ onExit, onOpenImaging, onBrainFunction, reviewStep }: { onExit: () => void; onOpenImaging?: () => void; onBrainFunction?: () => void; reviewStep?: 1 | 2 }) {
+export default function IntegratedClinicalCase({ reviewStep, period }: { reviewStep?: 1 | 2; period?: number }) {
   const [state, setState] = useState<StudyState>(() => {
     const saved = getIntegratedStudy();
     return reviewStep === 1 ? { ...saved, step: 1, mark: undefined, imageChecked: false } :
       reviewStep === 2 ? { ...saved, step: 2, choice: undefined, choiceChecked: false } : saved;
   });
-  const [atlasOpen, setAtlasOpen] = useState(false);
-  const [selected, setSelected] = useState(defaultReference);
-  const [isolated, setIsolated] = useState(false);
-  const [atlasReset, setAtlasReset] = useState(0);
+  const [tool, setTool] = useState<CaseTool>('images');
+  const [dicomOpened, setDicomOpened] = useState(false);
+  const [brainOpened, setBrainOpened] = useState(false);
+  const [scope, setScope] = useState<LabScale>('brain');
+  const chooseTool = (next: CaseTool) => {
+    if (next === 'dicom') setDicomOpened(true);
+    if (next === 'brain') setBrainOpened(true);
+    setTool(next);
+  };
   const heading = useRef<HTMLHeadingElement>(null);
   const changedStage = useRef(false);
   const { step, mark, imageChecked, choice, choiceChecked } = state;
@@ -60,13 +68,11 @@ export default function IntegratedClinicalCase({ onExit, onOpenImaging, onBrainF
     const [, , x, y] = movements[command];
     move(x, y, event.shiftKey);
   };
-  const restart = () => { setState({ step: 0 }); setAtlasOpen(false); setSelected(defaultReference); setIsolated(false); changedStage.current = true; };
-  const currentStructure = strokeAtlas.find(item => canonicalId(item.id) === selected);
+  const restart = () => { setState({ step: 0 }); setTool('images'); setScope('brain'); setBrainOpened(false); setDicomOpened(false); changedStage.current = true; };
 
   return <section className="integrated-session training-screen" aria-label="Caso clínico integrado de AVC">
     <header className="integrated-header">
       <div><small>CASO INTEGRADO · NEUROLOGIA</small><h2 ref={heading} tabIndex={-1}>{stages[step]} <span>{step + 1} de {stages.length}</span></h2></div>
-      <button className="training-secondary" type="button" onClick={onExit}>Voltar ao início</button>
     </header>
     <ol className="integrated-progress" aria-label="Etapas do caso">{stages.map((label, i) =>
       <li key={label} aria-current={step === i ? 'step' : undefined}>{i + 1}. {label}</li>)}</ol>
@@ -123,31 +129,35 @@ export default function IntegratedClinicalCase({ onExit, onOpenImaging, onBrainF
       <h3>Território da artéria cerebral média direita</h3>
       <p>{strokeCase.findings}</p><p>{strokeCase.explanation}</p>
       <p><strong>O sinal arterial não é o contorno do infarto.</strong> A marcação na TC identifica o sinal; o Atlas mostra estruturas de referência. As imagens avulsas deste caso não trazem a geometria necessária para registrar e reconstruir a lesão do paciente.</p>
-      <div className="integrated-comparison">
-        {strokeCase.images.map(item => <figure key={item.src}><img loading="lazy" src={item.src} alt={item.label} /><figcaption>{item.label}</figcaption></figure>)}
+      <div className="integrated-tools" role="group" aria-label="Explorar a correção sem sair do caso">
+        <button type="button" aria-pressed={tool === 'images'} onClick={() => chooseTool('images')}>Tomografia do caso</button>
+        <button type="button" aria-pressed={tool === 'brain'} onClick={() => chooseTool('brain')}>Anatomia e função 3D</button>
+        <button type="button" aria-pressed={tool === 'dicom'} onClick={() => chooseTool('dicom')}>Meu DICOM</button>
       </div>
-      <small>{strokeCase.author} · <a href={strokeCase.source} target="_blank" rel="noreferrer">Radiopaedia</a> · <a href={strokeImage.licence} target="_blank" rel="noreferrer">Licença</a></small>
+      <section hidden={tool !== 'images'} aria-label="Tomografia do caso">
+        <div className="integrated-comparison">
+          {strokeCase.images.map(item => <figure key={item.src}><img loading="lazy" src={item.src} alt={item.label} /><figcaption>{item.label}</figcaption></figure>)}
+        </div>
+        <small>{strokeCase.author} · <a href={strokeCase.source} target="_blank" rel="noreferrer">Radiopaedia</a> · <a href={strokeImage.licence} target="_blank" rel="noreferrer">Licença</a></small>
+      </section>
+      {brainOpened && <section hidden={tool !== 'brain'} className="integrated-case-atlas" aria-label="Anatomia e função 3D no caso">
+        <Suspense fallback={<p role="status">Preparando as estruturas do caso…</p>}>
+          <Lab scope={scope} setScope={setScope} caseEmbedded caseVisible={tool === 'brain'} period={period} initialBrainScenario={scope === 'brain' ? 'stroke' : undefined}
+            onImaging={() => chooseTool('dicom')} onStroke={() => chooseTool('images')}
+            onEcg={ignoreStandalonePlane} onAtlas={ignoreStandalonePlane} />
+        </Suspense>
+      </section>}
+      <section hidden={tool !== 'dicom'} aria-label="Leitor DICOM no caso">
+        {dicomOpened && <Suspense fallback={<p role="status">Preparando o leitor local de DICOM…</p>}>
+          <Imaging onSlice={ignoreStandalonePlane} caseEmbedded />
+        </Suspense>}
+      </section>
       {((mark && !checkedImage) || (choice !== undefined && choice !== correctTerritory)) &&
         <p>As etapas em que você errou podem ser refeitas em <strong>Minha revisão</strong>.</p>}
       <div className="training-actions">
-        <button className="training-primary" type="button" onClick={() => setAtlasOpen(open => !open)} aria-expanded={atlasOpen}>{atlasOpen ? 'Fechar Atlas 3D' : 'Abrir anatomia deste caso em 3D'}</button>
-        <button className="training-secondary" type="button" onClick={() => go(1)}>Rever a TC</button>
-        {onOpenImaging && <button className="training-secondary" type="button" onClick={onOpenImaging}>Abrir leitor DICOM</button>}
-        {onBrainFunction && <button className="training-secondary" type="button" onClick={onBrainFunction}>Ver o que muda no encéfalo</button>}
+        <button className="training-secondary" type="button" onClick={() => go(1)}>Rever minha resposta</button>
         <button className="training-secondary" type="button" onClick={restart}>Refazer caso</button>
       </div>
-      {atlasOpen && <section className="integrated-case-atlas" aria-label="Atlas anatômico do caso">
-        <div className="training-actions">
-          {strokeAtlas.map(item => <button className="training-secondary" type="button" key={item.id} aria-pressed={selected === canonicalId(item.id)} onClick={() => {
-            setSelected(canonicalId(item.id)); setAtlasReset(n => n + 1);
-          }}>{item.label}</button>)}
-          <button className="training-secondary" type="button" aria-pressed={isolated} onClick={() => setIsolated(v => !v)}>{isolated ? 'Mostrar estruturas vizinhas' : 'Isolar estrutura'}</button>
-        </div>
-        <p><strong>Referência anatômica didática:</strong> {currentStructure?.label ?? 'estrutura selecionada'}. O destaque indica a estrutura no modelo genérico, não a área do infarto.</p>
-        <Suspense fallback={<p role="status">Preparando as estruturas do caso…</p>}>
-          <Atlas selected={selected} isolate={isolated} system="all" cut={0} plane="axial" organs={strokeOrganIds} pathology="" explode={0} beating={false} motion={0} hidden={[]} reset={atlasReset} onSelect={setSelected} />
-        </Suspense>
-      </section>}
     </article>}
   </section>;
 }

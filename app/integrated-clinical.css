@@ -1,4 +1,4 @@
-.integrated-session { margin-inline: auto; width: min(100%,56rem); }
+.integrated-session { margin-inline: auto; width: min(100%,78rem); }
 .integrated-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
 .integrated-header h2 span { font-size:.6em; opacity:.8; font-weight:400; }
 .integrated-progress { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; list-style:none; padding:0; }
@@ -19,3 +19,12 @@
 .integrated-case-atlas { position:relative; margin-block:1rem; }
 .integrated-case-atlas .atlas-canvas { min-height:350px; }
 @media(max-width:530px){ .integrated-progress { gap:.25rem; font-size:.77rem; } .integrated-session button.training-primary,.integrated-session button.training-secondary { min-height:44px; } }
+
+.integrated-debrief > p { max-width:76ch; }
+.integrated-tools { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; border-bottom:1px solid #adcad5; padding-block:.5rem; margin-block:.85rem; }
+.integrated-tools button { min-height:44px; padding:.35rem .75rem; border:1px solid #5d899b; border-radius:.55rem; background:#f4fafc; color:#123649; font-weight:650; }
+.integrated-tools button[aria-pressed=true] { background:#145470; color:#fff; border-color:#145470; }
+.integrated-session [hidden] { display:none !important; }
+.integrated-session .imaging-workbench { margin-block:.5rem; min-width:0; }
+.lab3d-embedded .lab3d-case-advanced { min-height:44px; }
+@media(max-width:550px){ .integrated-tools button { flex:1 1 auto; } }
