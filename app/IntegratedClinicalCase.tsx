@@ -17,7 +17,7 @@ const movements = [
 ] as const;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-export default function IntegratedClinicalCase({ onExit, onOpenImaging, reviewStep }: { onExit: () => void; onOpenImaging?: () => void; reviewStep?: 1 | 2 }) {
+export default function IntegratedClinicalCase({ onExit, onOpenImaging, onBrainFunction, reviewStep }: { onExit: () => void; onOpenImaging?: () => void; onBrainFunction?: () => void; reviewStep?: 1 | 2 }) {
   const [state, setState] = useState<StudyState>(() => {
     const saved = getIntegratedStudy();
     return reviewStep === 1 ? { ...saved, step: 1, mark: undefined, imageChecked: false } :
@@ -133,6 +133,7 @@ export default function IntegratedClinicalCase({ onExit, onOpenImaging, reviewSt
         <button className="training-primary" type="button" onClick={() => setAtlasOpen(open => !open)} aria-expanded={atlasOpen}>{atlasOpen ? 'Fechar Atlas 3D' : 'Abrir anatomia deste caso em 3D'}</button>
         <button className="training-secondary" type="button" onClick={() => go(1)}>Rever a TC</button>
         {onOpenImaging && <button className="training-secondary" type="button" onClick={onOpenImaging}>Abrir leitor DICOM</button>}
+        {onBrainFunction && <button className="training-secondary" type="button" onClick={onBrainFunction}>Ver o que muda no encéfalo</button>}
         <button className="training-secondary" type="button" onClick={restart}>Refazer caso</button>
       </div>
       {atlasOpen && <section className="integrated-case-atlas" aria-label="Atlas anatômico do caso">

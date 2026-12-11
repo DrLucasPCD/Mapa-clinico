@@ -22,3 +22,9 @@ test('a página inicial diferencia uma sessão em curso de uma sessão concluíd
   assert.equal(integratedProgress('{"step":2}'), 'in-progress');
   assert.equal(integratedProgress('{"step":3}'), 'complete');
 });
+
+test('atalho do encéfalo inicia no modo funcional e aceita somente cenários conhecidos', () => {
+  assert.deepEqual(initialStudyRoute('#encefalo-funcional'), { workspace: 'lab', brainPreset: 'normal' });
+  assert.deepEqual(initialStudyRoute('#encefalo-funcional?cenario=seizure'), { workspace: 'lab', brainPreset: 'seizure' });
+  assert.deepEqual(initialStudyRoute('#encefalo-funcional?cenario=desconhecido'), { workspace: 'lab', brainPreset: 'normal' });
+});

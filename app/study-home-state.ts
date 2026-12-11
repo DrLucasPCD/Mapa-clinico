@@ -1,3 +1,5 @@
+import type { BrainScenarioId } from './brain-function';
+
 export const integratedProgressKey = 'mapa-integrated-avc-v1';
 
 export type IntegratedReviewStep = 1 | 2;
@@ -17,11 +19,17 @@ export function integratedProgress(raw: string | null): IntegratedProgress {
 }
 
 export function initialStudyRoute(hash: string): {
-  workspace: 'home' | 'plantao' | 'integrated';
+  workspace: 'home' | 'plantao' | 'integrated' | 'lab';
+  brainPreset?: BrainScenarioId;
   reviewStep?: IntegratedReviewStep;
 } {
   if (hash === '#plantao') return { workspace: 'plantao' };
   const [route, query] = hash.split('?', 2);
+  if (route === '#encefalo-funcional') {
+    const requested = new URLSearchParams(query).get('cenario');
+    const brainPreset = requested === 'seizure' || requested === 'stroke' || requested === 'delirium' ? requested : 'normal';
+    return { workspace: 'lab', brainPreset };
+  }
   if (route !== '#avc-integrado') return { workspace: 'home' };
   const review = new URLSearchParams(query).get('review');
   if (review === 'image') return { workspace: 'integrated', reviewStep: 1 };

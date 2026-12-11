@@ -62,6 +62,7 @@ import type { PlantaoReview } from './plantao-cases';
 import type { PathStep } from './study-paths';
 import './training.css';
 import type { LabScale } from './lab3d-data';
+import type { BrainScenarioId } from './brain-function';
 import StudyHome from './StudyHome';
 import { initialStudyRoute, integratedProgress, integratedProgressKey, type IntegratedProgress, type IntegratedReviewStep } from './study-home-state';
 
@@ -110,8 +111,9 @@ export default function App() {
   const [workspaceMode, setWorkspaceMode] = useState<Workspace>(initialRoute.workspace);
   const [integratedReviewStep, setIntegratedReviewStep] = useState<IntegratedReviewStep | undefined>(initialRoute.reviewStep);
   const [imagingFromIntegrated, setImagingFromIntegrated] = useState(false);
-  const [labMode, setLabMode] = useState<'ecg' | '3d'>('ecg');
-  const [labScope, setLabScope] = useState<LabScale>('heart');
+  const [labMode, setLabMode] = useState<'ecg' | '3d'>(initialRoute.brainPreset ? '3d' : 'ecg');
+  const [labScope, setLabScope] = useState<LabScale>(initialRoute.brainPreset ? 'brain' : 'heart');
+  const [brainPreset, setBrainPreset] = useState<BrainScenarioId | undefined>(initialRoute.brainPreset);
   const [caseView, setCaseView] = useState<'overview' | 'atlas' | 'case' | 'publications'>('case');
   const [pathEntry, setPathEntry] = useState<{ id: string; step: PathStep; question?: number }>();
   const [studyTopic, setStudyTopic] = useState<string>();
@@ -328,7 +330,11 @@ export default function App() {
     setLabScope(scope);
     openLab('3d');
   }
+  function openFunctionalBrain(preset: BrainScenarioId = 'normal') {
+    setBrainPreset(preset); setLabScope('brain'); setLabMode('3d'); openTraining('lab');
+  }
   function openLab(mode = labMode) {
+    setBrainPreset(undefined);
     setLabMode(mode);
     openTraining('lab');
   }
@@ -506,6 +512,7 @@ export default function App() {
             <div>
               <h2 className="nav-heading">Anatomia e imagem</h2>
               {navItem('Atlas 3D', Layers, () => openAtlas(), workspaceMode === 'case' && caseView === 'atlas')}
+              {navItem('Encéfalo funcional', Brain, () => openFunctionalBrain(), workspaceMode === 'lab' && labScope === 'brain' && brainPreset !== undefined)}
               <details className="nav-systems">
                 <summary className="nav-item"><Heart /> Sistemas do corpo <ChevronRight className="nav-chevron" /></summary>
                 <div>
@@ -846,7 +853,7 @@ export default function App() {
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
             : workspaceMode === 'integrated' ? <Suspense fallback={<p className="training-screen" role="status">Abrindo o caso de AVC…</p>}>
               <IntegratedClinicalCase key={integratedReviewStep ?? 'session'} onExit={openStudyHome}
-                reviewStep={integratedReviewStep} onOpenImaging={openIntegratedImaging} />
+                reviewStep={integratedReviewStep} onOpenImaging={openIntegratedImaging} onBrainFunction={() => openFunctionalBrain('stroke')} />
             </Suspense>
             : workspaceMode === 'lab' ? <section className="integrated-lab" aria-labelledby="integrated-lab-title">
               <header className="integrated-lab-header">
@@ -860,8 +867,8 @@ export default function App() {
               </header>
               <Suspense fallback={<p className="training-screen" role="status">Carregando laboratório…</p>}>
                 {labMode === 'ecg' ? <EcgLab onAnatomy={() => openImmersive('heart')} />
-                : <Lab3D scope={labScope} setScope={setLabScope} period={n} onImaging={openImaging} onEcg={() => openLab('ecg')}
-                    onStroke={() => openIntegrated()}
+                : <Lab3D key={brainPreset ?? 'anatomy'} initialBrainScenario={brainPreset} scope={labScope} setScope={setLabScope} period={n} onImaging={openImaging} onEcg={() => openLab('ecg')}
+                    onStroke={() => openIntegrated(integratedReviewStep)}
                     onAtlas={scope => focusPathStructure(scope === 'heart' ? 'heart' : 'cerebrum', scope === 'heart' ? 'Coração' : 'Encéfalo', true)} />}
               </Suspense>
             </section>

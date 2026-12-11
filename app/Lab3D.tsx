@@ -37,6 +37,8 @@ import { ecgLeads, type LeadId } from './ecg-model';
 import { defaultHeartFlow } from './heart-coronary-flow';
 import HeartFlowControls from './HeartFlowControls';
 import AnatomyDetails from './AnatomyDetails';
+import BrainFunctionPanel, { initialBrainState } from './BrainFunctionPanel';
+import { brainPhase, brainScenarios, type BrainScenarioId } from './brain-function';
 import { atlasMetricCut, atlasMetricPlanes, atlasMetricRange } from './atlas-metric';
 import './lab3d.css';
 
@@ -99,10 +101,14 @@ export default function Lab3D({
   onStroke,
   onAtlas,
   period,
-}: Destination & { scope: LabScale; setScope: (value: LabScale) => void; period?: number }) {
+  initialBrainScenario,
+}: Destination & { initialBrainScenario?: BrainScenarioId; scope: LabScale; setScope: (value: LabScale) => void; period?: number }) {
+  const [brainMode, setBrainMode] = useState(Boolean(initialBrainScenario));
+  const brainBeforeNeuron = useRef<typeof initialBrainState | null>(null);
+  const [brainState, setBrainState] = useState(() => ({ ...initialBrainState, scenario: initialBrainScenario ?? 'normal' }));
   const [molecule, setMolecule] = useState<Molecule>('dopamina');
   const [view, setView] = useState<LabView>(
-    scope === 'heart' ? 'ghost' : 'natural',
+    scope === 'heart' || initialBrainScenario ? 'ghost' : 'natural',
   );
   const [layers, setLayers] = useState(() => defaultLayers(scope));
   const [spread, setSpread] = useState(0);
@@ -131,7 +137,7 @@ export default function Lab3D({
   const [stage, setStage] = useState(0);
   const [progress, setProgress] = useState(0);
   const [selected, setSelected] = useState('');
-  const [markers, setMarkers] = useState(true);
+  const [markers, setMarkers] = useState(!initialBrainScenario);
   const [focus, setFocus] = useState(0);
   const [parts, setParts] = useState<LabPart[]>([]);
   const [query, setQuery] = useState('');
@@ -184,6 +190,8 @@ export default function Lab3D({
     setCut(0);
     setMetricMode(false);
     if (next !== scope) setReferenceSize(null);
+    setBrainMode(false);
+    setBrainState(initialBrainState);
     setMetricOffset(0);
     setAxis('coronal');
     setCamera('oblique');
@@ -342,7 +350,31 @@ export default function Lab3D({
           </button>
         ))}
       </nav>
-      <div className="lab3d-bench">
+      {scope === 'brain' && <div className="brain-mode-toggle" role="group" aria-label="Modo do encéfalo">
+        <button type="button" aria-pressed={!brainMode} onClick={() => {
+          setBrainMode(false); setBrainState(previous => ({ ...previous, animate: false }));
+          setView('natural'); setMarkers(true);
+        }}>Anatomia</button>
+        <button type="button" aria-pressed={brainMode} onClick={() => {
+          setBrainMode(true); setPointCloud(false); setSpread(0); setCut(0);
+          setMetricMode(false); setView('ghost'); setMarkers(false);
+        }}>Funcionamento e cenários</button>
+      </div>}
+      {scope === 'neuron' && <section className="brain-neuron-note" aria-label="Potencial de ação ilustrado">
+        <p><strong>Escala celular:</strong> o ponto ao longo do axônio representa a propagação do potencial de ação. O gráfico esquematiza a tensão da membrana num ponto do axônio; não é EEG. O EEG registra atividade elétrica agregada, não um impulso isolado.</p>
+        <svg viewBox="0 0 410 108" width="410" role="img" aria-label="Da esquerda para a direita: repouso, despolarização, repolarização e retorno ao repouso. Gráfico conceitual sem escala." style={{ maxWidth: '100%' }}>
+          <path d="M22 10v76h370" fill="none" stroke="#5b8391" />
+          <path d="M23 63h84c19 0 26 -2 40 -48c9 10 20 44 39 54c15 8 32 7 53 -4c12 -2 34 -2 145 -2" fill="none" stroke="#006d72" strokeWidth="3" />
+          <g fill="#183d49" fontSize="11"><text x="28" y="17">Potencial de membrana</text><text x="33" y="58">Repouso</text><text x="102" y="36">Subida</text><text x="171" y="38">Descida</text><text x="260" y="58">Retorno ao repouso</text><text x="308" y="103">Tempo →</text></g>
+        </svg>
+        {brainBeforeNeuron.current && <div className="brain-mode-toggle"><button type="button" onClick={() => {
+          const previous = brainBeforeNeuron.current;
+          brainBeforeNeuron.current = null;
+          switchScope('brain'); setBrainMode(true); setView('ghost'); setMarkers(false);
+          if (previous) setBrainState({ ...previous, animate: false });
+        }}>Voltar ao encéfalo funcional</button></div>}
+      </section>}
+      <div className={`lab3d-bench${scope === 'brain' && brainMode ? ' lab3d-functional' : ''}`}>
         <section className="lab3d-model" aria-label={descriptions[scope][0]}>
           <div className="lab3d-model-head">
             <div>
@@ -353,7 +385,8 @@ export default function Lab3D({
                     ? 'MODELO DIDÁTICO'
                     : 'CONFORMAÇÃO 3D · PUBCHEM'}
               </small>
-              <h2>{descriptions[scope][0]}</h2>
+              <h2>{scope === 'brain' && brainMode ? brainScenarios[brainState.scenario].label : descriptions[scope][0]}</h2>
+              {scope === 'brain' && brainMode && <p className="brain-stage-label">{brainPhase(brainState).title}</p>}
             </div>
             <button
               aria-label="Restaurar modelo"
@@ -372,6 +405,7 @@ export default function Lab3D({
               spread={spread}
               cut={metricSample ? .01 : cut}
               metricOffsetMm={metricSample ? metricSample.mm : undefined}
+              brainFunction={scope === 'brain' && brainMode ? brainState : undefined}
               onReferenceSize={setReferenceSize}
               axis={axis}
               selected={selected}
@@ -463,6 +497,14 @@ export default function Lab3D({
           className="lab3d-inspector"
           aria-label="Controles do laboratório"
         >
+          {scope === 'brain' && brainMode && <BrainFunctionPanel state={brainState} setState={setBrainState}
+            selection={selected} onFocus={id => {
+              const part = parts.find(item => item.id === id);
+              if (part) setLayers(list => list.includes(part.layer) ? list : [...list, part.layer]);
+              setSelected(id); setFocus(n => n + 1); setLockedCamera(false);
+            }}
+            onStroke={onStroke} onNeuron={() => { brainBeforeNeuron.current = brainState; switchScope('neuron'); }}
+            hiddenOverlay={Boolean(spread || cut || metricSample || pointCloud)} />}
           <p>{descriptions[scope][1]}</p>
           {moving && (
             <div className="lab3d-movement">
