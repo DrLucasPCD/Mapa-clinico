@@ -1,3 +1,10 @@
+import { extraPneumo } from './semester5-pneumo';
+import { extraReumato } from './semester5-reumato';
+import { extraCrianca } from './semester5-crianca';
+import { extraAdolescente } from './semester5-adolescente';
+import { extraMulher } from './semester5-mulher';
+import { extraIdoso } from './semester5-idoso';
+
 export const semesterAreas = [
   ['pneumo', 'Pneumologia'], ['reumato', 'Reumatologia'], ['psiq', 'Psiquiatria'],
   ['crianca', 'Saúde da criança'], ['adolescente', 'Saúde do adolescente'],
@@ -37,7 +44,7 @@ const sources = {
   rede: ['Ministério da Saúde · Redes de Atenção à Saúde', 'https://www.gov.br/saude/pt-br/composicao/saps/redes-de-atencao-a-saude/redes-de-atencao-a-saude'],
   lombar: ['NICE · Lombalgia e ciática', 'https://www.nice.org.uk/guidance/ng59/chapter/Recommendations'],
 } as const;
-type Source = (typeof sources)[keyof typeof sources];
+type Source = readonly [string, string];
 export type SemesterLesson = {
   id: string; area: SemesterArea; title: string; core: string; contrast: string;
   vignette: string; question: string; options: readonly [string,string,string]; correct: 0|1|2;
@@ -49,7 +56,7 @@ const lesson = (area: SemesterArea, id: string, title: string, core: string, con
 
 // Treat the local course inventory as a map of topics only. All teaching text,
 // questions and people here are newly authored; no exams or source assets are packaged.
-export const semesterLessons: readonly SemesterLesson[] = [
+const semesterBaseLessons: readonly SemesterLesson[] = [
   lesson('pneumo','variabilidade','Asma e variabilidade',
     'Na asma, sintomas como chiado e falta de ar podem oscilar. A hipótese ganha força quando se demonstra que o fluxo expiratório também varia. O tamanho da mudança precisa ser interpretado com critérios adequados à idade e ao método.',
     'Uma espirometria normal entre episódios não é o mesmo que exclusão de asma. Um relato de melhora após um medicamento também não substitui uma medida objetiva.',
@@ -239,4 +246,9 @@ export const semesterLessons: readonly SemesterLesson[] = [
     'Uma paciente com dor persistente reduziu caminhadas e encontros. Ela conta que perdeu interesse inclusive por atividades que não pioram a dor e dorme mal há semanas.',
     'Qual objetivo de aprendizagem organiza melhor a discussão?', ['Explicar toda a dor pela falta de motivação', 'Contar queixas sem perguntar sobre funcionamento', 'Descrever dor, humor e impacto funcional, sem pressupor uma causa única'], 2,
     'A avaliação considera o conjunto de sintomas e suas consequências, mantendo hipóteses em paralelo. O caso não estabelece diagnóstico nem uma relação causal única.', 'depres'),
+];
+
+export const semesterLessons: readonly SemesterLesson[] = [
+  ...semesterBaseLessons,
+  ...extraPneumo, ...extraReumato, ...extraCrianca, ...extraAdolescente, ...extraMulher, ...extraIdoso,
 ];

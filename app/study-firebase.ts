@@ -1,7 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import {
-  browserSessionPersistence, connectAuthEmulator, createUserWithEmailAndPassword, getIdToken, initializeAuth,
-  onIdTokenChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut,
+  browserPopupRedirectResolver, browserSessionPersistence, connectAuthEmulator, createUserWithEmailAndPassword, getIdToken, GoogleAuthProvider, initializeAuth,
+  onIdTokenChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut,
 } from 'firebase/auth';
 import { collection, connectFirestoreEmulator, doc, getFirestore, onSnapshot, setDoc } from 'firebase/firestore';
 import { installStudySync, studyActivityKey } from './study-profiles';
@@ -25,6 +25,12 @@ export const watchStudyAuth = (observer: (user: StudyUser | null) => void) => on
 
 export async function enterStudyAccount(email: string, password: string) {
   await signInWithEmailAndPassword(auth, email, password);
+}
+export async function enterStudyAccountWithGoogle() {
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  // Opt in to the popup resolver only here. Password login remains unchanged.
+  await signInWithPopup(auth, provider, browserPopupRedirectResolver);
 }
 export async function createStudyAccount(email: string, password: string) {
   const { user } = await createUserWithEmailAndPassword(auth, email, password);

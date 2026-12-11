@@ -65,17 +65,25 @@ function LessonCard({ lesson, next, initialPractice, onNext, count, done }: {
   </article>;
 }
 
+const normalizeStudySearch = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
+
 export default function SemesterStudy({ initialId, practice = false }: { initialId?: string; practice?: boolean }) {
   useStudyActivity();
   const initial = semesterLessons.find(lesson => lesson.id === initialId);
   const [area, setArea] = useState<SemesterArea>(initial?.area ?? semesterAreas[0][0]);
+  const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<Partial<Record<SemesterArea, string>>>(initial ? { [initial.area]: initial.id } : {});
   const selectedArea = semesterAreas.find(entry => entry[0] === area)!;
   const lessons = semesterLessons.filter(lesson => lesson.area === area);
-  const lesson = lessons.find(current => current.id === selected[area]) ?? lessons[0];
-  const index = lessons.indexOf(lesson);
+  const needle = normalizeStudySearch(query);
+  const visible = needle ? lessons.filter(item => normalizeStudySearch(item.title+' '+item.core+' '+item.contrast).includes(needle)) : lessons;
+  const lesson = visible.find(current => current.id === selected[area]) ?? visible[0];
+  const index = lesson ? lessons.indexOf(lesson) : -1;
+  const next = lesson ? visible[visible.indexOf(lesson) + 1] : undefined;
   const completed = new Set(getCompletedCases().filter(entry => entry.kind === 'semester5').map(entry => entry.id));
   const topicsRef = useRef<HTMLDivElement>(null);
+  const outlineRef = useRef<HTMLDetailsElement>(null);
+  const topicRef = useRef<HTMLSelectElement>(null);
   const chooseLesson = (id: string) => setSelected(value => ({ ...value, [area]: id }));
   return <section className="training-screen semester-study" aria-labelledby="semester-heading">
     <header className="training-header"><span className="training-icon"><BookOpen size={24} /></span>
@@ -83,16 +91,32 @@ export default function SemesterStudy({ initialId, practice = false }: { initial
         <p>{semesterAreas.length} áreas · {semesterLessons.length} tópicos com casos fictícios e correção comentada.</p></div>
     </header>
     <div className="training-card semester-selection" ref={topicsRef} tabIndex={-1}>
-      <label>Área de estudo<select value={area} onChange={event => setArea(event.currentTarget.value as SemesterArea)}>
+      <label>Área de estudo<select value={area} onChange={event => { setArea(event.currentTarget.value as SemesterArea); setQuery(''); }}>
         {semesterAreas.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
-      <label>Tópico<select value={lesson.id} onChange={event => chooseLesson(event.currentTarget.value)}>
-        {lessons.map(item => <option key={item.id} value={item.id}>{completed.has(item.id) ? '✓ ' : ''}{item.title}</option>)}
+      <label>Buscar nesta área<input value={query} type="search" placeholder="Ex.: espirometria, vacinação…" onChange={event => setQuery(event.currentTarget.value)} /></label>
+      <label className="semester-topic-select">Tópico<select ref={topicRef} value={lesson?.id ?? ''} disabled={!lesson} onChange={event => chooseLesson(event.currentTarget.value)}>
+        {!lesson && <option value="">Nenhum tópico encontrado</option>}
+        {visible.map(item => <option key={item.id} value={item.id}>{completed.has(item.id) ? '✓ ' : ''}{item.title}</option>)}
       </select></label>
       <p>{selectedArea[1]}: <strong>{lessons.filter(item => completed.has(item.id)).length} de {lessons.length}</strong> casos concluídos.</p>
+      {needle && <p role="status">{visible.length === 1 ? '1 tópico encontrado.' : `${visible.length} tópicos encontrados.`}</p>}
+      {!visible.length && <button type="button" className="training-secondary" onClick={() => setQuery('')}>Limpar busca</button>}
+      <details className="semester-course-outline" ref={outlineRef}>
+        <summary>Ver todos os {lessons.length} tópicos da área</summary>
+        <ol>{lessons.map(item => <li key={item.id}>
+          <button type="button" aria-current={lesson?.id === item.id ? 'true' : undefined} onClick={() => {
+            setQuery(''); chooseLesson(item.id);
+            if (outlineRef.current) outlineRef.current.open = false;
+            requestAnimationFrame(() => topicRef.current?.focus());
+          }}>
+            {item.title}{completed.has(item.id) ? <span aria-label="Concluído">✓</span> : null}
+          </button>
+        </li>)}</ol>
+      </details>
     </div>
-    <LessonCard key={lesson.id} lesson={lesson} next={lessons[index+1]} initialPractice={practice && lesson.id === initialId}
-      onNext={id => { chooseLesson(id); topicsRef.current?.focus(); }} count={index+1} done={completed.has(lesson.id)}/>
+    {lesson && <LessonCard key={lesson.id} lesson={lesson} next={next} initialPractice={practice && lesson.id === initialId}
+      onNext={id => { chooseLesson(id); topicsRef.current?.focus(); }} count={index+1} done={completed.has(lesson.id)}/>}
     <p className="training-note">Os materiais da faculdade orientaram a escolha dos temas. Textos, situações e exercícios desta trilha foram escritos do zero.</p>
   </section>;
 }
