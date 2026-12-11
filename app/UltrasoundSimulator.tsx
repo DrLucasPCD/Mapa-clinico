@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ultrasoundCaseOrder, ultrasoundCases, ultrasoundViewFor, ultrasoundZoneAt, ultrasoundZoneOrder, ultrasoundZones, type ProbePosition, type UltrasoundCaseId, type UltrasoundZone } from './ultrasound-data';
+import { PositionControls, positionDirection } from './PositionControls';
 import './ultrasound.css';
 
 type Props = { onSelectRegion?: (zone: UltrasoundZone) => void; initialCaseId?: UltrasoundCaseId };
@@ -38,7 +39,8 @@ export default function UltrasoundSimulator({ onSelectRegion, initialCaseId = '1
   const [exercise, setExercise] = useState<(typeof exercises)[number] | null>(null);
   const [feedback, setFeedback] = useState<'correct' | 'retry' | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const rotating = useRef(false);
+  const movingPointer = useRef<number | null>(null);
+  const rotating = useRef<number | null>(null);
   const zone = useMemo(() => ultrasoundZoneAt(position, caseId), [position, caseId]);
   const view = ultrasoundViewFor(caseId, zone, angle);
   const region = zone ? ultrasoundZones[zone] : null;
@@ -50,20 +52,32 @@ export default function UltrasoundSimulator({ onSelectRegion, initialCaseId = '1
 
   const moveProbe = (clientX: number, clientY: number) => {
     const bounds = bodyRef.current?.getBoundingClientRect();
-    if (!bounds) return;
+    if (!bounds?.width || !bounds.height) return;
     setPosition({ x: clamp((clientX - bounds.left) / bounds.width), y: clamp((clientY - bounds.top) / bounds.height) });
   };
   const moveProbeWithKeys = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return;
-    const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-    const direction = directions[event.key as keyof typeof directions];
-    if (!Array.isArray(direction)) return;
+    const direction = positionDirection(event.key);
+    if (!direction) return;
     event.preventDefault();
-    setPosition(({ x, y }) => ({ x: clamp(x + direction[0] * .04), y: clamp(y + direction[1] * .04) }));
+    nudgeProbe(direction.x, direction.y, event.shiftKey);
+  };
+  const nudgeProbe = (dx: number, dy: number, precise: boolean) => {
+    const step = precise ? .01 : .04;
+    setPosition(({ x, y }) => ({ x: clamp(x + dx * step), y: clamp(y + dy * step) }));
+  };
+  const nudgeAngle = (amount: number) => setAngle(value => Math.max(-90, Math.min(90, value + amount)));
+  const stopMoving = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (movingPointer.current !== event.pointerId) return;
+    movingPointer.current = null;
+    setDragging(false);
+  };
+  const stopRotating = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (rotating.current === event.pointerId) rotating.current = null;
   };
   const rotateProbe = (clientX: number, clientY: number) => {
     const bounds = bodyRef.current?.getBoundingClientRect();
-    if (!bounds) return;
+    if (!bounds?.width || !bounds.height) return;
     const x = bounds.left + position.x * bounds.width;
     const y = bounds.top + position.y * bounds.height;
     const degrees = Math.atan2(clientX - x, y - clientY) * 180 / Math.PI;
@@ -90,7 +104,7 @@ export default function UltrasoundSimulator({ onSelectRegion, initialCaseId = '1
   const showRegions = showGuide && (!exercise || feedback === 'correct');
 
   return <section className="ultrasound-simulator" aria-label="Simulador de ultrassom">
-    <header className="us-heading"><div><small>SIMULADOR INTERATIVO · USG</small><h2>Explore a janela acústica</h2><p>Arraste sobre o abdome para posicionar a sonda. Gire a alça do próprio transdutor para comparar as vistas disponíveis do caso.</p></div><span>USG · modo B</span></header>
+    <header className="us-heading"><div><small>SIMULADOR INTERATIVO · USG</small><h2>Explore a janela acústica</h2><p>Toque, clique ou arraste sobre o abdome para posicionar a sonda. Use a alça ou os botões de rotação para comparar as vistas disponíveis do caso.</p></div><span>USG · modo B</span></header>
     {!exercise && <div className="us-case-picker"><label>Escolha um caso real da Radiopaedia<select aria-label="Caso de ultrassom da Radiopaedia" value={caseId} onChange={event => chooseCase(event.target.value as UltrasoundCaseId)}>{ultrasoundCaseOrder.map(id => <option key={id} value={id}>{ultrasoundCases[id].title} · rID {id}</option>)}</select></label><p>{clinicalCase.description} <a href={clinicalCase.source} target="_blank" rel="noreferrer">Ver caso ↗</a></p><a className="us-search-link" href="https://radiopaedia.org/search?scope=cases&q=ultrasound" target="_blank" rel="noreferrer">Buscar mais casos na Radiopaedia ↗</a></div>}
     <section className="us-exercises" aria-label="Exercícios de localização">
       <h3>{exercise?.label ?? 'Treine a localização'}</h3>
@@ -108,7 +122,15 @@ export default function UltrasoundSimulator({ onSelectRegion, initialCaseId = '1
     <div className="us-layout">
       <div className="us-body-panel">
         <div className="us-panel-title"><strong>Superfície do corpo</strong><small>Vista anterior · direita do paciente à esquerda</small></div>
-        <div className="us-body-map" ref={bodyRef} role="group" tabIndex={0} aria-label="Posição do transdutor. Use as setas para mover a sonda." onKeyDown={moveProbeWithKeys} onPointerDown={event => { if ((event.target as HTMLElement).closest('button')) return; event.currentTarget.setPointerCapture(event.pointerId); setDragging(true); moveProbe(event.clientX, event.clientY); }} onPointerMove={event => { if (dragging) moveProbe(event.clientX, event.clientY); }} onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)}>
+        <div className="us-body-map" ref={bodyRef} role="group" tabIndex={0} aria-label="Posição do transdutor. Use as setas para mover a sonda." onKeyDown={moveProbeWithKeys} onPointerDown={event => {
+          if (event.button !== 0 || movingPointer.current !== null || rotating.current !== null || (event.target as Element).closest('button')) return;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          movingPointer.current = event.pointerId;
+          setDragging(true);
+          moveProbe(event.clientX, event.clientY);
+        }} onPointerMove={event => {
+          if (movingPointer.current === event.pointerId) moveProbe(event.clientX, event.clientY);
+        }} onPointerUp={stopMoving} onPointerCancel={stopMoving} onLostPointerCapture={stopMoving}>
           <svg viewBox="0 0 300 440" role="img" aria-label="Esquema anterior do tronco humano" preserveAspectRatio="none">
             <defs><linearGradient id="usBodyGradient" x1="0" x2="1"><stop stopColor="#214456"/><stop offset=".5" stopColor="#467086"/><stop offset="1" stopColor="#214456"/></linearGradient></defs>
             <path d="M113 15 Q150 2 187 15 L206 46 Q228 56 247 76 Q261 100 262 140 L263 271 Q247 337 215 393 L194 429 L106 429 L85 393 Q53 337 37 271 L38 140 Q39 100 53 76 Q72 56 94 46 Z" fill="url(#usBodyGradient)" stroke="#79a7b4" strokeWidth="2"/>
@@ -117,9 +139,17 @@ export default function UltrasoundSimulator({ onSelectRegion, initialCaseId = '1
             <text x="42" y="126" fill="#bdd9dd" fontSize="10">D</text><text x="249" y="126" fill="#bdd9dd" fontSize="10">E</text>
           </svg>
           {showRegions && ultrasoundZoneOrder.filter(id => clinicalCase.zoneViews[id]?.length).map(id => <button key={id} type="button" className={'us-hotspot ' + (zone === id ? 'active' : '')} style={{ left: `${ultrasoundZones[id].x * 100}%`, top: `${ultrasoundZones[id].y * 100}%` }} onClick={() => chooseZone(id)} title={ultrasoundZones[id].label} aria-label={`Selecionar ${ultrasoundZones[id].label}`}>{ultrasoundZones[id].label}</button>)}
-          <div className={'us-probe ' + (dragging ? 'dragging' : '')} style={{ left: `${position.x * 100}%`, top: `${position.y * 100}%`, transform: `translate(-50%, -48%) rotate(${angle}deg)` }}><button className="us-probe-handle" type="button" role="slider" aria-label="Girar transdutor" aria-valuemin={-90} aria-valuemax={90} aria-valuenow={angle} aria-valuetext={`${angle} graus; ${availableViews.length} ${availableViews.length === 1 ? 'vista real' : 'vistas reais'} nesta região`} title="Arraste para girar o transdutor" onPointerDown={event => { event.stopPropagation(); event.currentTarget.setPointerCapture(event.pointerId); rotating.current = true; rotateProbe(event.clientX, event.clientY); }} onPointerMove={event => { if (rotating.current) rotateProbe(event.clientX, event.clientY); }} onPointerUp={() => { rotating.current = false; }} onPointerCancel={() => { rotating.current = false; }} onKeyDown={event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') { event.preventDefault(); setAngle(value => Math.max(-90, value - 10)); } if (event.key === 'ArrowRight' || event.key === 'ArrowUp') { event.preventDefault(); setAngle(value => Math.min(90, value + 10)); } if (event.key === 'Home') { event.preventDefault(); setAngle(-90); } if (event.key === 'End') { event.preventDefault(); setAngle(90); } }}><span>↻</span></button><span className="us-probe-head"/><span className="us-beam"/></div>
+          <div className={'us-probe ' + (dragging ? 'dragging' : '')} style={{ left: `${position.x * 100}%`, top: `${position.y * 100}%`, transform: `translate(-50%, -48%) rotate(${angle}deg)` }}><button className="us-probe-handle" type="button" role="slider" aria-label="Girar transdutor" aria-valuemin={-90} aria-valuemax={90} aria-valuenow={angle} aria-valuetext={`${angle} graus; ${availableViews.length} ${availableViews.length === 1 ? 'vista real' : 'vistas reais'} nesta região`} title="Arraste para girar o transdutor" onPointerDown={event => { if (event.button !== 0 || movingPointer.current !== null || rotating.current !== null) return; event.stopPropagation(); event.currentTarget.setPointerCapture(event.pointerId); rotating.current = event.pointerId; rotateProbe(event.clientX, event.clientY); }} onPointerMove={event => { if (rotating.current === event.pointerId) rotateProbe(event.clientX, event.clientY); }} onPointerUp={stopRotating} onPointerCancel={stopRotating} onLostPointerCapture={stopRotating} onKeyDown={event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') { event.preventDefault(); setAngle(value => Math.max(-90, value - 10)); } if (event.key === 'ArrowRight' || event.key === 'ArrowUp') { event.preventDefault(); setAngle(value => Math.min(90, value + 10)); } if (event.key === 'Home') { event.preventDefault(); setAngle(-90); } if (event.key === 'End') { event.preventDefault(); setAngle(90); } }}><span>↻</span></button><span className="us-probe-head"/><span className="us-beam"/></div>
         </div>
-        <div className="us-map-help">Arraste no tronco para mover · arraste a alça ↻ para girar · {angle}°</div>
+        <div className="us-map-help">Toque no tronco para mover · use setas no mapa para ajustar</div>
+        <PositionControls target="a sonda" onMove={nudgeProbe} />
+        <div className="position-controls" role="group" aria-label="Girar a sonda sem arrastar">
+          <span className="position-controls-label" role="status">Rotação: {angle}°</span>
+          <div className="position-controls-buttons">
+            <button type="button" aria-label="Girar a sonda 15 graus à esquerda" onClick={() => nudgeAngle(-15)}>↶ 15°</button>
+            <button type="button" aria-label="Girar a sonda 15 graus à direita" onClick={() => nudgeAngle(15)}>↷ 15°</button>
+          </div>
+        </div>
       </div>
       <div className="us-image-panel">
         <div className="us-panel-title"><strong>{region?.label ?? 'Fora da janela documentada'}</strong><small>{view?.label ?? 'Posicione o transdutor sobre uma região marcada'}</small></div>

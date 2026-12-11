@@ -11,6 +11,7 @@ import { resolvePlantaoReview, type PlantaoReview } from './plantao-cases';
 import { getTrainingReview, recordTrainingReview } from './training-review';
 import { getClinicalPlan } from './plantao-clinical';
 import VisualCaseCatalog from './VisualCaseCatalog';
+import { PositionControls, positionDirection } from './PositionControls';
 
 type Mark = { x: number; y: number };
 export type { VisualId } from './visual-localization';
@@ -100,17 +101,18 @@ function VisualLocalization({ taskId, setTaskId, atlasSelection, selectAtlas, at
 }
 
 function AtlasExercise({ selection, onSelect }: { selection: string; onSelect: (id: string) => void }) {
-  const [checked, setChecked] = useState(false);
+  const [lastChecked, setLastChecked] = useState('');
+  const checked = selection !== '' && selection === lastChecked;
   const correct = selection === atlasVisualTask.target;
   return <div className="training-card">
     <h3>Joelho direito</h3>
     <p>{atlasVisualTask.prompt} Gire o modelo para conferir a posição do osso.</p>
     <p className="training-note">Seleção: {atlasVisualTask.choices.find(choice => choice.id === selection)?.label ?? 'Clique no modelo ou selecione uma opção.'}</p>
-    <details><summary>Responder pela lista</summary>
+    <details open><summary>Responder pela lista (sem girar o modelo)</summary>
       <div className="training-actions">{atlasVisualTask.choices.map(choice => <button className="training-secondary" key={choice.id} aria-pressed={selection === choice.id} onClick={() => onSelect(choice.id)}>{choice.label}</button>)}</div>
     </details>
     <button className="training-primary" disabled={!selection || checked} onClick={() => {
-      setChecked(true);
+      setLastChecked(selection);
       recordTrainingReview('visual', atlasVisualTask.id, correct);
     }}>Conferir estrutura</button>
     {checked && <p className="training-feedback" role="status"><strong>{correct ? 'Correto. ' : 'Reveja a vista anterior. '}</strong>{atlasVisualTask.explanation}</p>}
@@ -120,6 +122,15 @@ function AtlasExercise({ selection, onSelect }: { selection: string; onSelect: (
 function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
   const [mark, setMark] = useState<Mark | null>(null);
   const [checked, setChecked] = useState(false);
+  const moveMark = (dx: number, dy: number, precise: boolean) => {
+    setChecked(false);
+    setMark(previous => {
+      const { x, y } = previous ?? { x: .5, y: .5 };
+      const step = precise ? .01 : .025;
+      return { x: Math.max(0, Math.min(1, x + step * dx)), y: Math.max(0, Math.min(1, y + step * dy)) };
+    });
+  };
+  const centerMark = () => { setChecked(false); setMark({ x: .5, y: .5 }); };
   const correct = mark && ((mark.x - task.target.x) / task.target.rx) ** 2 + ((mark.y - task.target.y) / task.target.ry) ** 2 <= 1;
   return (
     <div className="training-card">
@@ -127,21 +138,27 @@ function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
       <p>{task.prompt}</p>
       <figure className="training-figure visual-figure">
         <div className="visual-image">
-          <button className="visual-click" aria-label="Marcar ponto no exame. Use as setas para mover o marcador. Com Shift, os passos ficam menores." onClick={event => {
+          <button type="button" className="visual-click" aria-label="Marcar ponto no exame. Use as setas para mover o marcador. Com Shift, os passos ficam menores." onClick={event => {
             const bounds = event.currentTarget.getBoundingClientRect();
+            if (event.detail === 0) {
+              if (!mark) centerMark();
+              return;
+            }
+            if (!bounds.width || !bounds.height) return;
             setChecked(false);
-            setMark(event.detail ? { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height } : { x: .5, y: .5 });
-          }} onKeyDown={event => {
-            const keys = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-            const direction = keys[event.key as keyof typeof keys];
-            if (!Array.isArray(direction)) return;
-            event.preventDefault();
-            setChecked(false);
-            setMark(previous => {
-              const { x, y } = previous ?? { x: .5, y: .5 };
-              const step = event.shiftKey ? .01 : .025;
-              return { x: Math.max(0, Math.min(1, x + step * direction[0])), y: Math.max(0, Math.min(1, y + step * direction[1])) };
+            setMark({
+              x: Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)),
+              y: Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height)),
             });
+          }} onKeyDown={event => {
+            const direction = positionDirection(event.key);
+            if (event.key === 'Home' || (event.key === 'Enter' || event.key === ' ') && !mark) {
+              event.preventDefault();
+              centerMark();
+            } else if (direction) {
+              event.preventDefault();
+              moveMark(direction.x, direction.y, event.shiftKey);
+            }
           }}>
             <img src={task.image} alt={task.title} />
           </button>
@@ -153,6 +170,9 @@ function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
         </div>
         <figcaption>{task.credit} · <a href={task.source} target="_blank" rel="noreferrer">Fonte</a> · <a href={task.licence} target="_blank" rel="noreferrer">Licença</a></figcaption>
       </figure>
+      <p className="training-note">Toque no exame ou use os botões. Se focar a imagem, as setas movem o ponto e Home centraliza.</p>
+      <PositionControls target="o marcador" onMove={moveMark} onCenter={centerMark} />
+      <p className="training-note" role="status">{mark ? `Marcador: ${Math.round(mark.x * 100)}% da esquerda, ${Math.round(mark.y * 100)}% do topo.` : 'Nenhum ponto marcado.'}</p>
       <button className="training-primary" disabled={!mark || checked} onClick={() => {
         setChecked(true);
         recordTrainingReview('visual', task.id, Boolean(correct));
