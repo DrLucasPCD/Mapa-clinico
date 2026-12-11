@@ -5,7 +5,7 @@
 ## O que esta versão faz
 
 - **Caso integrado de AVC**: vinheta, imagem com marcação por toque ou teclado, pergunta de topografia e correção com o Atlas contextual. A tela inicial permite retomar a etapa salva no navegador; erros podem ser refeitos diretamente em **Minha revisão**.
-- **Cortes métricos no Atlas**: passo de 1 mm nos três planos, relativo aos limites da estrutura selecionada na malha de referência. O passo não aumenta o detalhe da malha nem representa a anatomia do paciente. No DICOM, o aplicativo mostra a geometria em milímetros e distingue o espaçamento nativo dos cortes do passo solicitado.
+- **Cortes métricos no Atlas**: passo de 1 mm nos três planos, relativo aos limites da estrutura selecionada na malha de referência. O passo não aumenta o detalhe da malha nem representa a anatomia do paciente. Também disponível nas malhas de coração e encéfalo do Laboratório 3D. No DICOM, o aplicativo mostra a geometria em milímetros, distingue a resolução nativa do passo solicitado e permite sobrepor lesão e órgão quando há máscaras DICOM SEG compatíveis da mesma série.
 - **Acessibilidade no treino**: marcação, ajuste da sonda e seleção de estruturas também por botões e teclado, sem exigir arrastar.
 
 - **Laboratório de ECG** com coração 3D, vetor sincronizado ao traçado, 12 derivações convencionais e derivações direitas e posteriores. Inclui nove padrões sintéticos, velocidade e ganho ajustáveis, reprodução com pausa, guia de leitura e diagrama hexaxial arrastável com cálculo do eixo frontal.
@@ -81,7 +81,7 @@ Cortes são planos de visualização sem superfície de fechamento. Afastamento 
 
 Destaques de casos localizam regiões/ossos de referência em um corpo genérico. **Não são segmentações, reconstruções DICOM ou representações exatas da lesão do paciente.** As pilhas JPEG verificadas permitem percorrer cortes e mover um plano relativo no Atlas, mas não carregam orientação, posição ou espaçamento DICOM. O leitor permite importar séries locais nativas ou RLE Lossless. Nele, o plano se desloca conforme a posição física das fatias; ainda assim, o registro ao Atlas genérico precisa de marcos anatômicos. Séries oblíquas não são associadas a um plano ortogonal do atlas. Foram usados arquivos sintéticos para os testes do leitor. A fonte do caso de abscesso considera o diagnóstico “quase certo”, não confirmado definitivamente.
 
-A descoberta automatizada usa metadados públicos do PubMed. Não há crawler agendado da Radiopaedia. Imagens Radiopaedia são seleções pontuais ou pilhas explicitamente verificadas na interface pública após leitura do painel de licença; a atribuição permanece junto de cada caso. Não usar esta distribuição de imagens em projeto comercial sem licença adequada.
+A descoberta automatizada usa metadados públicos do PubMed. Não há crawler agendado da Radiopaedia. Imagens Radiopaedia são seleções pontuais ou pilhas explicitamente verificadas na interface pública após leitura do painel de licença; a atribuição permanece junto de cada caso. Não usar esta distribuição de imagens em projeto comercial sem licença adequada. O caso integrado de AVC usa quadros avulsos e, portanto, não declara registro volumétrico da lesão. A precisão do modo DICOM não excede a resolução da aquisição nem dispensa validação das máscaras.
 
 ## Licenças e atribuições
 

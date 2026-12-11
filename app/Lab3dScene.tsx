@@ -36,6 +36,8 @@ type Props = {
   layers: string[];
   spread: number;
   cut: number;
+  metricOffsetMm?: number;
+  onReferenceSize?: (size: [number, number, number] | null) => void;
   axis: LabAxis;
   selected: string;
   markers?: boolean;
@@ -246,6 +248,7 @@ export default function Lab3dScene(props: Props) {
     setStatus('Carregando modelo 3D…');
     setParts([]);
     current.current.onParts([]);
+    current.current.onReferenceSize?.(null);
     async function load() {
       let model: T.Group;
       if (scope === 'neuron') {
@@ -294,6 +297,7 @@ export default function Lab3dScene(props: Props) {
       const size = box.getSize(new T.Vector3());
       scale = 2.45 / Math.max(size.x, size.y, size.z);
       modelSize.copy(size).multiplyScalar(scale);
+      if (scope === 'heart' || scope === 'brain') current.current.onReferenceSize?.([size.x, size.y, size.z]);
       pivot.position.copy(center).multiplyScalar(-scale);
       pivot.scale.setScalar(scale);
       pivot.add(model);
@@ -563,6 +567,11 @@ export default function Lab3dScene(props: Props) {
       );
       const half = modelSize[axis] / 2 + p.spread * 0.6;
       clip.constant = p.cut <= 0 ? 10 : half * (1 - p.cut * 1.8);
+      if (p.metricOffsetMm !== undefined && (scope === 'heart' || scope === 'brain')) {
+        // Clipping plane is in display units; convert the native metres after recenter/zoom.
+        clip.constant = -modelSize[axis] / 2 +
+          Math.min(modelSize[axis], Math.max(0, p.metricOffsetMm * scale / 1000));
+      }
       if (echo?.group.visible && p.echoCut) {
         const normal = new T.Vector3(0, 0, 1).applyQuaternion(echo.group.quaternion);
         clip.setFromNormalAndCoplanarPoint(normal, pivot.localToWorld(echo.group.position.clone()));

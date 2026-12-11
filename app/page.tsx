@@ -871,7 +871,7 @@ export default function App() {
               <Suspense fallback={<p className="training-screen" role="status">Carregando laboratório…</p>}>
                 {labMode === 'ecg' ? <EcgLab onAnatomy={() => openImmersive('heart')} />
                 : <Lab3D scope={labScope} setScope={setLabScope} period={n} onImaging={openImaging} onEcg={() => openLab('ecg')}
-                    onStroke={() => openCase('2604')}
+                    onStroke={() => openIntegrated()}
                     onAtlas={scope => focusPathStructure(scope === 'heart' ? 'heart' : 'cerebrum', scope === 'heart' ? 'Coração' : 'Encéfalo', true)} />}
               </Suspense>
             </section>

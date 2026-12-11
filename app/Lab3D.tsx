@@ -37,6 +37,7 @@ import { ecgLeads, type LeadId } from './ecg-model';
 import { defaultHeartFlow } from './heart-coronary-flow';
 import HeartFlowControls from './HeartFlowControls';
 import AnatomyDetails from './AnatomyDetails';
+import { atlasMetricCut, atlasMetricPlanes, atlasMetricRange } from './atlas-metric';
 import './lab3d.css';
 
 const scales = [
@@ -106,6 +107,9 @@ export default function Lab3D({
   const [layers, setLayers] = useState(() => defaultLayers(scope));
   const [spread, setSpread] = useState(0);
   const [cut, setCut] = useState(0);
+  const [metricMode, setMetricMode] = useState(false);
+  const [metricOffset, setMetricOffset] = useState(0);
+  const [referenceSize, setReferenceSize] = useState<[number, number, number] | null>(null);
   const [axis, setAxis] = useState<LabAxis>('coronal');
   const [camera, setCamera] = useState<LabCamera>('oblique');
   const [cameraReset, setCameraReset] = useState(0);
@@ -149,6 +153,11 @@ export default function Lab3D({
   const selectedPart = parts.find((p) => p.id === selected);
   const macro = scope === 'heart' || scope === 'brain';
   const moving = scope === 'heart' || scope === 'neuron';
+  const axisIndex = {sagital: 0, axial: 1, coronal: 2} as const;
+  const metricRange = referenceSize ? atlasMetricRange(0, referenceSize[axisIndex[axis]]) : null;
+  const metricActive = macro && metricMode && spread === 0 && !(scope === 'heart' && playing) && Boolean(metricRange);
+  const metricSample = metricActive && metricRange ? atlasMetricCut(metricRange, metricOffset) : null;
+
 
   function openProfile() {
     profile.current?.focus();
@@ -173,6 +182,9 @@ export default function Lab3D({
     setLayers(defaultLayers(next));
     setSpread(0);
     setCut(0);
+    setMetricMode(false);
+    if (next !== scope) setReferenceSize(null);
+    setMetricOffset(0);
     setAxis('coronal');
     setCamera('oblique');
     setCameraReset((x) => x + 1);
@@ -358,7 +370,9 @@ export default function Lab3D({
               view={view}
               layers={layers}
               spread={spread}
-              cut={cut}
+              cut={metricSample ? .01 : cut}
+              metricOffsetMm={metricSample ? metricSample.mm : undefined}
+              onReferenceSize={setReferenceSize}
               axis={axis}
               selected={selected}
               markers={macro ? markers : undefined}
@@ -533,7 +547,7 @@ export default function Lab3D({
                 Plano de corte{' '}
                 <select
                   value={axis}
-                  onChange={(e) => setAxis(e.target.value as LabAxis)}
+                  onChange={(e) => { setAxis(e.target.value as LabAxis); setMetricOffset(0); }}
                 >
                   {(Object.keys(axisLabels) as LabAxis[]).map((id) => (
                     <option key={id} value={id}>
@@ -543,17 +557,24 @@ export default function Lab3D({
                 </select>
               </label>
               <label>
-                Posição do corte <strong>{Math.round(cut * 100)}%</strong>
-                <input
-                  type="range"
-                  aria-label="Posição do corte"
-                  min="0"
-                  max="1"
-                  step=".01"
-                  value={cut}
-                  onChange={(e) => setCut(e.target.valueAsNumber)}
-                />
+                <input type="checkbox" checked={metricMode} disabled={!referenceSize} onChange={event => {
+                  setMetricMode(event.currentTarget.checked);
+                  setMetricOffset(0);
+                  if (event.currentTarget.checked) {
+                    time.current = 0; setPlaying(false); setSpread(0); setCut(0); setClose(false);
+                  }
+                }} /> Cortes de 1 mm na malha
               </label>
+              {metricMode && !metricSample && <small>Pause o movimento e junte as estruturas para ativar o corte métrico.</small>}
+              {metricSample && metricRange ? <label>
+                Posição na malha <strong>{metricSample.mm.toLocaleString('pt-BR',{maximumFractionDigits:1})} / {metricRange.lengthMm.toLocaleString('pt-BR',{maximumFractionDigits:1})} mm</strong>
+                <input type="range" aria-label="Posição do corte na malha em milímetros" min="0" max={metricRange.lastStep} step="1" value={Math.min(metricRange.lastStep,Math.round(metricSample.mm))} onChange={e => setMetricOffset(e.currentTarget.valueAsNumber)} />
+                <small>{atlasMetricPlanes[axis].origin} → {atlasMetricPlanes[axis].destination} · referência do modelo, não medida do paciente.</small>
+              </label> : <label>
+                Posição do corte <strong>{Math.round(cut * 100)}%</strong>
+                <input type="range" aria-label="Posição do corte" min="0" max="1" step=".01" value={cut}
+                  onChange={(e) => setCut(e.target.valueAsNumber)} />
+              </label>}
             </div>
           )}
           {scope === 'molecule' && (
