@@ -1,6 +1,397 @@
 {
-  "checkedAt": "2026-12-10T00:18:56+00:00",
+  "checkedAt": "2026-12-11T02:50:41+00:00",
   "items": [
+    {
+      "id": "PMC13847468-rm",
+      "pmcid": "PMC13847468",
+      "title": "Severe Acute Disseminated Encephalomyelitis Temporally Associated With Group A Streptococcal Pharyngitis in a Young Adult: A Case Report",
+      "authors": "Chopra S, Shahzad MA, Zhang S.",
+      "date": "2026-12-07",
+      "modality": "RM",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13847468.1/cureus-0018-00000120810-i01.webp",
+      "caption": "Brain MRI on Day 1 showing no abnormalities aside from bulky nasopharyngeal soft tissue attributed to enlarged adenoids indenting the nasopharyngeal airway.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847468/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Encefalomielite aguda e aguda associada ao grupo A Faringite Str.",
+        "caption": "RM cerebral no Dia 1 não mostrando anormalidades além do tecido mole nasofaringe volumoso atribuído a adenóides aumentados que recuam nas vias aéreas nasofaríngeas."
+      }
+    },
+    {
+      "id": "PMC13843550-usg",
+      "pmcid": "PMC13843550",
+      "title": "Umbilical Endometriosis With a Coexisting Periumbilical Hernia: A Case Report",
+      "authors": "Singh H, Garg A, Garg S.",
+      "date": "2026-12-07",
+      "modality": "USG",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843550.1/cureus-0018-00000120820-i01.webp",
+      "caption": "Ultrasound image of umbilical swelling consistent with periumbilical hernia containing fatUltrasonography of the umbilical region demonstrates a 1.4 cm fat-containing periumbilical hernia. A separate soft tissue lesion suggestive of endometriosis was not identified on ultrasonography. The diagnosis of umbilical endometriosis was subsequently established by histopathological examination of the surgically excised inflammatory tissue.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843550/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Endometriose Umbilical com uma hérnia periumbilical coexistente: um relatório de caso",
+        "caption": "Imagem ultrassonográfica de inchaço umbilical consistente com hérnia periumbilical contendo gorduraUltrassonografia da região umbilial demonstra uma hérnia periumbilical de 1,4 cm de gordura. Uma lesão separada de tecido mole sugestiva de endometriose não foi identificada na ultrassonografia. O diagnóstico de endometriose umbilical foi posteriormente estabelecido pelo exame histopatológico do tecido inflamatório excisado cirurgicamente."
+      }
+    },
+    {
+      "id": "PMC13843455-tc",
+      "pmcid": "PMC13843455",
+      "title": "Postoperative Development of a SMARCA4-Deficient Undifferentiated Lung Tumor Following Lung Cancer Resection: A Case Report",
+      "authors": "Fujino S, Higeta T, Shioyama K, Watanabe H, Nakano T, Washimi K, Tajiri T, Yokose T, Nakagawa T, Masuda R, Yamada S.",
+      "date": "2026-12-07",
+      "modality": "TC",
+      "label": "FIGURE 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843455.1/CCR3-14-e73924-g001.webp",
+      "caption": "Comparison of surveillance chest computed tomography (CT) at the same anatomical level. (a) Surveillance CT obtained 12 months before presentation. Both lungs show a usual interstitial pneumonia pattern with predominantly peripheral and basal honeycombing, reticular opacities, and ground‐glass opacity; no nodule is present at the corresponding site in segment S10 of the left lower lobe (arrow). (b) CT at presentation, at the matching anatomical level: A newly appeared solid mass measuring 21 × 15 mm is present in segment S10, dorsal to the descending aorta (arrow). The two examinations are displayed at the closest corresponding anatomical level and with identical window settings and magnification.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843455/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Desenvolvimento pós-operatório de um tumor pulmonar não diferenciado e de confiança após a ressecção do câncer de pulmão: um relatório de caso",
+        "caption": "Comparação da tomografia computadorizada de tórax de vigilância (TC) no mesmo nível anatômico. (a) TC de vigilância obtida 12 meses antes da apresentação. Ambos os pulmões apresentam padrão habitual de pneumonia intersticial com favo de mel predominantemente periférico e basal, opacidades reticulares e opacidade em vidro fosco; nenhum nódulo está presente no local correspondente no segmento S10 do lobo inferior esquerdo (seta). (b) TC na apresentação, no nível anatômico correspondente: Uma massa sólida recém-aparecida medindo 21  15 mm está presente na seção S10, dorsal à seta descendente (seita). Os dois exames são exibidos no nível anatômico mais próximo, com configurações de janela idênticas e magnificação."
+      }
+    },
+    {
+      "id": "PMC13843229-usg",
+      "pmcid": "PMC13843229",
+      "title": "Superior vena cava syndrome from an intrapericardial bronchogenic cyst mimicking a pericardial cyst: recurrence after aspiration and the role of multimodality imaging",
+      "authors": "Alizadeh Asl A, Kaviani R, Eftekhari SS, Fatemeh A, Ariannia A, FarajiAzad H.",
+      "date": "2026-12-07",
+      "modality": "USG",
+      "label": "Fig. 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843229.1/12947_2026_391_Fig1_HTML.webp",
+      "caption": "Echocardiographic evaluation of the extracardiac cystic mass. A Transthoracic echocardiography demonstrating a large extracardiac cystic lesion (white asterisk) adjacent to the left atrium and ascending aorta. B Transesophageal echocardiography confirming a well-circumscribed cystic mass measuring approximately 6.5 × 7.2 cm (white asterisk), with heterogeneous internal echogenicity consistent with complex cystic content. C Transthoracic echocardiography demonstrating mass effect on the left atrium (white arrow) and adjacent venous inflow region",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843229/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Síndrome de vena cava superior de cisto broncogênico intrapericardial imitando cisto pericardial: recorrência após aspiração e o papel da imagem multimodalidade",
+        "caption": "Avaliação ecocardiográfica da massa cística extracardical. Uma ecocardiografia transtorácica demonstrando uma grande lesão cística extracardica (asterisco branco) adjacente ao átrio esquerdo e ao alvoreto ascendente. Ecocardiografia transesofágica confirmando uma massa cística bem circunscrita medindo aproximadamente 6,5  7,2 cm (asterisco branco), com ecogenicidade interna heterogênea consistente com conteúdo cístico complexo. C Ecocardiografia transthoracívica demonstrando efeito de massa no átrio esquerdo (seta branca) e região de entrada venosa adjacente"
+      }
+    },
+    {
+      "id": "PMC13843229-tc",
+      "pmcid": "PMC13843229",
+      "title": "Superior vena cava syndrome from an intrapericardial bronchogenic cyst mimicking a pericardial cyst: recurrence after aspiration and the role of multimodality imaging",
+      "authors": "Alizadeh Asl A, Kaviani R, Eftekhari SS, Fatemeh A, Ariannia A, FarajiAzad H.",
+      "date": "2026-12-07",
+      "modality": "TC",
+      "label": "Fig. 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843229.1/12947_2026_391_Fig2_HTML.webp",
+      "caption": "Contrast-enhanced computed tomography assessment of the paracardiac cystic lesion. A Axial CT image showing a large, well-defined hypodense paracardiac cystic lesion (white asterisk) adjacent to the ascending aorta (white arrowhead) and pulmonary artery (white arrow). B Multiplanar reconstructed CT image demonstrating the superior extension of the lesion (white asterisk) and its close anatomic relationship with the ascending aorta, pulmonary artery, and left atrium",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843229/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Síndrome de vena cava superior de cisto broncogênico intrapericardial imitando cisto pericardial: recorrência após aspiração e o papel da imagem multimodalidade",
+        "caption": "Avaliação computadorizada da lesão cística paracardical. Uma imagem de TC de Axial mostrando uma lesão cística paracardicítica de hipodense grande e bem definida (asterisco branco) adjacente à ponta ascendente (cabeça de flecha branca) e artéria pulmonar (seta branca). B Imagem de TC reconstruída multiplanar demonstrando a extensão superior da lesão (asterisco branco) e sua estreita relação anatômica com a artéria ascendente, artéria pulmonar e átrio esquerdo"
+      }
+    },
+    {
+      "id": "PMC13843229-rm",
+      "pmcid": "PMC13843229",
+      "title": "Superior vena cava syndrome from an intrapericardial bronchogenic cyst mimicking a pericardial cyst: recurrence after aspiration and the role of multimodality imaging",
+      "authors": "Alizadeh Asl A, Kaviani R, Eftekhari SS, Fatemeh A, Ariannia A, FarajiAzad H.",
+      "date": "2026-12-07",
+      "modality": "RM",
+      "label": "Fig. 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843229.1/12947_2026_391_Fig3_HTML.webp",
+      "caption": "Cardiac magnetic resonance characterization of the paracardiac cystic mass. A, B Axial cardiac magnetic resonance images demonstrating a well-circumscribed cystic mass in the paracardiac/intrapericardial region (blue asterisk), adjacent to the great vessels, with signal characteristics consistent with complex cystic content. C, D Multiplanar cardiac magnetic resonance images showing the lesion (blue asterisk) posterior to the ascending aorta and superior to the left atrium, with mass effect on adjacent cardiovascular structures. Overall, cardiac magnetic resonance imaging demonstrated high T1- and T2-weighted/STIR signal intensity, absence of first-pass or early enhancement, and only fine septal late gadolinium enhancement, supporting bronchogenic cyst as the leading imaging diagnosis",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843229/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Síndrome de vena cava superior de cisto broncogênico intrapericardial imitando cisto pericardial: recorrência após aspiração e o papel da imagem multimodalidade",
+        "caption": "Caracterização da ressonância magnética cardíaca da massa cística paracardical. A, B, A, imagens de ressonância magnética cardíaca, demonstrando uma massa cística bem circunscrita na região paracardical/intrapericardial (asterisco azul), adjacente aos grandes vasos, com características de sinal consistentes com conteúdo cístico complexo. C, D Imagens de ressonância magnética cardíaca multiplanar mostrando a lesão (asterisco azul) posterior à ponta ascendente e superior ao átrio esquerdo, com efeito de massa sobre estruturas cardiovasculares adjacentes. Em geral, a ressonância magnética cardíaca demonstrou alta intensidade de sinal T1 e T2 / STIR, ausência de primeiro passo ou realce precoce, e apenas realce de gadolínio tardio septal fino, apoiando o cisto broncogênico como o principal diagnóstico de imagem"
+      }
+    },
+    {
+      "id": "PMC13840943-tc",
+      "pmcid": "PMC13840943",
+      "title": "Incidental detection of presumed infectious spondylodiscitis on cardiac MRI: the value of extra-cardiac assessment",
+      "authors": "Vo LN, Lam LD, Naganawa S, Ghasemiesfe A.",
+      "date": "2026-12-06",
+      "modality": "TC",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840943.1/omag227f2.webp",
+      "caption": "Sagittal non-contrast CT of the thoracic spine demonstrates destructive endplate erosions at the T9-T10 disc space associated with osseous sclerosis, height loss of vertebral body, and cortical disruption with bony fragments causing moderate canal stenosis, consistent with spondylodiscitis. Kyphotic angulation measures approximately 29.5° by the cobb method (measurement lines).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840943/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Detecção acidental de espondilodiscite infecciosa presumida em ressonância magnética cardíaca: o valor da avaliação extra-cárdica",
+        "caption": "A TC não-contraste sagital da coluna thoracic demonstra erosões destrutivas no espaço de disco T9-T10 associadas à esclerose asséptica, perda de altura do corpo vertebral e ruptura cortical com fragmentos ósseos causando estenose moderada do canal, consistente com espondilodiscite. A angulação quifótica mede aproximadamente 29.55% pelo método cobb (linhas de medição)."
+      }
+    },
+    {
+      "id": "PMC13840943-rm",
+      "pmcid": "PMC13840943",
+      "title": "Incidental detection of presumed infectious spondylodiscitis on cardiac MRI: the value of extra-cardiac assessment",
+      "authors": "Vo LN, Lam LD, Naganawa S, Ghasemiesfe A.",
+      "date": "2026-12-06",
+      "modality": "RM",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840943.1/omag227f1.webp",
+      "caption": "Sagittal phase-sensitive inversion recovery late gadolinium enhancement cardiac MRI demonstrating incidental abnormal enhancement within T9 and T10 vertebral bodies and pedicles, with adjacent soft tissue enhancement in the prevertebral and epidural spaces (arrows) and abscess formation suggestive of infectious spondylodiscitis.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840943/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Detecção acidental de espondilodiscite infecciosa presumida em ressonância magnética cardíaca: o valor da avaliação extra-cárdica",
+        "caption": "Recuperação de inversão sensível à fase sagital RM cardíaca demonstrando melhora anormal incidental dentro de corpos e ídicles T9 e T10, com melhora adjacente de tecidos moles nos espaços pré-vertebrais e epidural (setas) e formação de abscesso sugestivo de espondilodiscite infecciosa."
+      }
+    },
+    {
+      "id": "PMC13840656-usg",
+      "pmcid": "PMC13840656",
+      "title": "Pediatric Soft-Tissue Sarcoma With a Novel NPHP3::BRAF Fusion Mimicking Fibrous Hamartoma of Infancy: A Case Report",
+      "authors": "Alrabah F, Jawadi A, Alamri N, Khdary H, Alogayyel N, Aldakhil M, Almanea AK, Alshammari N.",
+      "date": "2026-12-06",
+      "modality": "USG",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840656.1/cureus-0018-00000120761-i01.webp",
+      "caption": "Ultrasonography of the left leg subcutaneous lesion.⁠ ⁠Longitudinal grayscale image of the anterior aspect of the left leg showing an irregular, heterogeneous subcutaneous lesion (yellow arrows), measuring approximately 4.5 × 0.7 × 2.7 cm and extending along the length of the leg.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840656/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Sarcoma de tecido mole pediátrico com um romance NPHP3::BRAF Fusão mimando Fibrous Hamartoma de Infância: Um relatório de caso",
+        "caption": "Ultrassonografia da lesão subcutânea da perna esquerda. Imagem em escala de cinza longitudinal do aspecto anterior da perna esquerda mostrando uma lesão subcutânea irregular e heterogênea (setas amarelas), medindo aproximadamente 4,5  0,7  2,7 cm e estendendo-se ao longo do comprimento da perna."
+      }
+    },
+    {
+      "id": "PMC13840656-rm",
+      "pmcid": "PMC13840656",
+      "title": "Pediatric Soft-Tissue Sarcoma With a Novel NPHP3::BRAF Fusion Mimicking Fibrous Hamartoma of Infancy: A Case Report",
+      "authors": "Alrabah F, Jawadi A, Alamri N, Khdary H, Alogayyel N, Aldakhil M, Almanea AK, Alshammari N.",
+      "date": "2026-12-06",
+      "modality": "RM",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840656.1/cureus-0018-00000120761-i02.webp",
+      "caption": "Magnetic resonance imaging of the left leg subcutaneous lesion.Magnetic resonance imaging of the left leg at four months of age. (A) Sagittal fat-suppressed image showing an ill-defined, heterogeneous subcutaneous lesion along the anterior aspect of the leg (yellow arrows). (B) Axial T1-weighted image showing the lesion within the anterior subcutaneous tissue (yellow arrow), containing fat with low-signal fibrous trabeculation, inseparable from the superficial fascia, and without invasion of the underlying extensor compartment. The lesion measured approximately 0.9 × 1.9 × 8.2 cm (anteroposterior × transverse × craniocaudal).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840656/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Sarcoma de tecido mole pediátrico com um romance NPHP3::BRAF Fusão mimando Fibrous Hamartoma de Infância: Um relatório de caso",
+        "caption": "Ressonância magnética da lesão subcutânea da perna esquerda. Ressonância magnética da perna esquerda aos 4 meses de idade. (A) Imagem de gordura sagital, com supressão mostrando uma lesão subcutânea mal definida e heterogênea ao longo do aspecto anterior da perna (setas amarelas). (B) Uma imagem com T1 de tamanho de uma imagem que mostra a lesão no tecido subcutâneo anterior (seta amarela), contendo gordura com trabeculação fibrosa de baixo sinal, inseparável da fáscia superficial, e sem invasão do compartimento extensor subjacente. A lesão mediu aproximadamente 0,9  1,9  8,2 cm (anteropóstero  transversal  craniocaudal)."
+      }
+    },
+    {
+      "id": "PMC13839577-tc",
+      "pmcid": "PMC13839577",
+      "title": "Intraoperative Localization of Metallic Shrapnel Using a Handheld Magnetometer (Sentimag®): A Novel Application",
+      "authors": "Abughararah T, Alsabban A, Hariri BS, Alzahrani A, Moamina A.",
+      "date": "2026-12-05",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13839577.1/cureus-0018-00000120725-i01.webp",
+      "caption": "Thoracic CT (axial view) showing fragment 1",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13839577/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Localização intraoperatória de estilhaços metálicos usando um magnetômetro portátil (Sentimag): uma aplicação nova",
+        "caption": "TC Thoracic (uma visão axial) mostrando fragmento 1"
+      }
+    },
+    {
+      "id": "PMC13839317-rx",
+      "pmcid": "PMC13839317",
+      "title": "Management of Periodontal Abscess Through the Use of a Collagen Hydrogel: A Case Report",
+      "authors": "Curcio J, Lanzetti J, Crupi A, Gibello U, Pera F.",
+      "date": "2026-12-05",
+      "modality": "RX",
+      "label": "Figure 6",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13839317.1/CRID-2026-6526442-g001.webp",
+      "caption": "Radiographic condition of 1.6 after 3 months from baseline.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13839317/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Gestão do Abscesso Periodontal através do uso de um Collagen Hydrogel: Um relatório de caso",
+        "caption": "Condição radiográfica de 1,6 após 3 meses do início do estudo."
+      }
+    },
+    {
+      "id": "PMC13840331-tc",
+      "pmcid": "PMC13840331",
+      "title": "Non-occlusive Mesenteric Ischemia Following Venoarterial Extracorporeal Membrane Oxygenation for Postcardiotomy Cardiogenic Shock: A Case Report",
+      "authors": "Alamri NS, Alageely AG, AlOmari MS, Mujalled MK, Ali WE.",
+      "date": "2026-12-04",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840331.1/cureus-0018-00000120686-i01.webp",
+      "caption": "Contrast-enhanced abdominal CT obtained on hospital day 14.(A, B) Axial images demonstrate pneumatosis intestinalis and markedly reduced mural enhancement.CT: computed tomography.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840331/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Isquemia mesentérica não oclusiva após oxigenação extracorpórea veno-arterial de membrana para choque cardiogênico pós-cardiotomia: um relatório de caso",
+        "caption": "TC abdominal contrastante obtida no dia 14 do hospital. A, B) Imagens axiais demonstram pneumatose intestinal e melhora mural acentuadamente reduzida. Tomografia computadorizada."
+      }
+    },
+    {
+      "id": "PMC13840331-rm",
+      "pmcid": "PMC13840331",
+      "title": "Non-occlusive Mesenteric Ischemia Following Venoarterial Extracorporeal Membrane Oxygenation for Postcardiotomy Cardiogenic Shock: A Case Report",
+      "authors": "Alamri NS, Alageely AG, AlOmari MS, Mujalled MK, Ali WE.",
+      "date": "2026-12-04",
+      "modality": "RM",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840331.1/cureus-0018-00000120686-i02.webp",
+      "caption": "Axial T2-weighted fluid-attenuated inversion recovery (FLAIR) MRI of the brain at the level of the basal ganglia and thalami showing diffuse signal hyperintensity.The circle is around the most prominent area in the right thalami and basal ganglia.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840331/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Isquemia mesentérica não oclusiva após oxigenação extracorpórea veno-arterial de membrana para choque cardiogênico pós-cardiotomia: um relatório de caso",
+        "caption": "Uma ressonância magnética de inversão atenuada por fluido T2 (FLAIR) do cérebro no nível dos gânglios basais e talames mostrando hiperintensidade difusa do sinal. O círculo é em torno da área mais proeminente no tálamo direito e gânglios basais."
+      }
+    },
+    {
+      "id": "PMC13840296-usg",
+      "pmcid": "PMC13840296",
+      "title": "Pulsed Radiofrequency Neuromodulation of the Anterior Interosseous Nerve for Pain Control in Trapeziometacarpal Osteoarthritis: A Case Report",
+      "authors": "Menezes I, Meixedo S, Cancela B, Dinis C, Carvalho JL.",
+      "date": "2026-12-04",
+      "modality": "USG",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840296.1/cureus-0018-00000120702-i02.webp",
+      "caption": "Sonographic imaging of the anterior interosseous nerve (AIN) in the left forearm, transverse plane, from its origin in the proximal forearm (A), through the mid-forearm (B), to the distal forearm deep to the PQ muscle (C), coursing along the volar surface of the interosseous membraneMN: Median nerve; FPL: Flexor pollicis longus; FDP: Flexor digitorum profundus; PQ: Pronator quadratus; A: Anterior interosseous artery.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840296/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Neuromodulação de radiofrequência pulsada do nervo interósseo anterior para controle da dor em Trapeziometacarpal Osteoartrite: Um relatório de caso",
+        "caption": "Imagem ultrassonográfica do nervo interósseo anterior (AIN) no antebraço esquerdo, plano transversal, desde a sua origem no antebraço proximal (A), até o antebraço médio (B), até ao antebraço distal profundo até o músculo PQ (C), coursing ao longo da superfície volar da membrana interóssima (MN): nervo mediano; FPL: flexor pollicis longus; FDP: léxor."
+      }
+    },
+    {
+      "id": "PMC13840296-rm",
+      "pmcid": "PMC13840296",
+      "title": "Pulsed Radiofrequency Neuromodulation of the Anterior Interosseous Nerve for Pain Control in Trapeziometacarpal Osteoarthritis: A Case Report",
+      "authors": "Menezes I, Meixedo S, Cancela B, Dinis C, Carvalho JL.",
+      "date": "2026-12-04",
+      "modality": "RM",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840296.1/cureus-0018-00000120702-i01.webp",
+      "caption": "Coronal magnetic resonance imaging of the left wrist(A) T2-weighted image showing severe trapeziometacarpal osteoarthritis, with joint space narrowing, irregular articular surfaces, and subchondral signal changes, predominantly in the trapezium. (B) Proton density fat-suppressed (PD-FS) image showing periarticular edema and joint effusion surrounding the trapeziometacarpal joint, consistent with an active inflammatory component at the time of imaging (May 2022).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840296/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Neuromodulação de radiofrequência pulsada do nervo interósseo anterior para controle da dor em Trapeziometacarpal Osteoartrite: Um relatório de caso",
+        "caption": "Ressonância magnética coronal da imagem ponderada em T2 do pulso esquerdo (A) mostrando osteoartrite trapeziometacarpal grave, com estreitamento do espaço articular, superfícies articulares irregulares e alterações de sinal subcondral, predominantemente no trapézio. (B) Imagem de densidade de prótons com supressão de gordura (PD-FS) mostrando edema periarticular e derrame articular em torno da articulação trapeziometacarpal, consistente com um componente inflamatório ativo no momento da imagem (maio de 2022)."
+      }
+    },
+    {
+      "id": "PMC13833722-rx",
+      "pmcid": "PMC13833722",
+      "title": "Rapid femoral head destruction after mild radiographic hip osteoarthritis: a case report",
+      "authors": "Gioitta Iachino S, Festini Capello MP, Schaller S, Schaller C.",
+      "date": "2026-12-04",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13833722.1/rjag1099f1.webp",
+      "caption": "Initial anteroposterior radiograph of the right hip showing mild-to-moderate degenerative changes without visible subchondral fracture, crescent sign, loss of femoral head sphericity, or collapse.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13833722/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Destruição rápida da cabeça femoral após osteoartrite leve do quadril radiográfico: um relatório de caso",
+        "caption": "Radiografia inicial anteroposterior do quadril direito mostrando alterações degenerativas leves a moderadas sem fratura subcondral visível, sinal crescente, perda de esfericidade da cabeça femoral ou colapso."
+      }
+    },
+    {
+      "id": "PMC13833720-tc",
+      "pmcid": "PMC13833720",
+      "title": "Delayed splenic artery hemorrhage after laparoscopic cystogastrostomy followed by refractory pancreatic fistula in necrotizing pancreatitis",
+      "authors": "Ismayilov I, Jafarov A, Kerem M, Hasanov I.",
+      "date": "2026-12-04",
+      "modality": "TC",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13833720.1/rjag1119f3.webp",
+      "caption": "Management of the septic and fistula phase; (a) axial CT showing the splenic-bed collection and left pleural fluid; (b) fluoroscopic image during balloon-assisted endoscopic placement of a 9-F pancreatic duct stent; (c) fistulography through the drain tract opacifying the fistulous tract and the residual cavity; (d, e) coils placed at the proximal origin of the fistulous tract, without (d) and with (e) contrast injection through the drain; (f) final appearance after coil and adhesive deployment.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13833720/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Hemorragia da artéria esplênica tardia após cistogastrotomia laparoscópica seguida de fístula pancreática refratária em pancreatite necrosante",
+        "caption": "Gestão da fase séptica e fístula; (a) TC axial mostrando a coleta do leito esplênico e fluido pleural esquerdo; (b) imagem fluoroscópica durante a colocação endoscóptica assistida por balão de um stent de ducto pancreático de 9-F; (c) fistulografia através do trato de drenagem opacificando o trato físculoso e a cavidade residual; (d, e) bobinas colocadas na origem proximal do trato fústulo (sem)."
+      }
+    },
+    {
+      "id": "PMC13833718-tc",
+      "pmcid": "PMC13833718",
+      "title": "Loss of abdominal wall structural integrity secondary to liposuction injury: a case report",
+      "authors": "Bae K, McLaren M, Slater K.",
+      "date": "2026-12-04",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13833718.1/rjag1108f1.webp",
+      "caption": "CT contrast axial view showing the disruption of abdominal wall on left central abdomen and protrusion of intraabdominal contents against the defect, with the arrow pointing to the defect.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13833718/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Perda da integridade estrutural da parede abdominal secundária a lesão por lipoaspiração: um relatório de caso",
+        "caption": "TC contrastam a visão axial mostrando a ruptura da parede abdominal no abdome central esquerdo e protrusão de conteúdo intra-abdominal contra o defeito, com a seta apontando para o defeito."
+      }
+    },
+    {
+      "id": "PMC13833715-rm",
+      "pmcid": "PMC13833715",
+      "title": "Posterior excision of a symptomatic low-lying developmental presacral cyst using the Kraske approach: a case report",
+      "authors": "Masabanda-Campaña C, Velasco-Ruiz BD, Narváez-Salas DI, Montenegro-Garcia ED.",
+      "date": "2026-12-04",
+      "modality": "RM",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13833715.1/rjag1116f1.webp",
+      "caption": "Preoperative pelvic MRI of the low-lying presacral lesion. (A) Sagittal T2-weighted image showing a well-circumscribed cystic lesion posterior to the distal rectum (arrow). (B) Axial T2-weighted image demonstrating its relationship with the rectum and presacral tissues (white arrow). (C) Diffusion-weighted image demonstrating no significant restriction (arrow). (D) Axial post-contrast image demonstrating thin peripheral enhancement without solid mural nodules (arrow).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13833715/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Excisão posterior de um cisto de desenvolvimento de baixa altitude sintomático de cistos de abdominoplastia usando a abordagem de Kraske: um relatório de caso",
+        "caption": "RM pélvica pré-operatória da lesão de baixa densidade da cranil-prestígio. (A) Imagem ponderada em T2 sagital mostrando uma lesão cística bem circunscrita posterior ao reto distal (seta). (B) Uma imagem de T2-demonstrando sua relação com os tecidos reto e aprincescral (seta branca). (C) imagem ponderada por difusão que não demonstra nenhuma restrição significativa (seta). (D) Uma imagem pós-contraste que demonstra um fino aprimoramento periférico sem nódulos murais sólidos (seta)."
+      }
+    },
+    {
+      "id": "PMC13833711-tc",
+      "pmcid": "PMC13833711",
+      "title": "Torsion and strangulation of an appendiceal mucocele presenting as acute appendicitis: a case report",
+      "authors": "Coffey T, Reese AH.",
+      "date": "2026-12-04",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13833711.1/rjag1089f1.webp",
+      "caption": "Serial contrast-enhanced CT imaging. (a) Coronal image from the initial presentation demonstrates a markedly dilated, fluid-filled appendiceal structure with minimal surrounding inflammatory change. (b) Coronal image obtained 2 days later demonstrates interval development of periappendiceal inflammatory change. (c) Axial image from the second presentation demonstrates the dilated appendiceal lesion with surrounding inflammatory fat stranding.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13833711/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Torsão e estrangulamento de um mucocele apedeal apresentando como apendicite aguda: um relatório de caso",
+        "caption": "Imagem de TC em série com contraste. (a) A imagem coronal da apresentação inicial demonstra uma estrutura apedidiana marcadamente dilatada e cheia de fluido com mínima alteração inflamatória circundante. (b) A imagens coronais obtidas 2 dias depois demonstram o desenvolvimento de intervalo de alteração inflamatório periappe. (c) A Imagem Axial da segunda apresentação demonstra a lesão apelicial dilatado com o encalhe inflamatório circundante."
+      }
+    },
+    {
+      "id": "PMC13833710-tc",
+      "pmcid": "PMC13833710",
+      "title": "A case of segmental arterial mediolysis presenting as gastric outlet obstruction in the setting of perigastric and periduodenal hematoma",
+      "authors": "Hassan F, Elhalees Y, Swied MY, Daaboul O, Azzawi M, Quader Z.",
+      "date": "2026-12-04",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13833710.1/rjag1096f1.webp",
+      "caption": "Axial cross-section of abdominal computed tomography showing perigastric and periduodenal hematoma (arrows).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13833710/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Um caso de mediólise arterial segmentar que se apresenta como obstrução gástrica no cenário de hematoma perigástrico e periduodenal",
+        "caption": "Uma seção transversal de tomografia computadorizada abdominal mostrando hematoma perigástrico e periduodenal (setas)."
+      }
+    },
+    {
+      "id": "PMC13834279-tc",
+      "pmcid": "PMC13834279",
+      "title": "Methimazole-Induced Acute Pancreatitis Without Gastric Symptoms: A Case Report",
+      "authors": "Mabuchi S, Nagasawa A, Nabika S, Sano C.",
+      "date": "2026-12-03",
+      "modality": "TC",
+      "label": "FIGURE 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13834279.1/JGF2-28-e70207-g001.webp",
+      "caption": "CT revealed diffuse enlargement of the pancreas and an increased density of adipose tissue around the pancreas.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13834279/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Pancreatite aguda induzida por methimazol sem sintomas gástricos: um relatório de caso",
+        "caption": "A TC revelou aumento difuso do pâncreas e uma densidade aumentada de tecido adiposo ao redor do pâncreas."
+      }
+    },
     {
       "id": "PMC13826094-tc",
       "pmcid": "PMC13826094",
@@ -19,20 +410,54 @@
       }
     },
     {
-      "id": "PMC13836601-tc",
-      "pmcid": "PMC13836601",
-      "title": "Delayed recurrent intramuscular collection following rectus abdominis fat transfer: a case report",
-      "authors": "Moukawam E, Hankach Z, Rayyes Y, Kachi R, El Khoury J.",
+      "id": "PMC13838049-usg",
+      "pmcid": "PMC13838049",
+      "title": "ST-Elevation Myocardial Infarction With Non-obstructive Coronary Arteries Complicating Newly Diagnosed Giant Cell Arteritis Despite Glucocorticoid Therapy",
+      "authors": "Whitehead M, Asif S, Lai Chin Kon D.",
       "date": "2026-12-02",
-      "modality": "TC",
-      "label": "Figure 1.",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13836601.1/ICRP_A_2770921_F0001_C.webp",
-      "caption": "CT scan of the abdomen and pelvis (coronal, sagittal, and axial planes) obtained on postoperative day 18, demonstrating a 7.1 × 4.1 × 9.9 cm intramuscular fluid collection within the right rectus abdominis muscle (red arrows, labeled ‘Collection’, placed at the radiologist’s measurement points). The collection showed indeterminate density (20–30 Hounsfield units, between simple fluid and blood), without internal gas, active extravasation, fascial disruption, or communication with the subcutaneous space.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13836601/",
+      "modality": "USG",
+      "label": "Figure 8",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13838049.1/cureus-0018-00000120631-i08.webp",
+      "caption": "Temporal artery USS - a circumferential, hypoechoic thickening of the intima-media complex on the right and left temporal arteries (arrowed) caused by granulomatous wall inflammation and oedema. It appears as a ‘halo’ around the bright lumen on colour-flow Doppler, representing bilateral temporal arteritis.USS: ultrasound scan",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13838049/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Adiado a coleta intramuscular recorrente após transferência de gordura recto abdominal: um relatório de caso",
-        "caption": "TC de abdome e pelve (planos coronal, sagital e axial) obtidos no pós-operatório 18, demonstrando uma coleta de fluido intramuscular de 7,1  4,1 x 9,9 cm dentro do músculo reto abdominal direito (setas vermelhas, rotuladas de \"Coleção\", colocadas nos pontos de medição do radiologista). A coleção mostrou densidade indeterminada (20-30 unidades de Hounsfield, entre fluido simples e sangue), sem gás interno, extravasamento ativo, interrupção fascial ou comunicação com o espaço subcutâneo."
+        "title": "Infarto miocárdico com artérias coronárias não obstrutivas, complicadas, recentemente diagnosticadas, arterite de células gigantes, apesar da terapia com glicocorticoide",
+        "caption": "USS da artéria temporal - um espessamento circunferencial, hipoecoico do complexo íntimo-mídia nas artérias temporais direita e esquerda (selada) causada pela inflamação da parede granulomatosa e edema. Ele aparece como um \"halo\" em torno do lúmen brilhante no Doppler de fluxo de cores, representando a arterite temporal bilateral. USS: ultrassonografia"
+      }
+    },
+    {
+      "id": "PMC13838049-tc",
+      "pmcid": "PMC13838049",
+      "title": "ST-Elevation Myocardial Infarction With Non-obstructive Coronary Arteries Complicating Newly Diagnosed Giant Cell Arteritis Despite Glucocorticoid Therapy",
+      "authors": "Whitehead M, Asif S, Lai Chin Kon D.",
+      "date": "2026-12-02",
+      "modality": "TC",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13838049.1/cureus-0018-00000120631-i03.webp",
+      "caption": "Multi-slice demonstration of normal CT brain, showing no acute abnormalities and no findings to explain the neurological symptoms (A-F showing axial slices from inferior to superior).CT: computed tomography",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13838049/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Infarto miocárdico com artérias coronárias não obstrutivas, complicadas, recentemente diagnosticadas, arterite de células gigantes, apesar da terapia com glicocorticoide",
+        "caption": "Demonstração multi-fatias do cérebro normal da TC, não mostrando anormalidades agudas e nenhuma descoberta para explicar os sintomas neurológicos (A-F mostrando fatias axiais de inferior a superior). Tomografia computadorizada"
+      }
+    },
+    {
+      "id": "PMC13838049-rm",
+      "pmcid": "PMC13838049",
+      "title": "ST-Elevation Myocardial Infarction With Non-obstructive Coronary Arteries Complicating Newly Diagnosed Giant Cell Arteritis Despite Glucocorticoid Therapy",
+      "authors": "Whitehead M, Asif S, Lai Chin Kon D.",
+      "date": "2026-12-02",
+      "modality": "RM",
+      "label": "Figure 5",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13838049.1/cureus-0018-00000120631-i05.webp",
+      "caption": "Cardiac MRI showing focal thinning and akinesia of the mid-septal wall (arrowed). Late gadolinium enhancement and phase-sensitive inversion recovery (PSIR) imaging showed almost complete transmural hyper-enhancement of the basal to mid septum, consistent with acute septal infarct.(A-C) Four-chamber views with arrows representing the area of mid-septal wall thinning and akinesia. (D-F) Short-axis views of the left ventricle, with arrows marking the same areas of mid-septal wall thinning and akinesia.MRI: magnetic resonance imaging",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13838049/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Infarto miocárdico com artérias coronárias não obstrutivas, complicadas, recentemente diagnosticadas, arterite de células gigantes, apesar da terapia com glicocorticoide",
+        "caption": "RM cardíaca mostrando desbaste focal e acinesia da parede do meio do septal (selada). O realce tardio do gadolínio e a imagem lactente da recuperação da inversão fase-sensível (PSIR) mostraram o hiper-aprimoramento transmural quase completo do septo basal ao mid, consistente com o infarto agudo do epto. A-C) vistas de quatro câmaras com setas representando a área de desbaste da parede do meio do septal e akinesia. Vistas de eixo curto do ventrículo esquerdo, com setas marcando as mesmas áreas de desbaste da parede septal e acinesia. Ressonância magnética"
       }
     },
     {
@@ -53,23 +478,6 @@
       }
     },
     {
-      "id": "PMC13830499-tc",
-      "pmcid": "PMC13830499",
-      "title": "Sonourethrography in the diagnosis of canine prostatic carcinoma: a case report",
-      "authors": "Gomes DR, Evangelista GCL, Ercolin ACM, Garcia F, Lima SR, Degiovanni A, Barboza De Nardi A, Dos Santos Vieira Dias V, Pavan LF, Jark PC, Feliciano MAR.",
-      "date": "2026-12-02",
-      "modality": "TC",
-      "label": "Fig. 5",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13830499.1/11259_2026_11654_Fig5_HTML.webp",
-      "caption": "Computed tomography of the prostate in a dog. (A) Sagittal image showing a mildly enlarged prostate, with regular margins and heterogeneous parenchyma, containing a rounded hypoattenuating area suggestive of a cyst. A hyperattenuating urethral tract is observed due to the presence of a catheter, extending to the urinary bladder. (B) Sagittal and transverse images demonstrating amorphous hyperattenuating foci scattered throughout the prostatic parenchyma, consistent with mineralization (arrows)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13830499/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Sonouretrografia no diagnóstico de carcinoma prostático canino: um relato de caso",
-        "caption": "Tomografia computadorizada da próstata em um cão. (A) Imagem sagital mostrando uma próstata levemente aumentada, com margens regulares e parênquima heterogêneo, contendo uma área hipoatenuante arredondada sugestiva de um cisto. Um trato uretral hiperatenuante é observado devido à presença de um cateter, estendendo-se até a bexiga urinária. (B) Imagens sagitais e transversais demonstrando focos hiperatenuantes amorfos espalhados por toda a parênquima prostática, consistentes com mineralização (setas)"
-      }
-    },
-    {
       "id": "PMC13829970-usg",
       "pmcid": "PMC13829970",
       "title": "Meigs Syndrome With a Concurrent Infected Pleural Effusion After Emergency Surgery for a Strangulated Incisional Hernia",
@@ -84,40 +492,6 @@
       "translation": {
         "title": "Síndrome de Meigs com uma Efusão Pleural Infectada Concorrente Após Cirurgia de Emergência para uma Hernia Incisional Estrangulada",
         "caption": "Ultrassonografia pélvica no pós-operatório 16 (A) e (B) Imagens da massa pélvico. A massa mediu 16  10  7 cm no total."
-      }
-    },
-    {
-      "id": "PMC13829970-tc",
-      "pmcid": "PMC13829970",
-      "title": "Meigs Syndrome With a Concurrent Infected Pleural Effusion After Emergency Surgery for a Strangulated Incisional Hernia",
-      "authors": "Bruyninx G, Charest A, Tran T.",
-      "date": "2026-12-02",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13829970.1/cureus-0018-00000120623-i01.webp",
-      "caption": "Abdominopelvic computed tomography on postoperative day 4(A) Axial image showing a 16 × 14 × 11 cm solid, partially calcified pelvic mass. (B) Coronal image showing the pelvic mass, a right-sided pleural effusion, and free intra-abdominal fluid.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13829970/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Síndrome de Meigs com uma Efusão Pleural Infectada Concorrente Após Cirurgia de Emergência para uma Hernia Incisional Estrangulada",
-        "caption": "Tomografia computadorizada abdominopélvica no pós-operatório 4(A) Imagem de imagem de 16  14  11 cm de massa pélvica sólida, parcialmente calcificada. (B) Imagem coronal mostrando a massa pélvica, uma efusão pleural do lado direito e fluido intra-abdominal livre."
-      }
-    },
-    {
-      "id": "PMC13825520-tc",
-      "pmcid": "PMC13825520",
-      "title": "Headache and amnesia: intracranial infectious aneurysm with initially negative MRI in a young patient with undiagnosed endocarditis - case report",
-      "authors": "Träger C, Knott M, Hitzenbichler F, Paulus M, Linker R, Olmes D.",
-      "date": "2026-12-02",
-      "modality": "TC",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13825520.1/12883_2026_5643_Fig1_HTML.webp",
-      "caption": "Computed tomography without contrast (a, b) and with contrast and angiography (c, d) in the emergency department (3 mm range) reveals new hypodensity and a suspected aneurysm of the middle cerebral artery (c)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13825520/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Dor de cabeça e amnésia: aneurisma infeccioso intracraniano com ressonância magnética inicialmente negativa em um paciente jovem com endocardite não diagnosticada - relatório de caso",
-        "caption": "A tomografia computadorizada sem contraste (a, b) e com contraste e angiografia (c, d) no departamento de emergência (3 mm de alcance) revela nova hipodensidade e um aneurisma suspeito da artéria cerebral média (c)"
       }
     },
     {
@@ -138,241 +512,156 @@
       }
     },
     {
-      "id": "PMC13828561-tc",
-      "pmcid": "PMC13828561",
-      "title": "Decades-Long Retention of Two Migrated Tympanostomy Tubes in the Middle Ear: A Case Report",
-      "authors": "Okuda H, Takata Y, Anzai T, Nakamura M, Hara S, Yoshikawa A, Tanaka K, Ishimizu E, Kameda M, Matsumoto F.",
+      "id": "PMC13850054-rm",
+      "pmcid": "PMC13850054",
+      "title": "An Autopsy Case of Intravascular Large B-Cell Lymphoma With Lymphomatosis Cerebri-Like Infiltration of the CNS: Divergent Growth Patterns From a Shared Clonal Origin",
+      "authors": "Ikegami I, Saito R, Shiose T, Kiko Y, Natsumeda M, Yamada S, Koyama A, Okamoto K, Takata K, Onodera O, Ishida Y, Kakita A.",
       "date": "2026-12-01",
-      "modality": "TC",
+      "modality": "RM",
       "label": "FIGURE 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13828561.1/CROT-2026-9416963-g004.webp",
-      "caption": "Preoperative CT findings of the middle ear. Preoperative computed tomography of the temporal bone demonstrates an approximately 8‐mm rod‐shaped high‐density object within the right tympanic cavity.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13828561/",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13850054.1/NEUP-46-0-g002.webp",
+      "caption": "Brain MRI findings. (A, B) Brain MRI images. Mild symmetrical periventricular FLAIR‐hyperintense lesions at 4 months after onset (A) and expanded diffuse symmetrical lesions involving the white matter, basal ganglia, and thalamus at 9 months after onset (B).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850054/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Décadas de retenção de dois tubos de timpanostomia migrados no ouvido médio: um relatório de caso",
-        "caption": "Achados pré-operatórios de TC do ouvido médio. A tomografia computadorizada pré-operatória do osso temporal demonstra um objeto de alta densidade em forma de haste de aproximadamente 8 mm dentro da cavidade timpânica direita."
+        "title": "Um caso de autópsia de linfoma de células B grandes intravasculares com linfomatose infiltração do SNC: padrões de crescimento divergentes de uma origem clonal compartilhada",
+        "caption": "Achados de ressonância magnética cerebral. (A, B) Imagens de ressonância magnética cerebral. Lesões perventriculares leves e simétricas de FLAIR-hiperintenso em 4 meses após o início (A) e lesões difusas e simétricos expandidos envolvendo a substância branca, gânglios basais e tálamo em 9 meses após a início (B)."
       }
     },
     {
-      "id": "PMC13828555-tc",
-      "pmcid": "PMC13828555",
-      "title": "Successful Management of a Transorbital Wooden Foreign Body Penetrating the Sphenoid Sinus and Petrous Bone in a Young Adult: A Case Report",
-      "authors": "Roumi Jamal B, Banjah B, Kayyali A, Sallat R, Hilal A, Alnema O.",
-      "date": "2026-12-01",
-      "modality": "TC",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13828555.1/CROP-2026-7751471-g004.webp",
-      "caption": "(A,B) Axial computed tomography (CT) images demonstrating a linear hypodense foreign body extending from the medial upper eyelid through the orbit and medial orbital wall, traversing the sphenoid sinus, and lodging within the petrous bone. Image A illustrates the anterior entry path through the medial orbit, whereas Image B highlights the deeper penetration into the sphenoid sinus and petrous bone. (Note: Red arrows have been added to the updated image file to explicitly mark the trajectory of the foreign body).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13828555/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Gestão bem sucedida de um corpo estranho de madeira transorbital penetrando o seio esfenóide e osso petroso em um jovem adulto: um relatório de caso",
-        "caption": "(A,B) Uma tomografia computadorizada (TC) de imagens demonstrando um corpo externo hipodense linear que se estende da pálpebra superior medial através da órbita e da parede orbital medial, atravessando o seio esfenóide, e se alojando dentro do osso petroso. A imagem A ilustra o caminho de entrada anterior através da órbita medial, enquanto a imagem B destaca a penetração mais profunda no seio esfenoide e osso petroso. (Nota: setas vermelhas foram adicionadas ao arquivo de imagem atualizado para marcar explicitamente a trajetória do corpo estranho)."
-      }
-    },
-    {
-      "id": "PMC13823918-usg",
-      "pmcid": "PMC13823918",
-      "title": "Ultrasound-guided quadratus lumborum block via lateral approach for therapeutic ovariohysterectomy in a Pampas fox (Lycalopex gymnocercus): a case report",
-      "authors": "Fragoso AAH, Serighelli-Júnior G, de Morais LG, de Oliveira Moura T, Cruz AS, Passerino ASM, Lange RR, Moreno JCD.",
+      "id": "PMC13844203-usg",
+      "pmcid": "PMC13844203",
+      "title": "Submucosal rectal endometriosis confined to the muscularis propria: a rare incidental finding mimicking a mesenchymal tumor: A case report",
+      "authors": "Zhao Y, Tian Y, Li T, Zou C, Liu C, Xie R.",
       "date": "2026-12-01",
       "modality": "USG",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13823918.1/11259_2026_11653_Fig1_HTML.webp",
-      "caption": "Ultrasonographic image of the uterus in a Pampas fox (Lycalopex gymnocercus). The transducer was positioned in the longitudinal plane over the caudal abdomen. The left uterine horn appears as a tubular structure measuring 0.39 cm in diameter, containing hypoechoic to anechoic intraluminal content, consistent with fluid accumulation. Orientation marker: D, dorsal; V, ventral;Cr, cranial; Cd, caudal",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13823918/",
+      "label": "Figure 2.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844203.1/medi-105-e51541-g002.webp",
+      "caption": "Endoscopic ultrasonography demonstrating a well-defined hypoechoic lesion arising from the muscularis propria, with preserved mucosal and submucosal layers and absence of Doppler blood flow.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844203/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Bloco de lomborum de quadrato guiado por ultrassom via abordagem lateral para ovariohisterectomia terapêutica em uma raposa Pampas (Lycalopex gymnocercus): um relatório de caso",
-        "caption": "Imagem ultrassonográfica do útero em uma raposa Pampas (Lycalopex gymnocercus). O transdutor foi posicionado no plano longitudinal sobre o abdômen caudal. O chifre uterino esquerdo aparece como uma estrutura tubular medindo 0,39 cm de diâmetro, contendo conteúdo hipoecoico a anecoico intraluminal, consistente com a acumulação de fluido. Marcador de orientação: D, dorsal; V, ventral; Cr, craniano; Cd, caudal"
+        "title": "Endometriose retal submucosa confinada à musculosis propria: uma rara descoberta incidental imitando um tumor mesenquimal: um relatório de caso",
+        "caption": "Ultrassonografia endoscópica demonstrando lesão hipoecoica bem definida decorrente da musculosa propria, com camadas mucosas e submucosas preservadas e ausência de fluxo sanguíneo Doppler."
       }
     },
     {
-      "id": "PMC13822374-usg",
-      "pmcid": "PMC13822374",
-      "title": "A Rare Mimic of Acute Cholecystitis: Gallbladder Metastasis From Nasopharyngeal Carcinoma",
-      "authors": "Pham DN, Tran TA, Nguyen TM, Le TN, Le HTT, Tran GH.",
+      "id": "PMC13844201-usg",
+      "pmcid": "PMC13844201",
+      "title": "Superior laryngeal and glossopharyngeal nerve blocks for postoperative analgesia during head and neck Alluminox therapy: A case report",
+      "authors": "Noguchi H, Sakaguchi Y.",
       "date": "2026-12-01",
       "modality": "USG",
-      "label": "FIGURE 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13822374.1/CNR2-9-e70783-g001.webp",
-      "caption": "Ultrasonographic findings consistent with acute cholecystitis. (A) Distended gallbladder with a borderline wall thickness of 3 mm (arrowhead) and intraluminal echogenic sludge/debris (asterisk). (B) Pericholecystic inflammatory fat stranding (arrow) and hypoechoic hepatic lesion (measured by calipers).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822374/",
+      "label": "Figure 1.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844201.1/medi-105-e51789-g001.webp",
+      "caption": "Anatomical locations of the superior laryngeal and glossopharyngeal nerve blocks with corresponding ultrasound images.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844201/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Um raro mímico de colecistite aguda: metástase da vesícula biliar do carcinoma nasofaringeano",
-        "caption": "Achados ultrassonográficos consistentes com colecistite aguda. (A) vesícula biliar distendida com uma espessura de parede limítrofe de 3 mm (cabeça de seta) e lodo/debris ecogênicos intraluminais (asterisco). (B) Pericoléctica inflamatória gordura encalhe (seta) e hipoecoica lesão hepática (medida por pinças)."
+        "title": "Bloqueios superiores de nervos laríngeos e glossofaríngeas para analgesia pós-operatória durante a terapia com Alluminox na cabeça e pescoço: um relatório de caso",
+        "caption": "Locais anatômicos dos bloqueios nervosos laríngeos e glossofaríngeas superiores com imagens de ultrassom correspondentes."
       }
     },
     {
-      "id": "PMC13822374-tc",
-      "pmcid": "PMC13822374",
-      "title": "A Rare Mimic of Acute Cholecystitis: Gallbladder Metastasis From Nasopharyngeal Carcinoma",
-      "authors": "Pham DN, Tran TA, Nguyen TM, Le TN, Le HTT, Tran GH.",
+      "id": "PMC13844193-usg",
+      "pmcid": "PMC13844193",
+      "title": "Anterior pleural effusion mimicking pericardial effusion and raising concern for cardiac tamponade: A case report",
+      "authors": "Konuş AH.",
       "date": "2026-12-01",
-      "modality": "TC",
-      "label": "FIGURE 5",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13822374.1/CNR2-9-e70783-g006.webp",
-      "caption": "Imaging findings suggestive of metastatic para‐aortic lymphadenopathy. (A) Contrast‐enhanced CT demonstrating multiple enlarged para‐aortic lymph nodes with irregular margins (arrow). (B, C) The lymph nodes exhibit high signal intensity on diffusion‐weighted imaging (DWI) and corresponding low signal intensity on the apparent diffusion coefficient (ADC) map, consistent with diffusion restriction.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822374/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Um raro mímico de colecistite aguda: metástase da vesícula biliar do carcinoma nasofaringeano",
-        "caption": "Achados de imagem sugestivos de linfodenopatia para-aórtica metastática. (A) TC contrastante demonstrando múltiplos linfonodos paraaórticos aumentados com margens irregulares (seta). (B, C) Os linfonodos exibem alta intensidade de sinal na imagem de difusão ponderada (DWI) e correspondente baixa intensidade de sinais no mapa do coeficiente de difusão aparente (ADC), consistente com a restrição de difusão."
-      }
-    },
-    {
-      "id": "PMC13822374-rm",
-      "pmcid": "PMC13822374",
-      "title": "A Rare Mimic of Acute Cholecystitis: Gallbladder Metastasis From Nasopharyngeal Carcinoma",
-      "authors": "Pham DN, Tran TA, Nguyen TM, Le TN, Le HTT, Tran GH.",
-      "date": "2026-12-01",
-      "modality": "RM",
-      "label": "FIGURE 6",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13822374.1/CNR2-9-e70783-g007.webp",
-      "caption": "MRI findings of the primary nasopharyngeal mass. (A) A space‐occupying lesion in the right nasopharynx on sagittal images (arrow). (B, C) The lesion demonstrates diffusion restriction on DWI and ADC maps (arrows).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822374/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Um raro mímico de colecistite aguda: metástase da vesícula biliar do carcinoma nasofaringeano",
-        "caption": "Achados de ressonância magnética da massa nasofaringe primária. (A) Uma lesão ocupante do espaço nas naofaríngeas direitas em imagens sagitais (seta). (B, C) A lesão demonstra restrição de difusão em mapas DWI e ADC (setas)."
-      }
-    },
-    {
-      "id": "PMC13821645-tc",
-      "pmcid": "PMC13821645",
-      "title": "Myasthenia Gravis Presenting As Acute Stroke: A Stroke Mimic Posing a Diagnostic Challenge in the Emergency Department",
-      "authors": "James A, Keeshan A.",
-      "date": "2026-12-01",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13821645.1/cureus-0018-00000120551-i01.webp",
-      "caption": "Noncontrast CT head demonstrating no acute changes",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13821645/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Miastenia Gravis apresentando como AVC agudo: um AVC Mímico colocando um desafio diagnóstico no Departamento de Emergência",
-        "caption": "Não contraste a cabeça do TC, não demonstrando nenhuma mudança aguda"
-      }
-    },
-    {
-      "id": "PMC13821645-rm",
-      "pmcid": "PMC13821645",
-      "title": "Myasthenia Gravis Presenting As Acute Stroke: A Stroke Mimic Posing a Diagnostic Challenge in the Emergency Department",
-      "authors": "James A, Keeshan A.",
-      "date": "2026-12-01",
-      "modality": "RM",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13821645.1/cureus-0018-00000120551-i02.webp",
-      "caption": "MRI head DWI sequence demonstrating no areas of diffusion restrictionDWI: diffusion-weighted imaging",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13821645/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Miastenia Gravis apresentando como AVC agudo: um AVC Mímico colocando um desafio diagnóstico no Departamento de Emergência",
-        "caption": "Sequência de DWI de cabeça de ressonância magnética que não demonstra áreas de restrição de difusão DWI: imagem ponderada por difusão"
-      }
-    },
-    {
-      "id": "PMC13819549-tc",
-      "pmcid": "PMC13819549",
-      "title": "Beyond the Initial Diagnosis: Hip Pain Unmasking Widespread Neuroendocrine Carcinoma",
-      "authors": "Mohamed A, Elmahdy A, El-Hakeem A.",
-      "date": "2026-11-30",
-      "modality": "TC",
-      "label": "Figure 3",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13819549.1/cureus-0018-00000120501-i03.webp",
-      "caption": "Axial contrast-enhanced CT of the abdomen.Axial contrast-enhanced CT of the abdomen demonstrating a right-sided superficial abdominal wall soft tissue deposit (white arrow), a right perirenal soft tissue nodule (red arrow) and an exophytic soft tissue lesion adjacent to the gastric antrum (yellow arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13819549/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Além do diagnóstico inicial: dor no quadril desmascarando o carcinoma do neuroendocrino generalizado",
-        "caption": "Uma tomografia computadorizada do abdômen. Uma TC de contraste do abdômen demonstrando um depósito de tecido mole da parede abdominal superficial do lado direito (seta branca), um nódulo de tecido macio perirrenal direito (flecha vermelha) e uma lesão de tecido moles exofítico adjacente ao antro gástrico (setas amarelas)."
-      }
-    },
-    {
-      "id": "PMC13819549-rm",
-      "pmcid": "PMC13819549",
-      "title": "Beyond the Initial Diagnosis: Hip Pain Unmasking Widespread Neuroendocrine Carcinoma",
-      "authors": "Mohamed A, Elmahdy A, El-Hakeem A.",
-      "date": "2026-11-30",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13819549.1/cureus-0018-00000120501-i01.webp",
-      "caption": "Coronal turbo inversion recovery magnitude (TIRM) MRI of the pelvis.Coronal MRI of the pelvis demonstrating a large destructive mass centred on the right iliac crest, with extensive extraosseous soft tissue extension. The white arrow indicates the lesion.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13819549/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Além do diagnóstico inicial: dor no quadril desmascarando o carcinoma do neuroendocrino generalizado",
-        "caption": "RM da pelve. RM coronal da pélvis demonstrando uma grande massa destrutiva centrada na crista ilíaca direita, com extensa extensão de tecido mole extraósseo. A seta branca indica a lesão."
-      }
-    },
-    {
-      "id": "PMC13817896-tc",
-      "pmcid": "PMC13817896",
-      "title": "Peristomal metastatic invasion causing stoma outlet obstruction following palliative ileostomy formation: a case report",
-      "authors": "Tjang WWS, Gallagher PJ.",
-      "date": "2026-11-30",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13817896.1/rjag1121f1.webp",
-      "caption": "Sagittal contrast-enhanced CT of the abdomen and pelvis (portal venous phase) demonstrating small bowel obstruction with a transition point at the stomal orifice. (Arrow showing transition point at the stomal orifice).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13817896/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Invasão metastática peristomal causando obstrução de saída de estoma após formação paliativa de ileostomia: um relatório de caso",
-        "caption": "TC de contraste sagital do abdômen e da pélvis (fase venosa portal) demonstrando obstrução intestinal com um ponto de transição no orifício estômico. (Separe mostrando o ponto de transição no orifício estomático)."
-      }
-    },
-    {
-      "id": "PMC13817895-tc",
-      "pmcid": "PMC13817895",
-      "title": "Occlusion of the reconstructed brachiocephalic artery after total arch replacement with an integrated frozen elephant trunk: a case report",
-      "authors": "Mukasa K, Abe S, Furukawa T, Tsuda M, Asano S.",
-      "date": "2026-11-30",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13817895.1/rjag1088f1.webp",
-      "caption": "Preoperative axial contrast-enhanced CT images. (a) Image at the level of the ascending aorta. (b) The true lumen is severely compressed at the origin of the BCA. (c) Within the BCA, the false lumen compresses the true lumen and shows no contrast opacification. (d) The right subclavian artery opacifies via collateral circulation, whereas the right common carotid artery shows no contrast opacification. (e) The right internal carotid artery shows no contrast opacification. A well-developed left vertebral artery is also visible.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13817895/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Oclusão da artéria braquiocefálica reconstruída após a substituição total do arco com um tronco de elefante congelado integrado: um relatório de caso",
-        "caption": "Imagens de TC com contraste axial pré-operatório. (a) Imagem no nível da ponta ascendente. (b) O lúmen verdadeiro é severamente comprimido na origem do BCA. (c) Dentro do Bca, o lúmens falso comprime o louro verdadeiro e não mostra opacificação de contraste. (d) A artéria subclávia direita opaciza através da circulação colateral, enquanto a artéria carátida comum direita não mostra nenhum contraste opacification. (o). Uma artéria vertebral esquerda bem desenvolvida também é visível."
-      }
-    },
-    {
-      "id": "PMC13817892-usg",
-      "pmcid": "PMC13817892",
-      "title": "Pearls, rosaries, and comet tails: a case report with multimodality imaging portrait of gallbladder adenomyomatosis",
-      "authors": "Büdeyri I, Masthoff M, Groba SR, Mühl S, Trebicka J, Pascher A, Ramspott JP.",
-      "date": "2026-11-30",
       "modality": "USG",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13817892.1/rjag1087f2.webp",
-      "caption": "Ultrasound imaging of gallbladder adenomyomatosis. (A) Transabdominal B-mode ultrasound demonstrates localized wall thickening at the gallbladder fundus with multiple punctate echogenic foci producing characteristic V-shaped comet-tail reverberation artifacts (arrows), representing cholesterol crystals within Rokitansky-Aschoff sinuses. (B) Color doppler imaging of the same lesion shows prominent twinkling artifacts (colored signals) arising from the echogenic foci, a highly specific finding for adenomyomatosis.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13817892/",
+      "label": "Figure 1.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844193.1/medi-105-e51850-g001.webp",
+      "caption": "Transthoracic echocardiographic views demonstrating a diagnostic pitfall. Parasternal long-axis (A) and apical four-chamber (B) views show an apparent echo-free space adjacent to the anterior right ventricular wall and a large (>2 cm) echo-free space adjacent to the left ventricular apex and lateral wall, initially suggestive of pericardial effusion. In the parasternal long-axis view (A), a continuous hyperechoic line consistent with the parietal pericardium (red arrows) is visible along the cardiac border, with the adjacent fluid collection lying outside this boundary.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844193/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Pérolas, rosarias e caudas de cometas: um relatório de caso com imagem de multimodalidade de adenomiomatose da vesícula biliar",
-        "caption": "Imagem ultra-sônica de adenomiomatose da vesícula biliar. (A) O ultrassom transabdominal em modo B demonstra espessamento da parede localizada no fundo da vesícula biliar com múltiplos focos ecogênicos punctatos produzindo artefatos característicos de reverberação em forma de V (setas), representando cristais de colesterol dentro dos seios de Rokitansky-Aschoff. (B) A imagem de Doppler colorido da mesma lesão mostra artefatos brilhantes proeminentes (sinais coloridos) decorrentes dos focos ecogênicos, um achado altamente específico para a adenomiomatose."
+        "title": "Efusão pleural imitando a efusão pericárdica e aumentando a preocupação com o tamponamento cardíaco: um relatório de caso",
+        "caption": "Vistas ecocardiográficas transtohoracic demonstrando uma armadilha diagnóstica. As vistas de eixo longo (A) e de quatro câmaras apicais (B) mostram um espaço aparente livre de eco adjacente à parede ventricular direita anterior e um grande espaço livre de ecos (> 2 cm) adjacente ao ápice do ventrículo esquerdo e à parede lateral, inicialmente sugestivo de derrame pericárdico. Na visão paraesternal de longo eixo (A), uma linha hiperecoica contínua consistente com o pericárdio parietal (setas vermelhas) é visível ao longo da borda cardíaca, com a coleção de fluidos adjacente fora dessa fronteira."
       }
     },
     {
-      "id": "PMC13817892-rm",
-      "pmcid": "PMC13817892",
-      "title": "Pearls, rosaries, and comet tails: a case report with multimodality imaging portrait of gallbladder adenomyomatosis",
-      "authors": "Büdeyri I, Masthoff M, Groba SR, Mühl S, Trebicka J, Pascher A, Ramspott JP.",
-      "date": "2026-11-30",
+      "id": "PMC13844177-rm",
+      "pmcid": "PMC13844177",
+      "title": "Sacrococcygeal chordoma in a 38-day-old female infant: A case report and literature review",
+      "authors": "Shi L, Li Z, Ma Y, Yu B, Sun J, Zhang L.",
+      "date": "2026-12-01",
       "modality": "RM",
-      "label": "Figure 5",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13817892.1/rjag1087f5.webp",
-      "caption": "MRI of gallbladder adenomyomatosis. (A) Fat-saturated contrast-enhanced T1-weighted image demonstrates hyperenhancement of the proliferative mucosal epithelium, while the intramural sinuses remain non-enhancing. (B) T2-weighted image shows focal fundal wall thickening with multiple small, round, markedly hyperintense foci (arrows) representing Rokitansky-Aschoff sinuses with signal equivalent to bile, arranged in a curvilinear pattern, consistent with the pearl necklace sign. (C) Diffusion-weighted imaging (b-value 800) shows no signal elevation within the thickened wall. (D) Corresponding ADC map confirms the absence of diffusion restriction.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13817892/",
+      "label": "Figure 1.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844177.1/medi-105-e51890-g001.webp",
+      "caption": "Sagittal T2-weighted magnetic resonance image showing a heterogeneous hyperintense soft-tissue mass in the sacrococcygeal region, surrounding the distal rectum and abutting the coccyx. The interface between the mass and the adjacent coccyx is indistinct; definite osseous invasion cannot be determined from the available image.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844177/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Pérolas, rosarias e caudas de cometas: um relatório de caso com imagem de multimodalidade de adenomiomatose da vesícula biliar",
-        "caption": "RM de adenomiomatose da vesícula biliar. (A) A imagem ponderada em T1 com contraste saturado de gordura demonstra hiperaprimoramento do epitélio da mucosa proliferativa, enquanto os seios intramuros permanecem sem melhora. (B) A imagem ponderada em T2 mostra espessamento focal da parede fundamental com múltiplos focos pequenos, redondos e marcadamente hiperintensos (setas) representando os seios de Rokitansky-Aschoff com sinal equivalente à bile, dispostos em um padrão curvilíneo, consistente com o sinal do colar de pérolas. (C) A imagem ponderada por difusão (valor-b 800) não mostra elevação de sinal dentro da parede espessada. (D) O mapa do ADC correspondente confirma a ausência de restrição de difusão."
+        "title": "Cordoma sacrococcígeo em uma criança de 38 dias: um relatório de caso e revisão da literatura",
+        "caption": "Imagem de ressonância magnética ponderada em T2 sagital mostrando uma massa heterogênea de tecido mole hiperintenso na região sacrococcígea, em torno do reto distal e encostando o cóccix. A interface entre a massa e o cóccix adjacente é indistinta; uma invasão asséptica definida não pode ser determinada a partir da imagem disponível."
+      }
+    },
+    {
+      "id": "PMC13844169-rm",
+      "pmcid": "PMC13844169",
+      "title": "Hyperprogression with a rapid increase in serum tumor markers after pembrolizumab treatment in a patient with metastatic urothelial carcinoma: A case report and literature review",
+      "authors": "Lee CH, Lee NR.",
+      "date": "2026-12-01",
+      "modality": "RM",
+      "label": "Figure 2.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844169.1/medi-105-e51786-g002.webp",
+      "caption": "Liver magnetic resonance imaging performed about 4 months before pembrolizumab initiation revealed an approximately 1.5-cm metastatic lesion in the subcapsular portion of segments 6 and 7 on a T2-weighted transverse image before systemic chemotherapy (A). Follow-up magnetic resonance imaging performed 21 days after pembrolizumab initiation demonstrated an approximately 12-cm infiltrative mass occupying nearly the entire posterior section of the right hepatic lobe, together with numerous small nodules measuring approximately 1 cm scattered throughout both hepatic lobes, on a T1-weighted transverse image (B).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844169/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Hiperprogressão com um rápido aumento nos marcadores tumorais séricos após o tratamento com pembrolizumab em um paciente com carcinoma urotelial metastático: um relato de caso e revisão da literatura",
+        "caption": "A ressonância magnética hepática realizada cerca de 4 meses antes do início do pembrolizumab revelou uma lesão metastática de aproximadamente 1,5 cm na porção subcapsular dos segmentos 6 e 7 em uma imagem transversal ponderada em T2 antes da quimioterapia sistêmica (A). A ressonância magnética de seguimento realizada 21 dias após a iniciação do pembrolizumab demonstrou uma massa infiltrada de aproximadamente 12 cm ocupando quase toda a seção posterior do lobo hepático direito, juntamente com numerosos pequenos nódulos medindo aproximadamente 1 cm espalhados por ambos os lobos hepáticos, em uma imagem transversal ponderada em T1 (B)."
+      }
+    },
+    {
+      "id": "PMC13844150-usg",
+      "pmcid": "PMC13844150",
+      "title": "Bilateral neonatal suppurative submandibular sialadenitis caused by Staphylococcus aureus in an early-term neonate: A case report",
+      "authors": "Daoud L, Mendelek K, Azizi L, Daoud C.",
+      "date": "2026-12-01",
+      "modality": "USG",
+      "label": "Figure 1.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844150.1/medi-105-e51847-g001.webp",
+      "caption": "Ultrasonographic findings in bilateral isolated suppurative submandibular sialadenitis. (A) Enlarged hypoechoic left submandibular gland (arrow). (B) Enlarged hypoechoic right submandibular gland (arrow) with more prominent surrounding inflammatory fat infiltration. (C) Cervical lymph node with an inflammatory appearance (arrow). Calipers mark the measured dimensions.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844150/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Sialadenite submandibular supurativa bilateral causada por Staphylococcus aureus em um recém-nascido prematuro: um relatório de caso",
+        "caption": "Achados ultrassonográficos em sialadenite submandibular bilateral isolada. (A) glândula submandibular esquerda hipoecoica ampliada (seta). (B) glândula submandibular hipoecoica direita ampliada (seta) com infiltração de gordura inflamatória mais proeminente. (C) linfonodo cervical com uma aparência inflamatória (seta). Calipers marcam as dimensões medidas."
+      }
+    },
+    {
+      "id": "PMC13844115-usg",
+      "pmcid": "PMC13844115",
+      "title": "Contrast-enhanced ultrasound features of primary intrahepatic poorly differentiated carcinoma with multidirectional differentiation: A case report",
+      "authors": "Liu H, Lei L, Li Y, Huang W.",
+      "date": "2026-12-01",
+      "modality": "USG",
+      "label": "Figure 1.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844115.1/medi-105-e51804-g001.webp",
+      "caption": "Contrast-enhanced ultrasound image of the hepatic lesion.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844115/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Características de ultrassom contrastadas de carcinoma intra-hepático primário mal diferenciado com diferenciação multidirecional: um relatório de caso",
+        "caption": "Imagem ultrassonográfica da lesão hepática."
+      }
+    },
+    {
+      "id": "PMC13844104-rx",
+      "pmcid": "PMC13844104",
+      "title": "Iatrogenic tracheobronchial foreign body aspiration caused by a fractured endotracheal tube holder during extubation in a neurologic patient: A case report",
+      "authors": "Kho BG, Yoon CS, Yoon JY, Kim TO, Kwon YS, Kim YI, Lim SC, Shin HJ.",
+      "date": "2026-12-01",
+      "modality": "RX",
+      "label": "Figure 2.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844104.1/medi-105-e51776-g002.webp",
+      "caption": "Chest radiograph obtained on admission showing increased opacities in the right upper and lower lobes.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844104/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Aspiração de corpo estranho traqueobrônquica ionizante causada por um suporte de tubo endotraqueal fraturado durante a extubação em um paciente neurológico: Um relatório de caso",
+        "caption": "Radiografia do tórax obtida na admissão mostrando opacidades aumentadas nos lobos superior e inferior direito."
       }
     },
     {
@@ -390,244 +679,6 @@
       "translation": {
         "title": "Além da Queda: Espondilodiscite com Abscesso Intradiscal em uma Criança Neurologicamente Intata",
         "caption": "Radiografia lombar lateral mostrando alinhamento preservado, carga fecal marcada, e nenhuma anormalidade aguda asséptica ou intestinal Radiografia vertebral lombar lateral que mostra alinhamento normal da coluna vertebral e alturas de disco preservadas sem anormalidade assídua aguda. O gás do intestino é distribuído aleatoriamente, com carga fecal marcada consistente com constipação. Nenhuma dilatação intestinal anormal ou pneumoperitônio é identificada."
-      }
-    },
-    {
-      "id": "PMC13817709-rm",
-      "pmcid": "PMC13817709",
-      "title": "Beyond The Fall: Spondylodiscitis With Intradiscal Abscess in a Neurologically Intact Child",
-      "authors": "Altamimi AI, Alareefy A.",
-      "date": "2026-11-29",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13817709.1/cureus-0018-00000120435-i01.webp",
-      "caption": "L4-L5 spondylodiscitis with intradiscal abscess and epidural phlegmonSagittal contrast-enhanced T1-weighted fat-saturated MRI of the lumbar spine. T1-hypointense signal abnormality involves the L4 and L5 vertebral bodies, most pronounced along the left endplate of L4, with partial collapse of disc height at L4-L5. The disc shows heterogeneous enhancement and signal change, forming a rim-enhancing intradiscal abscess measuring 2.9 × 2.3 cm. A large enhancing phlegmon extends into the left paraspinal soft tissues and epidural space; within the left paraspinal component, a discrete abscess focus measures 0.4 × 0.7 cm. A diffuse posterior disc bulge projects into the posterior, left paracentral, and left lateral recesses, but the conus and intradural contents are unremarkable. No additional vertebral-body lesions or intradural masses are identified. The white arrow marks the narrowed L4-L5 disc",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13817709/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Além da Queda: Espondilodiscite com Abscesso Intradiscal em uma Criança Neurologicamente Intata",
-        "caption": "Espondilodiscite L4-L5 com abscesso intradiscal e fleuma epidural RM com gordura da coluna lombar. A anormalidade do sinal de T1-hypointense envolve os corpos L4 e L5, mais pronunciados ao longo da placa lateral esquerda de L4, com colapso parcial da altura do disco em L4-L5. O disco mostra melhora heterogênea e mudança de sinal, formando um abscesso intradiscal de aumento de aro medindo 2,9  2,3 cm. Um grande plegmon de reforço se estende para os tecidos moles paraspinais esquerdos e espaço epidural; dentro do componente paraspinal esquerdo, um foco discreto de abscesso mede 0,4  0,7 cm. Um protuberância de disco posterior difusa projeta-se para o posterior, paracentral esquerda, e recessos laterais esquerda, mas o conus e intradural conteúdo são notórios. Não há lesões adicionais no corpo da coluna vertebral ou massas intradurais identificadas. A seta branca marca o disco estreito L4-L5"
-      }
-    },
-    {
-      "id": "PMC13816481-usg",
-      "pmcid": "PMC13816481",
-      "title": "Isolated Pancreatic Laceration Following Bicycle Handlebar Trauma in a Child: A Case Report",
-      "authors": "Othman AM, Sebeih S, Aljohani LM, Alqelaiti EA.",
-      "date": "2026-11-29",
-      "modality": "USG",
-      "label": "Figure 5",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13816481.1/cureus-0018-00000120429-i05.webp",
-      "caption": "Follow-up ultrasonography showing a post-traumatic peripancreatic fluid collectionAbdominal ultrasound obtained on day 4 after presentation shows a well-defined anechoic fluid collection adjacent to the pancreatic laceration, measuring approximately 1.3 × 1.2 × 2.1 cm in the transverse, anteroposterior, and craniocaudal dimensions, respectively.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13816481/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Laceração pancreática isolada após traumatismo de guiador de bicicleta em uma criança: um relatório de caso",
-        "caption": "A ultrassonografia de acompanhamento, mostrando uma coleta de fluido peripancreático pós-traumático ultrassonográfico abdominal obtida no 4o dia após a apresentação, mostra uma coleta bem definida de líquido anecóico adjacente à laceração pancreática, medindo aproximadamente 1,3  1,2  2,1 cm nas dimensões transversal, anteroposterior e craniocaudal, respectivamente."
-      }
-    },
-    {
-      "id": "PMC13816442-usg",
-      "pmcid": "PMC13816442",
-      "title": "Invasive Pasteurella multocida Infection: A Case Report of Endocarditis and C1-C2 Atlantoaxial Osteomyelitis Presenting Following a Cat Bite",
-      "authors": "Elnaggar MH, Khaing E, Hassan SA.",
-      "date": "2026-11-29",
-      "modality": "USG",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13816442.1/cureus-0018-00000120425-i01.webp",
-      "caption": "Transthoracic echocardiogram, apical view.An echo-bright, independently mobile mass (arrow) is attached to the atrial aspect of the calcified posterior mitral annulus, consistent with a vegetation.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13816442/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Infecção invasiva por Pasteurella multocida: um relato de caso de endocardite e C1-C2 Atlantoaxial Osteomielite Apresentando Após uma mordida de gato",
-        "caption": "Ecocardiograma transthoracic, vista apical. Uma massa móvel independentemente brilhante (seta) está ligada ao aspecto atrial do anel mitral posterior calcificado, consistente com uma vegetação."
-      }
-    },
-    {
-      "id": "PMC13816442-rm",
-      "pmcid": "PMC13816442",
-      "title": "Invasive Pasteurella multocida Infection: A Case Report of Endocarditis and C1-C2 Atlantoaxial Osteomyelitis Presenting Following a Cat Bite",
-      "authors": "Elnaggar MH, Khaing E, Hassan SA.",
-      "date": "2026-11-29",
-      "modality": "RM",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13816442.1/cureus-0018-00000120425-i02.webp",
-      "caption": "Sagittal MRI of the cervical spine performed on hospital day 37.(A) STIR sequence showing an abnormal high signal in the odontoid process and anterior arch of the atlas with synovitis of the atlantodental joint (arrow). (B) Corresponding T1-weighted sequence at the same slice position showing replacement of normal fatty marrow signal (arrow). There is no epidural or prevertebral collection and no cord signal abnormality.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13816442/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Infecção invasiva por Pasteurella multocida: um relato de caso de endocardite e C1-C2 Atlantoaxial Osteomielite Apresentando Após uma mordida de gato",
-        "caption": "RM sagital da coluna cervical realizada no dia 37 do hospital. A) sequência STIR mostrando um sinal alto anormal no processo odontoide e arco anterior do atlas com sinovite da articulação atlantodética (seta). (B) Correspondente T1-pesado seqência na mesma posição fatia mostrando a substituição do sinal normal de medula gordurosa (seta). Não há coleta epidural ou pré-vertebral e nenhuma anormalidade do sinal do cordão."
-      }
-    },
-    {
-      "id": "PMC13816404-usg",
-      "pmcid": "PMC13816404",
-      "title": "Atypical Proliferating Pilar Tumour Arising in a Longstanding Scalp Lesion: A Case Report",
-      "authors": "Kordi Y, Huang X, Asharaff F, Elliot V, Belgi G.",
-      "date": "2026-11-28",
-      "modality": "USG",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13816404.1/cureus-0018-00000120420-i02.webp",
-      "caption": "Ultrasound of the occipital scalp lesion. (A) Panoramic greyscale image showing a well-defined, mixed-echo subcutaneous lesion with cystic (arrow) and solid components and an intact underlying skull vault (arrowhead). (B) Colour Doppler image demonstrating marked internal vascularity",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13816404/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Atípico Proliferando Tumour Pilar Surgindo em uma Lesão de Golpe de longa data: Um relatório de caso",
-        "caption": "Ultra-som da lesão do couro cabeludo occipital. (A) Imagem panorâmica em escala de cinza mostrando uma lesão subcutânea bem definida, de eco misto, com componentes císticos (seta) e sólidos e uma abóbada de crânio subjacente intacta (sega). (B) Imagem Doppler colorida demonstrando vascularização interna marcada"
-      }
-    },
-    {
-      "id": "PMC13815979-rm",
-      "pmcid": "PMC13815979",
-      "title": "Cerebellar haemorrhage associated with a congenital vascular malformation in a four-week-old Bernese mountain dog puppy",
-      "authors": "Eikrem NL, Rapp M, Malek E, Karlstam E, Olsen E.",
-      "date": "2026-11-27",
-      "modality": "RM",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13815979.1/13028_2026_897_Fig1_HTML.webp",
-      "caption": "MRI appearance of the cerebellar lesion. 3D T2-SPACE sequence with sagittal (a), transverse (b) and dorsal reconstructions at the level of the cerebellum (c), revealing the cerebellar lesion with heterogeneous T2-weighted intensity (white arrow). The patient’s right is the viewer’s left for (b) and (c)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13815979/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Hemorragia cerebelar associada a uma malformação vascular congênita em um cachorro de 4 semanas de idade, Bernese, cão de montanha",
-        "caption": "Aparência da ressonância magnética da lesão cerebelar. 3D T2-ESPACE seqência com sagital (a), transverso (b) e reconstruções de posição no nível do cerebelo (c), revelando a lesão cerebelar com heterogênea intensidade ponderada em T2 (seta branca). A direita do paciente é a esquerda do espectador para (b) e (c)"
-      }
-    },
-    {
-      "id": "PMC13815737-rm",
-      "pmcid": "PMC13815737",
-      "title": "Facial Nerve Palsy Associated With a Petrous Apex Lesion Consistent With Cholesterol Granuloma: Functional Hearing-Preserving Drainage Through a Transcanal Subcochlear Approach",
-      "authors": "Wauters P, Hekkers S, Rodriguez A, Gevers B, Horoi M.",
-      "date": "2026-11-27",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13815737.1/cureus-0018-00000120336-i01.webp",
-      "caption": "High-resolution 3D T2-weighted fast spin-echo (CUBE) MRI centered on the right cerebellopontine angle and IACThe petrous apex lesion extends into the IAC (long arrow), with superior displacement of the acousticofacial bundle (short arrow)MRI: magnetic resonance imaging; IAC: internal auditory canal",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13815737/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Palsia do nervo facial associada a uma lesão do ápice do petroso consistente com o granuloma do colesterol: uma drenagem funcional da audição que preserva através de uma abordagem subcoclear transcanal",
-        "caption": "RM de alta resolução 3D T2 com spin-eco rápido (CUBE) centrado no ângulo cerebellopontina direito e IACA lesão de apex petroso se estende para o IAC (seta longa), com deslocamento superior do feixe acústicofacial (setas curtas) RM: ressonância magnética; IAC: canal auditivo interno"
-      }
-    },
-    {
-      "id": "PMC13813730-usg",
-      "pmcid": "PMC13813730",
-      "title": "Exertional Syncope and Left Ventricular Hypertrabeculation in a Young Marine: A Diagnostic Challenge",
-      "authors": "Calzada-Valentín JI, Engel-Rodriguez A, Ortiz-Mendiguren DI, Silva-Cantillo R.",
-      "date": "2026-11-27",
-      "modality": "USG",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13813730.1/cureus-0018-00000120337-i01.webp",
-      "caption": "Two-dimensional echocardiogram(A) Apical four-chamber view; arrows in the left ventricle indicate prominent trabeculations, and arrows at the right ventricular apex indicate normal right ventricular trabeculation. (B) Parasternal short-axis view at end-systole showing the noncompacted (NC) and compacted (C) layers, with an NC/C ratio of 2.24; (C) Parasternal short-axis view at end-diastole; arrows indicate prominent left ventricular trabeculations.RV: right ventricle; LV: left ventricle; RA: right atrium; LA: left atrium",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13813730/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Síncope Exercional e Hipertrabeculação Ventricular Esquerda em um Jovem Fuzileiro: Um Desafio Diagnóstico",
-        "caption": "Ecocardiograma bidimensional (A) Visão apical de quatro câmaras; flechas no ventrículo esquerdo indicam trabeculações proeminentes, e flechas na ponta do ventrículo direito indicam trabéculação normal do ventrículo direita. (B) Visão do eixo curto paraesternal na estação final mostrando as camadas não compactadas (NC) e compactadas, com uma relação NC/C de 2,24; (C) Visão parasternal do eixo pequeno no diastole final; setas indicam trabeculações ventriculares esquerdas proeminentes. RV: ventrículo direito; LV: ventrículo esquerdo; AR: átrio direito; LA: átrio esquerdo"
-      }
-    },
-    {
-      "id": "PMC13812933-usg",
-      "pmcid": "PMC13812933",
-      "title": "Case Report: Wild-Type Transthyretin Amyloid Cardiomyopathy (ATTRwt-CM) in a 75-Year-Old Male: A Multimodal Imaging-Guided Diagnosis",
-      "authors": "Piątek-Matuszak P, Wójcik Ł, Zinka E, Borowiecka E, Milczarski M, Będkowski K, Pietrzyk A, Lichołai S, Kaźmierczak J.",
-      "date": "2026-11-27",
-      "modality": "USG",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13812933.1/CRIC-2026-1496640-g004.webp",
-      "caption": "Echocardiography. Concentric left ventricular hypertrophy is visible. Thickening of the mitral valve leaflets.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13812933/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Relatório de caso: Transtiretin tipo selvagem Cardiomiopatia amióide (ATTRwt-CM) em um macho de 75 anos: um diagnóstico multimodal guiado por imagem",
-        "caption": "Ecocardiografia. Hipertrofia ventricular esquerda concêntrica é visível. Espessamento dos folhetos da válvula mitral."
-      }
-    },
-    {
-      "id": "PMC13812933-rm",
-      "pmcid": "PMC13812933",
-      "title": "Case Report: Wild-Type Transthyretin Amyloid Cardiomyopathy (ATTRwt-CM) in a 75-Year-Old Male: A Multimodal Imaging-Guided Diagnosis",
-      "authors": "Piątek-Matuszak P, Wójcik Ł, Zinka E, Borowiecka E, Milczarski M, Będkowski K, Pietrzyk A, Lichołai S, Kaźmierczak J.",
-      "date": "2026-11-27",
-      "modality": "RM",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13812933.1/CRIC-2026-1496640-g001.webp",
-      "caption": "Cardiac magnetic resonance imaging (CMR): (A) short‐axis (SAX) view in CINE sequence; (B) four‐chamber view in late gadolinium enhancement (LGE) imaging; (C) short‐ axis (SAX) view in native T1 maps; (D) short‐axis (SAX) view in T2 maps.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13812933/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Relatório de caso: Transtiretin tipo selvagem Cardiomiopatia amióide (ATTRwt-CM) em um macho de 75 anos: um diagnóstico multimodal guiado por imagem",
-        "caption": "Imagem de ressonância magnética cardíaca (RMC): (A) visão de eixo curto (SAX) na sequência CINE; (B) visão em quatro câmaras no final da imagem de melhoramento de gadolínio (LGE); (C) visão do eixo curto em mapas nativos T1; (D) visão da visão de curto eixo (SAx) em mapas T2."
-      }
-    },
-    {
-      "id": "PMC13812808-rm",
-      "pmcid": "PMC13812808",
-      "title": "Parinaud Syndrome Secondary to a Unilateral Midbrain Infarction Triggered by an Isolated Hypertensive Episode: A Case Report",
-      "authors": "Hameed MA, Asif A, Kitchlew R, Mishra A.",
-      "date": "2026-11-26",
-      "modality": "RM",
-      "label": "FIGURE 3",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13812808.1/CRNM-2026-6640608-g003.webp",
-      "caption": "Axial diffusion‐weighted MRI sequences demonstrating a small right paramedian midbrain infarct (indicated with red arrows). The lesion displays (a) high signal intensity on DWI and (b) corresponding low signal intensity on ADC mapping, confirming acute ischaemic restriction.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13812808/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Síndrome de Parinaud Secundária a uma Infarto Unilateral do Mesencéfalo Acionado por um Episódio Hipertensivo Isolado: Um Relatório de Caso",
-        "caption": "Uma difusão de ressonância magnética, com pesos, demonstrando um pequeno infarto do cérebro paramediano direito (indicado com setas vermelhas). A lesão exibe (a) alta intensidade de sinal no DWI e (b) correspondente baixa intensidade de sinais no mapeamento do ADC, confirmando restrição isquémica aguda."
-      }
-    },
-    {
-      "id": "PMC13811570-usg",
-      "pmcid": "PMC13811570",
-      "title": "Persistent Anterograde Amnesia Following Multifocal Strategic Ischemic Stroke: A Case Report",
-      "authors": "García-Garza DA, Solis E, Saldaña Velázquez HA, Infante Valenzuela A.",
-      "date": "2026-11-26",
-      "modality": "USG",
-      "label": "Figure 4",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13811570.1/cureus-0018-00000120291-i04.webp",
-      "caption": "Cardiac and right-to-left shunt evaluation(A) Transcranial Doppler with agitated saline testing: arrowheads indicate HITS in the middle cerebral artery. (B) Transesophageal echocardiography with agitated saline testing, demonstrating a multidirectional Doppler signal and an aneurysmal, hypermobile atrial septum, suggestive of a PFO. Tunnel length: 2.1 cm × 0.3 cm/excursion: 1.3 cm.HITS, high-intensity transient signals; PFO, patent foramen ovale",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13811570/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Amnésia Anterograde persistente após AVC isquêmico estratégico multifocal: um relatório de caso",
-        "caption": "Avaliação do desvio cardíaco e direito-esquerdo(A) Doppler transcraniano com teste salino agitado: pontas de flecha indicam HITS na artéria cerebral média. (B) ecocardiografia transesofágica com teste salino agitado, demonstrando um sinal Doppler multidirecional e um septo atrial aneurismático hipermóvel, sugestivo de um PFO. Comprimento do túnel: 2,1 cm  0,3 cm/excursão: 1,3 cm. Sinais transitórios de alta intensidade, PFO, patente de raquete de ovale"
-      }
-    },
-    {
-      "id": "PMC13811570-rm",
-      "pmcid": "PMC13811570",
-      "title": "Persistent Anterograde Amnesia Following Multifocal Strategic Ischemic Stroke: A Case Report",
-      "authors": "García-Garza DA, Solis E, Saldaña Velázquez HA, Infante Valenzuela A.",
-      "date": "2026-11-26",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13811570.1/cureus-0018-00000120291-i01.webp",
-      "caption": "Diffusion-weighted magnetic resonance imaging showing multifocal areas of restricted diffusion involving the bilateral thalami and the fornix",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13811570/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Amnésia Anterograde persistente após AVC isquêmico estratégico multifocal: um relatório de caso",
-        "caption": "Ressonância magnética ponderada por difusão mostrando áreas multifocais de difusão restrita envolvendo o tálamo bilateral e o fornix"
-      }
-    },
-    {
-      "id": "PMC13796611-usg",
-      "pmcid": "PMC13796611",
-      "title": "Cystic clear cell thymoma in a cat: clinical, imaging, anatomopathological and immunohistochemical findings",
-      "authors": "Maia LVP, Serakides R, Pastor FM, de Oliveira LED, Ferrante B, de Souza AM, Nepomuceno AC.",
-      "date": "2026-11-25",
-      "modality": "USG",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13796611.1/11259_2026_11644_Fig1_HTML.webp",
-      "caption": "Thoracic ultrasonographic examination of a cat with cystic thymoma (A) left hemithorax: a large mediastinal mass (yellow arrows) is observed, characterized by a heterogeneous parenchymal appearance, predominantly hypoechoic, with cystic areas (*) (B) right hemithorax: free fluid adjacent to the mass is observed, consistent with pleural effusion (white arrows)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13796611/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Tomoma de células claras císticas em um gato: achados clínicos, imagiológicos, anatomopatológicos e imuno-histoquímicos",
-        "caption": "Exame ultrassonográfico de um gato com timoma cístico (A) hemithorax esquerdo: observa-se uma grande massa mediastinal (setas amarelas), caracterizada por uma aparência paráquica heterogênea, predominantemente hipoecoica, com áreas císticas (*) (B) hemitoraz direito: observase fluido livre adjacente à massa, consistente com efusão auricular (seta branca)"
       }
     },
     {
@@ -764,60 +815,6 @@
       "translation": {
         "title": "Displasia cemento-óssea florida associada a cistos ósseos simples: evolução radiográfica ao longo de 13 anos",
         "caption": "Radiografia panorâmica de controle dois meses após exploração e curetagem de cavidade na região posterior direita da mandíbula. Há sinais iniciais de remodelação óssea na área explorada (seta), sem evidência de complicações pós-operatórias.",
-        "reviewed": true
-      }
-    },
-    {
-      "id": "PMC13747032-rx",
-      "pmcid": "PMC13747032",
-      "title": "Hemorrhagic Cardiac Tamponade in an End-Stage Renal Disease Patient on Apixaban",
-      "authors": "Khan A, Keyes DA, Kumar S, Cox LM.",
-      "date": "2026-11-09",
-      "modality": "RX",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13747032.1/cureus-0018-00000119353-i02.webp",
-      "caption": "Admission chest radiograph.Portable upright anteroposterior (AP) chest radiograph showed an enlarged cardiac silhouette and mild pulmonary vascular congestion. AP projection can magnify the cardiac silhouette, limiting assessment of true cardiac enlargement.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13747032/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Tamponamento cardíaco hemorrágico em paciente com doença renal terminal em uso de apixabana",
-        "caption": "Radiografia portátil de tórax na admissão, em projeção anteroposterior (AP) e com o paciente em posição vertical. A silhueta cardíaca está aumentada e há discreta congestão vascular pulmonar. A projeção AP pode ampliar a silhueta e dificultar a avaliação do tamanho cardíaco real.",
-        "reviewed": true
-      }
-    },
-    {
-      "id": "PMC13744392-rx",
-      "pmcid": "PMC13744392",
-      "title": "Delayed High-Output Chylothorax Following Thymectomy for Thymoma",
-      "authors": "Nafaa M, Bencherki R, Ziati J, Noussair M, Lahcen B.",
-      "date": "2026-11-05",
-      "modality": "RX",
-      "label": "Figure 4",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13744392.1/cureus-0018-00000119153-i04.webp",
-      "caption": "Follow-up chest radiograph showing marked improvement in left lung aeration following drainage of a pleural effusion associated with postoperative chylothorax on ICU day 3.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13744392/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Quilotórax tardio de alto débito após timectomia por timoma",
-        "caption": "Radiografia de controle com melhora acentuada da aeração do pulmão esquerdo após drenagem do derrame pleural associado ao quilotórax pós-operatório, no terceiro dia de UTI.",
-        "reviewed": true
-      }
-    },
-    {
-      "id": "PMC13735907-rx",
-      "pmcid": "PMC13735907",
-      "title": "Pediatric Osteochondrolipoma of the First Metacarpal: A Case Report and Literature Review",
-      "authors": "Andre JG, Schneidau C, Chang J, Stutz C.",
-      "date": "2026-11-04",
-      "modality": "RX",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13735907.1/CRO-2026-9611206-g001.webp",
-      "caption": "(A) Anteroposterior, (B) lateral, and (C) oblique radiographs of the left hand demonstrating a calcified soft tissue mass adjacent to the thumb metacarpal (white arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13735907/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Osteocondrolipoma pediátrico do primeiro metacarpo",
-        "caption": "Radiografias da mão esquerda em projeções anteroposterior (A), lateral (B) e oblíqua (C), mostrando massa calcificada de partes moles adjacente ao metacarpo do polegar (seta branca).",
         "reviewed": true
       }
     }
