@@ -36,11 +36,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { cases, lessonFor, lessons } from './content';
-import {
-  ATLAS_MESH_COUNT,
-  ATLAS_STRUCTURE_COUNT,
-  searchAtlasStructures,
-} from './catalog';
+import { searchAtlasStructures } from './catalog';
 import CaseStudy from './CaseStudy';
 import Discoveries from './Discoveries';
 import Install from './Install';
@@ -65,7 +61,10 @@ import type { PlantaoReview } from './plantao-cases';
 import type { PathStep } from './study-paths';
 import './training.css';
 import type { LabScale } from './lab3d-data';
+import StudyHome from './StudyHome';
+import { initialStudyRoute, integratedProgress, integratedProgressKey, type IntegratedProgress, type IntegratedReviewStep } from './study-home-state';
 
+const IntegratedClinicalCase = lazy(() => import('./IntegratedClinicalCase'));
 const Atlas = lazy(() => import('./Atlas'));
 const EcgLab = lazy(() => import('./EcgLab'));
 const Lab3D = lazy(() => import('./Lab3D'));
@@ -75,7 +74,7 @@ const VisualTraining = lazy(() => import('./TrainingViews').then(module => ({ de
 const CaseLibrary = lazy(() => import('./TrainingViews').then(module => ({ default: module.CaseLibrary })));
 const ReviewCenter = lazy(() => import('./TrainingViews').then(module => ({ default: module.ReviewCenter })));
 const kneeOrgans = ['femur_r', 'tibia_r', 'patella_r'] as const;
-type Workspace = 'case' | 'study' | 'imaging' | 'ultrasound' | 'paths' | 'plantao' | 'lab' | 'visual' | 'library' | 'review';
+type Workspace = 'home' | 'integrated' | 'case' | 'study' | 'imaging' | 'ultrasound' | 'paths' | 'plantao' | 'lab' | 'visual' | 'library' | 'review';
 const systems = [
   ['all', 'Corpo integrado', Layers],
   ['skeletal', 'Esquelético', Bone],
@@ -99,11 +98,16 @@ type Drawer =
   | 'lists'
   | null;
 
+function readIntegratedProgress(): IntegratedProgress {
+  try { return integratedProgress(localStorage.getItem(integratedProgressKey)); }
+  catch { return 'new'; }
+}
+
 export default function App() {
-  // Open the interview directly without initializing a WebGL scene first.
-  const [workspaceMode, setWorkspaceMode] = useState<Workspace>(() =>
-    typeof window !== 'undefined' && window.location.hash === '#plantao' ? 'plantao' : 'imaging',
-  );
+  // Neither the home nor the case's opening mounts a WebGL scene.
+  const [initialRoute] = useState(() => initialStudyRoute(typeof window === 'undefined' ? '' : window.location.hash));
+  const [workspaceMode, setWorkspaceMode] = useState<Workspace>(initialRoute.workspace);
+  const [integratedReviewStep, setIntegratedReviewStep] = useState<IntegratedReviewStep | undefined>(initialRoute.reviewStep);
   const [labMode, setLabMode] = useState<'ecg' | '3d'>('ecg');
   const [labScope, setLabScope] = useState<LabScale>('heart');
   const [caseView, setCaseView] = useState<'overview' | 'atlas' | 'case' | 'publications'>('case');
@@ -120,7 +124,6 @@ export default function App() {
   const [studyTab, setStudyTab] = useState<'topics' | 'vessels' | 'quiz'>('topics');
   const [modelVariant, setModelVariant] = useState<'male' | 'female'>('male');
   const [modelCatalog, setModelCatalog] = useState<DetailedCatalogEntry[]>([]);
-  useEffect(() => { let active = true; setModelCatalog([]); getDetailedCatalog(modelVariant).then(items => { if (active) setModelCatalog(items); }).catch(console.error); return () => { active = false; }; }, [modelVariant]);
   const [slice, setSlice] = useState<AtlasGuide | null>(null);
   const [atlasPoint, setAtlasPoint] = useState<{ point: number[]; label: string; variant: 'male' | 'female' } | null>(null);
   const openStudy = (tab: typeof studyTab, topic?: string) => { setStudyTopic(topic); setStudyTab(tab); setWorkspaceMode('study'); setMobileNav(false); };
@@ -176,8 +179,17 @@ export default function App() {
   const visibleSlice = showAtlasSlice && (isolatedId !== 'heart' || sliceMatchesHeart) ? slice : null;
   const atlasExercise = workspaceMode === 'visual' && visualTask === 'atlas-patella';
   const echoWorkspace = workspaceMode === 'ultrasound' && ultrasoundMode === 'echo';
-  const trainingWorkspace = echoWorkspace || ['plantao', 'lab', 'visual', 'library', 'review'].includes(workspaceMode);
+  const trainingWorkspace = echoWorkspace || ['home', 'integrated', 'plantao', 'lab', 'visual', 'library', 'review'].includes(workspaceMode);
   const showAtlas = !trainingWorkspace || atlasExercise || (workspaceMode === 'plantao' && plantaoAtlas);
+  const needsModelCatalog = showAtlas || query.trim().length > 0 || drawer === 'structures';
+  useEffect(() => {
+    let active = true;
+    if (!needsModelCatalog) return;
+    setModelCatalog([]);
+    getDetailedCatalog(modelVariant).then(items => { if (active) setModelCatalog(items); }).catch(console.error);
+    return () => { active = false; };
+  }, [modelVariant, needsModelCatalog]);
+
   const syncSequenceSlice = useCallback((index: number, total: number) => {
     const next = atlasSliceForSequence(activeCase.acquisition, index, total);
     if (next) setSlice(next);
@@ -213,7 +225,7 @@ export default function App() {
     setPathology('');
   };
   const focusStructure = (id: string, title: string) => {
-    setWorkspaceMode(current => ['lab', 'library', 'review', 'visual'].includes(current) ? 'case' : current);
+    setWorkspaceMode(current => ['home', 'integrated', 'lab', 'library', 'review', 'visual'].includes(current) ? 'case' : current);
     setCaseView('atlas');
     if (workspaceMode === 'plantao') setPlantaoAtlas(true);
     if (id === 'heart') setModelVariant('male');
@@ -282,6 +294,22 @@ export default function App() {
     setHidden([]);
     setSystem('all');
   };
+  function openStudyHome() {
+    if (initialStudyRoute(window.location.hash).workspace !== 'home') {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+    setWorkspaceMode('home');
+    setMobileNav(false);
+    setDrawer(null);
+    window.scrollTo({ top: 0 });
+  }
+  function openIntegrated(reviewStep?: IntegratedReviewStep) {
+    setIntegratedReviewStep(reviewStep);
+    setWorkspaceMode('integrated');
+    setMobileNav(false);
+    setDrawer(null);
+    window.scrollTo({ top: 0 });
+  }
   function openTraining(view: 'plantao' | 'lab' | 'visual' | 'library' | 'review', review?: PlantaoReview) {
     if (view === 'plantao') {
       setPlantaoAtlas(false);
@@ -348,6 +376,7 @@ export default function App() {
       case 'curriculum': openStudy('quiz', destination.id); break;
       case 'visual': chooseVisual(destination.id); openTraining('visual'); break;
       case 'plantao': openTraining('plantao', destination.review); break;
+      case 'integrated': openIntegrated(destination.id === 'image' ? 1 : 2); break;
     }
   }
   const locate = () => {
@@ -397,7 +426,7 @@ export default function App() {
         >
           {mobileNav ? <X /> : <Menu />}
         </button>
-        <a className="clinical-brand" href="#top">
+        <a className="clinical-brand" href="#top" onClick={(event) => { event.preventDefault(); openStudyHome(); }}>
           <span>
             <Activity />
           </span>
@@ -456,7 +485,7 @@ export default function App() {
       </header>
       <div className="clinical-body">
         <nav id="clinical-navigation" aria-label="Navegação principal" className={`clinical-sidebar${mobileNav ? ' open' : ''}`}>
-          {navItem('Visão geral', Home, () => openAtlas('overview'), workspaceMode === 'case' && caseView === 'overview', 'nav-overview')}
+          {navItem('Início', Home, openStudyHome, workspaceMode === 'home', 'nav-overview')}
           {navItem('Minhas listas', Bookmark, () => openNavDrawer('lists'))}
 
           <h2 className="nav-heading"><Layers /> Explorar o corpo</h2>
@@ -481,6 +510,7 @@ export default function App() {
           {navItem('Artérias e territórios', Activity, () => openStudy('vessels'), workspaceMode === 'study' && studyTab === 'vessels')}
 
           <h2 className="nav-heading"><Stethoscope /> Casos clínicos</h2>
+          {navItem('Caso integrado · AVC', Brain, () => openIntegrated(), workspaceMode === 'integrated')}
           {navItem('Biblioteca de casos', Library, () => openTraining('library'), workspaceMode === 'library')}
           {navItem('Caso em estudo', Focus, () => openCase(), workspaceMode === 'case' && caseView === 'case')}
           {navItem('Modo Plantão', Stethoscope, () => openTraining('plantao'), workspaceMode === 'plantao')}
@@ -794,7 +824,7 @@ export default function App() {
             {workspaceMode === 'paths' && <a className="path-atlas-return" href="#study-paths">Voltar ao percurso</a>}
           </section>)}
           <section className="case-column">
-            {workspaceMode !== 'lab' && <nav className="workspace-tabs" aria-label="Área de estudo">
+            {workspaceMode !== 'lab' && workspaceMode !== 'home' && workspaceMode !== 'integrated' && <nav className="workspace-tabs" aria-label="Área de estudo">
               <button className={workspaceMode === 'paths' ? 'active' : ''} onClick={() => openPaths()}>Percursos</button>
               <button className={workspaceMode === 'case' ? 'active' : ''} onClick={() => openCase()}>Casos</button>
               <button className={workspaceMode === 'study' ? 'active' : ''} onClick={() => setWorkspaceMode('study')}>Estudar</button>
@@ -804,7 +834,12 @@ export default function App() {
               <button className={workspaceMode === 'plantao' ? 'active' : ''} onClick={() => openTraining('plantao')}>Plantão</button>
               <button onClick={() => openLab('ecg')}>ECG</button>
             </nav>}
-            {workspaceMode === 'lab' ? <section className="integrated-lab" aria-labelledby="integrated-lab-title">
+            {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} onCase={() => openIntegrated()}
+              onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
+            : workspaceMode === 'integrated' ? <Suspense fallback={<p className="training-screen" role="status">Abrindo o caso de AVC…</p>}>
+              <IntegratedClinicalCase key={integratedReviewStep ?? 'session'} onExit={openStudyHome} reviewStep={integratedReviewStep} />
+            </Suspense>
+            : workspaceMode === 'lab' ? <section className="integrated-lab" aria-labelledby="integrated-lab-title">
               <header className="integrated-lab-header">
                 <span className="training-icon"><Activity size={23} /></span>
                 <h1 id="integrated-lab-title">Laboratório integrado</h1>
@@ -887,12 +922,12 @@ export default function App() {
             />
             </>}
           </section>
-          <section className="publication-column">
+          {!trainingWorkspace && <section className="publication-column">
             <Discoveries />
-          </section>
+          </section>}
         </main>
       </div>
-      <section className="clinical-bottom">
+      {showAtlas && <section className="clinical-bottom">
         <div>
           <BookOpen />
           <span>
@@ -926,7 +961,7 @@ export default function App() {
           <br />
           para um cuidado melhor.
         </b>
-      </section>
+      </section>}
       {drawer && (
         <div className="drawer-backdrop" onClick={() => setDrawer(null)}>
           <section

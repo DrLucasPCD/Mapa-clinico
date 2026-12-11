@@ -1,0 +1,66 @@
+.study-home {
+  display: grid;
+  gap: clamp(16px, 3vw, 28px);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(18px, 4vw, 48px);
+  color: #163545;
+}
+.study-home :is(h1, h2, p) { margin: 0; }
+.study-home-intro { display: grid; gap: 8px; }
+.study-home-intro h1 { font-size: clamp(26px, 5vw, 42px); line-height: 1.1; letter-spacing: -.032em; }
+.study-home p { color: #3e5a69; line-height: 1.5; }
+.study-home .study-home-eyebrow { color: #12646b; font-size: .72rem; font-weight: 750; letter-spacing: .085em; }
+.study-home-case {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px 16px;
+  padding: clamp(16px, 3vw, 24px);
+  background: #edf8f7;
+  border: 1px solid #b8d9da;
+  border-radius: 14px;
+}
+.study-home-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 10px; background: #d8eeee; color: #12646b; }
+.study-home-case-copy { display: grid; gap: 5px; }
+.study-home-case h2 { font-size: clamp(19px, 3.6vw, 28px); line-height: 1.18; }
+.study-home .study-home-resume { color: #174d55; font-size: .88rem; }
+.study-home-primary {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 14px;
+  min-height: 46px;
+  border-radius: 8px;
+  background: #09676e;
+  color: white;
+  text-align: left;
+  font-weight: 720;
+}
+.study-home-primary:hover { background: #07565d; }
+.study-home-primary svg { width: 18px; flex: none; }
+.study-home-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.study-home-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 12px;
+  border: 1px solid #bed2dd;
+  border-radius: 10px;
+  text-align: left;
+  background: #fff;
+}
+.study-home-shortcut:hover { background: #f3f9fa; }
+.study-home-shortcut > svg { width: 20px; color: #12646b; flex: none; }
+.study-home-shortcut span { display: grid; }
+.study-home-shortcut small { color: #3e5a69; }
+.study-home button:focus-visible { outline: 3px solid #04518b; outline-offset: 3px; }
+@media (max-width: 530px) {
+  .study-home-actions { grid-template-columns: 1fr; }
+  .study-home-primary { grid-column: 1 / -1; width: 100%; }
+  .workspace-home, .workspace-integrated { padding-inline: 8px; }
+}

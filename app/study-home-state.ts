@@ -1,0 +1,30 @@
+export const integratedProgressKey = 'mapa-integrated-avc-v1';
+
+export type IntegratedReviewStep = 1 | 2;
+export type IntegratedProgress = 'new' | 'in-progress' | 'complete';
+
+export function integratedProgress(raw: string | null): IntegratedProgress {
+  if (!raw) return 'new';
+  try {
+    const saved: unknown = JSON.parse(raw);
+    if (!saved || typeof saved !== 'object' || !('step' in saved)) return 'new';
+    if (saved.step === 3) return 'complete';
+    if (saved.step === 1 || saved.step === 2) return 'in-progress';
+  } catch {
+    // A stale or damaged browser save should not prevent opening the app.
+  }
+  return 'new';
+}
+
+export function initialStudyRoute(hash: string): {
+  workspace: 'home' | 'plantao' | 'integrated';
+  reviewStep?: IntegratedReviewStep;
+} {
+  if (hash === '#plantao') return { workspace: 'plantao' };
+  const [route, query] = hash.split('?', 2);
+  if (route !== '#avc-integrado') return { workspace: 'home' };
+  const review = new URLSearchParams(query).get('review');
+  if (review === 'image') return { workspace: 'integrated', reviewStep: 1 };
+  if (review === 'localization') return { workspace: 'integrated', reviewStep: 2 };
+  return { workspace: 'integrated' };
+}
