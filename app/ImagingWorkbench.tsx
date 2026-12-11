@@ -8,6 +8,7 @@ import { pixelCenter, sliceFrame } from './patient-geometry';
 import { correspondingCursor, mprGeometry, mprPlaneCorners, regularVolumeGrid, type MprCursor, type MprView } from './mpr';
 import type { AtlasGuide } from './atlas-slice';
 import type { LesionSurface } from './lesion-mask';
+import type { DicomReferenceSurface } from './useDicomReference';
 import { cardiacPhaseLabel, cineCandidates, createCardiacCine } from './cardiac-cine';
 import LandmarkPanel from './LandmarkPanel';
 import RadiologyStudyGuide from './RadiologyStudyGuide';
@@ -54,6 +55,9 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
   const [lesion, setLesion] = useState<{ series: DicomSeries; surface: LesionSurface } | null>(null);
   const updateLesion = useCallback((source: DicomSeries, result: LesionSurface | null) =>
     setLesion(result ? { series: source, surface: result } : null), []);
+  const [organReference, setOrganReference] = useState<{ series: DicomSeries; reference: DicomReferenceSurface } | null>(null);
+  const updateOrganReference = useCallback((source: DicomSeries, reference: DicomReferenceSurface | null) =>
+    setOrganReference(reference ? { series: source, reference } : null), []);
   const [registration, setRegistration] = useState<{matrix:number[];modelVariant:'male'|'female'}|null>(null);
   const [overlaySystems, setOverlaySystems] = useState<OverlaySystem[]>(['nervous', 'cardiovascular']);
   const [overlayClip, setOverlayClip] = useState<OverlayClip>('volume');
@@ -96,7 +100,7 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
     const middle = current ? pixelCenter(
       current.slices[initialCursor?.slice ?? Math.floor(current.slices.length / 2)], initialCursor?.row ?? Math.floor(current.rows / 2), initialCursor?.column ?? Math.floor(current.columns / 2)) ?? null : null;
     setRelatedPhaseIds([]); setCineOpen(false);
-    setSpatialMode('slices'); setSurface(null); setLesion(null); setActivePlane('source'); setSegmenting(false); setSegmentationError(''); setTargetPoint(null); setTargetPixel(null); setMprPoint(middle); setRegistration(null);
+    setSpatialMode('slices'); setSurface(null); setLesion(null); setOrganReference(null); setActivePlane('source'); setSegmenting(false); setSegmentationError(''); setTargetPoint(null); setTargetPixel(null); setMprPoint(middle); setRegistration(null);
     return () => { worker.current?.terminate(); worker.current = null; };
   }, [current, initialCursor]);
   useEffect(() => { setRegistration(null); }, [modelVariant]);
@@ -345,17 +349,17 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
       </div>
       <Suspense fallback={<p className="plane-status">Preparando reconstruções…</p>}>
         <TriPlanarViewer key={current.id+'-'+seriesIndex+'-'+seriesRevision} series={current} slice={sliceIndex} windowCenter={wc} windowWidth={ww} onSlice={setSliceIndex}
-          onPatientPoint={setTargetPoint} onCursorChange={setMprPoint} initialPosition={initialCursor ?? undefined} activePlane={activePlane} onActivePlane={setActivePlane} onLesionSurface={updateLesion} spatialView={<>
+          onPatientPoint={setTargetPoint} onCursorChange={setMprPoint} initialPosition={initialCursor ?? undefined} activePlane={activePlane} onActivePlane={setActivePlane} onLesionSurface={updateLesion} onReferenceSurface={updateOrganReference} spatialView={<>
             <div className="spatial-view-tabs" aria-label="Visualização do exame em 3D">
               <button aria-pressed={spatialMode==='slices' || !canRenderVolume} onClick={()=>setSpatialMode('slices')}>Pilhas e fusão</button>
               <button disabled={!canRenderVolume} aria-pressed={spatialMode==='volume' && canRenderVolume} onClick={()=>setSpatialMode('volume')}>Volume do exame</button>
             </div>
             <Suspense fallback={<p>Preparando visualização espacial…</p>}>
               {spatialMode==='volume' && canRenderVolume
-                ? <PatientVolume key={current.id} series={current} point={mprPoint} center={wc} width={ww} lesion={lesion?.series === current ? lesion.surface : null}
+                ? <PatientVolume key={current.id} series={current} point={mprPoint} center={wc} width={ww} lesion={lesion?.series === current ? lesion.surface : null} organReference={organReference?.series === current ? organReference.reference : null}
                     onReference={onFocusStructure ? () => { setRegion('thorax'); onFocusStructure('heart','Coração'); } : undefined} />
                 : <PatientSlices series={current} index={sliceIndex} windowCenter={wc} windowWidth={ww} onIndex={selectSourceSlice}
-                    surface={surface ?? undefined} lesion={lesion?.series === current ? lesion.surface : null} registration={registration} cursorPoint={mprPoint} overlaySystems={overlaySystems} overlayClip={overlayClip} />}
+                    surface={surface ?? undefined} lesion={lesion?.series === current ? lesion.surface : null} organReference={organReference?.series === current ? organReference.reference : null} registration={registration} cursorPoint={mprPoint} overlaySystems={overlaySystems} overlayClip={overlayClip} />}
             </Suspense>
           </>} />
       </Suspense>

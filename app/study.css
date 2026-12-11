@@ -52,3 +52,5 @@
 .acquisition-nav { margin-block: 9px; flex-wrap: wrap; align-items: end; }
 .acquisition-nav label { display: grid; gap: 4px; }
 .acquisition-nav input { min-height: 42px; max-width: 100%; }
+.organ-reference-key { color: #b1e5af !important; }
+.organ-reference-key i { background: #72bc73; }

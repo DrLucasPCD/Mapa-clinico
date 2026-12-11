@@ -168,6 +168,12 @@ test('maps binary SEG frames to referenced, physically matching source cuts with
   assert.deepEqual([...regions[0].mask.get(2)], [0, 0, 0, 0, 1, 0, 0, 0, 1]);
   assert.deepEqual([...regions[1].mask.get(0)], [1, 0, 0, 0, 0, 0, 0, 0, 1]);
 });
+test('allows a tighter decoded-mask budget for the additional organ reference', () => {
+  const bytes = segmentation();
+  assert.throws(() => parseDicomSeg(bytes, phantom, 17), /limite local/);
+  assert.equal(parseDicomSeg(bytes, phantom, 18).length, 2);
+});
+
 test('refuses wrong study frame, wrong SOP references, wrong source frames and displaced SEG planes', () => {
   assert.throws(
     () => parseDicomSeg(segmentation({ id: '1.2.4' }), phantom),

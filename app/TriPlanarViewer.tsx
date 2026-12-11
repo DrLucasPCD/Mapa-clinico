@@ -8,6 +8,7 @@ import LesionControls from './LesionControls';
 import { canExportDicomSeg } from './dicom-seg-export';
 import AcquisitionPrecision from './AcquisitionPrecision';
 import { representativeLesionVoxel } from './acquired-planes';
+import { useDicomReference, type DicomReferenceSurface } from './useDicomReference';
 
 type Props = {
   spatialView?: ReactNode;
@@ -19,6 +20,7 @@ type Props = {
   onPatientPoint: (point: number[]) => void;
   onCursorChange: (point: number[]) => void;
   onLesionSurface?: (series: DicomSeries, surface: LesionSurface | null) => void;
+  onReferenceSurface?: (series: DicomSeries, reference: DicomReferenceSurface | null) => void;
   onActivePlane?: (view: MprView) => void;
   activePlane?: MprView;
   initialPosition?: Pick<MprCursor, 'row' | 'column'>;
@@ -37,7 +39,7 @@ const relativePoint = (event: MouseEvent<HTMLCanvasElement>) => {
   return { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height };
 };
 
-export default function TriPlanarViewer({ series, slice, windowCenter, windowWidth, onSlice, onPatientPoint, onCursorChange, spatialView, onLesionSurface, activePlane = 'source', onActivePlane, initialPosition }: Props) {
+export default function TriPlanarViewer({ series, slice, windowCenter, windowWidth, onSlice, onPatientPoint, onCursorChange, spatialView, onLesionSurface, onReferenceSurface, activePlane = 'source', onActivePlane, initialPosition }: Props) {
   const safeSlice = Math.max(0, Math.min(series.slices.length - 1, slice));
   const ultrasound = series.modality === 'US';
   const geometry = useMemo(() => {
@@ -50,6 +52,7 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
   const exportable = useMemo(() => Boolean(onLesionSurface && canExportDicomSeg(series)), [series, onLesionSurface]);
   const study = useLesionStudy(series, Boolean(geometry && onLesionSurface), onLesionSurface);
   const { mask, shown, tool } = study;
+  const reference = useDicomReference(series, Boolean(geometry && onReferenceSurface), onReferenceSurface);
   const drawing = useRef<Stroke | null>(null);
   const [trail, setTrail] = useState<Stroke | null>(null);
   const [position, setPosition] = useState(() => initialPosition ?? { column: Math.floor(series.columns / 2), row: Math.floor(series.rows / 2) });
@@ -224,6 +227,33 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
     <div className="mpr-measure-tools"><button aria-pressed={measureMode && tool === 'navigate'} onClick={() => { study.setTool('navigate'); setMeasureMode(value => tool !== 'navigate' || !value); setMeasureStart(null); setMeasureEnd(null); }}>{measureMode && tool === 'navigate' ? '✓ Medir distância' : 'Medir distância'}</button>{measureStart && <button onClick={() => { setMeasureStart(null); setMeasureEnd(null); }}>Limpar medida</button>}<output>{distance !== null ? `${distance.toFixed(1)} mm entre os pontos` : measureMode && tool === 'navigate' ? 'Clique em dois pontos no mesmo plano.' : 'Geometria DICOM em milímetros.'}</output></div>
     {onLesionSurface && <LesionControls study={study} slice={safeSlice} total={series.slices.length} canExport={exportable}
       onSlice={focusAcquired} onFocus={focusLesion} />}
+    {onReferenceSurface && <details className="acquisition-precision">
+      <summary>Órgão ou estrutura segmentada no exame</summary>
+      <p>Importe uma máscara DICOM SEG binária feita a partir desta mesma série. O órgão e a lesão usam as coordenadas da aquisição; não é o atlas genérico.</p>
+      <div className="image-tools">
+        <label className="lesion-upload">
+          {reference.loading ? 'Verificando máscara anatômica…' : 'Importar DICOM SEG do órgão'}
+          <input type="file" aria-label="Importar máscara DICOM SEG do órgão" disabled={reference.loading}
+            onChange={event => {
+              const file = event.currentTarget.files?.[0];
+              if (file) void reference.importFile(file);
+              event.currentTarget.value = '';
+            }} />
+        </label>
+        {reference.segments.length > 0 && <>
+          <label>Estrutura de referência
+            <select value={reference.index} onChange={event => reference.setIndex(event.currentTarget.value)} disabled={reference.loading}>
+              <option value="">Ocultar</option>
+              {reference.segments.map(({ id, label }, i) => <option key={id} value={i}>{label}</option>)}
+            </select>
+          </label>
+          <button onClick={reference.clear} disabled={reference.loading}>Remover máscara do órgão</button>
+        </>}
+      </div>
+      {reference.reconstructing && <p role="status">Reconstruindo referência no espaço do exame…</p>}
+      {reference.error && <p role="alert">{reference.error}</p>}
+      <small>O app não detecta órgãos nem lesões automaticamente. O resultado depende da máscara usada e da resolução original.</small>
+    </details>}
     <div className="mpr-grid">{views.map(view => {
       const size = viewDimensions(series, view);
       const [dx, dy] = brushSpacing(series, view, geometry.stepMm);

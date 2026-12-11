@@ -9,6 +9,7 @@ import {
 } from './volume-data';
 import { mprGeometry } from './mpr';
 import { lesionColor, type LesionSurface } from './lesion-mask';
+import { referenceColor, type DicomReferenceSurface } from './useDicomReference';
 
 const vertex = `
 out vec3 back;
@@ -94,6 +95,7 @@ type Props = {
   onReference?: () => void;
   activePhase?: DicomSeries;
   lesion?: LesionSurface | null;
+  organReference?: DicomReferenceSurface | null;
 };
 
 export default function PatientVolume({
@@ -104,6 +106,7 @@ export default function PatientVolume({
   onReference,
   activePhase,
   lesion,
+  organReference,
 }: Props) {
   const isCine = activePhase !== undefined;
   const data = useMemo(
@@ -149,6 +152,7 @@ export default function PatientVolume({
     reset,
     image,
     lesion,
+    organReference,
   });
   settings.current = {
     point,
@@ -159,6 +163,7 @@ export default function PatientVolume({
     reset,
     image,
     lesion,
+    organReference,
   };
 
   useEffect(() => {
@@ -236,6 +241,10 @@ export default function PatientVolume({
       color: lesionColor, roughness: .66, transparent: true, opacity: .89, depthWrite: false,
     });
     let lesionObject: T.Mesh | undefined;
+    const referenceMaterial = new T.MeshBasicMaterial({
+      color: referenceColor, transparent: true, opacity: .23, depthWrite: false,
+    });
+    let referenceObject: T.Mesh | undefined;
     scene.add(new T.HemisphereLight(0xfff4dd, 0x42558c, 1.8));
     const keyLight = new T.DirectionalLight(0xfff7e8, 2);
     keyLight.position.set(0, -2, 1.3);
@@ -305,6 +314,24 @@ export default function PatientVolume({
           scene.add(lesionObject);
         }
       }
+      if (state.organReference !== previous?.organReference) {
+        if (referenceObject) {
+          scene.remove(referenceObject);
+          referenceObject.geometry.dispose();
+          referenceObject = undefined;
+        }
+        if (state.organReference) {
+          const mesh = state.organReference.surface;
+          const overlay = new T.BufferGeometry();
+          overlay.setAttribute('position', new T.BufferAttribute(mesh.positions, 3));
+          overlay.setIndex(new T.BufferAttribute(mesh.indices, 1));
+          referenceObject = new T.Mesh(overlay, referenceMaterial);
+          referenceObject.scale.setScalar(1 / max);
+          referenceObject.position.copy(volumeCenter).multiplyScalar(-1 / max);
+          referenceObject.renderOrder = 3;
+          scene.add(referenceObject);
+        }
+      }
       previous = state;
       const { uniforms } = material;
       if (state.image && textureImage !== state.image) {
@@ -348,6 +375,8 @@ export default function PatientVolume({
       markerMat.dispose();
       lesionObject?.geometry.dispose();
       lesionMaterial.dispose();
+      referenceObject?.geometry.dispose();
+      referenceMaterial.dispose();
       geometry.dispose();
       material.dispose();
       texture.dispose();
@@ -379,6 +408,7 @@ export default function PatientVolume({
         </p>
       )}
       {lesion && <small className="lesion-key"><i /> Região segmentada · sobreposição 3D completa</small>}
+      {organReference && <small className="lesion-key organ-reference-key"><i /> Órgão ou estrutura segmentada no exame: {organReference.label}</small>}
       <div className="volume-controls">
         {series.modality === 'CT' && (
           <label>
