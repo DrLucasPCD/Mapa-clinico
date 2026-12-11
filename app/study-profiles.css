@@ -15,3 +15,8 @@
 .study-profile-dialog .training-secondary,.study-profile-dialog .training-primary { min-height:44px; }
 .study-profile-email,.study-profile-message { overflow-wrap:anywhere; }
 .study-profile-message { border-left:3px solid #128980; padding-left:.5rem; }
+.study-profile-google { width:100%; min-height:44px; display:flex; align-items:center; justify-content:center; gap:9px; padding:8px 12px; border:1px solid #8394a0; border-radius:8px; background:#fff; color:#242b31; font-weight:700; }
+.study-profile-google:not(:disabled):hover { background:#f2f6fa; }
+.study-profile-google:focus-visible { outline:3px solid #096a85; outline-offset:2px; }
+.study-profile-google:disabled { opacity:.65; cursor:wait; }
+.study-profile-dialog .study-profile-divider { text-align:center; color:#405767; font-size:.9rem; margin:.65rem 0; }

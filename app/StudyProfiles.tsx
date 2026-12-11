@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, useSyncExternal
 import type { FormEvent, ReactNode } from 'react';
 import { UserRound } from 'lucide-react';
 import type { StudyUser } from './study-firebase';
-import { studyFirebaseConfig } from './study-firebase-config';
+import { studyFirebaseConfig, studyGoogleEnabled } from './study-firebase-config';
 import {
   importGuestCompletions, setStudyAccountScope, subscribeStudyActivity,
   studyActivityRevision, getStudySyncStatus,
@@ -13,6 +13,7 @@ type Client = typeof import('./study-firebase');
 type Session = { user: StudyUser | null; loading: boolean; unavailable: boolean };
 const configured = Boolean(studyFirebaseConfig);
 const Account = createContext<null | {
+  client?: Client;
   scope: string;
   user: StudyUser | null;
   loading: boolean;
@@ -74,6 +75,7 @@ export function StudyAccountProvider({ children }: { children: ReactNode }) {
   }, [client, uid, verified, restart, online]);
   return <Account.Provider value={{
     ...current,
+    client,
     scope: current.loading ? 'loading' : uid ?? 'visitor',
     retry: () => setRestart(i => i + 1),
     getClient: configured ? loadClient : unavailable,
@@ -83,13 +85,21 @@ export function StudyAccountProvider({ children }: { children: ReactNode }) {
 export function useStudyAccount() {
   const context = useContext(Account);
   return context ?? {
-    scope: 'visitor', user: null, loading: false, unavailable: false, retry: () => {}, getClient: unavailable,
+    client: undefined, scope: 'visitor', user: null, loading: false, unavailable: false, retry: () => {}, getClient: unavailable,
   };
 }
 
 type Mode = 'signin' | 'signup' | 'reset';
 function explain(error: unknown) {
   const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : '';
+  if (code === 'auth/account-exists-with-different-credential' || code === 'auth/credential-already-in-use')
+    return 'Este e-mail já usa outro método de acesso. Entre com o método original para acessar seu histórico.';
+  if (code === 'auth/popup-blocked') return 'A janela do Google foi bloqueada. Permita pop-ups neste site ou abra o Mapa no navegador e tente novamente.';
+  if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return 'A entrada com Google foi cancelada. Você pode tentar de novo ou entrar por e-mail.';
+  if (code === 'auth/unauthorized-domain' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/operation-not-allowed')
+    return 'O acesso com Google não está disponível neste endereço ou navegador. Você pode entrar por e-mail.';
+  if (code === 'auth/web-storage-unsupported' || code === 'auth/auth-domain-config-required')
+    return 'O navegador não conseguiu abrir a sessão do Google. Abra o Mapa no navegador principal ou entre por e-mail.';
   if (code === 'auth/email-already-in-use') return 'Não foi possível criar a conta. Se já tiver cadastro, entre ou recupere sua senha.';
   if (code === 'auth/weak-password' || code === 'auth/password-does-not-meet-requirements') return 'Escolha uma senha mais forte.';
   if (code === 'auth/invalid-email') return 'Confira o formato do e-mail.';
@@ -100,7 +110,7 @@ function explain(error: unknown) {
 }
 
 export default function StudyProfiles() {
-  const { user, loading, unavailable, getClient, retry } = useStudyAccount();
+  const { user, loading, unavailable, client, getClient, retry } = useStudyAccount();
   useStudyActivity();
   const sync = getStudySyncStatus();
   const online = useConnection();
@@ -109,6 +119,8 @@ export default function StudyProfiles() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
+  const [googlePending, setGooglePending] = useState(false);
   const [message, setMessage] = useState('');
   const [showImport, setShowImport] = useState(false);
 
@@ -118,11 +130,15 @@ export default function StudyProfiles() {
     setMessage('');
   }
 
-  async function act(fn: (sdk: Client) => Promise<void>) {
+  async function act(fn: (sdk: Client) => Promise<void>, useGoogle = false) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true); setMessage('');
-    try { await fn(await getClient()); }
+    if (useGoogle) setGooglePending(true);
+    // With the loaded SDK, call signInWithPopup within the actual button gesture.
+    try { await fn(client ?? await getClient()); }
     catch (error) { setMessage(explain(error)); }
-    finally { setBusy(false); }
+    finally { inFlight.current = false; setBusy(false); setGooglePending(false); }
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -185,6 +201,19 @@ export default function StudyProfiles() {
           <button type="button" className="training-secondary" disabled={busy} onClick={() => void act(sdk => sdk.signOutStudyAccount())}>Sair da conta</button>
         </> : <>
           <p>Entre para guardar seus casos concluídos e sua revisão na sua conta. Sem entrar, o progresso fica só neste navegador.</p>
+          {studyGoogleEnabled && mode === 'signin' && <>
+            <button className="study-profile-google" type="button" disabled={busy || !client}
+              onClick={() => void act(sdk => sdk.enterStudyAccountWithGoogle(), true)}>
+              <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true" focusable="false">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.2 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z" />
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.24 5.48-4.74 7.18l7.73 6A23.5 23.5 0 0 0 46.98 24.55Z" />
+                <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.28-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.88.93 7.55 2.58 10.78Z" />
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.8l-7.72-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z" />
+              </svg>
+              <span>{googlePending ? 'Aguardando o Google…' : 'Entrar com Google'}</span>
+            </button>
+            <p className="study-profile-divider">ou entre com e-mail</p>
+          </>}
           <form className="study-profile-form" onSubmit={submit}>
             <label>E-mail<input required autoComplete="email" type="email" value={email} onChange={e => setEmail(e.target.value)} /></label>
             {mode !== 'reset' && <label>Senha<input required minLength={mode === 'signup' ? 8 : undefined}
@@ -193,8 +222,8 @@ export default function StudyProfiles() {
           </form>
           <div className="study-profile-actions">
             {mode !== 'signin' && <button className="training-secondary" type="button" onClick={() => choose('signin')}>Voltar para entrar</button>}
-            {mode === 'signin' && <><button className="training-secondary" type="button" onClick={() => choose('signup')}>Criar conta</button>
-              <button className="training-secondary" type="button" onClick={() => choose('reset')}>Esqueci a senha</button></>}
+            {mode === 'signin' && <><button className="training-secondary" type="button" disabled={busy} onClick={() => choose('signup')}>Criar conta</button>
+              <button className="training-secondary" type="button" disabled={busy} onClick={() => choose('reset')}>Esqueci a senha</button></>}
           </div>
         </>}
       {message && <p role="status" className="study-profile-message">{message}</p>}

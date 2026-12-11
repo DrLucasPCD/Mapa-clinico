@@ -35,3 +35,7 @@ node tests/study-firebase-rules.emulator.mjs
 ```
 
 Os endereços do emulador são locais e só são utilizados em desenvolvimento. O teste de regras não entra em contato com projetos reais.
+
+## Opcional: login com Google
+
+O cliente web tem um botão de login Google desativado por padrão. Para ativar, habilite o provedor no Firebase Authentication com um endereço **de suporte destinado à exibição pública** que seja elegível para o projeto, autorize o domínio oficial e habilite `VITE_STUDY_GOOGLE_ENABLED=1` no build. Não publique e-mail pessoal sem autorização. O emulador já ativa o botão para testes locais. E-mail/senha e suas regras não são removidos; não copie histórico entre UIDs se o Firebase sinalizar colisão de método.

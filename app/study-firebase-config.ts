@@ -2,6 +2,7 @@
 const env = import.meta.env;
 
 export const useStudyFirebaseEmulators = env.DEV && env.VITE_STUDY_FIREBASE_EMULATORS === '1';
+export const studyGoogleEnabled = useStudyFirebaseEmulators || env.VITE_STUDY_GOOGLE_ENABLED === '1';
 export const studyFirebaseConfig = useStudyFirebaseEmulators ? {
   apiKey: 'demo-local-only-key',
   authDomain: 'demo-mapa-clinico.firebaseapp.com',

@@ -5,7 +5,7 @@
 .semester-eyebrow { color:#08676b; font-weight:780; font-size:.76rem; letter-spacing:.07em; }
 .semester-selection { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
 .semester-selection label { min-width:0; display:grid; gap:5px; font-weight:670; }
-.semester-selection select { min-height:44px; min-width:0; width:100%; padding:6px 10px; border-radius:8px; border:1px solid #94aebd; background:#fff; color:#173748; font-size:16px; }
+.semester-selection :is(select,input) { min-height:44px; min-width:0; width:100%; padding:6px 10px; border-radius:8px; border:1px solid #94aebd; background:#fff; color:#173748; font-size:16px; }
 .semester-selection p { grid-column:1/-1; }
 .semester-lesson { display:grid; gap:14px; }
 .semester-lesson-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:9px; }
@@ -24,3 +24,10 @@
 .semester-lesson footer { border-top:1px solid #d0e0e8; padding-top:12px; font-size:.86rem; }
 .semester-lesson footer a { color:#075a75; text-decoration:underline; }
 @media(max-width:590px) { .semester-selection { grid-template-columns:1fr; } }
+
+.semester-topic-select,.semester-course-outline { grid-column:1/-1; }
+.semester-course-outline summary { cursor:pointer; padding:5px 0; font-weight:700; }
+.semester-course-outline ol { padding-inline-start:25px; max-height:min(410px,55vh); overflow:auto; }
+.semester-course-outline button { width:100%; display:flex; justify-content:space-between; gap:.5rem; min-height:44px; align-items:center; padding:4px 7px; text-align:left; }
+.semester-course-outline button[aria-current=true] { background:#e0f4ef; color:#064541; border-radius:5px; font-weight:700; }
+.semester-course-outline button span { color:#075c43; font-weight:800; }
