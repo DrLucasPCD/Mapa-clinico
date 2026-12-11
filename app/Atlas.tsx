@@ -9,6 +9,8 @@ import {
 import AtlasSurface from './AtlasSurface';
 import { loadDetailedModel, detailedStructureMatches } from './detailed-models';
 import { relativeSlice, type AtlasGuide } from './atlas-slice';
+import { atlasMetricCut, atlasMetricPlanes, atlasMetricRange, type AtlasMetricPlane } from './atlas-metric';
+import './atlas-metric.css';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { heartLighting, isHeartStructure } from './heart-model';
 import { prepareHeartMotion, type HeartRig } from './heart-motion';
@@ -49,6 +51,12 @@ export default function Atlas(props: AtlasProps) {
   const host = useRef<HTMLDivElement>(null),
     current = useRef(props);
   current.current = props;
+  const metricBounds = useRef<((selection: string) => T.Box3 | null) | null>(null);
+  const metricClip = useRef<{ plane: AtlasMetricPlane; metres: number } | null>(null);
+  const [metricRevision, setMetricRevision] = useState(0);
+  const [metric, setMetric] = useState(false);
+  const [metricPlane, setMetricPlane] = useState<AtlasMetricPlane>('axial');
+  const [metricOffset, setMetricOffset] = useState<number | null>(null);
   const [status, setStatus] = useState('Carregando atlas anatômico…');
   const [contextUnavailable, setContextUnavailable] = useState(false);
   const [rendererAttempt, setRendererAttempt] = useState(0);
@@ -62,6 +70,7 @@ export default function Atlas(props: AtlasProps) {
       frame = 0;
     const el = host.current;
     setPoints([]);
+    metricBounds.current = null;
     setContextUnavailable(false);
     setStatus('Carregando modelo anatômico detalhado…');
     let renderer: T.WebGLRenderer;
@@ -159,6 +168,14 @@ export default function Atlas(props: AtlasProps) {
           box.expandByObject(mesh);
           grouped.set(id, box);
         });
+        metricBounds.current = selection => {
+          const bounds = new T.Box3();
+          for (const m of meshes) {
+            if (m.geometry.boundingBox && match(m, selection)) bounds.union(m.geometry.boundingBox);
+          }
+          return bounds.isEmpty() ? null : bounds;
+        };
+        setMetricRevision(revision => revision + 1);
         heartRig = prepareHeartMotion(meshes.filter(mesh => mesh.userData.isHeart));
         const groups: AtlasGroup[] = [];
         grouped.forEach((box, id) => {
@@ -332,7 +349,13 @@ export default function Atlas(props: AtlasProps) {
           : p.plane === 'axial'
             ? -((p.cut / 100) * 1.8)
             : 0.4 - (p.cut / 100) * 0.8;
-      slicePlane.visible = Boolean(p.slice) && (!p.layoutMode || p.layoutMode === 'assembled');
+      if (metricClip.current) {
+        const active = metricClip.current;
+        clip.normal.set(active.plane === 'sagital' ? 1 : 0,
+          active.plane === 'axial' ? 1 : 0, active.plane === 'coronal' ? 1 : 0);
+        clip.constant = -active.metres;
+      }
+      slicePlane.visible = Boolean(p.slice) && !metricClip.current && (!p.layoutMode || p.layoutMode === 'assembled');
       if (p.slice && p.slice !== renderedSlice) {
         if ('patientCorners' in p.slice) {
           const patientToAtlas = new T.Matrix4().fromArray(p.slice.atlasToPatient).invert();
@@ -544,6 +567,19 @@ export default function Atlas(props: AtlasProps) {
       renderer.domElement.remove();
     };
   }, [props.modelVariant, props.organs, rendererAttempt]);
+  const metricSelection = props.isolate ? props.isolateSelection ?? props.selected : props.selected;
+  const metricAxis = atlasMetricPlanes[metricPlane];
+  const metricAvailable = !props.explode && !props.beating && !props.motion && !props.ankleMotion &&
+    !props.ankleInversion && (!props.layoutMode || props.layoutMode === 'assembled');
+  const metricBox = useRef<{ key: string; box: T.Box3 | null }>({ key: '', box: null });
+  const metricKey = [metricRevision, metricSelection, props.modelVariant, rendererAttempt].join(':');
+  if (metric && metricBounds.current && metricBox.current.key !== metricKey)
+    metricBox.current = { key: metricKey, box: metricBounds.current(metricSelection) };
+  const box = metricBox.current.key === metricKey ? metricBox.current.box : null;
+  const range = box ? atlasMetricRange(box.min[metricAxis.axis], box.max[metricAxis.axis]) : null;
+  const sample = range && atlasMetricCut(range, metricOffset ?? range.lengthMm / 2);
+  useEffect(() => { setMetricOffset(null); }, [metricSelection, metricPlane, props.modelVariant]);
+  metricClip.current = metric && metricAvailable && sample ? { plane: metricPlane, metres: sample.metres } : null;
   const active = props.selected === activeMarker ? activeMarker : '';
   const currentPoint = points.find(point => point.id === active);
   const displayedStatus = contextUnavailable
@@ -564,7 +600,27 @@ export default function Atlas(props: AtlasProps) {
         onDetails={props.onDetails && currentPoint ? () => props.onDetails?.(currentPoint.id, currentPoint.name) : undefined}
       />}
     </AtlasSurface>
-    {props.slice && <div className="atlas-slice-caption">Plano {props.slice.plane}<br/>{'patientCorners' in props.slice
+    <details className="atlas-metric-panel" open={metric} onToggle={event => setMetric(event.currentTarget.open)}>
+      <summary>Cortes em milímetros · modelo de referência</summary>
+      {metric && <div>
+        <p>Passo de 1 mm no <strong>modelo genérico</strong>. Essa é a posição do plano de corte na malha, não uma medida do paciente nem a resolução anatômica do modelo.</p>
+        {!metricAvailable ? <p>Volte ao corpo montado e pause o movimento ou afastamento das estruturas para medir nesta vista.</p>
+        : !range || !sample ? <p>Selecione uma estrutura do Atlas para definir os limites do corte.</p>
+        : <>
+          <div className="atlas-metric-controls">
+            <label>Plano <select value={metricPlane} onChange={event => setMetricPlane(event.target.value as AtlasMetricPlane)}>
+              <option value="axial">Axial</option><option value="coronal">Coronal</option><option value="sagital">Sagital</option>
+            </select></label>
+            <button type="button" onClick={() => setMetricOffset(Math.round(sample.mm) - 1)} disabled={sample.mm <= 0} aria-label="Recuar 1 mm">−1 mm</button>
+            <label>Posição em milímetros <input type="range" min="0" max={range.lastStep} step="1" value={Math.min(range.lastStep, Math.round(sample.mm))} onChange={event => setMetricOffset(event.target.valueAsNumber)} /></label>
+            <button type="button" onClick={() => setMetricOffset(Math.round(sample.mm) + 1)} disabled={sample.mm >= range.lengthMm} aria-label="Avançar 1 mm">+1 mm</button>
+          </div>
+          <output>{sample.mm.toLocaleString('pt-BR',{ maximumFractionDigits: 1 })} / {range.lengthMm.toLocaleString('pt-BR',{ maximumFractionDigits: 1 })} mm · {metricAxis.origin} → {metricAxis.destination}</output>
+          {props.slice && <p>O guia do exame fica oculto enquanto o corte métrico estiver ativo.</p>}
+        </>}
+      </div>}
+    </details>
+    {props.slice && !metricClip.current && <div className="atlas-slice-caption">Plano {props.slice.plane}<br/>{'patientCorners' in props.slice
       ? 'Plano DICOM · ajuste aproximado por marcos'
       : `Referência didática · posição relativa ${Math.round(props.slice.fraction * 100)}%`}</div>}
   </>;

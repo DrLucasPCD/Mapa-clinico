@@ -1,5 +1,5 @@
 const storageKey = 'mapa-training-review-v1';
-export type TrainingReviewKind = 'curriculum' | 'visual' | 'plantao';
+export type TrainingReviewKind = 'curriculum' | 'visual' | 'plantao' | 'integrated';
 export type TrainingReviewEntry = { kind: TrainingReviewKind; id: string };
 
 export function getTrainingReview(): TrainingReviewEntry[] {
@@ -7,7 +7,7 @@ export function getTrainingReview(): TrainingReviewEntry[] {
     const items: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
     if (!Array.isArray(items)) return [];
     return items.filter((item): item is TrainingReviewEntry =>
-      item && ['curriculum', 'visual', 'plantao'].includes(item.kind) && typeof item.id === 'string');
+      item && ['curriculum', 'visual', 'plantao', 'integrated'].includes(item.kind) && typeof item.id === 'string');
   } catch { return []; }
 }
 

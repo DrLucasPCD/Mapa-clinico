@@ -4,6 +4,10 @@
 
 ## O que esta versão faz
 
+- **Caso integrado de AVC**: vinheta, imagem com marcação por toque ou teclado, pergunta de topografia e correção com o Atlas contextual. A tela inicial permite retomar a etapa salva no navegador; erros podem ser refeitos diretamente em **Minha revisão**.
+- **Cortes métricos no Atlas**: passo de 1 mm nos três planos, relativo aos limites da estrutura selecionada na malha de referência. O passo não aumenta o detalhe da malha nem representa a anatomia do paciente. No DICOM, o aplicativo mostra a geometria em milímetros e distingue o espaçamento nativo dos cortes do passo solicitado.
+- **Acessibilidade no treino**: marcação, ajuste da sonda e seleção de estruturas também por botões e teclado, sem exigir arrastar.
+
 - **Laboratório de ECG** com coração 3D, vetor sincronizado ao traçado, 12 derivações convencionais e derivações direitas e posteriores. Inclui nove padrões sintéticos, velocidade e ganho ajustáveis, reprodução com pausa, guia de leitura e diagrama hexaxial arrastável com cálculo do eixo frontal.
 - O coração 3D permite selecionar os eixos das 17 derivações disponíveis. A condução elétrica é exibida no mesmo modelo e acompanha o cursor do traçado. Os botões de etapa levam ao trecho correspondente do ECG. Em **Posicionar eletrodos**, o guia mostra os pontos da montagem padrão e das complementares em vistas anterior, lateral e posterior, com prática de colocação.
 - **Laboratório 3D** com dissecação de coração e encéfalo, camadas translúcidas e recortes em três planos. O coração deforma as câmaras por região, com torção ventricular, valvas móveis e fluxo ilustrado. ECG, pressão e volume didáticos acompanham a fase sob câmera fixa. O laboratório inclui uma simulação de placa, fio-guia, balão e stent na descendente anterior. O encéfalo oferece exploração de giros e núcleos, nuvem de pontos da malha, neurônio esquemático e conformações moleculares do PubChem.

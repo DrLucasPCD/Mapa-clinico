@@ -1,0 +1,7 @@
+.atlas-metric-panel { position:relative; margin:.55rem 0; padding:.65rem .75rem; border:1px solid #496675; border-radius:.5rem; background:#101f2b; color:#effbff; }
+.atlas-metric-panel summary { cursor:pointer; font-weight:650; min-height:24px; }
+.atlas-metric-panel p { margin:.55rem 0; font-size:.85rem; line-height:1.45; }
+.atlas-metric-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .75rem; }
+.atlas-metric-controls label { display:flex; align-items:center; gap:.35rem; flex-wrap:wrap; }
+.atlas-metric-controls button, .atlas-metric-controls select { min-height:40px; }
+.atlas-metric-panel output { margin-top:.35rem; display:block; font-size:.88rem; }
