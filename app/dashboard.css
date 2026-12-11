@@ -1026,3 +1026,11 @@
 
 .atlas-column > .column-tabs .atlas-lab-link { display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap; padding-inline:5px; color:#adf0ef; }
 .atlas-column > .column-tabs .atlas-lab-link:hover { background:#126477; color:#fff; }
+
+/* A single primary navigation; advanced routes still exist behind one group. */
+.clinical-tools { border-top: 1px solid rgba(184,221,234,.24); margin-top:.45rem; padding-top:.45rem; }
+.clinical-tools > summary { cursor:pointer; list-style:none; }
+.clinical-tools > summary::-webkit-details-marker { display:none; }
+.clinical-tools[open] > summary .nav-chevron { transform:rotate(90deg); }
+.clinical-tools > div { border-left:1px solid rgba(184,221,234,.22); margin-left:.55rem; padding-left:.4rem; }
+@media(max-width:550px) { .clinical-tools > summary, .clinical-sidebar > .nav-item { min-height:44px; } }

@@ -4,7 +4,7 @@
 
 ## O que esta versão faz
 
-- **Caso integrado de AVC**: vinheta, imagem com marcação por toque ou teclado, pergunta de topografia e correção com o Atlas contextual. A tela inicial permite retomar a etapa salva no navegador; erros podem ser refeitos diretamente em **Minha revisão**.
+- **Caso integrado de AVC**: vinheta, imagem com marcação por toque ou teclado, pergunta de topografia e correção com o Atlas contextual. A tela inicial e o menu priorizam o estudo e a revisão; as ferramentas avançadas ficam em um único grupo. O progresso é salvo no navegador; erros podem ser refeitos diretamente em **Minha revisão**.
 - **Cortes métricos no Atlas**: passo de 1 mm nos três planos, relativo aos limites da estrutura selecionada na malha de referência. O passo não aumenta o detalhe da malha nem representa a anatomia do paciente. Também disponível nas malhas de coração e encéfalo do Laboratório 3D. No DICOM, o aplicativo mostra a geometria em milímetros, distingue a resolução nativa do passo solicitado e permite sobrepor lesão e órgão quando há máscaras DICOM SEG compatíveis da mesma série.
 - **Acessibilidade no treino**: marcação, ajuste da sonda e seleção de estruturas também por botões e teclado, sem exigir arrastar.
 

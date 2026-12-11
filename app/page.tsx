@@ -499,47 +499,47 @@ export default function App() {
       <div className="clinical-body">
         <nav id="clinical-navigation" aria-label="Navegação principal" className={`clinical-sidebar${mobileNav ? ' open' : ''}`}>
           {navItem('Início', Home, openStudyHome, workspaceMode === 'home', 'nav-overview')}
-          {navItem('Minhas listas', Bookmark, () => openNavDrawer('lists'))}
-
-          <h2 className="nav-heading"><Layers /> Explorar o corpo</h2>
-          {navItem('Atlas 3D', Layers, () => openAtlas(), workspaceMode === 'case' && caseView === 'atlas')}
-          <details className="nav-systems">
-            <summary className="nav-item"><Heart /> Sistemas do corpo <ChevronRight className="nav-chevron" /></summary>
+          {navItem('Casos e prática', Library, () => openTraining('library'), workspaceMode === 'library' || workspaceMode === 'integrated' || workspaceMode === 'plantao')}
+          {navItem('Minha revisão', ListChecks, () => openTraining('review'), workspaceMode === 'review')}
+          <details className="clinical-tools">
+            <summary className="nav-item"><Layers /> Ferramentas de estudo <ChevronRight className="nav-chevron" /></summary>
             <div>
-              {systems.map(([id, label, Icon]) => (
-                <button key={id} className="nav-item" aria-pressed={system === id} onClick={() => {
-                  if (!showAtlas || atlasExercise) openAtlas();
-                  setSystem(id);
-                  setIsolatedId('');
-                  setMobileNav(false);
-                  document.getElementById('atlas-panel')?.scrollIntoView({ block: 'nearest' });
-                }}><Icon /> {label}</button>
-              ))}
+              <h2 className="nav-heading">Anatomia e imagem</h2>
+              {navItem('Atlas 3D', Layers, () => openAtlas(), workspaceMode === 'case' && caseView === 'atlas')}
+              <details className="nav-systems">
+                <summary className="nav-item"><Heart /> Sistemas do corpo <ChevronRight className="nav-chevron" /></summary>
+                <div>
+                  {systems.map(([id, label, Icon]) => (
+                    <button key={id} className="nav-item" aria-pressed={system === id} onClick={() => {
+                      if (!showAtlas || atlasExercise) openAtlas();
+                      setSystem(id);
+                      setIsolatedId('');
+                      setMobileNav(false);
+                      document.getElementById('atlas-panel')?.scrollIntoView({ block: 'nearest' });
+                    }}><Icon /> {label}</button>
+                  ))}
+                </div>
+              </details>
+              {navItem('Imagens (TC, RM, RX)', ScanLine, openImaging, workspaceMode === 'imaging')}
+              {navItem('Simulador de USG', Activity, () => openUltrasound(), workspaceMode === 'ultrasound' && !echoWorkspace)}
+              {navItem('Simulador de ecocardiografia', Activity, openEcho, echoWorkspace)}
+              {navItem('Artérias e territórios', Activity, () => openStudy('vessels'), workspaceMode === 'study' && studyTab === 'vessels')}
+              <h2 className="nav-heading">Prática</h2>
+              {navItem('Caso integrado · AVC', Brain, () => openIntegrated(), workspaceMode === 'integrated')}
+              {navItem('Caso em estudo', Focus, () => openCase(), workspaceMode === 'case' && caseView === 'case')}
+              {navItem('Modo Plantão', Stethoscope, () => openTraining('plantao'), workspaceMode === 'plantao')}
+              {navItem('Percursos de estudo', BookOpen, () => openPaths(), workspaceMode === 'paths')}
+              {navItem('Laboratório integrado', Activity, () => openLab(), workspaceMode === 'lab')}
+              {navItem('Treino visual', Focus, () => openTraining('visual'), workspaceMode === 'visual')}
+              {navItem('Simulados e questões', ListChecks, () => openStudy('quiz'), workspaceMode === 'study' && studyTab === 'quiz')}
+              <h2 className="nav-heading">Material de consulta</h2>
+              {navItem('Minhas listas', Bookmark, () => openNavDrawer('lists'))}
+              {navItem('Mapas mentais', Brain, () => openNavDrawer('maps'))}
+              {navItem('Publicações', Newspaper, () => openAtlas('publications'), workspaceMode === 'case' && caseView === 'publications')}
+              {navItem('Protocolos e diretrizes', Library, () => openNavDrawer('protocols'))}
+              {navItem('Roteiro da faculdade', BookOpen, () => openStudy('topics'), workspaceMode === 'study' && studyTab === 'topics')}
             </div>
           </details>
-          {navItem('Imagens (TC, RM, RX)', ScanLine, openImaging, workspaceMode === 'imaging')}
-          {navItem('Simulador de USG', Activity, () => openUltrasound(), workspaceMode === 'ultrasound' && !echoWorkspace)}
-          {navItem('Simulador de ecocardiografia', Activity, openEcho, echoWorkspace)}
-          {navItem('Artérias e territórios', Activity, () => openStudy('vessels'), workspaceMode === 'study' && studyTab === 'vessels')}
-
-          <h2 className="nav-heading"><Stethoscope /> Casos clínicos</h2>
-          {navItem('Caso integrado · AVC', Brain, () => openIntegrated(), workspaceMode === 'integrated')}
-          {navItem('Biblioteca de casos', Library, () => openTraining('library'), workspaceMode === 'library')}
-          {navItem('Caso em estudo', Focus, () => openCase(), workspaceMode === 'case' && caseView === 'case')}
-          {navItem('Modo Plantão', Stethoscope, () => openTraining('plantao'), workspaceMode === 'plantao')}
-          {navItem('Percursos de estudo', BookOpen, () => openPaths(), workspaceMode === 'paths')}
-
-          <h2 className="nav-heading"><Activity /> Laboratórios</h2>
-          {navItem('Laboratório integrado', Activity, () => openLab(), workspaceMode === 'lab')}
-          {navItem('Treino visual', Focus, () => openTraining('visual'), workspaceMode === 'visual')}
-
-          <h2 className="nav-heading"><BookOpen /> Minha aprendizagem</h2>
-          {navItem('Minha revisão', ListChecks, () => openTraining('review'), workspaceMode === 'review')}
-          {navItem('Mapas mentais', Brain, () => openNavDrawer('maps'))}
-          {navItem('Publicações', Newspaper, () => openAtlas('publications'), workspaceMode === 'case' && caseView === 'publications')}
-          {navItem('Protocolos e diretrizes', Library, () => openNavDrawer('protocols'))}
-          {navItem('Simulados e questões', ListChecks, () => openStudy('quiz'), workspaceMode === 'study' && studyTab === 'quiz')}
-          {navItem('Roteiro da faculdade', BookOpen, () => openStudy('topics'), workspaceMode === 'study' && studyTab === 'topics')}
         </nav>
         <main className={`dashboard-stage workspace-${workspaceMode}${workspaceMode === 'imaging' && imagingFromIntegrated ? ' imaging-from-integrated' : ''}${trainingWorkspace ? ' workspace-training' : ''}${showAtlas && trainingWorkspace ? ' training-with-atlas' : ''}`}>
           {showAtlas && (atlasExercise ? (
@@ -842,16 +842,6 @@ export default function App() {
               onClick={() => openIntegrated(integratedReviewStep)}>
               <ArrowLeft size={17} aria-hidden="true" /> Voltar ao caso de AVC
             </button>}
-            {workspaceMode !== 'lab' && workspaceMode !== 'home' && workspaceMode !== 'integrated' && <nav className="workspace-tabs" aria-label="Área de estudo">
-              <button className={workspaceMode === 'paths' ? 'active' : ''} onClick={() => openPaths()}>Percursos</button>
-              <button className={workspaceMode === 'case' ? 'active' : ''} onClick={() => openCase()}>Casos</button>
-              <button className={workspaceMode === 'study' ? 'active' : ''} onClick={() => setWorkspaceMode('study')}>Estudar</button>
-              <button className={workspaceMode === 'imaging' ? 'active' : ''} onClick={openImaging}>TC / RM</button>
-              <button className={workspaceMode === 'ultrasound' && !echoWorkspace ? 'active' : ''} onClick={() => openUltrasound()}>USG</button>
-              <button className={echoWorkspace ? 'active' : ''} onClick={openEcho}>Eco</button>
-              <button className={workspaceMode === 'plantao' ? 'active' : ''} onClick={() => openTraining('plantao')}>Plantão</button>
-              <button onClick={() => openLab('ecg')}>ECG</button>
-            </nav>}
             {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} onCase={() => openIntegrated()}
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
             : workspaceMode === 'integrated' ? <Suspense fallback={<p className="training-screen" role="status">Abrindo o caso de AVC…</p>}>
