@@ -8,6 +8,8 @@ VITE_STUDY_FIREBASE_API_KEY = "AIzaSyAu_Dph_59-aTfz6CpZu8wsa3KDewVolqk"
 VITE_STUDY_FIREBASE_AUTH_DOMAIN = "mapa-clinico-estudos.firebaseapp.com"
 VITE_STUDY_FIREBASE_PROJECT_ID = "mapa-clinico-estudos"
 VITE_STUDY_FIREBASE_APP_ID = "1:351045467046:web:62b27219151d40dc986d67"
+VITE_STUDY_GOOGLE_ENABLED = "1"
+
 [[redirects]]
 from = "/*"
 to = "/index.html"
