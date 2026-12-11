@@ -1,0 +1,26 @@
+.semester-study { width:100%; max-width:980px; margin-inline:auto; min-width:0; }
+.semester-study h1 { margin:0; font-size:clamp(1.45rem,3.2vw,2.1rem); }
+.semester-study h2,.semester-study h3,.semester-study p { margin:0; }
+.semester-study p { line-height:1.55; }
+.semester-eyebrow { color:#08676b; font-weight:780; font-size:.76rem; letter-spacing:.07em; }
+.semester-selection { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
+.semester-selection label { min-width:0; display:grid; gap:5px; font-weight:670; }
+.semester-selection select { min-height:44px; min-width:0; width:100%; padding:6px 10px; border-radius:8px; border:1px solid #94aebd; background:#fff; color:#173748; font-size:16px; }
+.semester-selection p { grid-column:1/-1; }
+.semester-lesson { display:grid; gap:14px; }
+.semester-lesson-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:9px; }
+.semester-lesson [tabindex="-1"] { outline-offset:3px; }
+.semester-lesson [tabindex="-1"] > * + * { margin-top:9px; }
+.semester-done { display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border-radius:12px; background:#dbf1e7; color:#18533d; font-weight:700; }
+.semester-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.semester-actions button { min-height:44px; }
+.semester-actions button[aria-pressed=true] { background:#d8f3ec; color:#064541; border-color:#087469; }
+.semester-contrast { padding:12px; border-radius:8px; border-left:4px solid #338394; background:#edf6f9; }
+.semester-answers { display:grid; gap:7px; border:0; padding:0; min-width:0; }
+.semester-answers legend { font-weight:720; padding:0; margin-bottom:8px; }
+.semester-answers label { cursor:pointer; display:flex; align-items:center; gap:8px; min-height:44px; padding:8px 10px; border-radius:8px; border:1px solid #94aebd; }
+.semester-answers label.selected { background:#e5f4f3; border-color:#087469; }
+.semester-feedback { padding:12px; }
+.semester-lesson footer { border-top:1px solid #d0e0e8; padding-top:12px; font-size:.86rem; }
+.semester-lesson footer a { color:#075a75; text-decoration:underline; }
+@media(max-width:590px) { .semester-selection { grid-template-columns:1fr; } }

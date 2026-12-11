@@ -1,4 +1,4 @@
-"""Render the reviewed Modo Plantão transcripts with the pinned Faber voice."""
+"""Render local educational narration with the pinned Faber voice."""
 import hashlib
 from io import BytesIO
 import json
@@ -23,15 +23,18 @@ for file, digest in pinned.items():
             raise ValueError(f"Revisão do modelo Faber inesperada: {file.name}")
 
 voice = PiperVoice.load(model, config_path=config)
-root = Path(__file__).resolve().parents[1] / "public/audio/plantao"
+folder = sys.argv[2] if len(sys.argv) > 2 else "plantao"
+if folder not in ("plantao", "brain"):
+    raise ValueError("Área de áudio inválida")
+root = Path(__file__).resolve().parents[1] / "public/audio" / folder
 root.mkdir(parents=True, exist_ok=True)
 clips = json.load(sys.stdin)
 
 with TemporaryDirectory(dir=root) as directory:
     stage = Path(directory)
     for index, clip in enumerate(clips, 1):
-        if not re.fullmatch(r"/audio/plantao/[0-9a-f]{8}\.mp3", clip["url"]):
-            raise ValueError("Caminho inválido de áudio do Plantão")
+        if not re.fullmatch(rf"/audio/{folder}/[0-9a-f]{{8}}\.mp3", clip["url"]):
+            raise ValueError("Caminho inválido do áudio")
         filename = clip["url"].rsplit("/", 1)[1]
         destination = root / filename
         if destination.exists():

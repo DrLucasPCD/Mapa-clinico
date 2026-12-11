@@ -1,3 +1,4 @@
+import { readStudyValue, writeStudyValue, recordCompletedCase } from './study-profiles';
 import { useEffect, useState } from 'react';
 import { cases, type ClinicalCase } from './content';
 
@@ -35,7 +36,7 @@ const atlasTargets: Record<string, { id: string; label: string; role: string }[]
 
 export function readCaseJourneyRecords(): Records {
   try {
-    const value = JSON.parse(localStorage.getItem(CASE_JOURNEY_STORAGE_KEY) || '{}');
+    const value = JSON.parse(readStudyValue(CASE_JOURNEY_STORAGE_KEY) || '{}');
     if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
     return Object.fromEntries(Object.entries(value).filter(([id, entry]) => /^\d+$/.test(id) && entry && typeof entry === 'object' && !Array.isArray(entry)).map(([id, raw]) => {
       const entry = raw as RecordEntry;
@@ -57,13 +58,14 @@ export default function CaseJourney({ item, period, onLocate, onSelectCase, onFo
   const save = (entry: Partial<RecordEntry>) => {
     setRecords(previous => {
       const next = { ...previous, [item.id]: { ...previous[item.id], ...entry } };
-      try { localStorage.setItem(CASE_JOURNEY_STORAGE_KEY, JSON.stringify(next)); } catch { /* armazenamento opcional */ }
+      try { writeStudyValue(CASE_JOURNEY_STORAGE_KEY, JSON.stringify(next)); } catch { /* armazenamento opcional */ }
       return next;
     });
   };
   const answerQuestion = (choice: number) => {
     setAnswer(choice);
     save({ answer: choice, wrong: choice !== item.correct, completed: true });
+    recordCompletedCase('case', item.id);
   };
   const reviewItems = Object.entries(records).filter(([, entry]) => entry.wrong || entry.note?.trim());
 
@@ -76,6 +78,6 @@ export default function CaseJourney({ item, period, onLocate, onSelectCase, onFo
     {step === 2 && <div className="journey-stage"><h4>Procure o achado</h4><p>{focus.imageTask}</p><p className="journey-prompt">Use a imagem acima. Se houver pilha, percorra os cortes com o scroll ou pelas miniaturas.</p><button className="journey-primary" onClick={() => setStep(3)}>Responder questão →</button></div>}
     {step === 3 && <div className="journey-stage"><h4>{item.question}</h4><div className="journey-options">{item.options.map((option, index) => <button key={option} className={answer === index ? (index === item.correct ? 'correct' : 'incorrect') : ''} onClick={() => answerQuestion(index)}>{String.fromCharCode(65 + index)}. {option}</button>)}</div>{answer !== null && <p role="status" className="journey-feedback"><strong>{answer === item.correct ? 'Correto.' : `Reveja: ${item.options[item.correct]}.`}</strong> {item.explanation}</p>}<button onClick={() => setRevealed(value => !value)}>{revealed ? 'Ocultar discussão' : 'Revelar achados e discussão'}</button>{revealed && <p className="journey-findings">{item.findings} <small>{item.certainty}</small></p>}</div>}
     <label className="journey-note">Minha observação neste caso<textarea value={current.note ?? ''} maxLength={1200} placeholder="O que preciso rever? Qual corte ou estrutura chamou atenção?" onChange={event => save({ note: event.target.value })} /></label>
-    <small className="journey-local">Suas notas e respostas ficam neste dispositivo.</small>
+    <small className="journey-local">Suas notas ficam neste dispositivo. A conclusão pode acompanhar sua conta.</small>
   </section>;
 }

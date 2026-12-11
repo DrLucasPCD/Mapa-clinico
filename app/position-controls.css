@@ -1,0 +1,9 @@
+.position-controls { display:grid; gap:.35rem; padding:.65rem 0; }
+.position-controls-label { font-size:.86rem; font-weight:600; }
+.position-controls-buttons { display:flex; gap:.35rem; flex-wrap:wrap; align-items:center; }
+.position-controls-buttons button {
+  min-width:44px; min-height:44px; padding:.35rem .65rem; border:1px solid #6b8e9e;
+  border-radius:.45rem; color:#f2fbff; background:#173444; cursor:pointer; font:inherit;
+}
+.position-controls-buttons button:hover,.position-controls-buttons button[aria-pressed="true"] { color:#fff; background:#2b5f72; }
+.position-controls-buttons button:focus-visible { outline:3px solid #ffdc7a; outline-offset:2px; }

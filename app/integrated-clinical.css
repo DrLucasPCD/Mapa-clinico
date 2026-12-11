@@ -1,0 +1,30 @@
+.integrated-session { margin-inline: auto; width: min(100%,78rem); }
+.integrated-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+.integrated-header h2 span { font-size:.6em; opacity:.8; font-weight:400; }
+.integrated-progress { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; list-style:none; padding:0; }
+.integrated-progress li { padding:.55rem .35rem; text-align:center; border-bottom:2px solid #465b68; }
+.integrated-progress li[aria-current] { border-color:#65edda; font-weight:700; }
+.integrated-session .visual-figure { max-width:28rem; }
+.integrated-session .visual-click { display:block; width:100%; padding:0; border:0; }
+.integrated-session .visual-click img { display:block; width:100%; height:auto; max-height:none; }
+.integrated-direction { display:flex; flex-wrap:wrap; gap:.5rem; margin-block:1rem .5rem; }
+.integrated-direction button { min-width:44px; min-height:44px; font-size:1.25rem; border:1px solid currentColor; border-radius:.5rem; background:transparent; cursor:pointer; }
+.integrated-session :focus-visible { outline:2px solid #5ce5d1; outline-offset:3px; }
+.integrated-options { display:grid; gap:.6rem; margin-block:1rem; }
+.integrated-options label { display:flex; align-items:center; gap:.5rem; min-height:44px; }
+.integrated-comparison { display:grid; gap:.7rem; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:36rem; margin-block:1rem; }
+.integrated-comparison figure { margin:0; }
+.integrated-comparison img { display:block; width:100%; border-radius:.5rem; }
+.integrated-comparison figcaption { font-size:.85rem; }
+.integrated-case-atlas { position:relative; margin-block:1rem; }
+.integrated-case-atlas .atlas-canvas { min-height:350px; }
+@media(max-width:530px){ .integrated-progress { gap:.25rem; font-size:.77rem; } .integrated-session button.training-primary,.integrated-session button.training-secondary { min-height:44px; } }
+
+.integrated-debrief > p { max-width:76ch; }
+.integrated-tools { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; border-bottom:1px solid #adcad5; padding-block:.5rem; margin-block:.85rem; }
+.integrated-tools button { min-height:44px; padding:.35rem .75rem; border:1px solid #5d899b; border-radius:.55rem; background:#f4fafc; color:#123649; font-weight:650; }
+.integrated-tools button[aria-pressed=true] { background:#145470; color:#fff; border-color:#145470; }
+.integrated-session [hidden] { display:none !important; }
+.integrated-session .imaging-workbench { margin-block:.5rem; min-width:0; }
+.lab3d-embedded .lab3d-case-advanced { min-height:44px; }
+@media(max-width:550px){ .integrated-tools button { flex:1 1 auto; } }

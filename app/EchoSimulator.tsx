@@ -18,6 +18,7 @@ import {
   type EchoWindow,
 } from './echo-windows';
 import { labLayers } from './lab3d-data';
+import { PositionControls, positionDirection } from './PositionControls';
 import './lab3d.css';
 
 const Lab3dScene = lazy(() => import('./Lab3dScene'));
@@ -122,6 +123,16 @@ export default function EchoSimulator() {
     [local],
   );
 
+  // Play the newly acquired view once it mounts, not for every small move
+  // inside the same acoustic window. Keep pause/seek useful for studying a beat.
+  useEffect(() => {
+    const current = video.current;
+    if (mode !== 'probe' || !example || !current) return;
+    void current.play().catch(() => {
+      // Native controls remain available if the browser denies autoplay.
+    });
+  }, [mode, example]);
+
   const changeProbe = (event: PointerEvent) => {
     const rect = map.current?.getBoundingClientRect();
     if (!rect?.width || !rect.height || !pointer.current) return;
@@ -150,6 +161,17 @@ export default function EchoSimulator() {
   const endPointer = (event: PointerEvent) => {
     if (pointer.current?.id === event.pointerId) pointer.current = null;
   };
+  const nudgeProbe = (dx: number, dy: number, precise: boolean) => {
+    const step = precise ? .01 : .025;
+    setProbe(previous => ({
+      ...previous,
+      x: clamp(previous.x + dx * step, .12, .88),
+      y: clamp(previous.y + dy * step, .14, .68),
+    }));
+  };
+  const nudgeRoll = (delta: number) => setProbe(previous => ({
+    ...previous, roll: ((previous.roll + delta + 540) % 360) - 180,
+  }));
   const choose = (id: EchoWindow) => {
     const { x, y, roll, tilt } = echoWindows[id];
     setProbe((previous) => ({ ...previous, x, y, roll, tilt }));
@@ -215,7 +237,7 @@ export default function EchoSimulator() {
           <p>
             Posicione a sonda no tórax, gire pelo marcador e incline o feixe.
             Compare a janela acústica no coração 3D com um cine real da mesma
-            vista.
+            vista. O cine começa sozinho ao encontrar outra janela.
           </p>
         </div>
         <span>Eco transtorácico</span>
@@ -326,19 +348,10 @@ export default function EchoSimulator() {
               onPointerCancel={endPointer}
               onLostPointerCapture={endPointer}
               onKeyDown={(event) => {
-                const delta = {
-                  ArrowUp: [0, -0.025],
-                  ArrowDown: [0, 0.025],
-                  ArrowLeft: [-0.025, 0],
-                  ArrowRight: [0.025, 0],
-                }[event.key];
-                if (!delta) return;
+                const direction = positionDirection(event.key);
+                if (!direction) return;
                 event.preventDefault();
-                setProbe((previous) => ({
-                  ...previous,
-                  x: clamp(previous.x + delta[0], 0.12, 0.88),
-                  y: clamp(previous.y + delta[1], 0.14, 0.68),
-                }));
+                nudgeProbe(direction.x, direction.y, event.shiftKey);
               }}
             />
             <div aria-hidden="true" className="echo-chest">
@@ -409,17 +422,20 @@ export default function EchoSimulator() {
                   }[event.key];
                   if (!increment) return;
                   event.preventDefault();
-                  setProbe((previous) => ({
-                    ...previous,
-                    roll: ((previous.roll + increment + 540) % 360) - 180,
-                  }));
+                  nudgeRoll(increment);
                 }}
               />
               <span className="echo-probe-marker" aria-hidden="true" />
             </div>
           </div>
-          <div className="us-map-help">
-            Rotação {probe.roll}° · arraste a alça para girar
+          <div className="us-map-help">Toque no tórax ou use as setas para mover. Gire pela alça ou pelos botões.</div>
+          <PositionControls target="a sonda" onMove={nudgeProbe} />
+          <div className="position-controls" role="group" aria-label="Girar a sonda sem arrastar">
+            <span className="position-controls-label" role="status">Rotação: {probe.roll}°</span>
+            <div className="position-controls-buttons">
+              <button type="button" aria-label="Girar a sonda 15 graus à esquerda" onClick={() => nudgeRoll(-15)}>↶ 15°</button>
+              <button type="button" aria-label="Girar a sonda 15 graus à direita" onClick={() => nudgeRoll(15)}>↷ 15°</button>
+            </div>
           </div>
           <div className="echo-sliders">
             <label>

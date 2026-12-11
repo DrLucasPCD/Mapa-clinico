@@ -1,3 +1,4 @@
+import { readStudyValue, writeStudyValue } from './study-profiles';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, Crosshair, ExternalLink, RotateCcw } from 'lucide-react';
 import { pathCoreSteps, pathSteps, reviewAnswer, studyPaths, type PathProgress, type PathStep } from './study-paths';
@@ -15,7 +16,7 @@ function firstUnanswered(progress: PathProgress, id?: string) {
 export function readPathProgress(): PathProgress {
   const result: PathProgress = { paths: {} };
   try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+    const stored = JSON.parse(readStudyValue(storageKey) ?? 'null');
     if (studyPaths.some(path => path.id === stored?.lastPath)) result.lastPath = stored.lastPath;
     for (const path of studyPaths) {
       const saved = stored?.paths?.[path.id];
@@ -68,12 +69,7 @@ export default function StudyPaths({ period, entry, modelVariant, onLocate, onOp
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(progress));
-      setCanSave(true);
-    } catch {
-      setCanSave(false);
-    }
+    setCanSave(writeStudyValue(storageKey, JSON.stringify(progress)));
   }, [progress]);
 
   useEffect(() => {

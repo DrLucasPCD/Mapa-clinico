@@ -6,6 +6,7 @@ import { hasPatientGeometry, sliceCorners, sliceFrame } from './patient-geometry
 import { loadDetailedModel } from './detailed-models';
 import { mprGeometry, mprPlaneCorners } from './mpr';
 import { lesionColor, type LesionSurface } from './lesion-mask';
+import { referenceColor, type DicomReferenceSurface } from './useDicomReference';
 import {
   overlayStyle,
   slabPlaneEquations,
@@ -21,6 +22,7 @@ type Props = {
   onIndex: (index: number) => void;
   surface?: { positions: Float32Array; indices: Uint32Array } | null;
   lesion?: LesionSurface | null;
+  organReference?: DicomReferenceSurface | null;
   registration?: { matrix: number[]; modelVariant: 'male' | 'female' } | null;
   cursorPoint?: number[] | null;
   overlaySystems?: OverlaySystem[];
@@ -81,7 +83,7 @@ function outline(slice: DicomSlice) {
   return new T.LineLoop(new T.BufferGeometry().setFromPoints(points), new T.LineBasicMaterial({ color: 0x75e7e7, transparent: true, opacity: 0.22 }));
 }
 
-export default function PatientSlices({ series, index, windowCenter, windowWidth, onIndex, surface = null, lesion = null, registration = null, cursorPoint = null, overlaySystems = ['nervous', 'cardiovascular'], overlayClip = 'volume' }: Props) {
+export default function PatientSlices({ series, index, windowCenter, windowWidth, onIndex, surface = null, lesion = null, organReference = null, registration = null, cursorPoint = null, overlaySystems = ['nervous', 'cardiovascular'], overlayClip = 'volume' }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<T.WebGLRenderer | null>(null);
   const view = useRef<{series: DicomSeries; position: T.Vector3; target: T.Vector3; revision:number; isolated:boolean} | null>(null);
@@ -147,6 +149,18 @@ export default function PatientSlices({ series, index, windowCenter, windowWidth
       light.position.set(box.max.x + 1, box.min.y - 1, box.max.z + 1);
       light.target.position.copy(box.getCenter(new T.Vector3()));
       scene.add(light, light.target);
+    }
+    if (organReference && !isolated) {
+      const overlay = new T.BufferGeometry();
+      overlay.setAttribute('position', new T.BufferAttribute(organReference.surface.positions, 3));
+      overlay.setIndex(new T.BufferAttribute(organReference.surface.indices, 1));
+      const material = new T.MeshBasicMaterial({
+        color: referenceColor, transparent: true, opacity: .23, depthWrite: false,
+      });
+      resources.push(overlay, material);
+      const object = new T.Mesh(overlay, material);
+      object.renderOrder = 2;
+      scene.add(object);
     }
     const viewBounds = isolated && lesionGeometry?.boundingBox ? lesionGeometry.boundingBox : box;
     const center = viewBounds.getCenter(new T.Vector3());
@@ -281,12 +295,13 @@ export default function PatientSlices({ series, index, windowCenter, windowWidth
       (bounds.material as T.Material).dispose();
       if (registeredAtlas) disposeRegisteredAtlas(registeredAtlas);
     };
-  }, [series, safeIndex, usable, windowCenter, windowWidth, surface, lesionGeometry, isolated, registration, cursorPoint, resetView, overlaySystems, overlayClip]);
+  }, [series, safeIndex, usable, windowCenter, windowWidth, surface, lesionGeometry, organReference, isolated, registration, cursorPoint, resetView, overlaySystems, overlayClip]);
 
   if (!usable) return <p className="plane-status">Visualização espacial indisponível: esta série precisa de posição, orientação e espaçamento de pixel DICOM válidos em todos os cortes.</p>;
   return <section className="patient-slices" aria-label="Pilhas de cortes no espaço do paciente">
     <div ref={host} role="img" aria-label={lesion ? 'Reconstrução tridimensional da lesão no exame' : 'Cortes DICOM em três dimensões'} style={{ height: 300, borderRadius: 8, overflow: 'hidden', background: '#06131c' }} />
     {lesion && <small className="lesion-key"><i /> Região segmentada no exame</small>}
+    {organReference && !isolated && <small className="lesion-key organ-reference-key"><i /> Órgão ou estrutura segmentada no exame: {organReference.label}</small>}
     {(surface || registration || cursorPoint) && <small>{surface && "Ciano: superfície de alta densidade da TC. "}{registration && "Ciano: sistema nervoso; vermelho/azul: vasos; marfim: esqueleto, conforme as camadas escolhidas. "}{cursorPoint && "Verde e rosa: planos ortogonais na posição da mira."}</small>}
     {status && <p className="plane-status">{status}</p>}
     <div className="image-tools">{lesion && <button aria-pressed={isolated} onClick={() => setIsolate(value => !value)}>{isolated ? 'Mostrar cortes junto da lesão' : 'Isolar lesão'}</button>}<button onClick={() => setResetView(value => value + 1)}>Resetar vista 3D</button><button disabled={safeIndex === 0} onClick={() => onIndex(safeIndex - 1)}>← Corte anterior</button><button disabled={safeIndex === series.slices.length - 1} onClick={() => onIndex(safeIndex + 1)}>Próximo corte →</button></div>

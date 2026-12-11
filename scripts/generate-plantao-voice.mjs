@@ -2,13 +2,14 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
-const [python, model] = process.argv.slice(2);
+const [python, model, folder = 'plantao'] = process.argv.slice(2);
 if (!python || !model) {
   throw new Error(
-    'Uso: node scripts/generate-plantao-voice.mjs <python> <model.onnx>',
+    'Uso: node scripts/generate-plantao-voice.mjs <python> <model.onnx> [plantao|brain]',
   );
 }
 
+if (!['plantao','brain'].includes(folder)) throw new Error('Área de áudio inválida');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const server = await createServer({
   root,
@@ -18,10 +19,13 @@ const server = await createServer({
 });
 let lines;
 try {
-  const { plantaoVoiceLines } = await server.ssrLoadModule(
-    '/app/plantao-voice.ts',
-  );
-  lines = plantaoVoiceLines();
+  if (folder === 'brain') {
+    const { brainNarrationClips } = await server.ssrLoadModule('/app/brain-function.ts');
+    lines = brainNarrationClips();
+  } else {
+    const { plantaoVoiceLines } = await server.ssrLoadModule('/app/plantao-voice.ts');
+    lines = plantaoVoiceLines();
+  }
 } finally {
   await server.close();
 }
@@ -31,6 +35,7 @@ const result = spawnSync(
   [
     fileURLToPath(new URL('./synthesize-plantao-voice.py', import.meta.url)),
     model,
+    folder,
   ],
   {
     input: JSON.stringify(lines),

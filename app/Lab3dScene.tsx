@@ -27,15 +27,21 @@ import AnatomyMarkers, { type AnatomyMarker } from './AnatomyMarkers';
 import { createAnatomyMarkerProjection } from './anatomy-marker-projection';
 import { anatomyDisplayName, chamberOrBrainMarkers, getAnatomyDetail } from './anatomy-details';
 import type { AnatomyMetadata } from './AnatomyDetails';
+import { makeBrainFunctionalOverlay } from './brain-functional-overlay';
+import type { BrainOverlayState } from './brain-function';
 
 export type LabPart = { id: string; name: string; layer: string; metadata?: AnatomyMetadata; color: string };
 type Props = {
   scope: LabScale;
+  inactive?: boolean;
   molecule: Molecule;
   view: LabView;
   layers: string[];
   spread: number;
   cut: number;
+  metricOffsetMm?: number;
+  brainFunction?: BrainOverlayState;
+  onReferenceSize?: (size: [number, number, number] | null) => void;
   axis: LabAxis;
   selected: string;
   markers?: boolean;
@@ -179,6 +185,7 @@ export default function Lab3dScene(props: Props) {
     let base: T.Group;
     let coronary: ReturnType<typeof makeCoronaryDemo> | undefined;
     let heartRig: HeartRig | undefined;
+    let brainOverlay: ReturnType<typeof makeBrainFunctionalOverlay> | undefined;
     let indicators: ReturnType<typeof makeHeartIndicators> | undefined;
     let blood: ReturnType<typeof makeCoronaryFlow> | undefined;
     let electrical: ReturnType<typeof makeHeartElectrical> | undefined;
@@ -246,6 +253,7 @@ export default function Lab3dScene(props: Props) {
     setStatus('Carregando modelo 3D…');
     setParts([]);
     current.current.onParts([]);
+    current.current.onReferenceSize?.(null);
     async function load() {
       let model: T.Group;
       if (scope === 'neuron') {
@@ -294,6 +302,7 @@ export default function Lab3dScene(props: Props) {
       const size = box.getSize(new T.Vector3());
       scale = 2.45 / Math.max(size.x, size.y, size.z);
       modelSize.copy(size).multiplyScalar(scale);
+      if (scope === 'heart' || scope === 'brain') current.current.onReferenceSize?.([size.x, size.y, size.z]);
       pivot.position.copy(center).multiplyScalar(-scale);
       pivot.scale.setScalar(scale);
       pivot.add(model);
@@ -392,6 +401,16 @@ export default function Lab3dScene(props: Props) {
           } : undefined,
         });
       }
+      if (scope === 'brain') {
+        const centers = new Map(meshes.flatMap(item => {
+          item.mesh.geometry.computeBoundingBox();
+          const box = item.mesh.geometry.boundingBox;
+          return box && !box.isEmpty() ? [[item.id, box.getCenter(new T.Vector3())] as const] : [];
+        }));
+        // Geometry is baked in atlas metres; the overlay shares the model pivot.
+        brainOverlay = makeBrainFunctionalOverlay(centers);
+        pivot.add(brainOverlay.group);
+      }
       const ordered = [...entries.values()].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
       setParts(ordered);
       current.current.onParts(ordered);
@@ -479,6 +498,7 @@ export default function Lab3dScene(props: Props) {
     function draw(now: number) {
       frame = requestAnimationFrame(draw);
       const p = current.current;
+      if (p.inactive) { previous = now; return; }
       const delta =
         previous && p.playing ? Math.min(0.06, (now - previous) / 1000) : 0;
       absolute += delta;
@@ -563,6 +583,11 @@ export default function Lab3dScene(props: Props) {
       );
       const half = modelSize[axis] / 2 + p.spread * 0.6;
       clip.constant = p.cut <= 0 ? 10 : half * (1 - p.cut * 1.8);
+      if (p.metricOffsetMm !== undefined && (scope === 'heart' || scope === 'brain')) {
+        // Clipping plane is in display units; convert the native metres after recenter/zoom.
+        clip.constant = -modelSize[axis] / 2 +
+          Math.min(modelSize[axis], Math.max(0, p.metricOffsetMm * scale / 1000));
+      }
       if (echo?.group.visible && p.echoCut) {
         const normal = new T.Vector3(0, 0, 1).applyQuaternion(echo.group.quaternion);
         clip.setFromNormalAndCoplanarPoint(normal, pivot.localToWorld(echo.group.position.clone()));
@@ -693,6 +718,7 @@ export default function Lab3dScene(props: Props) {
         }
         tag.current.hidden = !show;
       }
+      brainOverlay?.update(p.brainFunction, now, !p.spread && !p.cut && !p.pointCloud);
       renderer.render(scene, camera);
       if (p.markers && !p.pointCloud) {
         markerProjection.update({
@@ -720,6 +746,7 @@ export default function Lab3dScene(props: Props) {
         item.ghost.dispose();
         item.solid.dispose();
       }
+      brainOverlay?.dispose();
       disposeObject(pivot);
       renderer.dispose();
       renderer.domElement.remove();

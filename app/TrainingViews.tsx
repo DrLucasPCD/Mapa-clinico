@@ -1,3 +1,7 @@
+import { semesterAreas, semesterLessons } from './semester5-data';
+import { getCompletedCases } from './study-profiles';
+import { useStudyActivity } from './StudyProfiles';
+import { findEcgExercise } from './ecg-learning';
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Box, Crosshair, Library, ListChecks } from 'lucide-react';
 import curriculum from './curriculum.json';
@@ -7,10 +11,11 @@ import { readPathProgress } from './StudyPaths';
 import { studyPaths } from './study-paths';
 import { libraryCases, type LibraryCase } from './training-data';
 import { atlasVisualTask, visualModalities, visualTasks, type VisualId, type VisualModality } from './visual-localization';
-import { resolvePlantaoReview, type PlantaoReview } from './plantao-cases';
+import { getPlantaoScenario, resolvePlantaoReview, type PlantaoReview } from './plantao-cases';
 import { getTrainingReview, recordTrainingReview } from './training-review';
 import { getClinicalPlan } from './plantao-clinical';
 import VisualCaseCatalog from './VisualCaseCatalog';
+import { PositionControls, positionDirection } from './PositionControls';
 
 type Mark = { x: number; y: number };
 export type { VisualId } from './visual-localization';
@@ -100,17 +105,18 @@ function VisualLocalization({ taskId, setTaskId, atlasSelection, selectAtlas, at
 }
 
 function AtlasExercise({ selection, onSelect }: { selection: string; onSelect: (id: string) => void }) {
-  const [checked, setChecked] = useState(false);
+  const [lastChecked, setLastChecked] = useState('');
+  const checked = selection !== '' && selection === lastChecked;
   const correct = selection === atlasVisualTask.target;
   return <div className="training-card">
     <h3>Joelho direito</h3>
     <p>{atlasVisualTask.prompt} Gire o modelo para conferir a posição do osso.</p>
     <p className="training-note">Seleção: {atlasVisualTask.choices.find(choice => choice.id === selection)?.label ?? 'Clique no modelo ou selecione uma opção.'}</p>
-    <details><summary>Responder pela lista</summary>
+    <details open><summary>Responder pela lista (sem girar o modelo)</summary>
       <div className="training-actions">{atlasVisualTask.choices.map(choice => <button className="training-secondary" key={choice.id} aria-pressed={selection === choice.id} onClick={() => onSelect(choice.id)}>{choice.label}</button>)}</div>
     </details>
     <button className="training-primary" disabled={!selection || checked} onClick={() => {
-      setChecked(true);
+      setLastChecked(selection);
       recordTrainingReview('visual', atlasVisualTask.id, correct);
     }}>Conferir estrutura</button>
     {checked && <p className="training-feedback" role="status"><strong>{correct ? 'Correto. ' : 'Reveja a vista anterior. '}</strong>{atlasVisualTask.explanation}</p>}
@@ -120,6 +126,15 @@ function AtlasExercise({ selection, onSelect }: { selection: string; onSelect: (
 function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
   const [mark, setMark] = useState<Mark | null>(null);
   const [checked, setChecked] = useState(false);
+  const moveMark = (dx: number, dy: number, precise: boolean) => {
+    setChecked(false);
+    setMark(previous => {
+      const { x, y } = previous ?? { x: .5, y: .5 };
+      const step = precise ? .01 : .025;
+      return { x: Math.max(0, Math.min(1, x + step * dx)), y: Math.max(0, Math.min(1, y + step * dy)) };
+    });
+  };
+  const centerMark = () => { setChecked(false); setMark({ x: .5, y: .5 }); };
   const correct = mark && ((mark.x - task.target.x) / task.target.rx) ** 2 + ((mark.y - task.target.y) / task.target.ry) ** 2 <= 1;
   return (
     <div className="training-card">
@@ -127,21 +142,27 @@ function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
       <p>{task.prompt}</p>
       <figure className="training-figure visual-figure">
         <div className="visual-image">
-          <button className="visual-click" aria-label="Marcar ponto no exame. Use as setas para mover o marcador. Com Shift, os passos ficam menores." onClick={event => {
+          <button type="button" className="visual-click" aria-label="Marcar ponto no exame. Use as setas para mover o marcador. Com Shift, os passos ficam menores." onClick={event => {
             const bounds = event.currentTarget.getBoundingClientRect();
+            if (event.detail === 0) {
+              if (!mark) centerMark();
+              return;
+            }
+            if (!bounds.width || !bounds.height) return;
             setChecked(false);
-            setMark(event.detail ? { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height } : { x: .5, y: .5 });
-          }} onKeyDown={event => {
-            const keys = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
-            const direction = keys[event.key as keyof typeof keys];
-            if (!Array.isArray(direction)) return;
-            event.preventDefault();
-            setChecked(false);
-            setMark(previous => {
-              const { x, y } = previous ?? { x: .5, y: .5 };
-              const step = event.shiftKey ? .01 : .025;
-              return { x: Math.max(0, Math.min(1, x + step * direction[0])), y: Math.max(0, Math.min(1, y + step * direction[1])) };
+            setMark({
+              x: Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)),
+              y: Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height)),
             });
+          }} onKeyDown={event => {
+            const direction = positionDirection(event.key);
+            if (event.key === 'Home' || (event.key === 'Enter' || event.key === ' ') && !mark) {
+              event.preventDefault();
+              centerMark();
+            } else if (direction) {
+              event.preventDefault();
+              moveMark(direction.x, direction.y, event.shiftKey);
+            }
           }}>
             <img src={task.image} alt={task.title} />
           </button>
@@ -153,6 +174,9 @@ function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
         </div>
         <figcaption>{task.credit} · <a href={task.source} target="_blank" rel="noreferrer">Fonte</a> · <a href={task.licence} target="_blank" rel="noreferrer">Licença</a></figcaption>
       </figure>
+      <p className="training-note">Toque no exame ou use os botões. Se focar a imagem, as setas movem o ponto e Home centraliza.</p>
+      <PositionControls target="o marcador" onMove={moveMark} onCenter={centerMark} />
+      <p className="training-note" role="status">{mark ? `Marcador: ${Math.round(mark.x * 100)}% da esquerda, ${Math.round(mark.y * 100)}% do topo.` : 'Nenhum ponto marcado.'}</p>
       <button className="training-primary" disabled={!mark || checked} onClick={() => {
         setChecked(true);
         recordTrainingReview('visual', task.id, Boolean(correct));
@@ -162,7 +186,7 @@ function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
   );
 }
 
-export function CaseLibrary({ onOpen }: { onOpen: (item: LibraryCase) => void }) {
+export function CaseLibrary({ onOpen, onIntegrated, onEcg, onPractice }: { onOpen: (item: LibraryCase) => void; onIntegrated?: () => void; onEcg?: () => void; onPractice?: (mode: 'plantao' | 'visual') => void }) {
   const [query, setQuery] = useState('');
   const [system, setSystem] = useState('');
   const [modality, setModality] = useState('');
@@ -181,6 +205,12 @@ export function CaseLibrary({ onOpen }: { onOpen: (item: LibraryCase) => void })
       <header className="training-header"><span className="training-icon"><Library size={23} /></span>
         <div><h2 id="library-title">Biblioteca de casos</h2><p>Encontre um caso por sintoma, sistema ou modalidade.</p></div>
       </header>
+      {(onIntegrated || onEcg || onPractice) && <div className="training-actions library-study-entry" aria-label="Começar uma sessão de estudo">
+        {onEcg && <button className="training-secondary" type="button" onClick={onEcg}>Interpretar ECG e Holter</button>}
+        {onPractice && <><button className="training-secondary" type="button" onClick={() => onPractice('plantao')}>Treinar no Plantão</button>
+          <button className="training-secondary" type="button" onClick={() => onPractice('visual')}>Praticar imagem e anatomia</button></>}
+        {onIntegrated && <button className="training-secondary" type="button" onClick={onIntegrated}>AVC: caso integrado</button>}
+      </div>}
       <div className="library-filters">
         <label>Sintoma ou tema<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Ex.: febre, trauma ou dor abdominal" /></label>
         {filters.map(filter => <label key={filter.key}>{filter.name}<select value={filter.value} onChange={event => filter.set(event.target.value)}>
@@ -217,9 +247,14 @@ export type ReviewDestination =
   | { kind: 'case'; id: string }
   | { kind: 'curriculum'; id: string }
   | { kind: 'visual'; id: VisualId }
+  | { kind: 'semester5'; id: string; practice?: boolean }
+  | { kind: 'ecg'; id: string }
+  | { kind: 'integrated'; id: 'image' | 'localization' }
   | { kind: 'plantao'; review: PlantaoReview };
 
 export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestination) => void }) {
+  useStudyActivity();
+  const completed = getCompletedCases();
   const paths = readPathProgress().paths;
   const caseNotes = readCaseJourneyRecords();
   const pending = getTrainingReview();
@@ -242,7 +277,25 @@ export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestinati
     } else if (item.kind === 'visual') {
       const task = [...visualTasks, atlasVisualTask].find(entry => entry.id === item.id);
       if (task) entries.push({ label: task.title, detail: 'Treino visual', destination: { kind: 'visual', id: task.id } });
-    } else {
+    } else if (item.kind === 'semester5') {
+      const lesson = semesterLessons.find(entry => entry.id === item.id);
+      if (lesson) entries.push({
+        label: lesson.title, detail: semesterAreas.find(([key]) => key === lesson.area)?.[1] ?? '5º período',
+        destination: { kind: 'semester5', id: lesson.id },
+      });
+    } else if (item.kind === 'ecg') {
+      const exercise = findEcgExercise(item.id);
+      if (exercise) entries.push({
+        label: exercise.title, detail: exercise.exam === 'holter' ? 'Holter · interpretação' : 'ECG · interpretação',
+        destination: { kind: 'ecg', id: item.id },
+      });
+    } else if (item.kind === 'integrated') {
+      if (item.id === 'image' || item.id === 'localization') entries.push({
+        label: item.id === 'image' ? 'AVC · localizar o achado na TC' : 'AVC · lateralidade e território',
+        detail: 'Caso integrado',
+        destination: { kind: 'integrated', id: item.id },
+      });
+    } else if (item.kind === 'plantao') {
       const pendingCase = resolvePlantaoReview(item.id);
       if (pendingCase) {
         const { scenario, review } = pendingCase;
@@ -263,6 +316,22 @@ export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestinati
           <button className="training-secondary" onClick={() => onOpen(entry.destination)}>Revisar</button>
         </li>)}
       </ul> : <p className="training-card" role="status">Sem revisões pendentes. As questões a vencer e os próximos erros aparecem aqui.</p>}
+      <section aria-labelledby="completed-case-heading">
+        <h3 id="completed-case-heading">Meus casos concluídos <small>({completed.length})</small></h3>
+        {completed.length > 0 ? <ul className="review-entries">{completed.map(item => {
+          const lesson = item.kind === 'semester5' ? semesterLessons.find(entry => entry.id === item.id) : undefined;
+          const base = item.kind === 'plantao' ? getPlantaoScenario(item.id) : undefined;
+          const library = item.kind === 'case' ? cases.find(entry => entry.id === item.id) : undefined;
+          const label = lesson?.title ?? base?.title ?? library?.title ?? (item.kind === 'integrated' && item.id === 'avc' ? 'AVC: da tomografia à anatomia' : 'Caso arquivado');
+          const destination: ReviewDestination | undefined = lesson ? { kind: 'semester5', id: lesson.id, practice: false }
+            : library ? { kind: 'case', id: library.id }
+            : item.kind === 'integrated' && item.id === 'avc' ? { kind: 'integrated', id: 'image' } : undefined;
+          return <li className="training-card" key={item.kind + '/' + item.id}>
+            <div><strong>{label}</strong><p>{item.at ? new Date(item.at).toLocaleDateString('pt-BR') : 'Histórico importado'}</p></div>
+            {destination && <button className="training-secondary" onClick={() => onOpen(destination)}>Rever caso</button>}
+          </li>;
+        })}</ul> : <p className="training-note">Os casos aparecem aqui depois que você os conclui.</p>}
+      </section>
     </section>
   );
 }

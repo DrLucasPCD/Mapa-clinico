@@ -1,3 +1,4 @@
+import { readStudyValue, writeStudyValue, recordCompletedCase } from './study-profiles';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -12,10 +13,13 @@ import {
 } from 'lucide-react';
 import {
   plantaoCases,
+  plantaoDisciplines,
+  randomPlantaoCaseId,
   getPlantaoScenario,
   plantaoReviewKey,
   type PlantaoReview,
   type PlantaoScenario,
+  type PlantaoStart,
 } from './plantao-cases';
 import { getClinicalPlan } from './plantao-clinical';
 import { hasPatientRecording, plantaoVoiceUrl } from './plantao-voice';
@@ -56,9 +60,6 @@ const legacyStages = [
   'Devolutiva',
 ];
 const autoVoicePreference = 'mapa-plantao-auto-voice';
-const disciplines = [
-  ...new Set(plantaoCases.map((item) => item.discipline)),
-].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const normalize = (value: string) =>
   value
     .normalize('NFD')
@@ -83,24 +84,28 @@ type Links = {
   onCloseAtlas: () => void;
   onUltrasound: () => void;
   onVisual: (id: VisualId) => void;
+  onIntegrated?: () => void;
 };
 
 export default function Plantao({
   review,
+  start,
+  visible: workspaceVisible = true,
   ...links
-}: Links & { review?: PlantaoReview }) {
-  const [selection, setSelection] = useState<string | null>(
-    review?.caseId ?? null,
+}: Links & { review?: PlantaoReview; start?: PlantaoStart; visible?: boolean }) {
+  const startingArea = plantaoDisciplines.find(area => area === start?.area) ?? '';
+  const [selection, setSelection] = useState<string | null>(() =>
+    review?.caseId ?? (start?.random ? randomPlantaoCaseId(plantaoCases.filter(item => !startingArea || item.discipline === startingArea)) : null),
   );
   const [activeReview, setActiveReview] = useState(review);
   const [autoVoice, setAutoVoice] = useState(() => {
     try {
-      return localStorage.getItem(autoVoicePreference) !== 'off';
+      return readStudyValue(autoVoicePreference) !== 'off';
     } catch {
       return true;
     }
   });
-  const [discipline, setDiscipline] = useState('');
+  const [discipline, setDiscipline] = useState(startingArea);
   const [query, setQuery] = useState('');
   const scenario = selection ? getPlantaoScenario(selection) : undefined;
   const normalizedQuery = normalize(query.trim());
@@ -115,25 +120,15 @@ export default function Plantao({
   function changeAutoVoice(enabled: boolean) {
     setAutoVoice(enabled);
     try {
-      localStorage.setItem(autoVoicePreference, enabled ? 'on' : 'off');
+      writeStudyValue(autoVoicePreference, enabled ? 'on' : 'off');
     } catch {
       /* Keep the setting for this visit. */
     }
   }
 
   function generate(previousId?: string) {
-    if (!visible.length) return;
-    const previousBase = previousId?.split('~')[0];
-    const candidates = visible.filter((item) => item.id !== previousBase);
-    const pool = candidates.length ? candidates : visible;
-    const values = crypto.getRandomValues(new Uint32Array(2));
-    const base = pool[values[0] % pool.length];
-    const id = `${base.id}~${values[1].toString(36)}`;
-    openCase(
-      id === previousId
-        ? `${base.id}~${((values[1] + 1) >>> 0).toString(36)}`
-        : id,
-    );
+    const id = randomPlantaoCaseId(visible, previousId);
+    if (id) openCase(id);
   }
 
   function openCase(id: string | null) {
@@ -171,6 +166,7 @@ export default function Plantao({
           <PlantaoSession
             key={scenario.id}
             scenario={scenario}
+            visible={workspaceVisible}
             review={activeReview}
             onBack={() => openCase(null)}
             onGenerate={
@@ -202,7 +198,7 @@ export default function Plantao({
                 onChange={(event) => setDiscipline(event.target.value)}
               >
                 <option value="">Todas</option>
-                {disciplines.map((value) => (
+                {plantaoDisciplines.map((value) => (
                   <option key={value}>{value}</option>
                 ))}
               </select>
@@ -212,14 +208,14 @@ export default function Plantao({
               disabled={!visible.length}
               onClick={() => generate()}
             >
-              Gerar caso clínico <ArrowRight size={16} />
+              Sortear caso <ArrowRight size={16} />
             </button>
           </div>
           <output className="training-note">
             {visible.length === plantaoCases.length
               ? `${visible.length} casos na base`
               : `${visible.length} de ${plantaoCases.length} casos`}{' '}
-            · O gerador usa a base filtrada para variar o relato e treinar
+            · O sorteio usa os casos filtrados para variar o relato e treinar
             avaliação inicial, hipótese e manejo.
           </output>
           <div className="plantao-catalog" aria-label="Casos do Modo Plantão">
@@ -253,10 +249,13 @@ function PlantaoSession({
   onCloseAtlas,
   onUltrasound,
   onVisual,
+  onIntegrated,
+  visible,
   autoVoice,
   onAutoVoiceChange,
 }: Links & {
   scenario: PlantaoScenario;
+  visible: boolean;
   review?: PlantaoReview;
   onBack: () => void;
   onGenerate?: () => void;
@@ -306,6 +305,7 @@ function PlantaoSession({
       audio?.pause();
     };
   }, []);
+  useEffect(() => { if (!visible) { cancelConversation(); stopVoice(); } }, [visible]);
   const { interview, visual, atlas } = scenario;
   const plan = getClinicalPlan(scenario);
   const decisions = clinical ? plan.decisions : scenario.decisions;
@@ -315,6 +315,9 @@ function PlantaoSession({
   const keyQuestions = interview.filter((item) => item.key);
   const askedKey = asked.filter((index) => interview[index].key).length;
   const finished = mode !== null && step === stages.length - 1;
+  useEffect(() => {
+    if (finished && !reviewing) recordCompletedCase('plantao', scenario.id);
+  }, [finished, reviewing, scenario.id]);
   const identity = patientIdentity(scenario);
   const latest = turns.at(-1);
   const findings = examFindings(scenario);
@@ -330,7 +333,7 @@ function PlantaoSession({
 
   async function playVoice(key: string, text: string) {
     const audio = player.current;
-    if (!audio) return;
+    if (!visible || !audio) return;
     stopVoice();
     const request = voiceRequest.current;
     setActiveVoice(key);
@@ -713,6 +716,8 @@ function PlantaoSession({
                   Gerar outro caso clínico <ArrowRight size={16} />
                 </button>
               )}
+              {scenario.id.split('~')[0] === 'stroke' && onIntegrated && <button
+                className="training-secondary" onClick={onIntegrated}>Continuar com TC e encéfalo 3D</button>}
               {visual && (
                 <button
                   className="training-secondary"

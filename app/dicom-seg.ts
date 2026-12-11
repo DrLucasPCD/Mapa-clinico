@@ -47,6 +47,7 @@ const close = (
 export function parseDicomSeg(
   bytes: Uint8Array,
   series: DicomSeries,
+  maxDecodedBytes: number = maxMaskBytes,
 ): DicomSegment[] {
   const grid = regularVolumeGrid(series);
   if (!grid)
@@ -112,9 +113,9 @@ export function parseDicomSeg(
     pixelData.dataOffset + pixelData.length > ds.byteArray.length
   )
     throw new Error('Os quadros ou dados de pixel do DICOM SEG são inválidos.');
-  if (frameCount * planePixels > maxMaskBytes)
+  if (frameCount * planePixels > Math.min(maxDecodedBytes, maxMaskBytes))
     throw new Error(
-      'A máscara excede o limite local de 224 MB de voxels decodificados.',
+      `A máscara excede o limite local de ${Math.floor(Math.min(maxDecodedBytes, maxMaskBytes) / (1024 * 1024))} MB de voxels decodificados.`,
     );
 
   const segments = new Map<
