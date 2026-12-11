@@ -1,6 +1,7 @@
 export const brainRegions = {
   frontal: { mesh: 'middle-frontal-gyrus-right', name: 'Córtex pré-frontal', role: 'Contribui para manter objetivos, direcionar a atenção e escolher ações, em cooperação com outras redes.' },
   motor: { mesh: 'precentral-gyrus-right', name: 'Córtex motor primário direito', role: 'Participa da execução do movimento voluntário. Muitas de suas projeções motoras controlam predominantemente o lado oposto.' },
+  leftMotor: { mesh: 'precentral-gyrus-left', name: 'Córtex motor primário esquerdo', role: 'Participa da execução do movimento voluntário, com projeções que controlam predominantemente o lado oposto do corpo.' },
   sensory: { mesh: 'postcentral-gyrus-right', name: 'Córtex somatossensorial direito', role: 'Processa informações do corpo, como tato e posição, em conjunto com tálamo e outras áreas.' },
   parietal: { mesh: 'precuneus-right', name: 'Parietal medial direito', role: 'Participa de redes de atenção e integração espacial; tarefas complexas não se limitam a um giro.' },
   temporal: { mesh: 'hippocampus-left', name: 'Hipocampo esquerdo', role: 'Contribui para formar novas memórias episódicas e para a navegação espacial. Memórias não são armazenadas em um ponto único.' },
@@ -19,15 +20,15 @@ export const brainRegions = {
 } as const;
 export type BrainRegion = keyof typeof brainRegions;
 type BrainPath = readonly [BrainRegion, BrainRegion];
-type Focus = { key: BrainRegion; role: 'active' | 'altered' | 'unreliable' };
+type Focus = { key: BrainRegion; role: 'active' | 'altered' | 'unreliable' | 'focus' | 'recovery' };
 type Phase = { title: string; description: string; sites: readonly Focus[]; paths: readonly BrainPath[] };
 type BrainScenario = { label: string; legend: string; caveat: string; source: { label: string; url: string }; phases: readonly Phase[] };
 
 export const brainScenarios = {
   normal: {
     label: 'Movimento voluntário',
-    legend: 'Verde-água: regiões participantes · pontos: comunicação ilustrativa',
-    caveat: 'Um potencial de ação se propaga no axônio de um neurônio. Os pontos do modelo representam comunicação entre regiões em outra escala. Não são fibras mapeadas nem medidas elétricas.',
+    legend: 'Verde-água: áreas participantes. Setas mostram o sentido ilustrado da comunicação.',
+    caveat: 'Um potencial de ação se propaga no axônio de um neurônio. As setas mostram comunicação entre regiões em outra escala. Não são fibras mapeadas nem medidas elétricas.',
     source: { label: 'Hodgkin e Huxley (1952) · condução no axônio', url: 'https://pubmed.ncbi.nlm.nih.gov/12991237/' },
     phases: [
       { title: 'Planejar a ação', description: 'O objetivo e a seleção do movimento mobilizam redes do córtex frontal e circuitos subcorticais. As etapas aqui apresentadas se sobrepõem na vida real.', sites: [{ key:'frontal', role:'active' },{ key:'caudate', role:'active' },{ key:'thalamus', role:'active' }], paths: [['frontal','caudate'],['thalamus','frontal']] },
@@ -37,18 +38,19 @@ export const brainScenarios = {
   },
   seizure: {
     label: 'Crise focal',
-    legend: 'Roxo: rede recrutada no exemplo · pontos: expansão esquemática',
-    caveat: 'Exemplo de uma crise focal temporal. Nem todas as crises são focais, não existe um trajeto único de propagação e uma crise isolada não estabelece epilepsia.',
+    legend: 'Anéis e ramificações claras: foco. Roxo com setas: regiões recrutadas. Anéis azuis: recuperação.',
+    caveat: 'Exemplo de crise focal temporal que pode evoluir para uma crise tônico-clônica bilateral. Nem toda crise focal vira convulsão. As ramificações são um esquema, não fibras medidas, EEG ou dados de um paciente. Uma crise isolada não estabelece epilepsia.',
     source: { label:'ILAE (2025) · classificação de crises epilépticas', url:'https://www.ilae.org/guidelines/definition-and-classification/updated-classification-of-epileptic-seizures-2025' },
     phases: [
-      { title:'Início na rede temporal',description:'Neste cenário, a atividade anormal começa em uma rede temporal mesial. O hipocampo marca a referência anatômica do exemplo, não uma origem universal.',sites:[{key:'temporal',role:'altered'}],paths:[] },
-      { title:'Recrutamento de outras regiões',description:'A atividade pode recrutar áreas conectadas. O que a pessoa sente ou manifesta depende da rede envolvida; a propagação abaixo é apenas uma das possibilidades.',sites:[{key:'temporal',role:'altered'},{key:'leftTemporal',role:'altered'},{key:'insula',role:'altered'}],paths:[['temporal','leftTemporal'],['leftTemporal','insula']] },
-      { title:'Período após a crise',description:'Após algumas crises, pode haver um período de recuperação com sonolência ou confusão. Isso é variável e não significa que toda a atividade cerebral tenha parado.',sites:[{key:'temporal',role:'unreliable'},{key:'leftTemporal',role:'unreliable'}],paths:[] },
+      { title:'Início na rede temporal',description:'Neste cenário, a atividade anormal começa em uma rede temporal mesial. O hipocampo marca a referência anatômica do exemplo, não uma origem universal.',sites:[{key:'temporal',role:'focus'}],paths:[] },
+      { title:'Recrutamento de outras regiões',description:'A atividade pode recrutar áreas conectadas. O que a pessoa sente ou manifesta depende da rede envolvida; a propagação abaixo é apenas uma das possibilidades.',sites:[{key:'temporal',role:'focus'},{key:'leftTemporal',role:'altered'},{key:'insula',role:'altered'}],paths:[['temporal','leftTemporal'],['leftTemporal','insula']] },
+      { title:'Possível evolução bilateral',description:'Neste exemplo, a atividade alcança redes dos dois hemisférios. Quando uma crise focal evolui para tônico-clônica bilateral, pode haver perda de consciência, enrijecimento seguido de abalos repetidos. O desenho não indica um trajeto obrigatório nem simula a duração real.',sites:[{key:'temporal',role:'focus'},{key:'leftTemporal',role:'altered'},{key:'insula',role:'altered'},{key:'leftMotor',role:'altered'},{key:'motor',role:'altered'}],paths:[['temporal','leftTemporal'],['leftTemporal','insula'],['insula','leftMotor'],['leftMotor','motor']] },
+      { title:'Período após a crise',description:'Após algumas crises, pode haver um período de recuperação com sonolência ou confusão. Isso é variável e não significa que toda a atividade cerebral tenha parado.',sites:[{key:'temporal',role:'recovery'},{key:'leftTemporal',role:'recovery'}],paths:[] },
     ],
   },
   stroke: {
     label: 'AVC isquêmico',
-    legend: 'Laranja: referências do território funcional afetado neste exemplo',
+    legend: 'Laranja: referências do território afetado. Anéis amarelos: função comprometida no exemplo, não limites do infarto.',
     caveat: 'Este modo não mostra perfusão medida, prognóstico, extensão do infarto nem dados de um paciente. AVC hemorrágico tem outro mecanismo. No caso do app, a TC avulsa permite apenas correspondência anatômica.',
     source: { label:'AHA/ASA (2026) · AVC isquêmico agudo', url:'https://professional.heart.org/en/guidelines-statements/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-strokestr0000000000000513' },
     phases: [
@@ -59,7 +61,7 @@ export const brainScenarios = {
   },
   delirium: {
     label: 'Delirium · confusão aguda',
-    legend: 'Amarelo e pontos mais espaçados: instabilidade conceitual da atenção',
+    legend: 'Amarelo tracejado: participação instável; verde-água: rede de comparação.',
     caveat: 'Delirium é usado aqui como exemplo específico de confusão aguda. Não tem uma lesão única nem um mapa elétrico diagnóstico. A visualização não representa EEG nem biomarcador.',
     source: {label:'Inouye et al. (1990) · Confusion Assessment Method',url:'https://pubmed.ncbi.nlm.nih.gov/2240918/'},
     phases: [
@@ -77,5 +79,48 @@ export function brainPhase(state: BrainOverlayState): Phase {
   return phases[state.phase] ?? phases[0];
 }
 export function brainRoleColor(scenario: BrainScenarioId, role: Focus['role']) {
+  if (role === 'focus') return '#f0d2ff';
+  if (role === 'recovery') return '#9fb5fb';
   return role === 'active' ? '#54e7c8' : role === 'unreliable' ? '#f2cf71' : scenario === 'seizure' ? '#cb91fc' : '#ff8e56';
+}
+
+export const brainPhaseNames: Record<BrainScenarioId, readonly string[]> = {
+  normal: ['Planejamento', 'Execução', 'Feedback'],
+  seizure: ['Foco', 'Propagação', 'Bilateral possível', 'Recuperação'],
+  stroke: ['Menos fluxo', 'Perda de função', 'Tecido em risco'],
+  delirium: ['Referência', 'Atenção instável', 'Flutuação'],
+};
+
+export function brainNarration(state: BrainOverlayState) {
+  const phase = brainPhase(state);
+  const scenario = brainScenarios[state.scenario];
+  const regions = phase.sites.map(site => brainRegions[site.key].name.replace(' · ', ', '));
+  const visual = state.scenario === 'seizure'
+      ? state.phase === 0 ? 'No modelo, os anéis e as ramificações claras mostram o foco inicial.'
+        : state.phase === 3 ? 'Os anéis azuis indicam a recuperação; não representam silêncio elétrico.'
+        : 'As linhas roxas com setas mostram como o exemplo recruta outras regiões.'
+      : scenario.legend;
+  const route = phase.paths.length
+    ? 'Conexões ilustradas: ' + phase.paths.map(([from, to]) => `de ${brainRegions[from].name} para ${brainRegions[to].name}`).join('; ') + '.'
+    : '';
+  return [
+    `${scenario.label.replace(' · ', ', ')}. Etapa ${state.phase + 1}: ${phase.title}.`,
+    phase.description, visual,
+    regions.length ? `Regiões destacadas: ${regions.join(', ')}.` : '', route,
+    state.phase === 0 ? scenario.caveat : 'Visualização didática, não é um eletroencefalograma.',
+  ].filter(Boolean).join(' ');
+}
+
+export function brainNarrationUrl(text: string) {
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  return `/audio/brain/${(hash >>> 0).toString(16).padStart(8, '0')}.mp3`;
+}
+
+export function brainNarrationClips() {
+  return (Object.entries(brainScenarios) as [BrainScenarioId, BrainScenario][]).flatMap(([scenario, { phases }]) =>
+    phases.map((_, phase) => {
+      const text = brainNarration({ scenario, phase, signals: true, animate: false });
+      return { text, url: brainNarrationUrl(text) };
+    }));
 }

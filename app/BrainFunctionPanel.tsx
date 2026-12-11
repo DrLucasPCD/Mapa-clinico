@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
-import { brainPhase, brainRegions, brainRoleColor, brainScenarios, type BrainOverlayState, type BrainRegion, type BrainScenarioId } from './brain-function';
+import { Volume2, VolumeX } from 'lucide-react';
+import type { useBrainNarration } from './useBrainNarration';
+import { brainNarration, brainPhase, brainRegions, brainRoleColor, brainScenarios, type BrainOverlayState, type BrainRegion, type BrainScenarioId } from './brain-function';
 import './brain-function.css';
 
 export const initialBrainState: BrainOverlayState = { scenario: 'normal', phase: 0, animate: false, signals: true };
-export default function BrainFunctionPanel({ state, setState, selection, onFocus, onStroke, onNeuron, hiddenOverlay }: {
+export default function BrainFunctionPanel({ state, setState, selection, onFocus, onStroke, onNeuron, hiddenOverlay, narration }: {
   state: BrainOverlayState;
   setState: (updater: (previous: BrainOverlayState) => BrainOverlayState) => void;
   selection: string;
@@ -11,19 +13,20 @@ export default function BrainFunctionPanel({ state, setState, selection, onFocus
   onStroke?: () => void;
   onNeuron: () => void;
   hiddenOverlay: boolean;
+  narration: ReturnType<typeof useBrainNarration>;
 }) {
   const scenario = brainScenarios[state.scenario];
   const phase = brainPhase(state);
   const regionKey = (Object.keys(brainRegions) as BrainRegion[]).find(key => brainRegions[key].mesh === selection);
   const region = regionKey ? brainRegions[regionKey] : null;
   useEffect(() => {
-    if (!state.animate || hiddenOverlay) return;
+    if (!state.animate || hiddenOverlay || narration.waiting) return;
     const timer = window.setTimeout(() => {
       setState(previous => previous.phase + 1 < brainScenarios[previous.scenario].phases.length ?
         { ...previous, phase: previous.phase + 1 } : { ...previous, animate: false });
-    }, 4300);
+    }, narration.enabled && !narration.unavailable ? 650 : 5200);
     return () => window.clearTimeout(timer);
-  }, [state.animate, state.phase, state.scenario, setState, hiddenOverlay]);
+  }, [state.animate, state.phase, state.scenario, setState, hiddenOverlay, narration.waiting, narration.enabled, narration.unavailable]);
   const showPhase = (phase: number) => setState(previous => ({ ...previous, phase, animate: false }));
   return <section className="brain-function" aria-label="Encéfalo funcional">
     <header>
@@ -39,16 +42,13 @@ export default function BrainFunctionPanel({ state, setState, selection, onFocus
     </div>
     <div className="brain-function-nav" role="group" aria-label="Controlar sequência">
       <button type="button" disabled={state.phase === 0} onClick={() => showPhase(state.phase - 1)}>← Anterior</button>
-      <button type="button" disabled={hiddenOverlay} onClick={() => setState(previous => ({
-        ...previous, phase: !previous.animate && previous.phase === scenario.phases.length - 1 ? 0 : previous.phase, animate: !previous.animate,
-      }))}>{state.animate ? 'Pausar sequência' : 'Reproduzir sequência'}</button>
       <button type="button" disabled={state.phase === scenario.phases.length - 1} onClick={() => showPhase(state.phase + 1)}>Próxima →</button>
       <label><input type="checkbox" checked={state.signals} onChange={event => {
         const signals = event.currentTarget.checked; setState(previous => ({ ...previous, signals }));
-      }} /> Mostrar comunicação esquemática</label>
+      }} /> Mostrar conexões e descargas</label>
     </div>
     <p className="brain-function-legend">{scenario.legend}</p>
-    {hiddenOverlay && <p>Para ver os pontos no 3D, junte as camadas e desative o corte e o modo Pontos.</p>}
+    {hiddenOverlay && <p>Para ver as descargas e os destaques no 3D, junte as camadas e desative o corte e o modo Pontos.</p>}
     <div role="status" aria-live="polite">
       <h4>{state.phase + 1} / {scenario.phases.length} · {phase.title}</h4>
       <p>{phase.description}</p>
@@ -69,10 +69,35 @@ export default function BrainFunctionPanel({ state, setState, selection, onFocus
       </select>
     </label>
     {region && <p className="brain-function-role"><strong>{region.name}.</strong> {region.role}</p>}
+    <details><summary>Ler transcrição da etapa</summary><p>{brainNarration(state)}</p></details>
     <p className="brain-function-note">{scenario.caveat} <a href={scenario.source.url} target="_blank" rel="noreferrer">{scenario.source.label} ↗</a></p>
     <div className="brain-function-nav">
       <button type="button" onClick={onNeuron}>Ver a escala do neurônio</button>
       {state.scenario === 'stroke' && onStroke && <button type="button" onClick={onStroke}>Abrir caso integrado de AVC</button>}
     </div>
   </section>;
+}
+
+export function BrainStageControls({ state, setState, hiddenOverlay, narration, narrationUrl }: {
+  state: BrainOverlayState;
+  setState: (updater: (previous: BrainOverlayState) => BrainOverlayState) => void;
+  hiddenOverlay: boolean;
+  narration: ReturnType<typeof useBrainNarration>;
+  narrationUrl: string;
+}) {
+  const scenario = brainScenarios[state.scenario];
+  return (
+    <div className="brain-function-voice" role="group" aria-label="Animação e narração em português">
+      <button type="button" disabled={hiddenOverlay} onClick={() => setState(previous => ({
+        ...previous, phase: !previous.animate && previous.phase === scenario.phases.length - 1 ? 0 : previous.phase, animate: !previous.animate,
+      }))}>{state.animate ? 'Pausar sequência' : 'Reproduzir sequência'}</button>
+      <audio ref={narration.audio} src={narrationUrl} preload="none" />
+      <button type="button" aria-pressed={narration.enabled} onClick={narration.toggle}>
+        {narration.enabled ? <VolumeX aria-hidden="true" size={17} /> : <Volume2 aria-hidden="true" size={17} />}
+        {narration.enabled ? 'Silenciar narração' : 'Ouvir explicação'}
+      </button>
+      {narration.enabled && <button type="button" onClick={narration.replay}>Repetir etapa</button>}
+      {narration.unavailable && <p role="status">O áudio não carregou. Tente repetir a etapa ou leia a explicação abaixo.</p>}
+    </div>
+  );
 }

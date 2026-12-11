@@ -32,7 +32,7 @@ O painel “Download Image” da própria fonte informa que o uso não requer pe
 
 ## Voz
 
-Trelis — **piper-pt-br-faber-medium**. https://huggingface.co/Trelis/piper-pt-br-faber-medium . Model card declara CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ . Narrações foram geradas a partir de textos didáticos originais. O modelo ONNX é baixado diretamente da fonte somente quando o usuário ativa a voz local. As introduções em WAV estão em `public/audio`. As falas do Modo Plantão foram sintetizadas a partir da revisão `0ac9b61ff8e1d9c2a7eaf0e32602c16f6b491a02` do modelo e publicadas em MP3 em `public/audio/plantao`.
+Trelis — **piper-pt-br-faber-medium**. https://huggingface.co/Trelis/piper-pt-br-faber-medium . Model card declara CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/ . Narrações foram geradas a partir de textos didáticos originais. O modelo ONNX é baixado diretamente da fonte somente quando o usuário ativa a voz local. As introduções em WAV estão em `public/audio`. As falas do Modo Plantão foram sintetizadas a partir da revisão `0ac9b61ff8e1d9c2a7eaf0e32602c16f6b491a02` do modelo e publicadas em MP3 em `public/audio/plantao`. A mesma revisão gera os treze áudios didáticos em português do encéfalo funcional, em `public/audio/brain`.
 
 ## Retratos do Modo Plantão
 

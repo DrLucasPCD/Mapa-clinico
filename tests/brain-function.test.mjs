@@ -26,3 +26,33 @@ test('stroke and delirium do not model patient lesion, seizure spread is disting
  assert.equal(brainPhase({...state,phase:-1}),brainScenarios.stroke.phases[0]);
  assert(brainPhase({...state,scenario:'seizure'}).paths.length>0);
 });
+
+test('seizure storyboard separates focus, spread, possible bilateral recruitment and recovery', () => {
+ const seizure = brainScenarios.seizure;
+ assert.equal(seizure.phases.length, 4);
+ assert.deepEqual(seizure.phases[0].sites.map(site => site.role), ['focus']);
+ assert.ok(seizure.phases[1].paths.length >= 2);
+ assert.ok(seizure.phases[2].sites.some(site => site.key === 'motor'));
+ assert.ok(seizure.phases[2].sites.some(site => site.key === 'leftMotor'));
+ assert.equal(seizure.phases[3].paths.length, 0);
+ assert.ok(seizure.phases[3].sites.every(site => site.role === 'recovery'));
+ assert.match(seizure.caveat, /nem toda crise focal vira convulsão/i);
+});
+
+test('every narrated phase has one matching audio file and names its anatomy', async () => {
+ const {brainNarrationClips, brainPhaseNames} = await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+ const clips = brainNarrationClips();
+ const total = Object.entries(brainScenarios).reduce((sum, [id, entry]) => {
+   assert.equal(brainPhaseNames[id].length, entry.phases.length);
+   return sum + entry.phases.length;
+ }, 0);
+ assert.equal(clips.length,total);
+ assert.equal(new Set(clips.map(clip=>clip.url)).size,total);
+ for (const clip of clips) {
+   assert.match(clip.text,/Regiões destacadas:/);
+   assert.match(clip.url,/^\/audio\/brain\/[a-f0-9]{8}\.mp3$/);
+   const audio = await readFile('public' + clip.url);
+   assert.ok(audio.length > 10_000);
+   assert.ok(audio.toString('ascii',0,3)==='ID3' || audio[0]===0xff);
+ }
+});

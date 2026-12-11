@@ -123,6 +123,16 @@ export default function EchoSimulator() {
     [local],
   );
 
+  // Play the newly acquired view once it mounts, not for every small move
+  // inside the same acoustic window. Keep pause/seek useful for studying a beat.
+  useEffect(() => {
+    const current = video.current;
+    if (mode !== 'probe' || !example || !current) return;
+    void current.play().catch(() => {
+      // Native controls remain available if the browser denies autoplay.
+    });
+  }, [mode, example]);
+
   const changeProbe = (event: PointerEvent) => {
     const rect = map.current?.getBoundingClientRect();
     if (!rect?.width || !rect.height || !pointer.current) return;
@@ -227,7 +237,7 @@ export default function EchoSimulator() {
           <p>
             Posicione a sonda no tórax, gire pelo marcador e incline o feixe.
             Compare a janela acústica no coração 3D com um cine real da mesma
-            vista.
+            vista. O cine começa sozinho ao encontrar outra janela.
           </p>
         </div>
         <span>Eco transtorácico</span>

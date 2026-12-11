@@ -37,9 +37,10 @@ import { ecgLeads, type LeadId } from './ecg-model';
 import { defaultHeartFlow } from './heart-coronary-flow';
 import HeartFlowControls from './HeartFlowControls';
 import AnatomyDetails from './AnatomyDetails';
-import BrainFunctionPanel, { initialBrainState } from './BrainFunctionPanel';
-import { brainPhase, brainScenarios, type BrainScenarioId } from './brain-function';
+import BrainFunctionPanel, { BrainStageControls, initialBrainState } from './BrainFunctionPanel';
+import { brainNarration, brainNarrationUrl, brainPhase, brainPhaseNames, brainScenarios, type BrainScenarioId } from './brain-function';
 import { atlasMetricCut, atlasMetricPlanes, atlasMetricRange } from './atlas-metric';
+import { useBrainNarration } from './useBrainNarration';
 import './lab3d.css';
 
 const scales = [
@@ -124,6 +125,8 @@ export default function Lab3D({
   const [cameraReset, setCameraReset] = useState(0);
   const [close, setClose] = useState(false);
   const [pointCloud, setPointCloud] = useState(false);
+  const narrationUrl = brainNarrationUrl(brainNarration(brainState));
+  const narration = useBrainNarration(narrationUrl, !(caseVisible && scope === 'brain' && brainMode));
   const [hydrogen, setHydrogen] = useState(true);
   const [flow, setFlow] = useState(defaultHeartFlow);
   const [branch, setBranch] = useState('all');
@@ -399,6 +402,15 @@ export default function Lab3D({
               <RotateCcw size={17} />
             </button>
           </div>
+          {scope === 'brain' && brainMode && <div className="brain-stage-story" role="group" aria-label="Etapas da visualização">
+            {brainPhaseNames[brainState.scenario].map((label, phase) => <button type="button" key={label}
+              aria-pressed={brainState.phase === phase}
+              onClick={() => setBrainState(previous => ({ ...previous, phase, animate: false }))}>
+              <span aria-hidden="true">{phase + 1}</span>{label}
+            </button>)}
+          </div>}
+          {scope === 'brain' && brainMode && <BrainStageControls state={brainState} setState={setBrainState}
+            narration={narration} narrationUrl={narrationUrl} hiddenOverlay={Boolean(!caseVisible || spread || cut || metricSample || pointCloud)} />}
           <div className="lab3d-stage">
             <Lab3dScene
               scope={scope}
@@ -475,6 +487,9 @@ export default function Lab3D({
               {lockedCamera ? 'Câmera fixa' : 'Arraste para girar · Role para aproximar'}
             </div>
           </div>
+          {scope === 'brain' && brainMode && <p className="brain-stage-key">
+            {brainScenarios[brainState.scenario].legend} <span>Representação didática, não é EEG.</span>
+          </p>}
           <div className="lab3d-camera" aria-label="Vistas do modelo">
             {(Object.keys(cameraViews) as LabCamera[]).map((id) => (
               <button
@@ -508,7 +523,7 @@ export default function Lab3D({
               setSelected(id); setFocus(n => n + 1); setLockedCamera(false);
             }}
             onStroke={caseEmbedded ? undefined : onStroke} onNeuron={() => { brainBeforeNeuron.current = brainState; switchScope('neuron'); }}
-            hiddenOverlay={Boolean(!caseVisible || spread || cut || metricSample || pointCloud)} />}
+            narration={narration} hiddenOverlay={Boolean(!caseVisible || spread || cut || metricSample || pointCloud)} />}
           {caseEmbedded && <button type="button" className="lab3d-case-advanced" aria-expanded={caseAdvanced}
             onClick={() => setCaseAdvanced(value => !value)}>{caseAdvanced ? 'Ocultar controles de anatomia' : 'Camadas e cortes do modelo'}</button>}
           <div hidden={caseEmbedded && !caseAdvanced}>
