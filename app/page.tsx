@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react
 import { flushSync } from 'react-dom';
 import {
   Activity,
+  ArrowLeft,
   ArrowUpRight,
   Bone,
   BookOpen,
@@ -108,6 +109,7 @@ export default function App() {
   const [initialRoute] = useState(() => initialStudyRoute(typeof window === 'undefined' ? '' : window.location.hash));
   const [workspaceMode, setWorkspaceMode] = useState<Workspace>(initialRoute.workspace);
   const [integratedReviewStep, setIntegratedReviewStep] = useState<IntegratedReviewStep | undefined>(initialRoute.reviewStep);
+  const [imagingFromIntegrated, setImagingFromIntegrated] = useState(false);
   const [labMode, setLabMode] = useState<'ecg' | '3d'>('ecg');
   const [labScope, setLabScope] = useState<LabScale>('heart');
   const [caseView, setCaseView] = useState<'overview' | 'atlas' | 'case' | 'publications'>('case');
@@ -299,12 +301,14 @@ export default function App() {
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
     }
     setWorkspaceMode('home');
+    setImagingFromIntegrated(false);
     setMobileNav(false);
     setDrawer(null);
     window.scrollTo({ top: 0 });
   }
   function openIntegrated(reviewStep?: IntegratedReviewStep) {
     setIntegratedReviewStep(reviewStep);
+    setImagingFromIntegrated(false);
     setWorkspaceMode('integrated');
     setMobileNav(false);
     setDrawer(null);
@@ -347,8 +351,17 @@ export default function App() {
   }
   function openImaging() {
     setWorkspaceMode('imaging');
+    setImagingFromIntegrated(false);
     setMobileNav(false);
     resetAtlas();
+  }
+  function openIntegratedImaging() {
+    setCaseId('2604');
+    openImaging();
+    setImagingFromIntegrated(true);
+    requestAnimationFrame(() => {
+      document.getElementById('imaging-return-to-integrated')?.focus({ preventScroll: true });
+    });
   }
   function openNavDrawer(panel: Drawer) {
     setDrawer(panel);
@@ -528,7 +541,7 @@ export default function App() {
           {navItem('Simulados e questões', ListChecks, () => openStudy('quiz'), workspaceMode === 'study' && studyTab === 'quiz')}
           {navItem('Roteiro da faculdade', BookOpen, () => openStudy('topics'), workspaceMode === 'study' && studyTab === 'topics')}
         </nav>
-        <main className={`dashboard-stage workspace-${workspaceMode}${trainingWorkspace ? ' workspace-training' : ''}${showAtlas && trainingWorkspace ? ' training-with-atlas' : ''}`}>
+        <main className={`dashboard-stage workspace-${workspaceMode}${workspaceMode === 'imaging' && imagingFromIntegrated ? ' imaging-from-integrated' : ''}${trainingWorkspace ? ' workspace-training' : ''}${showAtlas && trainingWorkspace ? ' training-with-atlas' : ''}`}>
           {showAtlas && (atlasExercise ? (
             <section className="atlas-column training-atlas" id="atlas-panel" aria-label="Modelo do joelho sem rótulos">
               <Suspense fallback={<p className="atlas-loading">Preparando joelho 3D…</p>}>
@@ -824,6 +837,11 @@ export default function App() {
             {workspaceMode === 'paths' && <a className="path-atlas-return" href="#study-paths">Voltar ao percurso</a>}
           </section>)}
           <section className="case-column">
+            {workspaceMode === 'imaging' && imagingFromIntegrated && <button
+              className="integrated-imaging-return" id="imaging-return-to-integrated" type="button"
+              onClick={() => openIntegrated(integratedReviewStep)}>
+              <ArrowLeft size={17} aria-hidden="true" /> Voltar ao caso de AVC
+            </button>}
             {workspaceMode !== 'lab' && workspaceMode !== 'home' && workspaceMode !== 'integrated' && <nav className="workspace-tabs" aria-label="Área de estudo">
               <button className={workspaceMode === 'paths' ? 'active' : ''} onClick={() => openPaths()}>Percursos</button>
               <button className={workspaceMode === 'case' ? 'active' : ''} onClick={() => openCase()}>Casos</button>
@@ -837,7 +855,8 @@ export default function App() {
             {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} onCase={() => openIntegrated()}
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
             : workspaceMode === 'integrated' ? <Suspense fallback={<p className="training-screen" role="status">Abrindo o caso de AVC…</p>}>
-              <IntegratedClinicalCase key={integratedReviewStep ?? 'session'} onExit={openStudyHome} reviewStep={integratedReviewStep} />
+              <IntegratedClinicalCase key={integratedReviewStep ?? 'session'} onExit={openStudyHome}
+                reviewStep={integratedReviewStep} onOpenImaging={openIntegratedImaging} />
             </Suspense>
             : workspaceMode === 'lab' ? <section className="integrated-lab" aria-labelledby="integrated-lab-title">
               <header className="integrated-lab-header">

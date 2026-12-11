@@ -64,3 +64,26 @@
   .study-home-primary { grid-column: 1 / -1; width: 100%; }
   .workspace-home, .workspace-integrated { padding-inline: 8px; }
 }
+
+.integrated-imaging-return {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  max-width: calc(100% - 24px);
+  margin: 10px 12px 4px;
+  padding: 6px 12px;
+  border: 1px solid #9fc4c7;
+  border-radius: 8px;
+  color: #105961;
+  background: #edf8f7;
+  font-weight: 700;
+  text-align: left;
+}
+.integrated-imaging-return svg { flex: none; }
+.integrated-imaging-return:hover { background: #e0f1f1; }
+.integrated-imaging-return:focus-visible { outline: 3px solid #04518b; outline-offset: 2px; }
+@media (max-width: 850px) {
+  .workspace-imaging.imaging-from-integrated .case-column { order: -1; }
+}
