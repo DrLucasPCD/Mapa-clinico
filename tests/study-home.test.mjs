@@ -33,3 +33,8 @@ test('atalho de ECG e Holter abre o laboratório no exercício solicitado', () =
   assert.deepEqual(initialStudyRoute('#ecg-holter'), { workspace: 'lab', ecgExercise: undefined });
   assert.deepEqual(initialStudyRoute('#ecg-holter?exercicio=holter-artifact'), { workspace: 'lab', ecgExercise: 'holter-artifact' });
 });
+
+test('atalho de áreas abre a trilha do 5º período', () => {
+  assert.deepEqual(initialStudyRoute('#estudo-5'), { workspace: 'semester5', semesterId: undefined });
+  assert.deepEqual(initialStudyRoute('#estudo-5?topico=variabilidade'), { workspace: 'semester5', semesterId: 'variabilidade' });
+});

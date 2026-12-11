@@ -25,6 +25,7 @@
     "date-fns": "4.1.0",
     "dicom-parser": "^1.8.21",
     "embla-carousel-react": "8.5.2",
+    "firebase": "13.5.0",
     "input-otp": "1.4.2",
     "lucide-react": "1.31.0",
     "onnxruntime-web": "1.18.0",

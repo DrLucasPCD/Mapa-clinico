@@ -40,3 +40,8 @@ next-env.d.ts
 
 .netlify/
 *.tsbuildinfo
+
+# Firebase emulator logs
+/firebase-debug.log*
+/firestore-debug.log*
+/.firebase/

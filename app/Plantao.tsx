@@ -1,3 +1,4 @@
+import { readStudyValue, writeStudyValue, recordCompletedCase } from './study-profiles';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -99,7 +100,7 @@ export default function Plantao({
   const [activeReview, setActiveReview] = useState(review);
   const [autoVoice, setAutoVoice] = useState(() => {
     try {
-      return localStorage.getItem(autoVoicePreference) !== 'off';
+      return readStudyValue(autoVoicePreference) !== 'off';
     } catch {
       return true;
     }
@@ -119,7 +120,7 @@ export default function Plantao({
   function changeAutoVoice(enabled: boolean) {
     setAutoVoice(enabled);
     try {
-      localStorage.setItem(autoVoicePreference, enabled ? 'on' : 'off');
+      writeStudyValue(autoVoicePreference, enabled ? 'on' : 'off');
     } catch {
       /* Keep the setting for this visit. */
     }
@@ -314,6 +315,9 @@ function PlantaoSession({
   const keyQuestions = interview.filter((item) => item.key);
   const askedKey = asked.filter((index) => interview[index].key).length;
   const finished = mode !== null && step === stages.length - 1;
+  useEffect(() => {
+    if (finished && !reviewing) recordCompletedCase('plantao', scenario.id);
+  }, [finished, reviewing, scenario.id]);
   const identity = patientIdentity(scenario);
   const latest = turns.at(-1);
   const findings = examFindings(scenario);

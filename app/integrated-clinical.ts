@@ -1,3 +1,4 @@
+import { readStudyValue } from './study-profiles';
 import { cases } from './content';
 import { visualTasks } from './visual-localization';
 
@@ -30,7 +31,7 @@ export const withinStrokeTarget = (mark: StudyMark) =>
   ((mark.y - strokeImage.target.y) / strokeImage.target.ry) ** 2 <= 1;
 export function getIntegratedStudy(): StudyState {
   try {
-    const raw = JSON.parse(localStorage.getItem(INTEGRATED_RESUME_KEY) ?? '{}');
+    const raw = JSON.parse(readStudyValue(INTEGRATED_RESUME_KEY) ?? '{}');
     const step: SessionStep = [0, 1, 2, 3].includes(raw.step) ? raw.step : 0;
     const mark = raw.mark && [raw.mark.x, raw.mark.y].every(v => typeof v === 'number' && v >= 0 && v <= 1) ? raw.mark as StudyMark : undefined;
     const choice = Number.isInteger(raw.choice) && raw.choice >= 0 && raw.choice < territoryAnswers.length ? raw.choice as number : undefined;

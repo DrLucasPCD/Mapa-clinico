@@ -1,3 +1,4 @@
+import { readStudyValue, writeStudyValue } from './study-profiles';
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Bookmark, RefreshCw, Search } from 'lucide-react';
 import './panels.css';
@@ -27,7 +28,7 @@ export default function Discoveries() {
   const [favorites, setFavorites] = useState<Article[]>(() => {
     try {
       const value = JSON.parse(
-        localStorage.getItem('mapa-saved-publications') || '[]',
+        readStudyValue('mapa-saved-publications') || '[]',
       );
       return Array.isArray(value) ? value.filter(validArticle) : [];
     } catch {
@@ -60,7 +61,7 @@ export default function Discoveries() {
       : [...favorites, item];
     setFavorites(next);
     try {
-      localStorage.setItem('mapa-saved-publications', JSON.stringify(next));
+      writeStudyValue('mapa-saved-publications', JSON.stringify(next));
     } catch {}
   };
   const items = (tab === 'favorites' ? favorites : data?.items || []).filter(

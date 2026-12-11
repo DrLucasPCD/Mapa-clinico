@@ -1,3 +1,5 @@
+import StudyProfiles, { StudyAccountProvider, useStudyAccount } from './StudyProfiles';
+import { readStudyValue, writeStudyValue } from './study-profiles';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import {
@@ -77,7 +79,8 @@ const VisualTraining = lazy(() => import('./TrainingViews').then(module => ({ de
 const CaseLibrary = lazy(() => import('./TrainingViews').then(module => ({ default: module.CaseLibrary })));
 const ReviewCenter = lazy(() => import('./TrainingViews').then(module => ({ default: module.ReviewCenter })));
 const kneeOrgans = ['femur_r', 'tibia_r', 'patella_r'] as const;
-type Workspace = 'home' | 'integrated' | 'case' | 'study' | 'imaging' | 'ultrasound' | 'paths' | 'plantao' | 'lab' | 'visual' | 'library' | 'review';
+const SemesterStudy = lazy(() => import('./SemesterStudy'));
+type Workspace = 'semester5' | 'home' | 'integrated' | 'case' | 'study' | 'imaging' | 'ultrasound' | 'paths' | 'plantao' | 'lab' | 'visual' | 'library' | 'review';
 const systems = [
   ['all', 'Corpo integrado', Layers],
   ['skeletal', 'Esquelético', Bone],
@@ -102,14 +105,24 @@ type Drawer =
   | null;
 
 function readIntegratedProgress(): IntegratedProgress {
-  try { return integratedProgress(localStorage.getItem(integratedProgressKey)); }
+  try { return integratedProgress(readStudyValue(integratedProgressKey)); }
   catch { return 'new'; }
 }
 
 export default function App() {
+  return <StudyAccountProvider><ScopedApp /></StudyAccountProvider>;
+}
+
+function ScopedApp() {
+  const { scope } = useStudyAccount();
+  return <ClinicalApp key={scope} />;
+}
+
+function ClinicalApp() {
   // Neither the home nor the case's opening mounts a WebGL scene.
   const [initialRoute] = useState(() => initialStudyRoute(typeof window === 'undefined' ? '' : window.location.hash));
   const [workspaceMode, setWorkspaceMode] = useState<Workspace>(initialRoute.workspace);
+  const [semesterEntry, setSemesterEntry] = useState<{ id: string; practice: boolean } | undefined>(initialRoute.semesterId ? { id: initialRoute.semesterId, practice: false } : undefined);
   const [integratedReviewStep, setIntegratedReviewStep] = useState<IntegratedReviewStep | undefined>(initialRoute.reviewStep);
   const [ecgExercise, setEcgExercise] = useState(initialRoute.ecgExercise);
   const [labMode, setLabMode] = useState<'ecg' | '3d'>(initialRoute.brainPreset ? '3d' : 'ecg');
@@ -168,7 +181,7 @@ export default function App() {
     [mobileNav, setMobileNav] = useState(false),
     [saved, setSaved] = useState<string[]>([]);
   const workspaceTitles: Record<Workspace, string> = {
-    home: 'Início', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
+    home: 'Início', semester5: 'Áreas de estudo', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
     study: studyTab === 'quiz' ? 'Questões' : studyTab === 'vessels' ? 'Artérias e territórios' : 'Roteiro', imaging: 'Imagens',
     ultrasound: ultrasoundMode === 'echo' ? 'Ecocardiografia' : 'Ultrassom', paths: 'Percurso de estudo',
     plantao: 'Plantão', lab: labMode === 'ecg' ? 'ECG e Holter' : labScope === 'brain' ? 'Encéfalo 3D' : 'Laboratório 3D',
@@ -176,7 +189,7 @@ export default function App() {
   };
   // Preserve the opening context across areas. The trail is a breadcrumb, not
   // a repository for imported DICOM data or a promise to preserve every widget.
-  const workspaceState = { workspaceMode, caseId, caseView, studyTab, studyTopic, pathEntry, integratedReviewStep,
+  const workspaceState = { workspaceMode, caseId, caseView, studyTab, studyTopic, pathEntry, semesterEntry, integratedReviewStep,
     labMode, labScope, ecgExercise, brainPreset, plantaoReview, plantaoStart, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
     selected, name, isolatedId, modelVariant, system, cut, plane, explode, motion, ankleMotion, ankleInversion, layoutMode,
     transparency, hidden, region, pathology, beating };
@@ -207,7 +220,7 @@ export default function App() {
     setWorkspaceTrail(items => items.slice(0, -1));
     setWorkspaceMode(point.workspaceMode);
     setCaseId(point.caseId); setCaseView(point.caseView); setStudyTab(point.studyTab); setStudyTopic(point.studyTopic);
-    setPathEntry(point.pathEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setLabScope(point.labScope); setEcgExercise(point.ecgExercise);
+    setPathEntry(point.pathEntry); setSemesterEntry(point.semesterEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setLabScope(point.labScope); setEcgExercise(point.ecgExercise);
     setBrainPreset(point.brainPreset); setPlantaoReview(point.plantaoReview); setPlantaoStart(point.plantaoStart); setPlantaoAtlas(point.plantaoAtlas);
     setVisualTask(point.visualTask); setVisualSelection(point.visualSelection); setUltrasoundMode(point.ultrasoundMode); setUltrasoundCase(point.ultrasoundCase);
     setSelected(point.selected); setName(point.name); setIsolatedId(point.isolatedId); setModelVariant(point.modelVariant); setSystem(point.system);
@@ -238,7 +251,7 @@ export default function App() {
   const visibleSlice = showAtlasSlice && (isolatedId !== 'heart' || sliceMatchesHeart) ? slice : null;
   const atlasExercise = workspaceMode === 'visual' && visualTask === 'atlas-patella';
   const echoWorkspace = workspaceMode === 'ultrasound' && ultrasoundMode === 'echo';
-  const trainingWorkspace = echoWorkspace || ['home', 'integrated', 'plantao', 'lab', 'visual', 'library', 'review'].includes(workspaceMode);
+  const trainingWorkspace = echoWorkspace || ['home', 'semester5', 'integrated', 'plantao', 'lab', 'visual', 'library', 'review'].includes(workspaceMode);
   const showAtlas = !trainingWorkspace || atlasExercise || (workspaceMode === 'plantao' && plantaoAtlas);
   const needsModelCatalog = showAtlas || query.trim().length > 0 || drawer === 'structures';
   useEffect(() => {
@@ -266,16 +279,16 @@ export default function App() {
 
   useEffect(() => {
     try {
-      const p = localStorage.getItem('mapa-period'),
-        s = localStorage.getItem('mapa-saved');
+      const p = readStudyValue('mapa-period'),
+        s = readStudyValue('mapa-saved');
       if (p && Number(p) >= 1 && Number(p) <= 12) setPeriod(p);
       if (s && Array.isArray(JSON.parse(s))) setSaved(JSON.parse(s));
     } catch {}
   }, []);
   useEffect(() => {
     try {
-      localStorage.setItem('mapa-period', period);
-      localStorage.setItem('mapa-saved', JSON.stringify(saved));
+      writeStudyValue('mapa-period', period);
+      writeStudyValue('mapa-saved', JSON.stringify(saved));
     } catch {}
   }, [period, saved]);
   const choose = (id: string, title: string) => {
@@ -362,6 +375,13 @@ export default function App() {
     setDrawer(null);
     window.scrollTo({ top: 0 });
   }
+  function openSemester(id?: string, practice = false) {
+    setSemesterEntry(id ? { id, practice } : undefined);
+    setWorkspaceMode('semester5');
+    setMobileNav(false);
+    setDrawer(null);
+    window.scrollTo({top:0});
+  }
   function openIntegrated(reviewStep?: IntegratedReviewStep) {
     setIntegratedReviewStep(reviewStep);
     setWorkspaceMode('integrated');
@@ -446,6 +466,7 @@ export default function App() {
   }
   function openReview(destination: ReviewDestination) {
     switch (destination.kind) {
+      case 'semester5': openSemester(destination.id, destination.practice ?? true); break;
       case 'ecg': openEcg(destination.id); break;
       case 'path': openPaths({ id: destination.id, step: 'Questões', question: destination.question }); break;
       case 'case': openCase(destination.id, true); break;
@@ -552,17 +573,13 @@ export default function App() {
             </SelectContent>
           </Select>
         </div>
-        <div className="profile">
-          <span>LA</span>
-          <strong>
-            Lucas Albuquerque<small>@DrLucasPCD</small>
-          </strong>
-        </div>
+        <StudyProfiles />
       </header>
       <div className="clinical-body">
         <nav id="clinical-navigation" aria-label="Navegação principal" className={`clinical-sidebar${mobileNav ? ' open' : ''}`}>
           {navItem('Início', Home, openStudyHome, workspaceMode === 'home', 'nav-overview')}
           {navItem('Casos e prática', Library, () => openTraining('library'), workspaceMode === 'library' || workspaceMode === 'integrated' || workspaceMode === 'plantao')}
+          {navItem('Áreas de estudo', BookOpen, () => openSemester(), workspaceMode === 'semester5')}
           {navItem('Minha revisão', ListChecks, () => openTraining('review'), workspaceMode === 'review')}
           <details className="clinical-tools">
             <summary className="nav-item"><Layers /> Ferramentas de estudo <ChevronRight className="nav-chevron" /></summary>
@@ -916,9 +933,12 @@ export default function App() {
                 onIntegrated={() => openIntegrated()}
                 onVisual={id => { chooseVisual(id); openTraining('visual'); }} />
             </Suspense></div>}
-            {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} area={homeCaseArea} setArea={setHomeCaseArea} onCase={() => openIntegrated()} onEcg={() => openEcg()}
+            {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} area={homeCaseArea} setArea={setHomeCaseArea} onCase={() => openIntegrated()} onSemester={() => openSemester()} onEcg={() => openEcg()}
               onEcho={openEcho} onAtlas={() => openAtlas()} onImaging={openImaging} onPlantao={startPlantao}
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
+            : workspaceMode === 'semester5' ? <Suspense fallback={<p role="status">Carregando áreas de estudo…</p>}>
+              <SemesterStudy key={semesterEntry?.id ?? 'browse'} initialId={semesterEntry?.id} practice={semesterEntry?.practice} />
+            </Suspense>
             : workspaceMode === 'integrated' ? <Suspense fallback={<p className="training-screen" role="status">Abrindo o caso de AVC…</p>}>
               <IntegratedClinicalCase key={integratedReviewStep ?? 'session'}
                 reviewStep={integratedReviewStep} period={n} />

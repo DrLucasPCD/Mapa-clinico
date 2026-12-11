@@ -1,3 +1,4 @@
+import { writeStudyValue, recordCompletedCase } from './study-profiles';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -282,10 +283,11 @@ export default function CaseStudy({
                 }
                 onClick={() => {
                     setAnswer(i);
+                    recordCompletedCase('case', item.id);
                     try {
                       const records = readCaseJourneyRecords();
                       records[item.id] = { ...records[item.id], answer: i, wrong: i !== item.correct, completed: true };
-                      localStorage.setItem(CASE_JOURNEY_STORAGE_KEY, JSON.stringify(records));
+                      writeStudyValue(CASE_JOURNEY_STORAGE_KEY, JSON.stringify(records));
                     } catch { /* A questão continua disponível sem armazenamento local. */ }
                   }}
               >

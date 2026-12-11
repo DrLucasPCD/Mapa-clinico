@@ -1,3 +1,6 @@
+import { semesterAreas, semesterLessons } from './semester5-data';
+import { getCompletedCases } from './study-profiles';
+import { useStudyActivity } from './StudyProfiles';
 import { findEcgExercise } from './ecg-learning';
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Box, Crosshair, Library, ListChecks } from 'lucide-react';
@@ -8,7 +11,7 @@ import { readPathProgress } from './StudyPaths';
 import { studyPaths } from './study-paths';
 import { libraryCases, type LibraryCase } from './training-data';
 import { atlasVisualTask, visualModalities, visualTasks, type VisualId, type VisualModality } from './visual-localization';
-import { resolvePlantaoReview, type PlantaoReview } from './plantao-cases';
+import { getPlantaoScenario, resolvePlantaoReview, type PlantaoReview } from './plantao-cases';
 import { getTrainingReview, recordTrainingReview } from './training-review';
 import { getClinicalPlan } from './plantao-clinical';
 import VisualCaseCatalog from './VisualCaseCatalog';
@@ -244,11 +247,14 @@ export type ReviewDestination =
   | { kind: 'case'; id: string }
   | { kind: 'curriculum'; id: string }
   | { kind: 'visual'; id: VisualId }
+  | { kind: 'semester5'; id: string; practice?: boolean }
   | { kind: 'ecg'; id: string }
   | { kind: 'integrated'; id: 'image' | 'localization' }
   | { kind: 'plantao'; review: PlantaoReview };
 
 export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestination) => void }) {
+  useStudyActivity();
+  const completed = getCompletedCases();
   const paths = readPathProgress().paths;
   const caseNotes = readCaseJourneyRecords();
   const pending = getTrainingReview();
@@ -271,6 +277,12 @@ export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestinati
     } else if (item.kind === 'visual') {
       const task = [...visualTasks, atlasVisualTask].find(entry => entry.id === item.id);
       if (task) entries.push({ label: task.title, detail: 'Treino visual', destination: { kind: 'visual', id: task.id } });
+    } else if (item.kind === 'semester5') {
+      const lesson = semesterLessons.find(entry => entry.id === item.id);
+      if (lesson) entries.push({
+        label: lesson.title, detail: semesterAreas.find(([key]) => key === lesson.area)?.[1] ?? '5º período',
+        destination: { kind: 'semester5', id: lesson.id },
+      });
     } else if (item.kind === 'ecg') {
       const exercise = findEcgExercise(item.id);
       if (exercise) entries.push({
@@ -304,6 +316,22 @@ export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestinati
           <button className="training-secondary" onClick={() => onOpen(entry.destination)}>Revisar</button>
         </li>)}
       </ul> : <p className="training-card" role="status">Sem revisões pendentes. As questões a vencer e os próximos erros aparecem aqui.</p>}
+      <section aria-labelledby="completed-case-heading">
+        <h3 id="completed-case-heading">Meus casos concluídos <small>({completed.length})</small></h3>
+        {completed.length > 0 ? <ul className="review-entries">{completed.map(item => {
+          const lesson = item.kind === 'semester5' ? semesterLessons.find(entry => entry.id === item.id) : undefined;
+          const base = item.kind === 'plantao' ? getPlantaoScenario(item.id) : undefined;
+          const library = item.kind === 'case' ? cases.find(entry => entry.id === item.id) : undefined;
+          const label = lesson?.title ?? base?.title ?? library?.title ?? (item.kind === 'integrated' && item.id === 'avc' ? 'AVC: da tomografia à anatomia' : 'Caso arquivado');
+          const destination: ReviewDestination | undefined = lesson ? { kind: 'semester5', id: lesson.id, practice: false }
+            : library ? { kind: 'case', id: library.id }
+            : item.kind === 'integrated' && item.id === 'avc' ? { kind: 'integrated', id: 'image' } : undefined;
+          return <li className="training-card" key={item.kind + '/' + item.id}>
+            <div><strong>{label}</strong><p>{item.at ? new Date(item.at).toLocaleDateString('pt-BR') : 'Histórico importado'}</p></div>
+            {destination && <button className="training-secondary" onClick={() => onOpen(destination)}>Rever caso</button>}
+          </li>;
+        })}</ul> : <p className="training-note">Os casos aparecem aqui depois que você os conclui.</p>}
+      </section>
     </section>
   );
 }

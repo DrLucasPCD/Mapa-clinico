@@ -86,3 +86,6 @@
   .study-home-picker-form { grid-template-columns:1fr; }
   .study-home-picker-buttons > button { flex:1 1 130px; width:auto; justify-content:center; }
 }
+
+.study-home-semester { background:#eff8fa; border-color:#91c4ce; }
+.study-home-semester > svg:last-child { margin-left:auto; }

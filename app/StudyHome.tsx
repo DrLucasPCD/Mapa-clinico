@@ -10,6 +10,7 @@ type StudyHomeProps = {
   area: string;
   setArea: (area: string) => void;
   onCase: () => void;
+  onSemester: () => void;
   onEcg: () => void;
   onEcho: () => void;
   onAtlas: () => void;
@@ -19,7 +20,7 @@ type StudyHomeProps = {
   onLibrary: () => void;
 };
 
-export default function StudyHome({ progress, area, setArea, onCase, onEcg, onEcho, onAtlas, onImaging, onPlantao, onReview, onLibrary }: StudyHomeProps) {
+export default function StudyHome({ progress, area, setArea, onCase, onSemester, onEcg, onEcho, onAtlas, onImaging, onPlantao, onReview, onLibrary }: StudyHomeProps) {
   const shortcuts = [
     { title: 'Biblioteca de casos', note: 'Explore casos com imagens e exames.', icon: BookOpen, action: onLibrary },
     { title: 'ECG e Holter', note: 'Interprete traçados e confira sua resposta.', icon: Activity, action: onEcg },
@@ -50,6 +51,12 @@ export default function StudyHome({ progress, area, setArea, onCase, onEcg, onEc
           Continuar caso <ArrowRight aria-hidden="true" />
         </button>
       </article>}
+
+      <button className="study-home-shortcut study-home-semester" type="button" onClick={onSemester}>
+        <span className="study-home-icon" aria-hidden="true"><BookOpen /></span>
+        <span><strong>Estudar por áreas · 5º período</strong><small>Aprenda um tema e resolva um caso no mesmo lugar.</small></span>
+        <ArrowRight aria-hidden="true" />
+      </button>
 
       <div className="study-home-actions" aria-label="Escolher o que estudar">
         {shortcuts.map(({ title, note, icon: Icon, action }) => (

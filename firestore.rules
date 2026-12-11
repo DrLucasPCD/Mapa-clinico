@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+    function validProgress(id) {
+      let data = request.resource.data;
+      return data.keys().hasAll(['type', 'kind', 'id', 'at'])
+        && data.kind is string
+        && data.id is string && data.id.matches('^[a-z0-9][a-z0-9_~/-]{0,119}$')
+        && id.matches('^(completion|review):[a-z0-9]+:[a-z0-9][a-z0-9_~!-]{0,119}$')
+        && id == data.type + ':' + data.kind + ':' + data.id.replace('/', '!')
+        && data.at is int && data.at >= 0 && data.at <= 20000000000000
+        && ((data.type == 'completion' && data.keys().hasOnly(['type','kind','id','at'])
+              && data.kind in ['integrated','plantao','semester5','case'])
+            || (data.type == 'review' && data.keys().hasOnly(['type','kind','id','at','needsReview'])
+              && data.kind in ['integrated','plantao','semester5','ecg','visual','curriculum']
+              && data.needsReview is bool));
+    }
+    match /studyAccounts/{uid}/activity/{id} {
+      allow read: if owner(uid);
+      allow create, update: if owner(uid) && validProgress(id);
+      allow delete: if false;
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { writeStudyValue, recordCompletedCase } from './study-profiles';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, MouseEvent } from 'react';
 import type { LabScale } from './lab3d-data';
@@ -41,8 +42,9 @@ export default function IntegratedClinicalCase({ reviewStep, period }: { reviewS
   useEffect(() => {
     const before = getIntegratedStudy();
     if (reviewStep) return;
+    if (state.step === 3) recordCompletedCase('integrated', 'avc');
     try {
-      if (JSON.stringify(before) !== JSON.stringify(state)) localStorage.setItem(INTEGRATED_RESUME_KEY, JSON.stringify(state));
+      if (JSON.stringify(before) !== JSON.stringify(state)) writeStudyValue(INTEGRATED_RESUME_KEY, JSON.stringify(state));
     } catch { /* A sessão segue sem armazenamento. */ }
   }, [state, reviewStep]);
   useEffect(() => { if (changedStage.current) heading.current?.focus(); }, [step]);

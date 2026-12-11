@@ -1,3 +1,4 @@
+import { readStudyValue, writeStudyValue } from './study-profiles';
 import {useEffect,useMemo,useState} from 'react';
 import curriculum from './curriculum.json';
 import vessels from './vessels.json';
@@ -9,7 +10,7 @@ type CatalogEntry={id:string;name:string;system:string;objectCount:number;source
 export default function StudyPanel({onLocate,period,initialTopic,initialTab='topics',modelVariant='male'}:Props){
  const [tab,setTab]=useState(initialTab),[query,setQuery]=useState(''),[group,setGroup]=useState('Todos'),[topicId,setTopicId]=useState(initialTopic ?? curriculum.modules[0].id),[vesselId,setVesselId]=useState('carotida-externa'),[answer,setAnswer]=useState<number|null>(null),[show,setShow]=useState(false);
  const [catalog,setCatalog]=useState<CatalogEntry[]>([]),[catalogError,setCatalogError]=useState(false);
- const [done,setDone]=useState<string[]>(()=>{try{const d=JSON.parse(localStorage.getItem('mapa-mastery')||'[]');return Array.isArray(d)?d.filter(x=>typeof x==='string'):[]}catch{return[]}});
+ const [done,setDone]=useState<string[]>(()=>{try{const d=JSON.parse(readStudyValue('mapa-mastery')||'[]');return Array.isArray(d)?d.filter(x=>typeof x==='string'):[]}catch{return[]}});
  useEffect(()=>{setTab(initialTab)},[initialTab]);
  const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const normalizeStructure=(s:string)=>normalize(s).replace(/_/g,'-');
@@ -22,7 +23,7 @@ export default function StudyPanel({onLocate,period,initialTopic,initialTab='top
  useEffect(()=>{if(visibleVessels.length&&!visibleVessels.some(v=>v.id===vesselId))setVesselId(visibleVessels[0].id)},[visibleVessels,vesselId]);
  const vesselMatches=useMemo(()=>vessel.geometryIds.map(id=>catalog.find(c=>c.sourceId===id)).filter((entry):entry is CatalogEntry=>Boolean(entry)),[catalog,vessel.geometryIds]);
  const choose=(id:string)=>{setTopicId(id);setAnswer(null);setShow(false)};
- const master=()=>{const next=done.includes(topicId)?done.filter(x=>x!==topicId):[...done,topicId];setDone(next);try{localStorage.setItem('mapa-mastery',JSON.stringify(next))}catch{}};
+ const master=()=>{const next=done.includes(topicId)?done.filter(x=>x!==topicId):[...done,topicId];setDone(next);try{writeStudyValue('mapa-mastery',JSON.stringify(next))}catch{}};
  const lineage=[];let cursor= vessel;while(cursor){lineage.unshift(cursor);const parent=vessels.find(v=>v.id===cursor.parent);if(!parent)break;cursor=parent}
  return <section className="study-panel"><header><small>SEUS MATERIAIS · 2º PERÍODO</small><h2>Do conteúdo à identificação</h2><p>{curriculum.modules.length} tópicos e {curriculum.modules.length} questões autorais orientados por seis materiais. Sínteses educacionais; não representam toda a formação médica.</p></header>
  <div className="panel-tabs" role="tablist" aria-label="Trilhas de estudo">{[['topics','Aprender'],['vessels',`${vessels.length} vasos`],['quiz','Praticar']].map(([id,label])=><button role="tab" aria-selected={tab===id} className={tab===id?'active':''} key={id} onClick={()=>setTab(id as typeof tab)}>{label}</button>)}</div>
