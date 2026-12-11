@@ -58,7 +58,7 @@ import { atlasSliceForSequence } from './image-integration';
 import { heartOrgans } from './heart-model';
 import type { ReviewDestination, VisualId } from './TrainingViews';
 import type { LibraryCase } from './training-data';
-import type { PlantaoReview } from './plantao-cases';
+import type { PlantaoReview, PlantaoStart } from './plantao-cases';
 import type { PathStep } from './study-paths';
 import './training.css';
 import type { LabScale } from './lab3d-data';
@@ -122,6 +122,9 @@ export default function App() {
   const [plantaoVisited, setPlantaoVisited] = useState(initialRoute.workspace === 'plantao');
   const [plantaoAtlas, setPlantaoAtlas] = useState(false);
   const [plantaoReview, setPlantaoReview] = useState<PlantaoReview>();
+  const [homeCaseArea, setHomeCaseArea] = useState('');
+  const [plantaoStart, setPlantaoStart] = useState<PlantaoStart>();
+  const plantaoRequest = useRef(0);
   const [visualTask, setVisualTask] = useState<VisualId | null>(null);
   const [visualSelection, setVisualSelection] = useState('');
   const [visualRevision, setVisualRevision] = useState(0);
@@ -174,7 +177,7 @@ export default function App() {
   // Preserve the opening context across areas. The trail is a breadcrumb, not
   // a repository for imported DICOM data or a promise to preserve every widget.
   const workspaceState = { workspaceMode, caseId, caseView, studyTab, studyTopic, pathEntry, integratedReviewStep,
-    labMode, labScope, ecgExercise, brainPreset, plantaoReview, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
+    labMode, labScope, ecgExercise, brainPreset, plantaoReview, plantaoStart, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
     selected, name, isolatedId, modelVariant, system, cut, plane, explode, motion, ankleMotion, ankleInversion, layoutMode,
     transparency, hidden, region, pathology, beating };
   type StudyStop = WorkspaceStop<typeof workspaceState>;
@@ -205,7 +208,7 @@ export default function App() {
     setWorkspaceMode(point.workspaceMode);
     setCaseId(point.caseId); setCaseView(point.caseView); setStudyTab(point.studyTab); setStudyTopic(point.studyTopic);
     setPathEntry(point.pathEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setLabScope(point.labScope); setEcgExercise(point.ecgExercise);
-    setBrainPreset(point.brainPreset); setPlantaoReview(point.plantaoReview); setPlantaoAtlas(point.plantaoAtlas);
+    setBrainPreset(point.brainPreset); setPlantaoReview(point.plantaoReview); setPlantaoStart(point.plantaoStart); setPlantaoAtlas(point.plantaoAtlas);
     setVisualTask(point.visualTask); setVisualSelection(point.visualSelection); setUltrasoundMode(point.ultrasoundMode); setUltrasoundCase(point.ultrasoundCase);
     setSelected(point.selected); setName(point.name); setIsolatedId(point.isolatedId); setModelVariant(point.modelVariant); setSystem(point.system);
     setCut(point.cut); setPlane(point.plane); setExplode(point.explode); setMotion(point.motion); setAnkleMotion(point.ankleMotion);
@@ -371,11 +374,16 @@ export default function App() {
       setPlantaoVisited(true);
       setPlantaoAtlas(false);
       setPlantaoReview(review);
+      if (review) setPlantaoStart(undefined);
     }
     setWorkspaceMode(view);
     setMobileNav(false);
     setDrawer(null);
     window.scrollTo({ top: 0 });
+  }
+  function startPlantao(area: string, random: boolean) {
+    setPlantaoStart({ area, random, request: ++plantaoRequest.current });
+    openTraining('plantao');
   }
   function openImmersive(scope: LabScale = 'heart') {
     setLabScope(scope);
@@ -898,7 +906,7 @@ export default function App() {
           </section>)}
           <section className="case-column">
             {plantaoVisited && <div hidden={workspaceMode !== 'plantao'}><Suspense fallback={<p className="training-screen">Carregando plantão…</p>}>
-              <Plantao key={plantaoReview ? plantaoReview.caseId + '/' + (plantaoReview.clinical ? 'clinical/' : '') + plantaoReview.decision : 'full'} review={plantaoReview} visible={workspaceMode === 'plantao'}
+              <Plantao key={plantaoReview ? plantaoReview.caseId + '/' + (plantaoReview.clinical ? 'clinical/' : '') + plantaoReview.decision : plantaoStart?.request ?? 'full'} review={plantaoReview} start={plantaoStart} visible={workspaceMode === 'plantao'}
                 onAtlas={(id, label) => {
                   focusPathStructure(id, label, true);
                   requestAnimationFrame(() => document.getElementById('atlas-panel')?.scrollIntoView({ block: 'nearest' }));
@@ -908,7 +916,8 @@ export default function App() {
                 onIntegrated={() => openIntegrated()}
                 onVisual={id => { chooseVisual(id); openTraining('visual'); }} />
             </Suspense></div>}
-            {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} onCase={() => openIntegrated()} onEcg={() => openEcg()}
+            {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} area={homeCaseArea} setArea={setHomeCaseArea} onCase={() => openIntegrated()} onEcg={() => openEcg()}
+              onEcho={openEcho} onAtlas={() => openAtlas()} onImaging={openImaging} onPlantao={startPlantao}
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
             : workspaceMode === 'integrated' ? <Suspense fallback={<p className="training-screen" role="status">Abrindo o caso de AVC…</p>}>
               <IntegratedClinicalCase key={integratedReviewStep ?? 'session'}

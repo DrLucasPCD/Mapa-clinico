@@ -203,10 +203,10 @@ export function CaseLibrary({ onOpen, onIntegrated, onEcg, onPractice }: { onOpe
         <div><h2 id="library-title">Biblioteca de casos</h2><p>Encontre um caso por sintoma, sistema ou modalidade.</p></div>
       </header>
       {(onIntegrated || onEcg || onPractice) && <div className="training-actions library-study-entry" aria-label="Começar uma sessão de estudo">
-        {onIntegrated && <button className="training-primary" type="button" onClick={onIntegrated}>AVC: caso integrado</button>}
         {onEcg && <button className="training-secondary" type="button" onClick={onEcg}>Interpretar ECG e Holter</button>}
         {onPractice && <><button className="training-secondary" type="button" onClick={() => onPractice('plantao')}>Treinar no Plantão</button>
           <button className="training-secondary" type="button" onClick={() => onPractice('visual')}>Praticar imagem e anatomia</button></>}
+        {onIntegrated && <button className="training-secondary" type="button" onClick={onIntegrated}>AVC: caso integrado</button>}
       </div>}
       <div className="library-filters">
         <label>Sintoma ou tema<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Ex.: febre, trauma ou dor abdominal" /></label>

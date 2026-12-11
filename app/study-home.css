@@ -24,7 +24,6 @@
 .study-home-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 10px; background: #d8eeee; color: #12646b; }
 .study-home-case-copy { display: grid; gap: 5px; }
 .study-home-case h2 { font-size: clamp(19px, 3.6vw, 28px); line-height: 1.18; }
-.study-home .study-home-resume { color: #174d55; font-size: .88rem; }
 .study-home-primary {
   grid-column: 2;
   justify-self: start;
@@ -54,13 +53,17 @@
   text-align: left;
   background: #fff;
 }
+.study-home-actions .study-home-shortcut { min-height: 76px; }
+.study-home-shortcut > .study-home-icon { flex: none; }
+.study-home-icon > svg { width: 22px; height:22px; }
 .study-home-shortcut:hover { background: #f3f9fa; }
 .study-home-shortcut > svg { width: 20px; color: #12646b; flex: none; }
 .study-home-shortcut span { display: grid; }
 .study-home-shortcut small { color: #3e5a69; }
 .study-home button:focus-visible { outline: 3px solid #04518b; outline-offset: 3px; }
 @media (max-width: 530px) {
-  .study-home-actions { grid-template-columns: 1fr; }
+  .study-home-actions { gap: 8px; }
+  .study-home-actions .study-home-shortcut { flex-direction: column; align-items: flex-start; gap: 7px; padding: 10px; }
   .study-home-primary { grid-column: 1 / -1; width: 100%; }
   .workspace-home, .workspace-integrated { padding-inline: 8px; }
 }
@@ -69,3 +72,17 @@
 .study-waypoint button { display:flex; align-items:center; gap:.45rem; color:#14536c; min-height:44px; padding:0 .35rem; font-weight:650; text-align:left; }
 .study-waypoint button:focus-visible { outline:2px solid #097c88; outline-offset:2px; }
 .study-waypoint span { font-size:.88rem; color:#365868; overflow-wrap:anywhere; }
+.study-home-picker { display:grid; gap:16px; padding:clamp(14px,3vw,23px); background:#edf8f7; border:1px solid #b8d9da; border-radius:14px; }
+.study-home-picker-header { display:flex; gap:12px; align-items:flex-start; }
+.study-home-picker-header .study-home-icon { flex:none; }
+.study-home-picker h2 { font-size:clamp(19px,3.3vw,26px); line-height:1.25; }
+.study-home-picker-form { display:grid; gap:10px; grid-template-columns:minmax(160px,1fr) auto; align-items:end; }
+.study-home-picker-form label { display:grid; gap:4px; min-width:0; font-weight:700; }
+.study-home-picker-form select { min-height:46px; min-width:0; padding:5px 9px; border:1px solid #789aa5; border-radius:8px; background:white; color:#173748; font-size:16px; }
+.study-home-picker-form select:focus-visible { outline:3px solid #04518b; outline-offset:2px; }
+.study-home-picker-buttons { display:flex; gap:8px; flex-wrap:wrap; }
+.study-home-picker-buttons > button { min-height:46px; }
+@media(max-width:730px) {
+  .study-home-picker-form { grid-template-columns:1fr; }
+  .study-home-picker-buttons > button { flex:1 1 130px; width:auto; justify-content:center; }
+}

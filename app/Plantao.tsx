@@ -12,10 +12,13 @@ import {
 } from 'lucide-react';
 import {
   plantaoCases,
+  plantaoDisciplines,
+  randomPlantaoCaseId,
   getPlantaoScenario,
   plantaoReviewKey,
   type PlantaoReview,
   type PlantaoScenario,
+  type PlantaoStart,
 } from './plantao-cases';
 import { getClinicalPlan } from './plantao-clinical';
 import { hasPatientRecording, plantaoVoiceUrl } from './plantao-voice';
@@ -56,9 +59,6 @@ const legacyStages = [
   'Devolutiva',
 ];
 const autoVoicePreference = 'mapa-plantao-auto-voice';
-const disciplines = [
-  ...new Set(plantaoCases.map((item) => item.discipline)),
-].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const normalize = (value: string) =>
   value
     .normalize('NFD')
@@ -88,11 +88,13 @@ type Links = {
 
 export default function Plantao({
   review,
+  start,
   visible: workspaceVisible = true,
   ...links
-}: Links & { review?: PlantaoReview; visible?: boolean }) {
-  const [selection, setSelection] = useState<string | null>(
-    review?.caseId ?? null,
+}: Links & { review?: PlantaoReview; start?: PlantaoStart; visible?: boolean }) {
+  const startingArea = plantaoDisciplines.find(area => area === start?.area) ?? '';
+  const [selection, setSelection] = useState<string | null>(() =>
+    review?.caseId ?? (start?.random ? randomPlantaoCaseId(plantaoCases.filter(item => !startingArea || item.discipline === startingArea)) : null),
   );
   const [activeReview, setActiveReview] = useState(review);
   const [autoVoice, setAutoVoice] = useState(() => {
@@ -102,7 +104,7 @@ export default function Plantao({
       return true;
     }
   });
-  const [discipline, setDiscipline] = useState('');
+  const [discipline, setDiscipline] = useState(startingArea);
   const [query, setQuery] = useState('');
   const scenario = selection ? getPlantaoScenario(selection) : undefined;
   const normalizedQuery = normalize(query.trim());
@@ -124,18 +126,8 @@ export default function Plantao({
   }
 
   function generate(previousId?: string) {
-    if (!visible.length) return;
-    const previousBase = previousId?.split('~')[0];
-    const candidates = visible.filter((item) => item.id !== previousBase);
-    const pool = candidates.length ? candidates : visible;
-    const values = crypto.getRandomValues(new Uint32Array(2));
-    const base = pool[values[0] % pool.length];
-    const id = `${base.id}~${values[1].toString(36)}`;
-    openCase(
-      id === previousId
-        ? `${base.id}~${((values[1] + 1) >>> 0).toString(36)}`
-        : id,
-    );
+    const id = randomPlantaoCaseId(visible, previousId);
+    if (id) openCase(id);
   }
 
   function openCase(id: string | null) {
@@ -205,7 +197,7 @@ export default function Plantao({
                 onChange={(event) => setDiscipline(event.target.value)}
               >
                 <option value="">Todas</option>
-                {disciplines.map((value) => (
+                {plantaoDisciplines.map((value) => (
                   <option key={value}>{value}</option>
                 ))}
               </select>
@@ -215,14 +207,14 @@ export default function Plantao({
               disabled={!visible.length}
               onClick={() => generate()}
             >
-              Gerar caso clínico <ArrowRight size={16} />
+              Sortear caso <ArrowRight size={16} />
             </button>
           </div>
           <output className="training-note">
             {visible.length === plantaoCases.length
               ? `${visible.length} casos na base`
               : `${visible.length} de ${plantaoCases.length} casos`}{' '}
-            · O gerador usa a base filtrada para variar o relato e treinar
+            · O sorteio usa os casos filtrados para variar o relato e treinar
             avaliação inicial, hipótese e manejo.
           </output>
           <div className="plantao-catalog" aria-label="Casos do Modo Plantão">

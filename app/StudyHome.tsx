@@ -1,48 +1,67 @@
-import { Activity, ArrowRight, BookOpen, Brain, ListChecks } from 'lucide-react';
+import { lazy, Suspense } from 'react';
+import { Activity, ArrowRight, BookOpen, CalendarCheck, Layers, ListChecks, ScanLine, Waves } from 'lucide-react';
 import './study-home.css';
 import type { IntegratedProgress } from './study-home-state';
 
+const HomeCasePicker = lazy(() => import('./HomeCasePicker'));
+
 type StudyHomeProps = {
   progress: IntegratedProgress;
+  area: string;
+  setArea: (area: string) => void;
   onCase: () => void;
   onEcg: () => void;
+  onEcho: () => void;
+  onAtlas: () => void;
+  onImaging: () => void;
+  onPlantao: (area: string, random: boolean) => void;
   onReview: () => void;
   onLibrary: () => void;
 };
 
-export default function StudyHome({ progress, onCase, onEcg, onReview, onLibrary }: StudyHomeProps) {
+export default function StudyHome({ progress, area, setArea, onCase, onEcg, onEcho, onAtlas, onImaging, onPlantao, onReview, onLibrary }: StudyHomeProps) {
+  const shortcuts = [
+    { title: 'Biblioteca de casos', note: 'Explore casos com imagens e exames.', icon: BookOpen, action: onLibrary },
+    { title: 'ECG e Holter', note: 'Interprete traçados e confira sua resposta.', icon: Activity, action: onEcg },
+    { title: 'Ecocardiografia', note: 'Posicione o transdutor e veja o cine.', icon: Waves, action: onEcho },
+    { title: 'Atlas 3D', note: 'Explore estruturas e sistemas do corpo.', icon: Layers, action: onAtlas },
+    { title: 'Imagens e exames', note: 'Explore tomografia, ressonância e outras imagens.', icon: ScanLine, action: onImaging },
+    { title: 'Revisar meus erros', note: 'Abra sua fila de revisão.', icon: ListChecks, action: onReview },
+  ];
   return (
     <section className="study-home" aria-labelledby="study-home-title">
-      <div className="study-home-intro">
+      <header className="study-home-intro">
         <p className="study-home-eyebrow">MAPA CLÍNICO · ESTUDO INTERATIVO</p>
         <h1 id="study-home-title">O que vamos estudar?</h1>
-        <p>Comece por um caso ou pratique o que mais precisa revisar.</p>
-      </div>
+        <p>Escolha um caso por especialidade ou vá direto para o exame que quer praticar.</p>
+      </header>
 
-      <article className="study-home-case" aria-labelledby="study-home-case-title">
-        <span className="study-home-icon" aria-hidden="true"><Brain /></span>
+      <Suspense fallback={<p role="status">Carregando áreas dos casos…</p>}>
+        <HomeCasePicker area={area} setArea={setArea} onStart={onPlantao} />
+      </Suspense>
+
+      {progress === 'in-progress' && <article className="study-home-case" aria-labelledby="study-home-case-title">
+        <span className="study-home-icon" aria-hidden="true"><CalendarCheck /></span>
         <div className="study-home-case-copy">
-          <p className="study-home-eyebrow">CASO INTEGRADO · NEUROLOGIA</p>
+          <p className="study-home-eyebrow">CONTINUE DE ONDE PAROU</p>
           <h2 id="study-home-case-title">AVC: da tomografia à anatomia</h2>
-          <p>Leia a história, assinale o achado na TC e confira a região correspondente no modelo 3D.</p>
-          {progress === 'in-progress' && <p className="study-home-resume">Você tem uma sessão de AVC salva neste navegador.</p>}
         </div>
         <button className="study-home-primary" type="button" onClick={onCase}>
-          {progress === 'in-progress' ? 'Continuar de onde parei' : progress === 'complete' ? 'Ver conclusão' : 'Começar caso de AVC'} <ArrowRight aria-hidden="true" />
+          Continuar caso <ArrowRight aria-hidden="true" />
         </button>
-      </article>
+      </article>}
 
-      <div className="study-home-actions">
-        <button className="study-home-shortcut" type="button" onClick={onEcg}>
-          <Activity aria-hidden="true" /><span><strong>ECG e Holter</strong><small>Aprenda a interpretar traçados e pratique.</small></span>
-        </button>
-        <button className="study-home-shortcut" type="button" onClick={onReview}>
-          <ListChecks aria-hidden="true" /><span><strong>Revisar meus erros</strong><small>Abra sua fila de revisão.</small></span>
-        </button>
-        <button className="study-home-shortcut" type="button" onClick={onLibrary}>
-          <BookOpen aria-hidden="true" /><span><strong>Biblioteca de casos</strong><small>Escolha outro caso para estudar.</small></span>
-        </button>
+      <div className="study-home-actions" aria-label="Escolher o que estudar">
+        {shortcuts.map(({ title, note, icon: Icon, action }) => (
+          <button className="study-home-shortcut" type="button" key={title} onClick={action}>
+            <span className="study-home-icon" aria-hidden="true"><Icon /></span>
+            <span><strong>{title}</strong><small>{note}</small></span>
+          </button>
+        ))}
       </div>
+      {progress === 'complete' && <button className="study-home-shortcut" type="button" onClick={onCase}>
+        <CalendarCheck aria-hidden="true" /><span><strong>Ver conclusão</strong><small>Caso integrado de AVC.</small></span>
+      </button>}
     </section>
   );
 }

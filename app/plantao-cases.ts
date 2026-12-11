@@ -678,6 +678,25 @@ export const plantaoCases: readonly PlantaoScenario[] = [
   ...expandedPlantaoCases,
 ];
 
+export const plantaoDisciplines = [...new Set(plantaoCases.map(item => item.discipline))]
+  .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+export type PlantaoStart = { area: string; random: boolean; request: number };
+
+export function randomPlantaoCaseId(
+  cases: readonly PlantaoScenario[],
+  previousId?: string,
+  entropy = crypto.getRandomValues(new Uint32Array(2)),
+): string | null {
+  if (!cases.length) return null;
+  const previousBase = previousId?.split('~')[0];
+  const alternatives = cases.filter(item => item.id !== previousBase);
+  const pool = alternatives.length ? alternatives : cases;
+  const base = pool[entropy[0] % pool.length];
+  const id = `${base.id}~${entropy[1].toString(36)}`;
+  return id === previousId ? `${base.id}~${((entropy[1] + 1) >>> 0).toString(36)}` : id;
+}
+
 const rotate = <T>(items: readonly T[], amount: number) => [
   ...items.slice(amount),
   ...items.slice(0, amount),

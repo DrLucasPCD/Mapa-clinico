@@ -25,6 +25,8 @@ function load(name) {
 
 const {
   plantaoCases,
+  plantaoDisciplines,
+  randomPlantaoCaseId,
   getPlantaoScenario,
   plantaoReviewKey,
   resolvePlantaoReview,
@@ -326,4 +328,19 @@ test('clinical commands open the appropriate intervention without treating histo
   assert.ok(
     !Object.keys(examFindings(getPlantaoScenario('glabellar-nodule'))).length,
   );
+});
+
+test('a random case stays in the chosen area and supports reroll without repeating the same base', () => {
+  assert.ok(plantaoDisciplines.includes('Cardiologia'));
+  assert.ok(plantaoDisciplines.includes('Pediatria'));
+  assert.deepEqual(plantaoDisciplines, [...new Set(plantaoCases.map(item => item.discipline))]
+    .sort((a, b) => a.localeCompare(b, 'pt-BR')));
+  const pool = plantaoCases.filter(item => item.discipline === 'Cardiologia');
+  const first = randomPlantaoCaseId(pool, undefined, Uint32Array.of(0, 47));
+  const second = randomPlantaoCaseId(pool, first, Uint32Array.of(0, 47));
+  assert.equal(getPlantaoScenario(first).discipline, 'Cardiologia');
+  assert.equal(getPlantaoScenario(second).discipline, 'Cardiologia');
+  assert.notEqual(first.split('~')[0], second.split('~')[0]);
+  assert.notEqual(first, randomPlantaoCaseId([pool[0]], first, Uint32Array.of(0, 47)));
+  assert.equal(randomPlantaoCaseId([], undefined, Uint32Array.of(0, 0)), null);
 });
