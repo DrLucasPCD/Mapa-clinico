@@ -1,15 +1,16 @@
-import { ArrowRight, BookOpen, Brain, ListChecks } from 'lucide-react';
+import { Activity, ArrowRight, BookOpen, Brain, ListChecks } from 'lucide-react';
 import './study-home.css';
 import type { IntegratedProgress } from './study-home-state';
 
 type StudyHomeProps = {
   progress: IntegratedProgress;
   onCase: () => void;
+  onEcg: () => void;
   onReview: () => void;
   onLibrary: () => void;
 };
 
-export default function StudyHome({ progress, onCase, onReview, onLibrary }: StudyHomeProps) {
+export default function StudyHome({ progress, onCase, onEcg, onReview, onLibrary }: StudyHomeProps) {
   return (
     <section className="study-home" aria-labelledby="study-home-title">
       <div className="study-home-intro">
@@ -32,6 +33,9 @@ export default function StudyHome({ progress, onCase, onReview, onLibrary }: Stu
       </article>
 
       <div className="study-home-actions">
+        <button className="study-home-shortcut" type="button" onClick={onEcg}>
+          <Activity aria-hidden="true" /><span><strong>ECG e Holter</strong><small>Aprenda a interpretar traçados e pratique.</small></span>
+        </button>
         <button className="study-home-shortcut" type="button" onClick={onReview}>
           <ListChecks aria-hidden="true" /><span><strong>Revisar meus erros</strong><small>Abra sua fila de revisão.</small></span>
         </button>

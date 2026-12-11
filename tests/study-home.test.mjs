@@ -28,3 +28,8 @@ test('atalho do encéfalo inicia no modo funcional e aceita somente cenários co
   assert.deepEqual(initialStudyRoute('#encefalo-funcional?cenario=seizure'), { workspace: 'lab', brainPreset: 'seizure' });
   assert.deepEqual(initialStudyRoute('#encefalo-funcional?cenario=desconhecido'), { workspace: 'lab', brainPreset: 'normal' });
 });
+
+test('atalho de ECG e Holter abre o laboratório no exercício solicitado', () => {
+  assert.deepEqual(initialStudyRoute('#ecg-holter'), { workspace: 'lab', ecgExercise: undefined });
+  assert.deepEqual(initialStudyRoute('#ecg-holter?exercicio=holter-artifact'), { workspace: 'lab', ecgExercise: 'holter-artifact' });
+});

@@ -111,6 +111,7 @@ export default function App() {
   const [initialRoute] = useState(() => initialStudyRoute(typeof window === 'undefined' ? '' : window.location.hash));
   const [workspaceMode, setWorkspaceMode] = useState<Workspace>(initialRoute.workspace);
   const [integratedReviewStep, setIntegratedReviewStep] = useState<IntegratedReviewStep | undefined>(initialRoute.reviewStep);
+  const [ecgExercise, setEcgExercise] = useState(initialRoute.ecgExercise);
   const [labMode, setLabMode] = useState<'ecg' | '3d'>(initialRoute.brainPreset ? '3d' : 'ecg');
   const [labScope, setLabScope] = useState<LabScale>(initialRoute.brainPreset ? 'brain' : 'heart');
   const [brainPreset, setBrainPreset] = useState<BrainScenarioId | undefined>(initialRoute.brainPreset);
@@ -167,13 +168,13 @@ export default function App() {
     home: 'Início', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
     study: studyTab === 'quiz' ? 'Questões' : studyTab === 'vessels' ? 'Artérias e territórios' : 'Roteiro', imaging: 'Imagens',
     ultrasound: ultrasoundMode === 'echo' ? 'Ecocardiografia' : 'Ultrassom', paths: 'Percurso de estudo',
-    plantao: 'Plantão', lab: labMode === 'ecg' ? 'Laboratório de ECG' : labScope === 'brain' ? 'Encéfalo 3D' : 'Laboratório 3D',
+    plantao: 'Plantão', lab: labMode === 'ecg' ? 'ECG e Holter' : labScope === 'brain' ? 'Encéfalo 3D' : 'Laboratório 3D',
     visual: 'Treino visual', library: 'Casos e prática', review: 'Minha revisão',
   };
   // Preserve the opening context across areas. The trail is a breadcrumb, not
   // a repository for imported DICOM data or a promise to preserve every widget.
   const workspaceState = { workspaceMode, caseId, caseView, studyTab, studyTopic, pathEntry, integratedReviewStep,
-    labMode, labScope, brainPreset, plantaoReview, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
+    labMode, labScope, ecgExercise, brainPreset, plantaoReview, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
     selected, name, isolatedId, modelVariant, system, cut, plane, explode, motion, ankleMotion, ankleInversion, layoutMode,
     transparency, hidden, region, pathology, beating };
   type StudyStop = WorkspaceStop<typeof workspaceState>;
@@ -203,7 +204,7 @@ export default function App() {
     setWorkspaceTrail(items => items.slice(0, -1));
     setWorkspaceMode(point.workspaceMode);
     setCaseId(point.caseId); setCaseView(point.caseView); setStudyTab(point.studyTab); setStudyTopic(point.studyTopic);
-    setPathEntry(point.pathEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setLabScope(point.labScope);
+    setPathEntry(point.pathEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setLabScope(point.labScope); setEcgExercise(point.ecgExercise);
     setBrainPreset(point.brainPreset); setPlantaoReview(point.plantaoReview); setPlantaoAtlas(point.plantaoAtlas);
     setVisualTask(point.visualTask); setVisualSelection(point.visualSelection); setUltrasoundMode(point.ultrasoundMode); setUltrasoundCase(point.ultrasoundCase);
     setSelected(point.selected); setName(point.name); setIsolatedId(point.isolatedId); setModelVariant(point.modelVariant); setSystem(point.system);
@@ -388,6 +389,10 @@ export default function App() {
     setLabMode(mode);
     openTraining('lab');
   }
+  function openEcg(exercise?: string) {
+    setEcgExercise(exercise);
+    openLab('ecg');
+  }
   function openCase(id?: string, question = false) {
     if (id) setCaseId(id);
     setOpenCaseQuestion(question);
@@ -433,6 +438,7 @@ export default function App() {
   }
   function openReview(destination: ReviewDestination) {
     switch (destination.kind) {
+      case 'ecg': openEcg(destination.id); break;
       case 'path': openPaths({ id: destination.id, step: 'Questões', question: destination.question }); break;
       case 'case': openCase(destination.id, true); break;
       case 'curriculum': openStudy('quiz', destination.id); break;
@@ -902,7 +908,7 @@ export default function App() {
                 onIntegrated={() => openIntegrated()}
                 onVisual={id => { chooseVisual(id); openTraining('visual'); }} />
             </Suspense></div>}
-            {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} onCase={() => openIntegrated()}
+            {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} onCase={() => openIntegrated()} onEcg={() => openEcg()}
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
             : workspaceMode === 'integrated' ? <Suspense fallback={<p className="training-screen" role="status">Abrindo o caso de AVC…</p>}>
               <IntegratedClinicalCase key={integratedReviewStep ?? 'session'}
@@ -913,14 +919,14 @@ export default function App() {
                 <span className="training-icon"><Activity size={23} /></span>
                 <h1 id="integrated-lab-title">Laboratório integrado</h1>
                 <nav aria-label="Ferramentas do laboratório">
-                  <button type="button" aria-pressed={labMode === 'ecg'} onClick={() => setLabMode('ecg')}><Activity size={16} /> ECG e circulação</button>
+                  <button type="button" aria-pressed={labMode === 'ecg'} onClick={() => setLabMode('ecg')}><Activity size={16} /> ECG e Holter</button>
                   <button type="button" aria-pressed={labMode === '3d'} onClick={() => setLabMode('3d')}><Layers size={16} /> Anatomia 3D</button>
                   <button type="button" onClick={openEcho}><Activity size={16} /> Ecocardiografia</button>
                 </nav>
               </header>
               <Suspense fallback={<p className="training-screen" role="status">Carregando laboratório…</p>}>
-                {labMode === 'ecg' ? <EcgLab onAnatomy={() => openImmersive('heart')} />
-                : <Lab3D key={brainPreset ?? 'anatomy'} initialBrainScenario={brainPreset} scope={labScope} setScope={setLabScope} period={n} onImaging={openImaging} onEcg={() => openLab('ecg')}
+                {labMode === 'ecg' ? <EcgLab key={ecgExercise ?? 'learn'} initialExercise={ecgExercise} onAnatomy={() => openImmersive('heart')} />
+                : <Lab3D key={brainPreset ?? 'anatomy'} initialBrainScenario={brainPreset} scope={labScope} setScope={setLabScope} period={n} onImaging={openImaging} onEcg={() => openEcg()}
                     onStroke={() => openIntegrated(integratedReviewStep)}
                     onAtlas={scope => focusPathStructure(scope === 'heart' ? 'heart' : 'cerebrum', scope === 'heart' ? 'Coração' : 'Encéfalo', true)} />}
               </Suspense>
@@ -930,7 +936,7 @@ export default function App() {
               <Suspense fallback={<p className="training-screen">Carregando área de estudo…</p>}>
                 {workspaceMode === 'visual' ? <VisualTraining taskId={visualTask} setTaskId={chooseVisual}
                     atlasSelection={visualSelection} selectAtlas={setVisualSelection} atlasRevision={visualRevision} />
-                  : workspaceMode === 'library' ? <CaseLibrary onOpen={openLibraryCase} onIntegrated={() => openIntegrated()} onPractice={mode => openTraining(mode)} />
+                  : workspaceMode === 'library' ? <CaseLibrary onOpen={openLibraryCase} onIntegrated={() => openIntegrated()} onEcg={() => openEcg()} onPractice={mode => openTraining(mode)} />
                   : <ReviewCenter onOpen={openReview} />}
               </Suspense>
             )

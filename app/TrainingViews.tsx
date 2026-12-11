@@ -1,3 +1,4 @@
+import { findEcgExercise } from './ecg-learning';
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Box, Crosshair, Library, ListChecks } from 'lucide-react';
 import curriculum from './curriculum.json';
@@ -182,7 +183,7 @@ function ImageExercise({ task }: { task: typeof visualTasks[number] }) {
   );
 }
 
-export function CaseLibrary({ onOpen, onIntegrated, onPractice }: { onOpen: (item: LibraryCase) => void; onIntegrated?: () => void; onPractice?: (mode: 'plantao' | 'visual') => void }) {
+export function CaseLibrary({ onOpen, onIntegrated, onEcg, onPractice }: { onOpen: (item: LibraryCase) => void; onIntegrated?: () => void; onEcg?: () => void; onPractice?: (mode: 'plantao' | 'visual') => void }) {
   const [query, setQuery] = useState('');
   const [system, setSystem] = useState('');
   const [modality, setModality] = useState('');
@@ -201,8 +202,9 @@ export function CaseLibrary({ onOpen, onIntegrated, onPractice }: { onOpen: (ite
       <header className="training-header"><span className="training-icon"><Library size={23} /></span>
         <div><h2 id="library-title">Biblioteca de casos</h2><p>Encontre um caso por sintoma, sistema ou modalidade.</p></div>
       </header>
-      {(onIntegrated || onPractice) && <div className="training-actions library-study-entry" aria-label="Começar uma sessão de estudo">
+      {(onIntegrated || onEcg || onPractice) && <div className="training-actions library-study-entry" aria-label="Começar uma sessão de estudo">
         {onIntegrated && <button className="training-primary" type="button" onClick={onIntegrated}>AVC: caso integrado</button>}
+        {onEcg && <button className="training-secondary" type="button" onClick={onEcg}>Interpretar ECG e Holter</button>}
         {onPractice && <><button className="training-secondary" type="button" onClick={() => onPractice('plantao')}>Treinar no Plantão</button>
           <button className="training-secondary" type="button" onClick={() => onPractice('visual')}>Praticar imagem e anatomia</button></>}
       </div>}
@@ -242,6 +244,7 @@ export type ReviewDestination =
   | { kind: 'case'; id: string }
   | { kind: 'curriculum'; id: string }
   | { kind: 'visual'; id: VisualId }
+  | { kind: 'ecg'; id: string }
   | { kind: 'integrated'; id: 'image' | 'localization' }
   | { kind: 'plantao'; review: PlantaoReview };
 
@@ -268,6 +271,12 @@ export function ReviewCenter({ onOpen }: { onOpen: (destination: ReviewDestinati
     } else if (item.kind === 'visual') {
       const task = [...visualTasks, atlasVisualTask].find(entry => entry.id === item.id);
       if (task) entries.push({ label: task.title, detail: 'Treino visual', destination: { kind: 'visual', id: task.id } });
+    } else if (item.kind === 'ecg') {
+      const exercise = findEcgExercise(item.id);
+      if (exercise) entries.push({
+        label: exercise.title, detail: exercise.exam === 'holter' ? 'Holter · interpretação' : 'ECG · interpretação',
+        destination: { kind: 'ecg', id: item.id },
+      });
     } else if (item.kind === 'integrated') {
       if (item.id === 'image' || item.id === 'localization') entries.push({
         label: item.id === 'image' ? 'AVC · localizar o achado na TC' : 'AVC · lateralidade e território',

@@ -1,10 +1,11 @@
 import { heartCycleAtBeat } from './heart-cycle';
 import { lazy, memo, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Activity, ArrowRight, ArrowUpRight, BookOpen, ChevronRight, ClipboardList, Focus, Heart, Maximize2, Minimize2, Pause, Play, RotateCcw, Settings2, Target } from 'lucide-react';
+import { Activity, ArrowUpRight, BookOpen, ChevronRight, ClipboardList, Focus, Heart, Maximize2, Minimize2, Pause, Play, RotateCcw, Settings2 } from 'lucide-react';
 import { activationTimes, axisClass, calculateAxis, chestLeads, ecgActivation, ecgBeats, ecgLeads, ecgPatterns, electricalVector, frontalLeads, patternIds, posteriorLeads, projectLead, rightLeads, type LeadId, type PatternId } from './ecg-model';
 import EcgConduction from './EcgConduction';
 import { conductionSteps } from './ecg-conduction';
 import EcgPlacement from './EcgPlacement';
+import EcgStudy from './EcgStudy';
 import './ecg-dashboard.css';
 
 const EcgHeart = lazy(() => import('./EcgHeart'));
@@ -71,15 +72,7 @@ const EcgTrace = memo(function EcgTrace({ values, lead, speed, gain, cursor, dur
   );
 });
 
-const reading = [
-  ['Calibração', 'Confira velocidade e ganho. A 25 mm/s, cada quadrado de 1 mm equivale a 40 ms. A 10 mm/mV, 1 mm equivale a 0,1 mV.'],
-  ['Frequência e ritmo', 'Compare os intervalos RR. Procure ondas P e observe se cada P tem relação constante com um QRS. Em ritmo regular, divida 300 pelo número de quadrados grandes entre dois R.'],
-  ['Eixo frontal', 'Compare as deflexões líquidas do QRS em I e aVF. Se I for positivo e aVF negativo, II ajuda a distinguir um eixo limítrofe de um desvio para a esquerda.'],
-  ['Intervalos e QRS', 'Meça PR, duração do QRS e QT. Compare a morfologia dos complexos entre derivações e interprete o QT em relação à frequência.'],
-  ['ST e onda T', 'Compare o ponto J, o segmento ST e a onda T em derivações vizinhas. Relacione os achados com o contexto clínico.'],
-];
-
-export default function EcgLab({ onAnatomy }: { onAnatomy: () => void }) {
+export default function EcgLab({ onAnatomy, initialExercise }: { onAnatomy: () => void; initialExercise?: string }) {
   const flowPanel = useRef<HTMLDetailsElement>(null);
   const bindFlowPanel = useCallback((node: HTMLDetailsElement | null) => {
     flowPanel.current = node;
@@ -96,8 +89,7 @@ export default function EcgLab({ onAnatomy }: { onAnatomy: () => void }) {
   const [playing, setPlaying] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [expanded, setExpanded] = useState<'heart' | 'trace' | null>(null);
-  const [answer, setAnswer] = useState<number | null>(null);
-  const [tab, setTab] = useState<'sim' | 'axis' | 'reading' | 'placement' | 'case' | 'quiz'>('sim');
+  const [tab, setTab] = useState<'learn' | 'sim' | 'axis' | 'placement'>('learn');
   const [showConduction, setShowConduction] = useState(true);
   const [placementLead, setPlacementLead] = useState<LeadId>();
   const [leadView, setLeadView] = useState<'group' | 'single' | 'all' | 'none'>('group');
@@ -197,15 +189,15 @@ export default function EcgLab({ onAnatomy }: { onAnatomy: () => void }) {
 
   return (
     <section id="ecg-lab" className="training-screen ecg-lab" aria-label="ECG e circulação">
-      <nav className="ecg-learning-path" aria-label="Percurso no laboratório">
-        <button onClick={onAnatomy}><Heart size={20} /> Anatomia</button>
-        <ArrowRight size={17} aria-hidden="true" />
-        <button aria-current={tab === 'reading' ? 'page' : undefined} onClick={() => openTab('reading')}><Activity size={20} /> Fisiologia</button>
-        <ArrowRight size={17} aria-hidden="true" />
-        <button aria-current={tab === 'sim' ? 'page' : undefined} onClick={() => openTab('sim')}><Activity size={20} /> ECG</button>
-        <ArrowRight size={17} aria-hidden="true" />
-        <button aria-current={tab === 'case' ? 'page' : undefined} onClick={() => openTab('case')}><ClipboardList size={20} /> Caso clínico</button>
+      <nav className="ecg-learning-path" aria-label="Percurso de ECG e Holter">
+        <button aria-current={tab === 'learn' ? 'page' : undefined} onClick={() => openTab('learn')}><ClipboardList size={20} /> Leitura e exercícios</button>
+        <button aria-current={tab === 'sim' ? 'page' : undefined} onClick={() => openTab('sim')}><Heart size={20} /> Coração 3D e traçado</button>
       </nav>
+      <div hidden={tab !== 'learn'}>
+        <EcgStudy initialId={initialExercise} onSim={next => {
+          choosePattern(next); setGroup('12 derivações'); setLead('II'); openTab('sim');
+        }} />
+      </div>
       {tab === 'sim' && <>
         <div className="ecg-summary-row">
           <section className="ecg-surface ecg-vitals" aria-label="Resumo do ECG simulado">
@@ -316,9 +308,8 @@ export default function EcgLab({ onAnatomy }: { onAnatomy: () => void }) {
                   }
                 }}><Activity size={17} /> Fluxo e artérias em 3D <ChevronRight size={16} /></button>
                 <button onClick={() => openPlacement(true)}><Focus size={17} /> Posicionar eletrodos <ChevronRight size={16} /></button>
-                <button onClick={() => openTab('case')}><ClipboardList size={17} /> Caso clínico <ChevronRight size={16} /></button>
+                <button onClick={() => openTab('learn')}><ClipboardList size={17} /> Interpretar um caso <ChevronRight size={16} /></button>
                 <a href="https://pubmed.ncbi.nlm.nih.gov/?term=10.1161%2FCIRCULATIONAHA.106.180200" target="_blank" rel="noreferrer"><BookOpen size={17} /> Evidências (PubMed) <ArrowUpRight size={16} /></a>
-                <button className="ecg-quiz-action" onClick={() => { setAnswer(null); openTab('quiz'); }}><Target size={17} /> Testar conhecimento <ChevronRight size={16} /></button>
               </div>
             </div>
           </aside>
@@ -337,26 +328,10 @@ export default function EcgLab({ onAnatomy }: { onAnatomy: () => void }) {
         {showConduction && pattern === 'vt' && <p className="training-note">Na taquicardia ventricular, a ativação parte dos ventrículos. O modelo destaca a atividade ventricular durante o QRS e a onda T.</p>}
         {showPath && (pattern === 'af' || pattern === 'flutter') && <p className="training-note">Neste padrão, o coração 3D mostra o percurso da condução que leva aos batimentos ventriculares.</p>}
       </>}
-      {tab === 'case' && <article className="training-card ecg-study-card">
-        <h3>Palpitações e pulso irregular</h3>
-        <p>No cenário simulado, a pessoa refere palpitações e o traçado mostra intervalos RR irregulares, sem ondas P distintas.</p>
-        <details><summary>Ver interpretação</summary><p>O exemplo ilustra fibrilação atrial. No simulador, compare os intervalos RR e procure uma onda P antes de cada QRS em DII.</p></details>
-        <button className="training-primary" onClick={() => { choosePattern('af'); setGroup('12 derivações'); setLead('II'); openTab('sim'); }}>Abrir traçado do caso <ArrowRight size={16} /></button>
-      </article>}
-      {tab === 'quiz' && <section className="training-card ecg-study-card">
-        <h3>Da condução ao traçado</h3>
-        <p>Qual parte do ECG representa a despolarização dos ventrículos?</p>
-        <div className="training-tabs" aria-label="Alternativas">
-          {['Onda P', 'Complexo QRS', 'Onda T'].map((item, index) => <button key={item} aria-pressed={answer === index} onClick={() => setAnswer(index)}>{item}</button>)}
-        </div>
-        {answer !== null && <p role="status" className="training-feedback">{answer === 1 ? 'Correto. ' : ''}O QRS registra a despolarização ventricular. A onda P registra a despolarização atrial e a onda T, a repolarização ventricular.</p>}
-        <button className="training-secondary" onClick={() => openTab('sim')}>Voltar ao ECG</button>
-      </section>}
-      {tab !== 'sim' && <div className="training-tabs ecg-study-links" aria-label="Ferramentas do ECG">
-        <button onClick={() => openTab('sim')}>Simulador 3D</button>
+      {(tab === 'axis' || tab === 'placement') && <div className="training-tabs ecg-study-links" aria-label="Ferramentas do ECG">
+        <button onClick={() => openTab('sim')}>Voltar ao simulador 3D</button>
         <button aria-pressed={tab === 'placement'} onClick={() => openPlacement()}>Posicionar eletrodos</button>
         <button aria-pressed={tab === 'axis'} onClick={() => openTab('axis')}>Eixo cardíaco</button>
-        <button aria-pressed={tab === 'reading'} onClick={() => openTab('reading')}>Guia de leitura</button>
       </div>}
       {tab === 'placement' && <EcgPlacement key={placementLead ?? 'default'} initialLead={placementLead} />}
       {tab === 'axis' && <div className="ecg-axis training-card">
@@ -391,11 +366,7 @@ export default function EcgLab({ onAnatomy }: { onAnatomy: () => void }) {
           {angle !== null && <button className="training-primary" onClick={() => setAxis(angle)}>Aplicar ao vetor</button>}
         </div>
       </div>}
-      {tab === 'reading' && <div className="training-card ecg-reading">
-        <h3>Fisiologia e roteiro de leitura</h3><p>Acompanhe no simulador a onda P, a condução atrioventricular, o QRS e a onda T.</p>
-        {reading.map(([title, detail]) => <details key={title}><summary>{title}</summary><p>{detail}</p></details>)}
-      </div>}
-      <footer className="training-note">Traçados sintéticos e projeções simplificadas para estudo. Coração do Atlas do Mapa Clínico. <a href="https://doi.org/10.1161/CIRCULATIONAHA.106.180200" target="_blank" rel="noreferrer">Padronização do ECG</a> · <a href="https://doi.org/10.1161/CIR.0000000000001193" target="_blank" rel="noreferrer">Fibrilação atrial</a> · <a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-coronary-syndromes/" target="_blank" rel="noreferrer">Derivações adicionais</a></footer>
+      {tab !== 'learn' && <footer className="training-note">Traçados sintéticos e projeções simplificadas para estudo. Coração do Atlas do Mapa Clínico. <a href="https://doi.org/10.1161/CIRCULATIONAHA.106.180200" target="_blank" rel="noreferrer">Padronização do ECG</a> · <a href="https://doi.org/10.1161/CIR.0000000000001193" target="_blank" rel="noreferrer">Fibrilação atrial</a> · <a href="https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/acute-coronary-syndromes/" target="_blank" rel="noreferrer">Derivações adicionais</a></footer>}
     </section>
   );
 }

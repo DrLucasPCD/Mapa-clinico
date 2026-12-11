@@ -22,9 +22,11 @@ export function initialStudyRoute(hash: string): {
   workspace: 'home' | 'plantao' | 'integrated' | 'lab';
   brainPreset?: BrainScenarioId;
   reviewStep?: IntegratedReviewStep;
+  ecgExercise?: string;
 } {
   if (hash === '#plantao') return { workspace: 'plantao' };
   const [route, query] = hash.split('?', 2);
+  if (route === '#ecg-holter') return { workspace: 'lab', ecgExercise: new URLSearchParams(query).get('exercicio') ?? undefined };
   if (route === '#encefalo-funcional') {
     const requested = new URLSearchParams(query).get('cenario');
     const brainPreset = requested === 'seizure' || requested === 'stroke' || requested === 'delirium' ? requested : 'normal';
