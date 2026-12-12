@@ -1,8 +1,17 @@
 {
-  "lastChecked": "2026-12-11T02:35:34.631Z",
+  "lastChecked": "2026-12-12T02:26:37.293Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43169993",
+      "title": "Rare syndromic vitreoretinopathies masquerading as retinopathy of prematurity.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169993/",
+      "authors": "Sun D, Long VW, Dzulova D",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43156436",
       "title": "Cerebral venous sinus thrombosis masquerading as late postpartum eclampsia: a case report.",
@@ -85,6 +94,105 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
+      "id": "43169981",
+      "title": "Adult atypical teratoid/rhabdoid tumor of the cerebellopontine angle with internal auditory canal invasion.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169981/",
+      "authors": "Kingsbury C, Dutmers J, Riddle ND",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169941",
+      "title": "A case of germline CDKN2A (p14ARF) mutation-associated thoracic glioma.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169941/",
+      "authors": "Bunn DR, Kiebalo V, Horbinski CM",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169930",
+      "title": "Presumed glioneuronal heterotopia mimicking an anterior skull base tumor in an adolescent: A case report.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169930/",
+      "authors": "Sudo D, Okuda T, Shimono T",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169926",
+      "title": "Retroperitoneal solitary fibrous tumor mimicking a primary pancreatic tumor.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169926/",
+      "authors": "Gunasekaran G, Mokate K, Kim A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169873",
+      "title": "Phlegmonous gastritis presenting with melena: A case report.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169873/",
+      "authors": "Jadvani R, Farhan M, Singh M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169862",
+      "title": "Multifocal cranial nerve metastases mimicking benign neuropathy in HER2+ breast cancer: A case report.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169862/",
+      "authors": "Chiueh YH, Chen PY, Cho DY",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169541",
+      "title": "A rare case of distal femoral metastasis mimicking osteoarticular infection, revealing lung adenocarcinoma: Case report and literature review.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169541/",
+      "authors": "Chaouche I, Ouazzani H, Akammar A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169455",
+      "title": "Primary diffuse large B-cell lymphoma of the patella in an 85-year-old patient: A case report.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169455/",
+      "authors": "Hashimoto K, Nishimura S, Hayashi M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169324",
+      "title": "Refractory hypertension in 11β-hydroxylase deficiency treated with bilateral adrenalectomy.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169324/",
+      "authors": "George E, Bhatt M, Arya AK",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169306",
+      "title": "Vascular plug embolization of a large congenital intrahepatic portal-hepatic shunt in a patient with hepatic encephalopathy: A case report.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169306/",
+      "authors": "Chahla B, Patel R, Ozen M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169300",
+      "title": "Serial contrast-enhanced CT evaluation of temporal changes in a broad ligament hernia: A case report.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169300/",
+      "authors": "Kokubo R, Honzawa R, Nagashima W",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
       "id": "43163713",
       "title": "Complex fetal pulmonary arteriovenous fistula: Prenatal ultrasound diagnosis and postnatal CTA confirmation.",
       "date": "2027 Jan-Feb",
@@ -109,114 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43163703/",
       "authors": "Alsaedi S, Naief A, Baashar A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43163680",
-      "title": "Multifocal mature presacral teratoma without macroscopic fat presenting as a presumed pilonidal cyst: A case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43163680/",
-      "authors": "Ramanis M, Atwal RK, Jespersen P",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43144018",
-      "title": "Late thoracic metastatic recurrence of cellular congenital mesoblastic nephroma: A case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43144018/",
-      "authors": "Alzeer MA, Almushayqih MH, Ahmed JA",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43143701",
-      "title": "Os Danielis: A novel sesamoid-like ossicle of the plantar fascia at the midfoot.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43143701/",
-      "authors": "Daniel EC",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43141393",
-      "title": "Intracranial solitary fibrous tumor/hemangiopericytoma mimicking meningioma and high-grade glioma: A case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43141393/",
-      "authors": "Benhjar F, Mouhib N, Haloui A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43141040",
-      "title": "Double aortic arch mimicking refractory asthma and cow's milk protein allergy in a young child: A multimodality imaging case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43141040/",
-      "authors": "Sedky Y, Farag Y, Hussein RS",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43131459",
-      "title": "Clinical Reasoning: A 22-Year-Old Woman With Cachexia and Neuropathy.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43131459/",
-      "authors": "Konnakkaparambil DD, Viswanathan LG, Janardhanan A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43131453",
-      "title": "Clinical Reasoning: A 44-Year-Old Female With Acute Hemiparesis and Thunderclap Headache.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43131453/",
-      "authors": "Rael S, Bates MC, Graepel SA",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43129396",
-      "title": "Hypercalcemia due to adrenal insufficiency secondary to immune checkpoint inhibitor therapy for breast cancer.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43129396/",
-      "authors": "Sultan R, Bai V, Worsh C",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43129352",
-      "title": "Euglycemic diabetic ketoacidosis with immune checkpoint inhibitor-induced adrenocorticotropic hormone deficiency.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43129352/",
-      "authors": "Nishiura A, Tanaka S, Shintani M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43128953",
-      "title": "Sellar xanthogranuloma and postoperative adipsic arginine vasopressin deficiency-a rare combination in one patient.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43128953/",
-      "authors": "Leibnitz S, Roethlisberger M, Schneider M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43115820",
-      "title": "Pseudoprogression of liver metastases and mixed response in primary gastric melanoma treated with nivolumab: A case report.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43115820/",
-      "authors": "Seyama Y, Sugaya A, Fujihara M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43115641",
-      "title": "Conus medullaris teratoma in an adult: A case report and literature review.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43115641/",
-      "authors": "Ren T, Song L, Chen X",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
