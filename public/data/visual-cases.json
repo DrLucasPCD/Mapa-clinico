@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T01:28:06+00:00",
+  "checkedAt": "2026-12-14T01:17:22+00:00",
   "items": [
     {
       "id": "PMC13855788-tc",
@@ -512,20 +512,20 @@
       }
     },
     {
-      "id": "PMC13854415-tc",
-      "pmcid": "PMC13854415",
-      "title": "Adult atypical teratoid/rhabdoid tumor of the cerebellopontine angle with internal auditory canal invasion",
-      "authors": "Kingsbury C, Dutmers J, Riddle ND, Zamore R.",
+      "id": "PMC13860224-tc",
+      "pmcid": "PMC13860224",
+      "title": "Unilateral Bony Ankylosis of the Temporomandibular Joint in a 2-Year-Old Child with Spinal Muscular Atrophy Type 1: Guided Gap Arthroplasty and Mandibular Nerve Block Analgesia",
+      "authors": "Franck K, Lievens M, Eggermont TG, Bauters A, Herregods N, Coopman R.",
       "date": "2026-12-04",
       "modality": "TC",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13854415.1/gr1.webp",
-      "caption": "Noncontrast CT showing of the head demonstrating (A) axial and (B) coronal images of an ill-defined hypodense lesion in the right cerebellopontine angle region, with mass effect on the fourth ventricle.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13854415/",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13860224.1/jcm-15-09525-g002.webp",
+      "caption": "(A,B) Preoperative coronal and sagittal computed tomography images demonstrate complete osseous ankylosis of the right temporomandibular joint (TMJ). White arrow indicates the ankylotic TMJ (24.1 × 17.6 mm; mediolateral × anteroposterior). (C) The left TMJ appears normal.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13860224/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Tumor atípico adulto de teratoide/rabdoide do ângulo cerebellopontina com invasão interna do canal auditivo",
-        "caption": "TC não contraste mostrando a cabeça demonstrando (A) axial e (B) imagens coronais de uma lesão hipodense mal definida na região do ângulo cerebellopontina direita, com efeito de massa no quarto ventrículo."
+        "title": "Anquilosis óssea unilateral da articulação temporomandibular em uma criança de 2 anos com atrofia muscular espinhal tipo 1: artroplastia de gap guiada e analgesia do bloco nervoso mandibular",
+        "caption": "(A,B) As imagens pré-operatórias de tomografia computadorizada coronal e sagital demonstram anquilose asséptica completa da articulação temporomandibular direita (TMJ). Seta branca indica a ATM anquilótica (24,1  17,6 mm; mediolateral  anteroposterior). (C) A ATM esquerda parece normal."
       }
     },
     {
