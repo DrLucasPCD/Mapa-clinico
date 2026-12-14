@@ -40,11 +40,18 @@ export function makeHeartElectrical(model: T.Group, rig: HeartRig) {
   const box = new T.Box3();
   for (const child of model.children) {
     if (
+      child instanceof T.Mesh &&
       heartChambers.includes(
         String(child.userData.anatomyId).replaceAll('-', '_'),
       )
-    )
-      box.expandByObject(child);
+    ) {
+      // Morph target bounds include the sum of possible displacements,
+      // which is wider than any actual phase. Use only the rest anatomy.
+      const positions = child.geometry.getAttribute(
+        'position',
+      ) as T.BufferAttribute;
+      box.union(new T.Box3().setFromBufferAttribute(positions));
+    }
   }
   box.getCenter(group.position);
   group.scale.setScalar(box.getSize(new T.Vector3()).length() / 2.1);
@@ -101,7 +108,7 @@ export function makeHeartElectrical(model: T.Group, rig: HeartRig) {
     arrow.cone.renderOrder = 2;
     group.add(arrow);
   }
-  const pathGeometry = new T.SphereGeometry(0.044, 14, 10);
+  const pathGeometry = new T.SphereGeometry(0.022, 14, 10);
   const trailMaterial = new T.MeshBasicMaterial({
     color: '#45d5e6',
     transparent: true,
@@ -114,36 +121,74 @@ export function makeHeartElectrical(model: T.Group, rig: HeartRig) {
     depthTest: false,
     depthWrite: false,
   });
+  // A view-facing luminous halo follows the leading edge even when paused.
+  const haloMaterial = new T.ShaderMaterial({
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    blending: T.AdditiveBlending,
+    vertexShader: `varying vec2 coord;
+      void main(){ coord=uv*2.-1.; vec4 p=modelViewMatrix*vec4(0.,0.,0.,1.);
+      p.xy+=position.xy*length(modelViewMatrix[0].xyz); gl_Position=projectionMatrix*p; }`,
+    fragmentShader: `varying vec2 coord;
+      void main(){ float k=max(0.,1.-length(coord)); gl_FragColor=vec4(1.,.63,.19,k*k*.88); }`,
+  });
+  const haloGeometry = new T.PlaneGeometry(0.34, 0.34);
+  function glow(mesh: T.Mesh) {
+    const halo = new T.Mesh(haloGeometry, haloMaterial);
+    halo.renderOrder = 6;
+    mesh.add(halo);
+    return halo;
+  }
   const pathways = conductionPaths.map((path) => {
     const curve = new T.CatmullRomCurve3(
       path.points.map((point) => new T.Vector3(...point)),
     );
-    const tube = new T.TubeGeometry(curve, 30, 0.016, 6, false);
+    const tube = new T.TubeGeometry(curve, 30, 0.007, 6, false);
     const trail = new T.Mesh(tube, trailMaterial);
     const front = new T.Mesh(pathGeometry, frontMaterial);
+    glow(front);
     trail.renderOrder = 4;
     front.renderOrder = 5;
     group.add(trail, front);
-    return { step: path.step, curve, trail, front, count: tube.index!.count };
+    const pathCenters = curve.getSpacedPoints(30);
+    const rest = tube.getAttribute('position').clone();
+    return {
+      step: path.step,
+      curve,
+      trail,
+      front,
+      count: tube.index!.count,
+      pathCenters,
+      rest,
+    };
   });
   const nodes = conductionNodes.map((node) => {
     const mesh = new T.Mesh(pathGeometry, frontMaterial);
     mesh.position.fromArray(node.point);
     mesh.renderOrder = 5;
     group.add(mesh);
-    return { ...node, mesh };
+    return { ...node, mesh, halo: glow(mesh) };
   });
 
   let leadVisibility = '';
   const projected = new T.Vector3();
-  const pulsePoint = new T.Vector3();
+  const pulsePoint = new T.Vector3(),
+    travel = new T.Vector3();
   function attach(
     point: T.Vector3,
     step: number,
     motion: CardiacMotion,
     target: T.Vector3,
   ) {
-    const region = step <= 2 ? 'right-atrium' : 'left-ventricle';
+    const region =
+      step <= 2
+        ? point.x < -0.18
+          ? 'right-atrium'
+          : 'left-atrium'
+        : point.z > 0.18
+          ? 'right-ventricle'
+          : 'left-ventricle';
     point.multiplyScalar(group.scale.x).add(group.position);
     rig.point(region, point, motion, target);
     target.sub(group.position).divideScalar(group.scale.x);
@@ -189,13 +234,37 @@ export function makeHeartElectrical(model: T.Group, rig: HeartRig) {
       );
     }
     const stage = next.showConduction ? activeStage : null;
-    for (const { step, curve, trail, front, count } of pathways) {
+    for (const {
+      step,
+      curve,
+      trail,
+      front,
+      count,
+      pathCenters,
+      rest,
+    } of pathways) {
       trail.visible = Boolean(
         stage && stage.index >= step && (!stage.ventricularOnly || step >= 3),
       );
       front.visible = trail.visible && stage?.index === step;
       if (stage && trail.visible) {
         const fraction = stage.index > step ? 1 : stage.progress;
+        const position = trail.geometry.getAttribute('position');
+        for (let ring = 0; ring < pathCenters.length; ring++) {
+          const center = pathCenters[ring];
+          attach(pulsePoint.copy(center), step, motion, travel);
+          travel.sub(center);
+          for (let j = 0; j <= 6; j++) {
+            const i = 7 * ring + j;
+            position.setXYZ(
+              i,
+              rest.getX(i) + travel.x,
+              rest.getY(i) + travel.y,
+              rest.getZ(i) + travel.z,
+            );
+          }
+        }
+        position.needsUpdate = true;
         trail.geometry.setDrawRange(
           0,
           Math.floor((fraction * count) / 36) * 36,
@@ -209,7 +278,8 @@ export function makeHeartElectrical(model: T.Group, rig: HeartRig) {
           );
       }
     }
-    for (const { mesh, step, point } of nodes) {
+    for (const { mesh, step, point, halo } of nodes) {
+      halo.visible = stage?.index === step;
       mesh.visible = Boolean(
         stage && !stage.ventricularOnly && stage.index >= step,
       );

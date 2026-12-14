@@ -113,3 +113,11 @@ button.ecg-vital { background: none; border: 0; text-align: left; }
   .ecg-learning-path button { font-size: 11px; gap: 4px; padding: 6px 8px; }
   .ecg-learning-path button svg, .ecg-learning-path > svg { width: 13px; }
 }
+
+.ecg-tissue { min-width:0; margin:0; border:0; display:grid; gap:7px; padding:8px 10px; border-top:1px solid #36505c; }
+.ecg-tissue > div { display:flex; flex-wrap:wrap; gap:4px; }
+.ecg-tissue button { flex:1; font-size:11px; padding:6px; background:#162f3e; color:#d2edf0; border:1px solid #35505d; border-radius:7px; }
+.ecg-tissue button[aria-pressed=true] { background:#007578; border-color:#28cec1; color:white; }
+.ecg-tissue label { display:flex; align-items:center; gap:8px; font-size:12px; }
+.ecg-tissue input[type=range] { min-width:0; flex:1; accent-color:#48d4cf; }
+.ecg-tissue small { color:#a8e6eb; font-size:11px; }

@@ -6,6 +6,8 @@ import {
   isFootStructure,
   type AtlasGroup,
 } from './atlas-layout';
+import LayerWipe, {type Wipe} from './LayerWipe';
+import { styleSurface, surfaceControls, inComparison } from './anatomy-surface';
 import AtlasSurface from './AtlasSurface';
 import { loadDetailedModel, detailedStructureMatches } from './detailed-models';
 import { relativeSlice, type AtlasGuide } from './atlas-slice';
@@ -19,6 +21,8 @@ import AnatomyMarkers, { type AnatomyMarker } from './AnatomyMarkers';
 import { createAnatomyMarkerProjection } from './anatomy-marker-projection';
 import { anatomyDisplayName, chamberOrBrainMarkers, getAnatomyDetail } from './anatomy-details';
 export type AtlasProps = {
+  wipe?: Wipe;
+  onWipe?: (next: Wipe | undefined) => void;
   modelVariant?: 'male' | 'female';
   slice?: AtlasGuide | null;
   system: string;
@@ -86,13 +90,15 @@ export default function Atlas(props: AtlasProps) {
     renderer.localClippingEnabled = true;
     renderer.outputColorSpace = T.SRGBColorSpace;
     el.appendChild(renderer.domElement);
+    const surface = surfaceControls();
+    let lastMode = '';
     const scene = new T.Scene(),
       camera = new T.PerspectiveCamera(34, 1, 0.01, 1000);
     camera.position.set(0, 0.95, 3.7);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 0.9, 0);
     controls.enableDamping = true;
-    controls.minDistance = 0.15;
+    controls.minDistance = 0.032;
     controls.maxDistance = 500;
     const ambient = new T.HemisphereLight(0xdff7ff, 0x31404c, 3);
     scene.add(ambient);
@@ -138,7 +144,8 @@ export default function Atlas(props: AtlasProps) {
           const m = o as T.Mesh;
           const source = Array.isArray(m.material) ? m.material : [m.material];
           const material = source.map((value) => {
-            const cloned = value.clone() as T.MeshStandardMaterial;
+            const cloned = value as T.MeshStandardMaterial;
+            m.userData.surface = styleSurface(m, cloned, surface);
             cloned.clippingPlanes = [clip];
             cloned.side = T.DoubleSide;
             return cloned;
@@ -218,6 +225,9 @@ export default function Atlas(props: AtlasProps) {
     const start = (e: PointerEvent) => {
       down = [e.clientX, e.clientY];
     };
+    const hitTest = () => ray.intersectObjects(meshes.filter(m => m.visible &&
+      ((pointer.x+1)*renderer.domElement.width*.5 >= surface.split.value || m.userData.surface.halfVisible.value)))
+      .find(hit => clip.distanceToPoint(hit.point) >= 0);
     const pick = (e: PointerEvent) => {
       if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
       const r = el.getBoundingClientRect();
@@ -226,9 +236,7 @@ export default function Atlas(props: AtlasProps) {
         (-(e.clientY - r.top) / r.height) * 2 + 1,
       );
       ray.setFromCamera(pointer, camera);
-      const hit = ray
-        .intersectObjects(meshes.filter((m) => m.visible))
-        .find((h) => clip.distanceToPoint(h.point) >= 0);
+      const hit = hitTest();
       if (hit) {
         const m = hit.object;
         if (m instanceof T.Mesh && current.current.markers) {
@@ -262,14 +270,14 @@ export default function Atlas(props: AtlasProps) {
         (-(e.clientY - r.top) / r.height) * 2 + 1,
       );
       ray.setFromCamera(pointer, camera);
-      const hit = ray.intersectObjects(meshes.filter((m) => m.visible))[0];
+      const hit = hitTest();
       if (!hit) return;
       const box = new T.Box3().setFromObject(hit.object);
       if (box.isEmpty()) return;
       const center = box.getCenter(new T.Vector3());
       const distance = Math.max(
         box.getSize(new T.Vector3()).length() * 1.8,
-        0.28,
+        0.045,
       );
       controls.target.copy(center);
       camera.position.copy(center).add(new T.Vector3(0, 0, distance));
@@ -378,6 +386,11 @@ export default function Atlas(props: AtlasProps) {
         }
       }
       renderedSlice = p.slice;
+      surface.split.value = p.wipe ? renderer.domElement.width * p.wipe.percent / 100 : -1;
+      if (meshes.length && p.wipe && lastMode !== p.wipe.mode) {
+        lastMode = p.wipe.mode;
+        for (const m of meshes) m.userData.surface.halfVisible.value = Number(inComparison(p.wipe.mode, m.userData.anatomySystem));
+      }
       for (const m of meshes) {
         const id = String(m.userData.anatomyId),
           sys = m.userData.anatomySystem,
@@ -493,7 +506,7 @@ export default function Atlas(props: AtlasProps) {
             controls.target.copy(c);
             camera.position
               .copy(c)
-              .add(new T.Vector3(0, 0, Math.max(size * 1.7, 0.3)));
+              .add(new T.Vector3(0, 0, Math.max(size * 1.7, 0.06)));
           }
         } else lastFocus = '';
       }
@@ -591,6 +604,8 @@ export default function Atlas(props: AtlasProps) {
       status={displayedStatus}
       onRetry={contextUnavailable ? () => setRendererAttempt(attempt => attempt + 1) : undefined}
     >
+      {props.wipe && props.onWipe && !displayedStatus && <LayerWipe value={props.wipe} onChange={props.onWipe}
+        modes={props.system === 'all' && !props.isolate && props.region === 'all' ? ['skeleton','vessels','organs','scan'] : ['scan']} />}
       {props.markers && !displayedStatus && <AnatomyMarkers
         points={points}
         active={active}

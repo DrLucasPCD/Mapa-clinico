@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { loadDetailedManifest, loadDetailedModel } from './detailed-models';
+import { inComparison, showActivation, styleSurface, surfaceControls } from './anatomy-surface';
+import type { Wipe } from './LayerWipe';
+import { makeCardiacSection } from './cardiac-section';
 import { heartLighting } from './heart-model';
 import { makeEchoHeartBeam } from './echo-heart-beam';
 import type { EchoBeam } from './echo-windows';
@@ -33,6 +36,11 @@ import type { BrainOverlayState } from './brain-function';
 export type LabPart = { id: string; name: string; layer: string; metadata?: AnatomyMetadata; color: string };
 type Props = {
   scope: LabScale;
+  wipe?: Wipe;
+  chamberOpening?: number;
+  section?: boolean;
+  regurgitation?: boolean;
+  mitralFocus?: boolean;
   inactive?: boolean;
   molecule: Molecule;
   view: LabView;
@@ -161,6 +169,7 @@ export default function Lab3dScene(props: Props) {
     renderer.localClippingEnabled = true;
     container.appendChild(renderer.domElement);
     const scene = new T.Scene();
+    const surface = surfaceControls();
     const camera = new T.PerspectiveCamera(36, 1, 0.03, 30);
     const orbit = new OrbitControls(camera, renderer.domElement);
     orbit.enableDamping = true;
@@ -184,6 +193,7 @@ export default function Lab3dScene(props: Props) {
     scene.add(pivot);
     let base: T.Group;
     let coronary: ReturnType<typeof makeCoronaryDemo> | undefined;
+    let section: ReturnType<typeof makeCardiacSection> | undefined;
     let heartRig: HeartRig | undefined;
     let brainOverlay: ReturnType<typeof makeBrainFunctionalOverlay> | undefined;
     let indicators: ReturnType<typeof makeHeartIndicators> | undefined;
@@ -213,6 +223,7 @@ export default function Lab3dScene(props: Props) {
       original: T.Vector3;
       center: T.Vector3;
       offset: T.Vector3;
+      skin?: ReturnType<typeof styleSurface>;
       solid: T.MeshStandardMaterial;
       ghost: T.ShaderMaterial;
       color: T.Color;
@@ -229,10 +240,17 @@ export default function Lab3dScene(props: Props) {
       cameraKey = '',
       stateKey = '';
     const tagPoint = new T.Vector3();
+    let tracked: { mesh:T.Mesh; face:T.Face; weights:T.Vector3 } | undefined;
+    const vertex = new T.Vector3();
     const moveCamera = (preset: LabCamera, target = origin, close = false) => {
+      if(current.current.mitralFocus) {
+        target=new T.Vector3(.36,.25,-.09);
+        preset='frontal';
+        close=true;
+      }
       camera.position
         .fromArray(direction[preset])
-        .setLength(close ? 1.45 : Math.max(4.55, 3.4 / camera.aspect) *
+        .setLength(close ? (current.current.mitralFocus ? Math.max(2.05,1.5/camera.aspect) : 1.45) : Math.max(4.55, (current.current.section ? 4.0 : 3.4) / camera.aspect) *
           (current.current.electrical?.visibleLeads.length ? 1.27 : 1))
         .add(target);
       orbit.target.copy(target);
@@ -244,7 +262,7 @@ export default function Lab3dScene(props: Props) {
       renderer.setSize(width, height);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      if (!base) moveCamera(current.current.camera);
+      if (!base || current.current.section) moveCamera(current.current.camera);
     };
     const observer = new ResizeObserver(resize);
     observer.observe(container);
@@ -295,7 +313,7 @@ export default function Lab3dScene(props: Props) {
         // Center the brain on intracranial anatomy even when a cranial nerve
         // model extends through the neck or into the thorax.
         for (const child of model.children) {
-          if (child.userData.layer !== 'cranial') box.expandByObject(child);
+          if (!['cranial','cerebralArteries','duralSinuses'].includes(child.userData.layer)) box.expandByObject(child);
         }
       } else box.setFromObject(model);
       const center = box.getCenter(new T.Vector3());
@@ -327,7 +345,8 @@ export default function Lab3dScene(props: Props) {
         const material = object.material as T.MeshStandardMaterial;
         material.clippingPlanes = clips;
         material.side = T.DoubleSide;
-        material.roughness = 0.53;
+        const skin = object.userData.sourceId ? styleSurface(object, material, surface) : undefined;
+        object.userData.skin = skin;
         const color = material.color.clone();
         const groupColor = layerColors.get(layer) ?? color;
         const ghost = ghostMaterial(groupColor, clip);
@@ -385,7 +404,7 @@ export default function Lab3dScene(props: Props) {
           original: object.position.clone(),
           center: localCenter,
           offset,
-          solid: material,
+          skin, solid: material,
           ghost,
           color,
           cloud,
@@ -443,11 +462,38 @@ export default function Lab3dScene(props: Props) {
         1 - ((event.clientY - rect.top) / rect.height) * 2,
       );
       ray.setFromCamera(pointer, camera);
+      if (section?.group.visible) {
+        dirty=true;
+        const picked=ray.intersectObjects(section.solid.filter(part=>part.visible))[0];
+        tracked = picked?.face && picked.barycoord && picked.object instanceof T.Mesh ?
+          {mesh:picked.object,face:picked.face,weights:picked.barycoord.clone()} : undefined;
+        if(tag.current){
+          tag.current.hidden=!picked;
+          if(picked){
+            tag.current.textContent=picked.object.name;
+            tag.current.style.left=(pointer.x+1)*50+'%';
+            tag.current.style.top=(1-pointer.y)*50+'%';
+          }
+        }
+        return;
+      }
       const hit = ray
         .intersectObjects(
           meshes.map((item) => item.mesh).filter((m) => m.visible),
         )
-        .find((match) => clip.distanceToPoint(match.point) >= 0);
+        .find(hit => {
+          if (clip.distanceToPoint(hit.point) < 0) return false;
+          const skin = hit.object.userData.skin;
+          if (!skin) return true;
+          if ((pointer.x+1)*renderer.domElement.width*.5 < surface.split.value && !skin.halfVisible.value) return false;
+          if (skin.chamber && surface.opening.value < 1 && hit.face && hit.barycoord && hit.object instanceof T.Mesh) {
+            const {a,b,c} = hit.face, {x,y,z} = hit.barycoord;
+            const positions = hit.object.geometry.getAttribute('position');
+            const depth = positions.getZ(a)*x + positions.getZ(b)*y + positions.getZ(c)*z;
+            return (depth - skin.center.z)*1000 <= surface.opening.value*skin.half.z;
+          }
+          return true;
+        });
       if (hit) {
         if (hit.object instanceof T.Mesh && current.current.markers)
           markerProjection.capture(hit.object, hit);
@@ -493,12 +539,35 @@ export default function Lab3dScene(props: Props) {
     let previous = 0;
     let absolute = 0;
     let selected: PartMesh | undefined;
+    // A static brain/paused section needs a new frame only for user input,
+    // a resized viewport or changed props. Avoid repeated occlusion raycasts.
+    let renderedProps: Props | undefined;
+    let renderedTime: number | undefined;
+    let dirty = true;
+    let previousWidth = 0, previousHeight = 0;
+    orbit.addEventListener('change',()=>{dirty=true;});
+    renderer.domElement.addEventListener('webglcontextrestored',()=>{dirty=true;});
+    let lastMarkerFrame = -Infinity;
     let timingBpm = 0;
     let beats: number[] = [];
     function draw(now: number) {
       frame = requestAnimationFrame(draw);
       const p = current.current;
-      if (p.inactive) { previous = now; return; }
+      if (p.inactive || document.hidden) { previous = now; return; }
+      const staticView = scope === 'brain' && !p.brainFunction || scope === 'molecule' || p.section && !p.playing;
+      if (base && staticView && renderedProps === p && renderedTime === p.time?.current && previousWidth === renderer.domElement.width &&
+          previousHeight === renderer.domElement.height) {
+        orbit.update();
+        if (!dirty) { previous = now; return; }
+      }
+      if (base) renderedProps = p;
+      renderedTime = p.time?.current;
+      previousWidth=renderer.domElement.width;
+      previousHeight=renderer.domElement.height;
+      dirty=false;
+      surface.split.value = p.wipe ? renderer.domElement.width * p.wipe.percent / 100 : -1;
+      surface.opening.value = p.chamberOpening === undefined ? 1 : 1 - p.chamberOpening * .013;
+      showActivation(surface, null);
       const delta =
         previous && p.playing ? Math.min(0.06, (now - previous) / 1000) : 0;
       absolute += delta;
@@ -515,8 +584,20 @@ export default function Lab3dScene(props: Props) {
         }
         const time = external?.time ?? p.echoTime?.() ?? p.time?.current ?? 0;
         const motion = external?.motion ?? heartCycle(time, p.bpm);
-        const assembled = p.chamberView === 'all' && p.cut === 0 && p.spread === 0;
-        heartRig?.update(motion);
+        if (p.section && !section) {
+          section=makeCardiacSection();
+          scene.add(section.group);
+        }
+        pivot.visible=!p.section;
+        if (section) {
+          section.group.visible=!!p.section;
+          if (p.section) {
+            const phase=external ? external.stage : ecgActivation(motion.seconds,beats,'sinus').stage;
+            section.update(motion,p.electrical?.showConduction ? phase : null,p.flow.chambers,p.regurgitation);
+          }
+        }
+        const assembled = !p.section && p.chamberView === 'all' && p.cut === 0 && p.spread === 0;
+        if (!p.section) heartRig?.update(motion);
         if (echo && (previousBeam !== p.echo || previousBeamRig !== heartRig)) {
           previousBeam = p.echo;
           previousBeamRig = heartRig;
@@ -536,7 +617,7 @@ export default function Lab3dScene(props: Props) {
           assembled && p.flow.veins && p.layers.includes('veins'),
           p.coronaryBranch ?? 'all', p.stage, opening,
         );
-        if (coronary) {
+        if (coronary && !p.section) {
           coronary.update(p.stage, p.progress, p.spread, heartRig, motion);
           coronary.group.visible = p.cut === 0 && p.chamberView === 'all';
         }
@@ -545,6 +626,7 @@ export default function Lab3dScene(props: Props) {
           if (electrical.group.visible && p.electrical) {
             const vector = external?.vector ?? electricalVector(motion.seconds, beats, 'sinus', 55);
             const stage = external ? external.stage : ecgActivation(motion.seconds, beats, 'sinus').stage;
+            if (p.electrical.showConduction) showActivation(surface,stage);
             electrical.update(p.electrical, vector, stage, motion);
           }
         }
@@ -561,7 +643,7 @@ export default function Lab3dScene(props: Props) {
       }
       const nextCamera = [
         p.camera,
-        p.cameraReset,
+        p.cameraReset,p.section,p.mitralFocus,
         p.lookAtLesion,
         Boolean(coronary),
         p.lockedCamera,
@@ -573,6 +655,8 @@ export default function Lab3dScene(props: Props) {
           p.lookAtLesion && coronary?.lesion
             ? pivot.localToWorld(coronary.lesion.clone())
             : origin;
+        tracked=undefined;
+        if (tag.current) tag.current.hidden=true;
         if (!p.lockedCamera) moveCamera(p.camera, target, target !== origin);
       }
       const axis = axisIndex[p.axis];
@@ -593,7 +677,7 @@ export default function Lab3dScene(props: Props) {
         clip.setFromNormalAndCoplanarPoint(normal, pivot.localToWorld(echo.group.position.clone()));
       }
       const nextKey = [
-        p.view,
+        p.view, p.wipe?.mode,
         p.layers.join(','),
         p.spread,
         p.selected,
@@ -605,6 +689,8 @@ export default function Lab3dScene(props: Props) {
         stateKey = nextKey;
         selected = meshes.find((item) => item.id === p.selected);
         for (const item of meshes) {
+          if (item.skin) item.skin.halfVisible.value = Number(!p.wipe ||
+            inComparison(p.wipe.mode,item.mesh.userData.anatomySystem,item.layer));
           const show =
             scope === 'molecule'
               ? p.showHydrogen || item.layer !== 'H'
@@ -620,8 +706,8 @@ export default function Lab3dScene(props: Props) {
             item.cloud.position.copy(item.mesh.position);
           }
           const ghost =
-            p.view === 'ghost' &&
-            (scope === 'brain' ||
+            p.view === 'ghost' && !p.wipe &&
+            ((scope === 'brain' && !['cerebralArteries', 'duralSinuses'].includes(item.layer)) ||
               ['chambers', 'great', 'veins'].includes(item.layer));
           item.mesh.material = ghost ? item.ghost : item.solid;
           const hue =
@@ -674,7 +760,17 @@ export default function Lab3dScene(props: Props) {
         if (!p.lockedCamera) moveCamera(p.camera, tagPoint, true);
       } else if (!p.focus) lastFocus = '';
       orbit.update();
-      if (tag.current) {
+      if (tag.current && p.section && tracked) {
+        const {mesh,face,weights}=tracked;
+        mesh.getVertexPosition(face.a,tagPoint).multiplyScalar(weights.x)
+          .addScaledVector(mesh.getVertexPosition(face.b,vertex),weights.y)
+          .addScaledVector(mesh.getVertexPosition(face.c,vertex),weights.z);
+        mesh.localToWorld(tagPoint).project(camera);
+        tag.current.hidden=!mesh.visible || Math.abs(tagPoint.x)>.96 || Math.abs(tagPoint.y)>.95 || Math.abs(tagPoint.z)>1;
+        tag.current.style.left=(1+T.MathUtils.clamp(tagPoint.x,-.6,.6))*50+'%';
+        tag.current.style.top=(1-T.MathUtils.clamp(tagPoint.y,-.9,.7))*50+'%';
+      }
+      if (tag.current && !p.section) {
         let show = false;
         if (selected && (p.markers === undefined || p.pointCloud && p.markers) && (selected.mesh.visible || selected.cloud?.visible)) {
           tagPoint
@@ -720,7 +816,10 @@ export default function Lab3dScene(props: Props) {
       }
       brainOverlay?.update(p.brainFunction, now, !p.spread && !p.cut && !p.pointCloud);
       renderer.render(scene, camera);
-      if (p.markers && !p.pointCloud) {
+      if (p.markers && !p.pointCloud && !p.section && !p.wipe &&
+          (scope !== 'heart' || now - lastMarkerFrame >= 65)) {
+        lastMarkerFrame=now;
+        if(!markerElements.current.size) renderedProps=undefined;
         markerProjection.update({
           elements: markerElements.current, meshes: markerMeshes,
           visible: visibleMarkerMeshes, camera, clip, time: now, active: p.selected,
@@ -747,13 +846,14 @@ export default function Lab3dScene(props: Props) {
         item.solid.dispose();
       }
       brainOverlay?.dispose();
+      if(section) disposeObject(section.group);
       disposeObject(pivot);
       renderer.dispose();
       renderer.domElement.remove();
     };
   }, [scope, molecule]);
 
-  const points: AnatomyMarker[] = props.markers && !props.pointCloud && !status
+  const points: AnatomyMarker[] = props.markers && !props.pointCloud && !props.section && !props.wipe && !status
     ? parts.filter(part => part.id === props.selected || chamberOrBrainMarkers(part.id))
       .map(({ id, name, color }) => ({ id, name, color, short: getAnatomyDetail(id)?.short }))
     : [];

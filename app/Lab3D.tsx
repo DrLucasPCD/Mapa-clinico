@@ -19,6 +19,7 @@ import {
   ScanLine,
   Search,
 } from 'lucide-react';
+import LayerWipe, { useWipe } from './LayerWipe';
 import Lab3dScene, { type LabPart } from './Lab3dScene';
 import {
   axisLabels,
@@ -107,12 +108,13 @@ export default function Lab3D({
   caseVisible = true,
 }: Destination & { caseEmbedded?: boolean; caseVisible?: boolean; initialBrainScenario?: BrainScenarioId; scope: LabScale; setScope: (value: LabScale) => void; period?: number }) {
   const [caseAdvanced, setCaseAdvanced] = useState(false);
+  const {wipe, set: setWipe} = useWipe();
   const [brainMode, setBrainMode] = useState(Boolean(initialBrainScenario));
   const brainBeforeNeuron = useRef<typeof initialBrainState | null>(null);
   const [brainState, setBrainState] = useState(() => ({ ...initialBrainState, scenario: initialBrainScenario ?? 'normal' }));
   const [molecule, setMolecule] = useState<Molecule>('dopamina');
   const [view, setView] = useState<LabView>(
-    scope === 'heart' || initialBrainScenario ? 'ghost' : 'natural',
+    initialBrainScenario ? 'ghost' : 'natural',
   );
   const [layers, setLayers] = useState(() => defaultLayers(scope));
   const [spread, setSpread] = useState(0);
@@ -124,6 +126,7 @@ export default function Lab3D({
   const [camera, setCamera] = useState<LabCamera>('oblique');
   const [cameraReset, setCameraReset] = useState(0);
   const [close, setClose] = useState(false);
+  const [sectionMode,setSectionMode]=useState(false);
   const [pointCloud, setPointCloud] = useState(false);
   const narrationUrl = brainNarrationUrl(brainNarration(brainState));
   const narration = useBrainNarration(narrationUrl, !(caseVisible && scope === 'brain' && brainMode));
@@ -164,6 +167,9 @@ export default function Lab3D({
   );
   const selectedPart = parts.find((p) => p.id === selected);
   const macro = scope === 'heart' || scope === 'brain';
+  const compare = scope === 'brain' && !pointCloud && !brainMode && view !== 'ghost' ? wipe : undefined;
+  const section = scope==='heart' && sectionMode && !leadAxes && !vectors && !spread && !cut && !metricMode &&
+    chamberView==='all' && !stage && !flow.arteries && !flow.veins && !flow.greatVessels && !selected && layers.length===labLayers.heart.length;
   const moving = scope === 'heart' || scope === 'neuron';
   const axisIndex = {sagital: 0, axial: 1, coronal: 2} as const;
   const metricRange = referenceSize ? atlasMetricRange(0, referenceSize[axisIndex[axis]]) : null;
@@ -190,7 +196,9 @@ export default function Lab3D({
     setLockedCamera(false);
     setVectors(false);
     setChamberView('all');
-    setView(next === 'heart' ? 'ghost' : 'natural');
+    setWipe(undefined);
+    setSectionMode(false);
+    setView('natural');
     setLayers(defaultLayers(next));
     setSpread(0);
     setCut(0);
@@ -238,6 +246,7 @@ export default function Lab3D({
     setCameraReset((x) => x + 1);
   }
   function showDeep() {
+    setWipe(undefined);
     setQuery('');
     setView('ghost');
     setPointCloud(false);
@@ -417,6 +426,8 @@ export default function Lab3D({
               inactive={!caseVisible}
               molecule={molecule}
               view={view}
+              section={section}
+              wipe={compare}
               layers={layers}
               spread={spread}
               cut={metricSample ? .01 : cut}
@@ -452,27 +463,40 @@ export default function Lab3D({
               }}
               onParts={setParts}
             />
+            {compare && <LayerWipe value={compare} onChange={setWipe} modes={['deep','vessels','scan']} />}
             {macro && (
               <div
                 className="lab3d-render-modes"
                 aria-label="Acabamento do modelo"
               >
+                {scope==='heart' && <button aria-pressed={section} onClick={()=>{
+                  if(section) {setSectionMode(false);return;}
+                  setSectionMode(true); setLockedCamera(false); setCamera('frontal'); setCameraReset(x=>x+1);
+                  setFlow(defaultHeartFlow); setView('natural'); setVectors(false); setLeadAxes(false); setChamberView('all');
+                  setStage(0); setClose(false); setConduction(true); setFocus(0); setSelected(''); setCut(0); setSpread(0);
+                  setLayers(defaultLayers('heart'));setMetricMode(false);
+                }}>4 câmaras</button>}
                 {(Object.keys(viewLabels) as LabView[]).map((id) => (
                   <button
                     key={id}
-                    aria-pressed={view === id && !pointCloud}
+                    aria-pressed={view === id && !pointCloud && !section}
                     onClick={() => {
-                      setView(id);
+                      setWipe(undefined);
+                      setSectionMode(false); setView(id);
                       setPointCloud(false);
                     }}
                   >
                     {viewLabels[id]}
                   </button>
                 ))}
+                {scope === 'brain' && !brainMode && <button aria-pressed={!!compare} onClick={() => {
+                  if (compare) { setWipe(undefined); return; }
+                  setView('natural'); setPointCloud(false); setLayers(defaultLayers('brain')); setWipe({mode:'deep',percent:50});
+                }}>Comparar</button>}
                 {scope === 'brain' && (
                   <button
                     aria-pressed={pointCloud}
-                    onClick={() => setPointCloud((x) => !x)}
+                    onClick={() => {setWipe(undefined); setPointCloud((x) => !x);}}
                   >
                     Pontos
                   </button>
@@ -487,6 +511,7 @@ export default function Lab3D({
               {lockedCamera ? 'Câmera fixa' : 'Arraste para girar · Role para aproximar'}
             </div>
           </div>
+          {section && <p className="brain-stage-key">Corte didático de quatro câmaras · toque para identificar. Os cortes métricos e a exploração por camadas usam a malha do Atlas.</p>}
           {scope === 'brain' && brainMode && <p className="brain-stage-key">
             {brainScenarios[brainState.scenario].legend} <span>Representação didática, não é EEG.</span>
           </p>}
@@ -506,7 +531,7 @@ export default function Lab3D({
               </button>
             ))}
             {scope==='heart' && <button aria-pressed={lockedCamera} onClick={()=>setLockedCamera(value=>!value)}>Câmera fixa</button>}
-            {macro && <button type="button" aria-pressed={markers} onClick={() => setMarkers(value => !value)}>
+            {macro && !section && <button type="button" aria-pressed={markers} onClick={() => setMarkers(value => !value)}>
               <CircleDot size={14} /> Marcadores
             </button>}
           </div>
@@ -698,9 +723,14 @@ export default function Lab3D({
                 ),
               )}
               {scope === 'brain' && (
+                <><button className="lab3d-deep" onClick={() => {
+                  setWipe(undefined); setQuery(''); setView('natural'); setPointCloud(false);
+                  setLayers(['cerebralArteries','duralSinuses']); setSelected(''); setFocus(0);
+                  setCut(0); setSpread(0); setMetricMode(false); setCamera('oblique'); setCameraReset(x=>x+1);
+                }}>Isolar circulação encefálica</button>
                 <button className="lab3d-deep" onClick={showDeep}>
                   <Crosshair size={14} /> Revelar estruturas profundas
-                </button>
+                </button></>
               )}
             </div>
           )}
@@ -836,7 +866,7 @@ export default function Lab3D({
         {scope === 'brain' && pointCloud
           ? 'Pontos amostrados da superfície das malhas do Atlas.'
           : macro
-            ? 'Modelo genérico de referência: Z-Anatomy / BodyParts3D.'
+            ? 'Modelo de referência Z-Anatomy / BodyParts3D. Texturas ilustrativas.'
             : 'A mudança de escala é didática. Os tamanhos entre cenas não são comparáveis.'}{' '}
         <a href="/models/detailed/LICENSE" target="_blank" rel="noreferrer">
           Créditos e licenças

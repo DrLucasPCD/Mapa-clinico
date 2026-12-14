@@ -1,3 +1,4 @@
+import { flowCell, flowMaterial } from './flow-cell';
 import * as T from 'three';
 import type { CardiacMotion, Valve } from './heart-cycle';
 import type { HeartRig } from './heart-motion';
@@ -29,14 +30,8 @@ export function makeHeartIndicators(rig: HeartRig, model: T.Group) {
   };
   function particles(radius: number, oxygenated: boolean, count: number) {
     const dots = new T.InstancedMesh(
-      new T.SphereGeometry(radius, 8, 6),
-      new T.MeshBasicMaterial({
-        color: oxygenated ? '#ff806b' : '#64c9ff',
-        depthTest: false,
-        depthWrite: false,
-        transparent: true,
-        opacity: 0.91,
-      }),
+      flowCell(radius),
+      flowMaterial(oxygenated ? '#ff6055' : '#63baff'),
       count,
     );
     dots.renderOrder = 4;
@@ -207,6 +202,7 @@ export function makeHeartIndicators(rig: HeartRig, model: T.Group) {
                 : route.vessel;
         rig.point(region, point, motion, deformed);
         transform.position.copy(deformed);
+        transform.rotation.set(i*1.28 + progress*4, i*.61, progress*5);
         transform.updateMatrix();
         route.dots.setMatrixAt(i, transform.matrix);
       }
@@ -226,6 +222,7 @@ export function makeHeartIndicators(rig: HeartRig, model: T.Group) {
         const progress = (position + 1) % 1;
         guide.getPointAt(progress, point);
         rig.point(id, point, motion, transform.position);
+        transform.rotation.set(i*1.28 + progress*4, i*.61, progress*5);
         transform.updateMatrix();
         dots.setMatrixAt(i, transform.matrix);
       }

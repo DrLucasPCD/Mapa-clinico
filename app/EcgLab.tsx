@@ -92,7 +92,7 @@ export default function EcgLab({ onAnatomy, initialExercise }: { onAnatomy: () =
   const [tab, setTab] = useState<'learn' | 'sim' | 'axis' | 'placement'>('learn');
   const [showConduction, setShowConduction] = useState(true);
   const [placementLead, setPlacementLead] = useState<LeadId>();
-  const [leadView, setLeadView] = useState<'group' | 'single' | 'all' | 'none'>('group');
+  const [leadView, setLeadView] = useState<'group' | 'single' | 'all' | 'none'>('none');
   const [axisI, setAxisI] = useState('5');
   const [axisAvf, setAxisAvf] = useState('7');
   const duration = speed === 25 ? 6 : 3;

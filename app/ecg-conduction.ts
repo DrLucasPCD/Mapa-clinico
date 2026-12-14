@@ -31,25 +31,27 @@ export const conductionSteps = [
 
 // Coordenadas esquemáticas em relação ao centro das quatro câmaras do Atlas.
 // Os caminhos ramificados representam a ordem de ativação, sem escala de tempo.
-const sa = [-.48, .54, .20] as const;
-const av = [-.15, .12, -.03] as const;
-const his = [-.06, -.045, .045] as const;
-const rightApex = [-.20, -.48, .24] as const;
-const leftApex = [.27, -.64, .05] as const;
+// Anchor proportions calibrated to the unexpanded reference chamber bounds.
+// The RV lies anterior to the LV, and both apices point toward patient left.
+const sa = [-.44, .48, -.1] as const;
+const av = [-.21, .025, -.025] as const;
+const his = [-.08, -.045, .05] as const;
+const rightApex = [.09, -.42, .31] as const;
+const leftApex = [.43, -.43, .18] as const;
 type Point = readonly [number, number, number];
 type Path = { step: number; points: readonly Point[] };
 
 export const conductionPaths: readonly Path[] = [
-  { step: 1, points: [sa, [-.26, .49, .09], [.12, .41, -.10], [.43, .35, -.16]] },
-  { step: 1, points: [sa, [-.43, .35, .13], [-.28, .23, .03], av] },
-  { step: 3, points: [av, [-.105, .042, .03], his] },
-  { step: 4, points: [his, [-.14, -.25, .15], rightApex] },
-  { step: 4, points: [his, [.12, -.29, .055], leftApex] },
-  { step: 5, points: [rightApex, [-.37, -.28, .30], [-.48, -.11, .23]] },
-  { step: 5, points: [rightApex, [-.11, -.33, .40], [.025, -.13, .33]] },
-  { step: 5, points: [leftApex, [.48, -.49, .04], [.57, -.22, -.04], [.45, .04, -.05]] },
-  { step: 5, points: [leftApex, [.30, -.46, -.15], [.30, -.22, -.30]] },
-  { step: 5, points: [leftApex, [.40, -.43, .27], [.31, -.17, .31]] },
+  { step: 1, points: [sa, [-.27, .39, -.12], [.01, .31, -.23], [.23, .20, -.25]] },
+  { step: 1, points: [sa, [-.43, .29, .02], [-.32, .14, .01], av] },
+  { step: 3, points: [av, [-.14, -.01, .015], his] },
+  { step: 4, points: [his, [-.045, -.19, .23], rightApex] },
+  { step: 4, points: [his, [.18, -.24, .11], leftApex] },
+  { step: 5, points: [rightApex, [-.13, -.31, .29], [-.27, -.14, .23]] },
+  { step: 5, points: [rightApex, [.08, -.28, .38], [.05, -.06, .41]] },
+  { step: 5, points: [leftApex, [.51, -.32, .13], [.49, -.16, .01], [.39, .03, -.06]] },
+  { step: 5, points: [leftApex, [.37, -.35, -.01], [.28, -.17, -.19]] },
+  { step: 5, points: [leftApex, [.39, -.28, .33], [.26, -.13, .31]] },
 ];
 
 export const conductionNodes = [{ step: 0, point: sa }, { step: 2, point: av }] as const;

@@ -1,3 +1,4 @@
+import { flowCell, flowMaterial } from './flow-cell';
 import * as T from 'three';
 import { coronaryArteries, coronaryVeins } from './heart-model';
 import type { CardiacMotion } from './heart-cycle';
@@ -51,14 +52,8 @@ export function makeCoronaryFlow(rig: HeartRig, model: T.Group) {
       const count = Math.max(3, Math.min(14, Math.round(length / 0.005)));
       const radius = spec.id.startsWith('septal-') ? 0.0005 : 0.00078;
       const dots = new T.InstancedMesh(
-        new T.SphereGeometry(radius, 7, 5),
-        new T.MeshBasicMaterial({
-          color: venous ? '#ba9dff' : '#ffac55',
-          transparent: true,
-          opacity: 0.92,
-          depthTest: false,
-          depthWrite: false,
-        }),
+        flowCell(radius),
+        flowMaterial(venous ? '#b598ff' : '#ff8c45'),
         count,
       );
       dots.renderOrder = 5;
@@ -107,6 +102,7 @@ export function makeCoronaryFlow(rig: HeartRig, model: T.Group) {
           (((time - cycleTerm) * pace) / length + i / dots.count) % 1;
         curve.getPointAt((progress + 1) % 1, point);
         rig.point(id, point, motion, marker.position);
+        marker.rotation.set(i*1.28 + progress*4, i*.61, progress*5);
         marker.updateMatrix();
         dots.setMatrixAt(i, marker.matrix);
       }

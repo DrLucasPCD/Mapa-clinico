@@ -1,0 +1,94 @@
+.layer-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  color: white;
+}
+.layer-wipe .wipe-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #071c27ea;
+  border: 1px solid #3d7780;
+  border-radius: 9px;
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  padding: 4px 6px;
+  font-size: 11px;
+  pointer-events: auto;
+  max-width: 95%;
+  white-space: nowrap;
+}
+.lab3d-stage .wipe-bar {
+  top: auto;
+  bottom: 31px;
+}
+.layer-wipe .wipe-bar select,
+.layer-wipe .wipe-bar button {
+  min-width: 0;
+  padding: 4px;
+  font-size: 12px;
+  background: #133742;
+  color: #defaff;
+  border: 1px solid #396573;
+  border-radius: 5px;
+  max-width: 150px;
+}
+.layer-wipe .wipe-bar button {
+  font-size: 17px;
+  line-height: 1;
+  width: 28px;
+  cursor: pointer;
+}
+.wipe-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 1px;
+  background: linear-gradient(transparent, #83fbff 15% 85%, transparent);
+  box-shadow: 0 0 9px #00c4ff77;
+  z-index: -1;
+}
+.layer-wipe input[type='range'] {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  margin: -18px 0 0;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: none;
+}
+.layer-wipe input::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(
+    90deg,
+    #154253 39%,
+    #7cf6f8 40% 45%,
+    #154253 46% 54%,
+    #7cf6f8 55% 60%,
+    #154253 61%
+  );
+  border: 1px solid #8ef5ff;
+  cursor: ew-resize;
+}
+.layer-wipe input::-moz-range-thumb {
+  pointer-events: auto;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #154253;
+  border: 1px solid #8ef5ff;
+  cursor: ew-resize;
+}

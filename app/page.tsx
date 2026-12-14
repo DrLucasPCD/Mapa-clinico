@@ -12,6 +12,7 @@ import {
   Bookmark,
   ChevronRight,
   CircleDot,
+  Columns2,
   CircleHelp,
   Focus,
   Grid3X3,
@@ -54,6 +55,7 @@ import StudyPaths from './StudyPaths';
 import ImagingWorkbench from './ImagingWorkbench';
 import UltrasoundSimulator from './UltrasoundSimulator';
 import { ultrasoundZones, type UltrasoundCaseId, type UltrasoundZone } from './ultrasound-data';
+import { useWipe } from './LayerWipe';
 import type { AtlasGuide } from './atlas-slice';
 import { getDetailedCatalog, type DetailedCatalogEntry } from './detailed-catalog';
 import { atlasSliceForSequence } from './image-integration';
@@ -161,6 +163,7 @@ function ClinicalApp() {
   const [isolatedId, setIsolatedId] = useState('');
   const isolate = Boolean(isolatedId);
   const [beating, setBeating] = useState(true);
+  const {wipe, set: setWipe} = useWipe();
   const [atlasMarkers, setAtlasMarkers] = useState(true);
   const [explode, setExplode] = useState(0),
     [cut, setCut] = useState(0),
@@ -352,6 +355,7 @@ function ClinicalApp() {
     }
   };
   const resetAtlas = () => {
+    setWipe(undefined);
     setReset((v) => v + 1);
     setIsolatedId('');
     setCut(0);
@@ -712,7 +716,9 @@ function ClinicalApp() {
                 selected={selected}
                 isolate={isolate}
                 isolateSelection={isolatedId}
-                markers={atlasMarkers}
+                markers={atlasMarkers && !wipe}
+                wipe={wipe && (isolate || system !== 'all' || region !== 'all' ? {...wipe,mode:'scan'} : wipe)}
+                onWipe={setWipe}
                 onDetails={(id, label) => { choose(id, label); setLessonTab('anatomia'); setDrawer('lesson'); }}
                 explode={explode}
                 cut={cut}
@@ -732,8 +738,12 @@ function ClinicalApp() {
               />
             </Suspense>
             <div className="atlas-float-tools">
-              <button type="button" className={atlasMarkers ? 'active' : ''} aria-pressed={atlasMarkers}
-                onClick={() => setAtlasMarkers(value => !value)}>
+              <button type="button" className={wipe ? 'active' : ''} aria-pressed={!!wipe}
+                onClick={() => setWipe(wipe ? undefined : { mode: 'skeleton', percent: 50 })}>
+                <Columns2 /><span>Comparar</span>
+              </button>
+              <button type="button" className={atlasMarkers && !wipe ? 'active' : ''} aria-pressed={atlasMarkers && !wipe}
+                onClick={() => { if (wipe) {setWipe(undefined); setAtlasMarkers(true);} else setAtlasMarkers(value => !value); }}>
                 <CircleDot />
                 <span>Marcadores</span>
               </button>

@@ -29,6 +29,8 @@ const brainLayer = [
   { id: 'ventricles', label: 'Ventrículos', color: '#4be5ef' },
   { id: 'cerebellum', label: 'Cerebelo', color: '#dfc469' },
   { id: 'brainstem', label: 'Tronco encefálico', color: '#5ba9e6' },
+  { id: 'cerebralArteries', label: 'Artérias encefálicas', color: '#e85648' },
+  { id: 'duralSinuses', label: 'Seios venosos da dura-máter', color: '#557eca' },
   { id: 'cranial', label: 'Nervos cranianos', color: '#d7ad66' },
 ];
 export const neuronLayers = [
@@ -59,6 +61,12 @@ export function labOrganLayer(
         ? 'veins'
         : 'arteries';
     return heartOrgans.includes(id) ? 'great' : undefined;
+  }
+  if (organ.system === 'cardiovascular') {
+    if (/(cerebral|communicating|basilar|cerebellar|pericallosal|parieto_occipital|medial_occipital|lateral_occipital)_artery/.test(id))
+      return 'cerebralArteries';
+    if (/^(?:straight|occipital|transverse|sigmoid|cavernous|(?:anterior|posterior)_intercavernous|(?:superior|inferior)_(?:sagittal|petrosal))_sinus(?:_[lr])?$/.test(id))
+      return 'duralSinuses';
   }
   if (organ.path[0] === 'Peripheral nervous system' &&
       /_nerve_(i|ii|iii|iv|v|vi|vii|viii|ix|x|xi|xii)_[lr]$/.test(id))
@@ -117,6 +125,28 @@ const anatomyNames: Record<string, string> = {
 
   'pulmonary-trunk': 'Tronco pulmonar',
   'inferior-vena-cava': 'Veia cava inferior',
+  'basilar-artery': 'Artéria basilar',
+  'anterior-cerebral-artery': 'Artéria cerebral anterior',
+  'posterior-cerebral-artery': 'Artéria cerebral posterior',
+  'middle-cerebral-artery-m1-segment': 'Artéria cerebral média · M1',
+  'middle-cerebral-artery-m3-segment': 'Artéria cerebral média · M3',
+  'anterior-communicating-artery': 'Artéria comunicante anterior',
+  'posterior-communicating-artery': 'Artéria comunicante posterior',
+  'pericallosal-artery': 'Artéria pericalosa',
+  'superior-cerebellar-artery': 'Artéria cerebelar superior',
+  'anterior-inferior-cerebellar-artery': 'Artéria cerebelar anteroinferior',
+  'posterior-inferior-cerebellar-artery': 'Artéria cerebelar posteroinferior',
+  'superior-sagittal-sinus': 'Seio sagital superior',
+  'inferior-sagittal-sinus': 'Seio sagital inferior',
+  'transverse-sinus': 'Seio transverso',
+  'straight-sinus': 'Seio reto',
+  'occipital-sinus': 'Seio occipital',
+  'sigmoid-sinus': 'Seio sigmoide',
+  'cavernous-sinus': 'Seio cavernoso',
+  'posterior-intercavernous-sinus': 'Seio intercavernoso posterior',
+  'anterior-intercavernous-sinus': 'Seio intercavernoso anterior',
+  'inferior-petrosal-sinus': 'Seio petroso inferior',
+  'superior-petrosal-sinus': 'Seio petroso superior',
   'corpus-callosum': 'Corpo caloso',
   hypothalamus: 'Hipotálamo',
   hippocampus: 'Hipocampo',
@@ -150,7 +180,7 @@ export function labOrganName(id: string, fallback: string) {
     anatomyNames[id] ??
     (at && anatomyNames[id.slice(0, -at[0].length)]
       ? anatomyNames[id.slice(0, -at[0].length)] +
-        (at[1] === 'left' ? ' · esquerdo' : ' · direito')
+        (at[1] === 'left' ? ' · lado esquerdo' : ' · lado direito')
       : fallback)
   );
 }
