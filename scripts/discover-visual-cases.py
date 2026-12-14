@@ -36,6 +36,33 @@ NON_CLINICAL = re.compile(
     r"\bschema(?:tic)?\b|\billustrat(?:ion|ive)\b|\bflowchart\b|\bhistology\b|"
     r"\bgraphic(?:al)? abstract\b|\bSPECT\b|\bPET\b|scintigraph", re.I
 )
+VETERINARY_ARTICLES = {"PMC13830499", "PMC13796611"}
+VETERINARY_SUBJECT = re.compile(
+    r"\b(?:in|of|from)\s+(?:a|an|the)\s+"
+    r"(?:(?:\d+[- ]year[- ]old|neutered|spayed|male|female|domestic)\s+)*"
+    r"(?:dogs?|cats?|rabbits?|horses?|calves|calf|rodents?|rats?|mice|mouse)\b"
+    r"|\bveterinary\s+(?:case report|patients?|medicine)\b"
+    r"|\bcanine prostatic carcinoma\b", re.I
+)
+REVIEWED_MRI_CAPTION = (
+    "First brain magnetic resonance imaging demonstrating a hemorrhagic infiltrative lesion "
+    "in the right pons, extending to the middle cerebellar peduncle and midbrain (arrow)."
+)
+REVIEWED_MRI_CAPTION_PT = (
+    "Primeira ressonância magnética do encéfalo mostrando uma lesão infiltrativa hemorrágica "
+    "na ponte direita, com extensão para o pedúnculo cerebelar médio e o mesencéfalo (seta)."
+)
+
+
+def is_veterinary(pmcid, *texts):
+    return pmcid in VETERINARY_ARTICLES or any(VETERINARY_SUBJECT.search(text) for text in texts)
+
+
+def review_item(item):
+    if item["id"] == "PMC13850728-rm" and item["caption"] == REVIEWED_MRI_CAPTION:
+        translation = item.setdefault("translation", {})
+        translation.setdefault("title", "Síndrome de Weston-Hurst: relato de caso e revisão da literatura")
+        translation["caption"] = REVIEWED_MRI_CAPTION_PT
 
 
 def get(url):
@@ -83,7 +110,8 @@ def load_case(record):
     pmcid = record.get("pmcid", "")
     date = record.get("firstPublicationDate", "")
     if (not re.fullmatch(r"PMC\d+", pmcid) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date)
-            or not record.get("authorString") or not record.get("title")):
+            or not record.get("authorString") or not record.get("title")
+            or is_veterinary(pmcid, record["title"])):
         return []
     # Look up the latest deposited version, including its explicit reuse licence.
     prefix = f"metadata/{pmcid}."
@@ -125,6 +153,7 @@ def load_case(record):
     for fig in article.findall("./body//fig"):
         caption = read_text(fig.find("caption"))
         if (not 24 <= len(caption) <= 1600 or THIRD_PARTY.search(caption)
+                or is_veterinary(pmcid, caption)
                 or NON_CLINICAL.search(caption) or fig.find("permissions") is not None
                 or fig.find("attrib") is not None or fig.find(".//xref[@ref-type='bibr']") is not None):
             continue
@@ -183,6 +212,7 @@ def main():
     # Keep prior entries if the source failed transiently or they left the search
     # page. Replace every successfully checked article as an atomic unit.
     merged = [item for item in previous["items"] if item["pmcid"] not in checked] + discovered
+    merged = [item for item in merged if not is_veterinary(item["pmcid"], item["title"], item["caption"])]
     items = []
     for modality in MODALITIES:
         ordered = sorted((item for item in merged if item["modality"] == modality),
@@ -197,7 +227,8 @@ def main():
     for item in items:
         translation = translations.get((item["title"], item["caption"]))
         if translation:
-            item["translation"] = translation
+            item["translation"] = translation.copy()
+        review_item(item)
     content = {"checkedAt": now.isoformat(timespec="seconds"), "items": items}
     draft = OUTPUT.with_suffix(".tmp")
     draft.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf8")

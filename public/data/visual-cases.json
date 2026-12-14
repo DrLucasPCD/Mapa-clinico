@@ -202,7 +202,7 @@
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
         "title": "Síndrome de Weston-Hurst: um relatório de caso e revisão de literatura",
-        "caption": "Primeira ressonância magnética cerebral demonstrando uma lesão hemorrágica infiltrada nos pontos direito, estendendo-se até o pedúnculo cerebelar médio e o mesencéfalo (seta)."
+        "caption": "Primeira ressonância magnética do encéfalo mostrando uma lesão infiltrativa hemorrágica na ponte direita, com extensão para o pedúnculo cerebelar médio e o mesencéfalo (seta)."
       }
     },
     {
@@ -580,23 +580,6 @@
       }
     },
     {
-      "id": "PMC13830499-usg",
-      "pmcid": "PMC13830499",
-      "title": "Sonourethrography in the diagnosis of canine prostatic carcinoma: a case report",
-      "authors": "Gomes DR, Evangelista GCL, Ercolin ACM, Garcia F, Lima SR, Degiovanni A, Barboza De Nardi A, Dos Santos Vieira Dias V, Pavan LF, Jark PC, Feliciano MAR.",
-      "date": "2026-12-02",
-      "modality": "USG",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13830499.1/11259_2026_11654_Fig1_HTML.webp",
-      "caption": "B-mode ultrasonography of the urinary bladder and prostate in a neutered dog, in the longitudinal plane. (A) Urinary bladder with anechoic content, echogenic particulate material in suspension, and amorphous echogenic structure compatible with a clot. (B) Enlarged prostate, with irregular contours, mixed echogenicity, and heterogeneous echotexture, showing hypoechoic amorphous areas, mineralized foci, and cystic structures containing anechoic material and echogenic particulate material in suspension",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13830499/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Sonouretrografia no diagnóstico de carcinoma prostático canino: um relato de caso",
-        "caption": "Ultrassonografia em modo B da bexiga urinária e próstata em um cão castrado, no plano longitudinal. (A) bexiga urinária com conteúdo anecoico, material particulado ecogênico em suspensão, e estrutura ecogênica amorfa compatível com um coágulo. (B) próstata alargada, com contornos irregulares, ecogenicidade mista, e ecotextura heterogênea, mostrando áreas hipoecoicas amorfas, focos mineralizados, e estruturas císticas contendo material anecoico e material particulado ecogênico em suspensão"
-      }
-    },
-    {
       "id": "PMC13829970-usg",
       "pmcid": "PMC13829970",
       "title": "Meigs Syndrome With a Concurrent Infected Pleural Effusion After Emergency Surgery for a Strangulated Incisional Hernia",
@@ -713,23 +696,6 @@
       "translation": {
         "title": "Além da Queda: Espondilodiscite com Abscesso Intradiscal em uma Criança Neurologicamente Intata",
         "caption": "Radiografia lombar lateral mostrando alinhamento preservado, carga fecal marcada, e nenhuma anormalidade aguda asséptica ou intestinal Radiografia vertebral lombar lateral que mostra alinhamento normal da coluna vertebral e alturas de disco preservadas sem anormalidade assídua aguda. O gás do intestino é distribuído aleatoriamente, com carga fecal marcada consistente com constipação. Nenhuma dilatação intestinal anormal ou pneumoperitônio é identificada."
-      }
-    },
-    {
-      "id": "PMC13796611-rx",
-      "pmcid": "PMC13796611",
-      "title": "Cystic clear cell thymoma in a cat: clinical, imaging, anatomopathological and immunohistochemical findings",
-      "authors": "Maia LVP, Serakides R, Pastor FM, de Oliveira LED, Ferrante B, de Souza AM, Nepomuceno AC.",
-      "date": "2026-11-25",
-      "modality": "RX",
-      "label": "Fig. 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13796611.1/11259_2026_11644_Fig2_HTML.webp",
-      "caption": "Thoracic radiographs of a cat with cystic thymoma (A) right lateral projection demonstrating a mediastinal soft tissue mass causing dorsal displacement of the trachea (white arrow) and obscuration of the cardiac silhouette. Caudal lung lobes exhibit an interstitial pulmonary pattern suggestive of compressive atelectasis (yellow arrows) (B) Dorsoventral projection demonstrating an extensive soft tissue opacity occupying the cranial, middle, and caudal mediastinum (dashed line), more prominent on the left side and interstitial pattern in the right caudal lung lobe (yellow arrows)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13796611/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Tomoma de células claras císticas em um gato: achados clínicos, imagiológicos, anatomopatológicos e imuno-histoquímicos",
-        "caption": "Radiografias de um gato com timoma cístico (A) de projeção lateral direita demonstrando uma massa de tecido mole mediastinal causando deslocamento dorsal da traqueia (seta branca) e a saturação da silhueta cardíaca. Os lobos pulmonares caudais exibem um padrão pulmonar intersticial sugestivo de atelectasias compressivas (setas amarelas) (B) Projeção Dorsoventral demonstrando uma extensa opacidade de tecidos moles ocupando o mediastino cranial, médio e caudal (linha cortada), mais proeminente no lado esquerdo e padrão interstital no lobo pulmonar caudal direito (seta amarela)"
       }
     },
     {
