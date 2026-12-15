@@ -4,7 +4,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path, PurePosixPath
+import random
 import re
+import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
@@ -65,19 +67,31 @@ def review_item(item):
         translation["caption"] = REVIEWED_MRI_CAPTION_PT
 
 
-def get(url):
-    for attempt in range(3):
+TRANSIENT_HTTP_STATUSES = frozenset({408, 429, 500, 502, 503, 504})
+DISCOVERY_DEFERRED = 75
+
+
+class SearchUnavailable(Exception):
+    """A temporary upstream failure prevented a complete search."""
+
+
+def get(url, *, attempts=3):
+    for attempt in range(attempts):
+        retry_after = 0
         try:
             request = Request(url, headers={"User-Agent": "Mapa-Clinico-Visual-Training/1.0"})
             with urlopen(request, timeout=12) as response:
                 return response.read(8_000_000)
         except HTTPError as error:
-            if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+            if error.code not in TRANSIENT_HTTP_STATUSES or attempt + 1 == attempts:
                 raise
+            header = error.headers.get("Retry-After", "") if error.headers else ""
+            if re.fullmatch(r"[0-9]{1,6}", header.strip()):
+                retry_after = min(30, int(header))
         except (TimeoutError, URLError):
-            if attempt == 2:
+            if attempt + 1 == attempts:
                 raise
-        time.sleep(1 + attempt)
+        time.sleep(max(retry_after, min(16, 2 ** (attempt + 1))) + random.uniform(0, 0.5))
 
 
 def search(modality, now, days):
@@ -89,7 +103,15 @@ def search(modality, now, days):
         f"AND (TITLE_ABS:{terms}) AND FIRST_PDATE:[{lower} TO {now.date()}] sort_date:y"
     )
     params = urlencode({"query": query, "format": "json", "pageSize": 40})
-    results = json.loads(get(f"{EUROPE_PMC}/search?{params}"))
+    try:
+        payload = get(f"{EUROPE_PMC}/search?{params}", attempts=5)
+    except HTTPError as error:
+        if error.code not in TRANSIENT_HTTP_STATUSES:
+            raise
+        raise SearchUnavailable(f"Europe PMC, {modality}: HTTP {error.code}") from error
+    except (TimeoutError, URLError) as error:
+        raise SearchUnavailable(f"Europe PMC, {modality}: {error}") from error
+    results = json.loads(payload)
     return results["resultList"]["result"]
 
 
@@ -237,4 +259,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SearchUnavailable as error:
+        print(f"Catálogo anterior preservado; atualização adiada ({error}).", file=sys.stderr)
+        sys.exit(DISCOVERY_DEFERRED)
