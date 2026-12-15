@@ -582,3 +582,9 @@
   color: white;
   background: #00777c;
 }
+.blood-evidence,.blood-panel .dl-fields>output{grid-column:1/-1}
+.blood-evidence{padding:11px;border:1px solid #cde3e6;background:#f7fbfb;border-radius:9px}
+.blood-evidence strong,.blood-evidence summary{display:block;margin-top:10px;color:#00676c}
+.blood-evidence dl div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d5e6e8;gap:10px;padding:5px 0}
+.blood-evidence dd{font-weight:700;white-space:nowrap}
+.blood-evidence small{font-size:11px;line-height:1.5}

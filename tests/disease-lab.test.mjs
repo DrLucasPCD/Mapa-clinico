@@ -202,3 +202,49 @@ test('fluid balance excludes irrigation and rejects missing or inconsistent valu
   ])
     assert.equal(bloodEstimate(false, { ...data, ...bad }), undefined);
 });
+
+test('operative detail layers have named native meshes in both variants', async () => {
+  const { detailLabels, inDetail } = await import(
+    await moduleUrl('dissection')
+  );
+  for (const female of [false, true]) {
+    const model = clinicalBody(female);
+    for (const field of ['chest', 'abdomen']) {
+      const ids = model.children
+        .filter((m) =>
+          inDetail(field, m.userData.sourceId, m.userData.anatomySystem),
+        )
+        .map((m) => m.userData.sourceId);
+      for (const id of detailLabels[field]) assert.ok(ids.includes(id), id);
+      assert.ok(
+        !ids.includes('liver') && !ids.includes('superior_lobe_of_right_lung'),
+      );
+    }
+    for (const m of model.children) {
+      m.geometry.dispose();
+      m.material.dispose();
+    }
+  }
+});
+test('VitalDB summary is aggregate and does not alter the individual balance', async () => {
+  const { groups } = JSON.parse(
+    await readFile('app/blood-evidence.json', 'utf8'),
+  );
+  assert.equal(groups.length, 5);
+  assert.equal(
+    groups.reduce((n, g) => n + g.n, 0),
+    299,
+  );
+  for (const g of groups) {
+    assert.ok(g.patients <= g.n && g.patients >= 20);
+    assert.equal(g.n + g.missing, g.eligible);
+    assert.ok(
+      g.quartiles[0] <= g.quartiles[1] && g.quartiles[1] <= g.quartiles[2],
+    );
+    assert.equal(g.mae.length, 3);
+    assert.ok(g.mae.every((n) => Number.isFinite(n) && n >= 0));
+    assert.ok(g.mae[2] >= Math.min(g.mae[0], g.mae[1]));
+    if (g.id === 'polyp') assert.deepEqual(g.mae, [36.8, 33.2, 36.4]);
+    assert.ok(!('subjectid' in g));
+  }
+});

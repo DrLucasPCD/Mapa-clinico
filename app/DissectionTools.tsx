@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Field, Surgery, Tool } from './dissection';
 export function useDissection() {
+  const [deep, setDeep] = useState(false);
   const [enabled, enable] = useState(false);
   const [tool, change] = useState<Tool>('orbit'),
     [field, region] = useState<Field>('abdomen'),
@@ -10,10 +11,19 @@ export function useDissection() {
     [status, note] = useState('');
   function open(value: boolean) {
     change('orbit');
+    setDeep(false);
     enable(value);
     note('');
   }
-  const state: Surgery = { tool, field, width, undo, restart, onStatus: note };
+  const state: Surgery = {
+    deep,
+    tool,
+    field,
+    width,
+    undo,
+    restart,
+    onStatus: note,
+  };
   const controls = (
     <div className="surgical-controls">
       <div>
@@ -21,6 +31,7 @@ export function useDissection() {
           aria-label="Campo de dissecção"
           value={field}
           onChange={(e) => {
+            setDeep(false);
             region(e.target.value as Field);
             change('orbit');
             note('');
@@ -30,6 +41,18 @@ export function useDissection() {
           <option value="chest">Tórax</option>
           <option value="hand">Mão direita</option>
         </select>
+        {field !== 'hand' && (
+          <button
+            aria-pressed={deep}
+            onClick={() => {
+              setDeep(!deep);
+              change('orbit');
+              note('');
+            }}
+          >
+            {deep ? 'Campo' : field === 'chest' ? 'Brônquios' : 'Vias biliares'}
+          </button>
+        )}
         <button onClick={() => back((x) => x + 1)}>Desfazer</button>
         <button onClick={() => reset((x) => x + 1)}>Restaurar</button>
         <button onClick={() => open(false)}>Sair</button>

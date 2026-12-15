@@ -1,0 +1,95 @@
+{
+  "sha256": "d74684b4794b5095c32ca607ab5d6b1f8d04f888a607f4fd48470c8ffe885a0b",
+  "groups": [
+    {
+      "id": "gallstone",
+      "procedure": "Cholecystectomy",
+      "n": 64,
+      "eligible": 182,
+      "missing": 118,
+      "patients": 64,
+      "quartiles": [
+        30.0,
+        50.0,
+        50.0
+      ],
+      "mae": [
+        67.8,
+        67.8,
+        68.3
+      ]
+    },
+    {
+      "id": "cholecystitis",
+      "procedure": "Cholecystectomy",
+      "n": 23,
+      "eligible": 48,
+      "missing": 25,
+      "patients": 23,
+      "quartiles": [
+        50.0,
+        50.0,
+        175.0
+      ],
+      "mae": [
+        95.2,
+        108.3,
+        103.9
+      ]
+    },
+    {
+      "id": "polyp",
+      "procedure": "Cholecystectomy",
+      "n": 22,
+      "eligible": 72,
+      "missing": 50,
+      "patients": 22,
+      "quartiles": [
+        20.0,
+        30.0,
+        50.0
+      ],
+      "mae": [
+        36.8,
+        33.2,
+        36.4
+      ]
+    },
+    {
+      "id": "lung-cancer",
+      "procedure": "Lung lobectomy",
+      "n": 156,
+      "eligible": 209,
+      "missing": 53,
+      "patients": 155,
+      "quartiles": [
+        50.0,
+        100.0,
+        200.0
+      ],
+      "mae": [
+        127.5,
+        127.5,
+        132.0
+      ]
+    },
+    {
+      "id": "lung-nodule",
+      "procedure": "Lung wedge resection",
+      "n": 34,
+      "eligible": 57,
+      "missing": 23,
+      "patients": 34,
+      "quartiles": [
+        50.0,
+        100.0,
+        100.0
+      ],
+      "mae": [
+        60.6,
+        60.6,
+        62.0
+      ]
+    }
+  ]
+}

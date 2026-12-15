@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import BloodEvidence from './BloodEvidence';
 import { bloodEstimate } from './blood-estimate';
 import type { Field } from './dissection';
 const exercises = {
@@ -74,6 +75,7 @@ export default function BloodPanel({
             <option value="F">Feminino</option>
           </select>
         </label>
+        <BloodEvidence key={type} procedure={type} />
         {Object.entries(labels).map(([id, text]) => (
           <label key={id}>
             {text}
@@ -114,7 +116,7 @@ export default function BloodPanel({
             <br />
             Volemia estimada · {format(result.volume)} mL
             <br />
-            Se o ritmo médio persistisse por mais {values.remaining} min, o
+            Cenário hipotético. Se o ritmo médio persistisse por mais {values.remaining} min, o
             total seria {format(result.projected)} mL.
           </>
         ) : (

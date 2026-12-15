@@ -573,6 +573,86 @@ export function clinicalBody(female = false) {
       8,
       0xe4c4a7,
     );
+    // Hilar branches originate on the same centreline as the principal bronchus.
+    const branch = (
+      id: string,
+      label: string,
+      start: Point,
+      end: Point,
+      rad: number,
+    ) => {
+      const midway: Point = [
+        (start[0] + end[0]) * 0.5 + 4,
+        (start[1] + end[1]) * 0.5,
+        (start[2] + end[2]) * 0.5,
+      ];
+      tract(
+        id + suffix,
+        label + side,
+        air,
+        [pt(...start), pt(...midway), pt(...end)],
+        rad,
+        0xe9cfab,
+      );
+    };
+    const upper: Point = [77, 1365, -9],
+      lower: Point = [91, 1270, -25];
+    branch(
+      'superior_lobar_bronchus',
+      'Brônquio lobar superior',
+      [47, 1337, -14],
+      upper,
+      5.6,
+    );
+    branch(
+      'inferior_lobar_bronchus',
+      'Brônquio lobar inferior',
+      [85, 1310, -18],
+      lower,
+      5.1,
+    );
+    function branches(prefix: string, start: Point, tips: Point[]) {
+      tips.forEach((end, j) => {
+        branch(prefix + '_' + j, 'Ramo segmentar', start, end, 3.2);
+        for (const sign of [-1, 1]) {
+          const tip: Point = [
+            end[0] + sign * 7,
+            end[1] + (end[1] - start[1]) * 0.22,
+            end[2] + sign * 6,
+          ];
+          branch(
+            prefix + '_' + j + '_' + (sign + 1),
+            'Ramo subsegmentar',
+            end,
+            tip,
+            1.6,
+          );
+        }
+      });
+    }
+    branches('upper_branch', upper, [
+      [81, 1403, -8],
+      [96, 1387, -38],
+      [96, 1366, 32],
+    ]);
+    branches('lower_branch', lower, [
+      [99, 1300, -56],
+      [72, 1231, -31],
+      [118, 1239, -26],
+      [93, 1235, 5],
+    ]);
+    const middle: Point = [86, 1300, 14];
+    branch(
+      d < 0 ? 'middle_lobar_bronchus' : 'lingular_bronchus',
+      d < 0 ? 'Brônquio lobar médio' : 'Brônquio lingular',
+      d < 0 ? [85, 1310, -18] : upper,
+      middle,
+      4,
+    );
+    branches('anterior_branch', middle, [
+      [103, 1280, 42],
+      [70, 1283, 44],
+    ]);
     for (const venous of [true, false]) {
       const co = venous ? vein : 0xd8242a,
         o = venous ? -9 : 4,
@@ -1040,6 +1120,116 @@ export function clinicalBody(female = false) {
     [14, 32, 13],
     0x83943e,
     -0.54,
+  );
+  const bile = 0x99ab47;
+  tract(
+    'right_hepatic_duct',
+    'Ducto hepático direito',
+    gut,
+    [
+      [-82, 1194, 38],
+      [-45, 1180, 36],
+      [-21, 1170, 34],
+    ],
+    2.9,
+    bile,
+  );
+  tract(
+    'left_hepatic_duct',
+    'Ducto hepático esquerdo',
+    gut,
+    [
+      [23, 1182, 32],
+      [0, 1179, 33],
+      [-21, 1170, 34],
+    ],
+    2.9,
+    bile,
+  );
+  tract(
+    'common_hepatic_duct',
+    'Ducto hepático comum',
+    gut,
+    [
+      [-21, 1170, 34],
+      [-22, 1157, 35],
+      [-21, 1143, 32],
+    ],
+    3.1,
+    bile,
+  );
+  tract(
+    'cystic_duct',
+    'Ducto cístico',
+    gut,
+    [
+      [-33, 1171, 70],
+      [-31, 1176, 58],
+      [-29, 1164, 45],
+      [-21, 1143, 32],
+    ],
+    2.2,
+    0xc6be5b,
+  );
+  tract(
+    'common_bile_duct',
+    'Ducto colédoco',
+    gut,
+    [
+      [-21, 1143, 32],
+      [-17, 1126, 16],
+      [-16, 1109, 1],
+      [-23, 1097, 6],
+    ],
+    3.3,
+    bile,
+  );
+  tract(
+    'pancreatic_duct',
+    'Ducto pancreático principal',
+    gut,
+    [
+      [93, 1127, -7],
+      [33, 1118, -4],
+      [-7, 1114, 1],
+      [-23, 1097, 6],
+    ],
+    1.8,
+    0xe7d299,
+  );
+  tract(
+    'hepatic_artery_proper',
+    'Artéria hepática própria',
+    blood,
+    [
+      [6, 1138, 24],
+      [-10, 1147, 38],
+      [-13, 1174, 40],
+    ],
+    2.7,
+  );
+  tract(
+    'right_hepatic_artery',
+    'Artéria hepática direita',
+    blood,
+    [
+      [-13, 1174, 40],
+      [-31, 1171, 29],
+      [-58, 1182, 26],
+    ],
+    2.2,
+  );
+  tract(
+    'cystic_artery',
+    'Artéria cística',
+    blood,
+    [
+      [-31, 1171, 29],
+      [-38, 1162, 48],
+      [-42, 1166, 68],
+      [-58, 1139, 80],
+    ],
+    1.25,
   );
   form(
     'stomach',

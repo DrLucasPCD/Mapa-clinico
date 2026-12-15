@@ -3,6 +3,7 @@ import * as T from 'three';
 export type Tool = 'orbit' | 'cut' | 'lift' | 'pressure' | 'clear';
 export type Field = 'abdomen' | 'chest' | 'hand';
 export type Surgery = {
+  deep?: boolean;
   tool: Tool;
   field: Field;
   width: number;
@@ -325,4 +326,40 @@ export function dissection(
       red.dispose();
     },
   };
+}
+
+export const detailLabels = {
+  abdomen: [
+    'right_hepatic_duct',
+    'left_hepatic_duct',
+    'gallbladder',
+    'common_hepatic_duct',
+    'cystic_artery',
+    'cystic_duct',
+    'common_bile_duct',
+    'pancreatic_duct',
+  ],
+  chest: [
+    'trachea',
+    'left_main_bronchus',
+    'right_main_bronchus',
+    'superior_lobar_bronchus_l',
+    'middle_lobar_bronchus_r',
+    'lingular_bronchus_l',
+    'inferior_lobar_bronchus_r',
+    'inferior_lobar_bronchus_l',
+  ],
+  hand: [],
+};
+export function inDetail(field: Field, id: string, system: string) {
+  if (field === 'chest')
+    return system === 'respiratory' && !id.endsWith('_lung');
+  if (field === 'abdomen')
+    return (
+      id.endsWith('_duct') ||
+      id === 'gallbladder' ||
+      id === 'cystic_artery' ||
+      id.includes('hepatic_artery')
+    );
+  return true;
 }
