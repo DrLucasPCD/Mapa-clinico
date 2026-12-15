@@ -8,6 +8,8 @@ import {
 } from './atlas-layout';
 import LayerWipe, {type Wipe} from './LayerWipe';
 import { styleSurface, surfaceControls, inComparison } from './anatomy-surface';
+import {diseaseGeometry} from './disease-geometry';
+import type {Effect} from './disease-model';
 import AtlasSurface from './AtlasSurface';
 import { loadDetailedModel, detailedStructureMatches } from './detailed-models';
 import { relativeSlice, type AtlasGuide } from './atlas-slice';
@@ -21,6 +23,7 @@ import AnatomyMarkers, { type AnatomyMarker } from './AnatomyMarkers';
 import { createAnatomyMarkerProjection } from './anatomy-marker-projection';
 import { anatomyDisplayName, chamberOrBrainMarkers, getAnatomyDetail } from './anatomy-details';
 export type AtlasProps = {
+  disease?: Effect & {lateral:boolean; showContext:boolean; onAnchor?:(index:number)=>void};
   wipe?: Wipe;
   onWipe?: (next: Wipe | undefined) => void;
   modelVariant?: 'male' | 'female';
@@ -98,7 +101,8 @@ export default function Atlas(props: AtlasProps) {
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.target.set(0, 0.9, 0);
     controls.enableDamping = true;
-    controls.minDistance = 0.032;
+    controls.minDistance = props.disease ? .003 : .032;
+    if (props.disease) { camera.near = .0001; camera.updateProjectionMatrix(); }
     controls.maxDistance = 500;
     const ambient = new T.HemisphereLight(0xdff7ff, 0x31404c, 3);
     scene.add(ambient);
@@ -123,6 +127,8 @@ export default function Atlas(props: AtlasProps) {
     const groupCenters = new Map<string, T.Vector3>(),
       gridOffsets = new Map<string, T.Vector3>(),
       anklePivots = new Map<'left' | 'right', T.Vector3>();
+    let simulation: ReturnType<typeof diseaseGeometry> | undefined;
+    let affected: T.Mesh | undefined;
     let heartRig: HeartRig | undefined;
     let lastHeartTime = -1;
     let heartLightingActive = false;
@@ -183,7 +189,11 @@ export default function Atlas(props: AtlasProps) {
           return bounds.isEmpty() ? null : bounds;
         };
         setMetricRevision(revision => revision + 1);
-        heartRig = prepareHeartMotion(meshes.filter(mesh => mesh.userData.isHeart));
+        const disease = current.current.disease;
+        if (disease) {
+          affected = meshes.find(mesh => mesh.userData.sourceId === disease.target);
+          if (affected) simulation = diseaseGeometry(affected, disease.lateral);
+        } else heartRig = prepareHeartMotion(meshes.filter(mesh => mesh.userData.isHeart));
         const groups: AtlasGroup[] = [];
         grouped.forEach((box, id) => {
           const center = box.getCenter(new T.Vector3());
@@ -236,6 +246,17 @@ export default function Atlas(props: AtlasProps) {
         (-(e.clientY - r.top) / r.height) * 2 + 1,
       );
       ray.setFromCamera(pointer, camera);
+      const effect = current.current.disease;
+      if (effect) {
+        if (effect.onAnchor && affected) {
+          const hit = ray.intersectObject(affected, false)[0];
+          if (hit?.face && hit.barycoord) {
+            const {x,y,z} = hit.barycoord;
+            effect.onAnchor(x >= y && x >= z ? hit.face.a : y >= z ? hit.face.b : hit.face.c);
+          }
+        }
+        return;
+      }
       const hit = hitTest();
       if (hit) {
         const m = hit.object;
@@ -264,6 +285,7 @@ export default function Atlas(props: AtlasProps) {
       }
     };
     const doublePick = (e: MouseEvent) => {
+      if (current.current.disease) return;
       const r = el.getBoundingClientRect();
       pointer.set(
         ((e.clientX - r.left) / r.width) * 2 - 1,
@@ -327,6 +349,7 @@ export default function Atlas(props: AtlasProps) {
       if (disposed || contextIsLost) return;
       frame = requestAnimationFrame(animate);
       const p = current.current;
+      if (p.disease) simulation?.update(p.disease);
       const isolated = p.isolate ? p.isolateSelection ?? p.selected : '';
       const focusOnHeart = isolated === 'heart';
       if (focusOnHeart !== heartLightingActive) {
@@ -402,6 +425,7 @@ export default function Atlas(props: AtlasProps) {
           inRegion &&
           (!p.isolate || match(m, isolated)) &&
           !p.hidden.some((id) => match(m, id));
+        if (p.disease) m.visible = m === affected || p.disease.showContext;
         m.position.copy(m.userData.original);
         m.scale.copy(m.userData.scale);
         m.quaternion.copy(m.userData.quaternion);
@@ -462,7 +486,7 @@ export default function Atlas(props: AtlasProps) {
           m.quaternion.premultiply(q);
         }
         const opacity =
-          1 - (Math.min(100, Math.max(0, p.transparency ?? 0)) / 100) * 0.82;
+          p.disease && m !== affected ? .29 : 1 - (Math.min(100, Math.max(0, p.transparency ?? 0)) / 100) * 0.82;
         materials.forEach((mat, index) => {
           mat.color.copy(m.userData.colors[index]);
           mat.transparent = opacity < 0.999;
@@ -470,6 +494,7 @@ export default function Atlas(props: AtlasProps) {
           mat.depthWrite = opacity > 0.98;
           mat.emissive.setHex(focusOnHeart ? 0x270911 : match(m, p.selected) ? 0x136d72 : 0);
           mat.emissiveIntensity = focusOnHeart ? .16 : .35;
+          if (p.disease) mat.emissiveIntensity = 0;
           if (p.pathology && match(m, p.pathology)) {
             mat.color.set('#ff655f');
             mat.emissive.set('#a51818');
@@ -498,7 +523,8 @@ export default function Atlas(props: AtlasProps) {
       if (focus !== lastFocus) {
         if (focus) {
           const box = new T.Box3();
-          meshes.filter((m) => m.visible).forEach((m) => box.expandByObject(m));
+          if (affected) box.copy(affected.geometry.boundingBox!);
+          else meshes.filter((m) => m.visible).forEach((m) => box.expandByObject(m));
           if (!box.isEmpty()) {
             lastFocus = focus;
             const c = box.getCenter(new T.Vector3()),
@@ -506,7 +532,10 @@ export default function Atlas(props: AtlasProps) {
             controls.target.copy(c);
             camera.position
               .copy(c)
-              .add(new T.Vector3(0, 0, Math.max(size * 1.7, 0.06)));
+              .add(p.disease
+                ? new T.Vector3(p.disease.lateral ? -1 : 0, 0, p.disease.lateral ? 0 : 1)
+                  .multiplyScalar(Math.max(size * 2.25 / Math.min(1, camera.aspect), .005))
+                : new T.Vector3(0, 0, Math.max(size * 1.7, 0.06)));
           }
         } else lastFocus = '';
       }
@@ -562,6 +591,7 @@ export default function Atlas(props: AtlasProps) {
       renderer.domElement.removeEventListener('pointerdown', start);
       renderer.domElement.removeEventListener('pointerup', pick);
       renderer.domElement.removeEventListener('dblclick', doublePick);
+      simulation?.dispose();
       controls.dispose();
       meshes.forEach((m) => {
         m.geometry.dispose();
@@ -615,7 +645,7 @@ export default function Atlas(props: AtlasProps) {
         onDetails={props.onDetails && currentPoint ? () => props.onDetails?.(currentPoint.id, currentPoint.name) : undefined}
       />}
     </AtlasSurface>
-    <details className="atlas-metric-panel" open={metric} onToggle={event => setMetric(event.currentTarget.open)}>
+    {!props.disease && <details className="atlas-metric-panel" open={metric} onToggle={event => setMetric(event.currentTarget.open)}>
       <summary>Cortes em milímetros · modelo de referência</summary>
       {metric && <div>
         <p>Passo de 1 mm no <strong>modelo genérico</strong>. Essa é a posição do plano de corte na malha, não uma medida do paciente nem a resolução anatômica do modelo.</p>
@@ -634,7 +664,7 @@ export default function Atlas(props: AtlasProps) {
           {props.slice && <p>O guia do exame fica oculto enquanto o corte métrico estiver ativo.</p>}
         </>}
       </div>}
-    </details>
+    </details>}
     {props.slice && !metricClip.current && <div className="atlas-slice-caption">Plano {props.slice.plane}<br/>{'patientCorners' in props.slice
       ? 'Plano DICOM · ajuste aproximado por marcos'
       : `Referência didática · posição relativa ${Math.round(props.slice.fraction * 100)}%`}</div>}

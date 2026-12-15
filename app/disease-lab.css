@@ -1,0 +1,351 @@
+.disease-lab {
+  color: #113348;
+  font-size: 14px;
+  line-height: 1.45;
+  padding: clamp(10px, 1.6vw, 24px);
+  --edge: #d7e4eb;
+  --brand: #006f77;
+  container-type: inline-size;
+}
+.disease-lab header,
+.dl-banner,
+.dl-row,
+.dl-overlay,
+.dl-overlay div,
+.dl-switch,
+.dl-search,
+.dl-rule strong,
+.disease-lab button,
+.dl-notes a,
+.dl-notes summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.disease-lab header {
+  margin-bottom: 18px;
+  gap: 14px;
+}
+.disease-lab header > span {
+  background: linear-gradient(140deg, #00ad9c, #006779);
+  color: white;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.disease-lab :is(h1, h2, p) {
+  margin: 0;
+}
+.disease-lab h1 {
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -0.04em;
+  font-weight: 750;
+}
+.disease-lab h2 {
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.disease-lab p {
+  color: #425e70;
+}
+.disease-lab small,
+.disease-lab footer {
+  font-size: 12px;
+  color: #526d7e;
+}
+.disease-lab footer {
+  margin-top: 12px;
+}
+.disease-lab svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.disease-lab header svg {
+  width: 30px;
+  height: 30px;
+}
+.dl-columns {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(206px, 0.82fr) minmax(0, 1.85fr) minmax(
+      267px,
+      1.08fr
+    );
+  align-items: start;
+}
+.dl-picker,
+.dl-notes,
+.dl-viewer {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--edge);
+  padding: 15px;
+  border-radius: 16px;
+}
+.dl-picker,
+.dl-notes,
+.dl-renal {
+  max-height: max(635px, 73vh);
+  overflow: auto;
+}
+.dl-notes,
+.dl-picker {
+  overflow-wrap: anywhere;
+}
+.dl-picker {
+  padding: 11px;
+}
+.dl-notes {
+  padding: 18px;
+}
+.disease-lab button,
+.dl-notes summary {
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 9px;
+  cursor: pointer;
+  padding: 10px;
+  line-height: 1.32;
+}
+.disease-lab button:hover {
+  background: #e5f6f6;
+  color: #005b61;
+}
+.disease-lab button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.dl-switch {
+  background: #eff5f7;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+.dl-switch button {
+  flex: 1;
+  justify-content: center;
+  padding: 9px 3px;
+  font-size: 12px;
+}
+.dl-switch button[aria-pressed='true'],
+.disease-lab .dl-action {
+  background: var(--brand);
+  color: #fff;
+  justify-content: center;
+}
+.dl-search,
+.disease-lab :is(input:not([type='range'], [type='checkbox']), select) {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  width: 100%;
+  padding: 9px;
+  min-width: 0;
+  font-size: 13px;
+  background: #f8fbfc;
+  color: #19384a;
+}
+.disease-lab .dl-search input:not([type='range'], [type='checkbox']) {
+  border: 0;
+  padding: 0;
+}
+.dl-list,
+.dl-renal,
+.dl-controls,
+.dl-notes label {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.dl-list {
+  overflow: auto;
+  gap: 5px;
+}
+.dl-list button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  border: 1px solid transparent;
+}
+.dl-list button small {
+  display: block;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.dl-list button[aria-pressed='true'] {
+  background: #e1f6f4;
+  color: #00676c;
+  border-color: #71cac7;
+}
+.dl-row button:last-child {
+  width: auto;
+}
+.dl-viewer {
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+}
+.dl-stage {
+  position: relative;
+  height: max(492px, calc(73vh - 145px));
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    #20435a,
+    #071d2b 65%,
+    #041521
+  );
+  color: white;
+}
+.dl-stage .atlas-canvas {
+  inset: 0;
+}
+.dl-overlay,
+.dl-banner {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  justify-content: space-between;
+  pointer-events: none;
+  flex-wrap: wrap;
+}
+.dl-banner {
+  top: 16px;
+}
+.dl-banner small {
+  color: #98d1d6;
+  display: block;
+  margin-bottom: 5px;
+}
+.dl-overlay {
+  bottom: 15px;
+  font-size: 12px;
+}
+.dl-overlay span,
+.dl-stage button {
+  background: #092233e8;
+  border: 1px solid #436074;
+  border-radius: 9px;
+  padding: 9px;
+  pointer-events: auto;
+  color: white;
+}
+.dl-stage button[aria-pressed='true'] {
+  background: #057277;
+  border-color: #39c6bd;
+}
+.disease-lab i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.dl-controls {
+  padding: 12px 17px;
+}
+.dl-controls label,
+.dl-notes label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.dl-controls output {
+  float: right;
+  color: var(--brand);
+}
+.dl-controls input {
+  display: block;
+  accent-color: #008982;
+  width: 100%;
+  margin: 9px 0 0;
+  cursor: ew-resize;
+}
+.dl-notes > small:first-child,
+.dl-notes a,
+.disease-lab .dl-link {
+  color: var(--brand);
+  font-weight: 650;
+  font-size: 12px;
+}
+.dl-notes details,
+.dl-rule {
+  padding: 12px;
+  background: #edf8f8;
+  border-radius: 10px;
+}
+.dl-notes summary {
+  padding: 0;
+  color: #00575f;
+}
+.dl-rule p,
+.dl-notes details p {
+  margin-top: 7px;
+  font-size: 13px;
+}
+.dl-notes .dl-link {
+  border: 1px solid var(--edge);
+  justify-content: center;
+}
+.dl-notes .dl-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+}
+.dl-check input {
+  margin-top: 3px;
+  accent-color: #008982;
+}
+.dl-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 12px;
+}
+.dl-rule .dl-fields {
+  margin-top: 7px;
+  color: #00676c;
+}
+.dl-renal {
+  overflow: visible;
+  max-height: none;
+}
+@container (max-width:960px) {
+  .dl-columns {
+    grid-template-columns: minmax(195px, 0.75fr) minmax(0, 1.8fr);
+  }
+  .dl-notes {
+    grid-column: 1/-1;
+    max-height: none;
+  }
+}
+@container (max-width:635px) {
+  .dl-columns {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dl-picker {
+    max-height: 270px;
+  }
+  .dl-stage {
+    height: 420px;
+  }
+  .dl-stage h2 {
+    font-size: 16px;
+  }
+  .dl-overlay {
+    left: 8px;
+    right: 8px;
+  }
+  .dl-stage button,
+  .dl-overlay span {
+    font-size: 11px;
+    padding: 6px;
+  }
+}

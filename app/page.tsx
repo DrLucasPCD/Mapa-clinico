@@ -72,6 +72,7 @@ import StudyHome from './StudyHome';
 import { initialStudyRoute, integratedProgress, integratedProgressKey, type IntegratedProgress, type IntegratedReviewStep } from './study-home-state';
 
 const IntegratedClinicalCase = lazy(() => import('./IntegratedClinicalCase'));
+const DiseaseLab = lazy(() => import('./DiseaseLab'));
 const Atlas = lazy(() => import('./Atlas'));
 const EcgLab = lazy(() => import('./EcgLab'));
 const Lab3D = lazy(() => import('./Lab3D'));
@@ -82,7 +83,7 @@ const CaseLibrary = lazy(() => import('./TrainingViews').then(module => ({ defau
 const ReviewCenter = lazy(() => import('./TrainingViews').then(module => ({ default: module.ReviewCenter })));
 const kneeOrgans = ['femur_r', 'tibia_r', 'patella_r'] as const;
 const SemesterStudy = lazy(() => import('./SemesterStudy'));
-type Workspace = 'semester5' | 'home' | 'integrated' | 'case' | 'study' | 'imaging' | 'ultrasound' | 'paths' | 'plantao' | 'lab' | 'visual' | 'library' | 'review';
+type Workspace = 'diseases' | 'semester5' | 'home' | 'integrated' | 'case' | 'study' | 'imaging' | 'ultrasound' | 'paths' | 'plantao' | 'lab' | 'visual' | 'library' | 'review';
 const systems = [
   ['all', 'Corpo integrado', Layers],
   ['skeletal', 'Esquelético', Bone],
@@ -184,7 +185,7 @@ function ClinicalApp() {
     [mobileNav, setMobileNav] = useState(false),
     [saved, setSaved] = useState<string[]>([]);
   const workspaceTitles: Record<Workspace, string> = {
-    home: 'Início', semester5: 'Áreas de estudo', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
+    diseases: 'Atlas de doenças', home: 'Início', semester5: 'Áreas de estudo', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
     study: studyTab === 'quiz' ? 'Questões' : studyTab === 'vessels' ? 'Artérias e territórios' : 'Roteiro', imaging: 'Imagens',
     ultrasound: ultrasoundMode === 'echo' ? 'Ecocardiografia' : 'Ultrassom', paths: 'Percurso de estudo',
     plantao: 'Plantão', lab: labMode === 'ecg' ? 'ECG e Holter' : labScope === 'brain' ? 'Encéfalo 3D' : 'Laboratório 3D',
@@ -254,7 +255,7 @@ function ClinicalApp() {
   const visibleSlice = showAtlasSlice && (isolatedId !== 'heart' || sliceMatchesHeart) ? slice : null;
   const atlasExercise = workspaceMode === 'visual' && visualTask === 'atlas-patella';
   const echoWorkspace = workspaceMode === 'ultrasound' && ultrasoundMode === 'echo';
-  const trainingWorkspace = echoWorkspace || ['home', 'semester5', 'integrated', 'plantao', 'lab', 'visual', 'library', 'review'].includes(workspaceMode);
+  const trainingWorkspace = echoWorkspace || ['diseases', 'home', 'semester5', 'integrated', 'plantao', 'lab', 'visual', 'library', 'review'].includes(workspaceMode);
   const showAtlas = !trainingWorkspace || atlasExercise || (workspaceMode === 'plantao' && plantaoAtlas);
   const needsModelCatalog = showAtlas || query.trim().length > 0 || drawer === 'structures';
   useEffect(() => {
@@ -300,7 +301,7 @@ function ClinicalApp() {
     setPathology('');
   };
   const focusStructure = (id: string, title: string) => {
-    setWorkspaceMode(current => ['home', 'integrated', 'lab', 'library', 'review', 'visual'].includes(current) ? 'case' : current);
+    setWorkspaceMode(current => ['diseases', 'home', 'integrated', 'lab', 'library', 'review', 'visual'].includes(current) ? 'case' : current);
     setCaseView('atlas');
     if (workspaceMode === 'plantao') setPlantaoAtlas(true);
     if (id === 'heart') setModelVariant('male');
@@ -393,7 +394,7 @@ function ClinicalApp() {
     setDrawer(null);
     window.scrollTo({ top: 0 });
   }
-  function openTraining(view: 'plantao' | 'lab' | 'visual' | 'library' | 'review', review?: PlantaoReview) {
+  function openTraining(view: 'diseases' | 'plantao' | 'lab' | 'visual' | 'library' | 'review', review?: PlantaoReview) {
     if (view === 'plantao') {
       setPlantaoVisited(true);
       setPlantaoAtlas(false);
@@ -585,6 +586,7 @@ function ClinicalApp() {
           {navItem('Casos e prática', Library, () => openTraining('library'), workspaceMode === 'library' || workspaceMode === 'integrated' || workspaceMode === 'plantao')}
           {navItem('Áreas de estudo', BookOpen, () => openSemester(), workspaceMode === 'semester5')}
           {navItem('Minha revisão', ListChecks, () => openTraining('review'), workspaceMode === 'review')}
+          {navItem('Atlas de doenças', Activity, () => openTraining('diseases'), workspaceMode === 'diseases')}
           <details className="clinical-tools">
             <summary className="nav-item"><Layers /> Ferramentas de estudo <ChevronRight className="nav-chevron" /></summary>
             <div>
@@ -946,6 +948,13 @@ function ClinicalApp() {
             {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} area={homeCaseArea} setArea={setHomeCaseArea} onCase={() => openIntegrated()} onSemester={() => openSemester()} onEcg={() => openEcg()}
               onEcho={openEcho} onAtlas={() => openAtlas()} onImaging={openImaging} onPlantao={startPlantao}
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
+            : workspaceMode === 'diseases' ? <Suspense fallback={<p role="status">Abrindo atlas de doenças…</p>}>
+              <DiseaseLab onAtlas={(id, label, female) => {
+                openAtlas();
+                setModelVariant(female ? 'female' : 'male');
+                focusStructure(id, label);
+              }} />
+            </Suspense>
             : workspaceMode === 'semester5' ? <Suspense fallback={<p role="status">Carregando áreas de estudo…</p>}>
               <SemesterStudy key={semesterEntry?.id ?? 'browse'} initialId={semesterEntry?.id} practice={semesterEntry?.practice} />
             </Suspense>
