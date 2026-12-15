@@ -1,0 +1,1113 @@
+import * as T from 'three';
+
+// Original teaching geometry. Coordinates in mm, standing, +X to patient left.
+// Each organ has its own rest mesh. No GLB, radiology or patient data as input.
+type Point = [number, number, number];
+const v = ([x, y, z]: Point) => new T.Vector3(x, y, z);
+const palette = {
+  skeletal: 0xe9d5b2,
+  muscular: 0xae413a,
+  cardiovascular: 0xc92632,
+  nervous: 0xe8ae94,
+  respiratory: 0xd18783,
+  digestive: 0xd78065,
+  urinary: 0x9d4941,
+  endocrine: 0xc25a47,
+  reproductive: 0xe59b87,
+};
+type System = keyof typeof palette;
+export function clinicalBody(female = false) {
+  const body = new T.Group();
+  body.name = 'Corpo clínico · modelo didático';
+  const bone = 'skeletal',
+    muscle = 'muscular',
+    blood = 'cardiovascular',
+    nerve = 'nervous',
+    gut = 'digestive',
+    air = 'respiratory';
+  const vein = 0x316697,
+    cord = 0xedbf57;
+  function add(
+    id: string,
+    label: string,
+    sys: System,
+    g: T.BufferGeometry,
+    color: number = palette[sys],
+  ) {
+    g.scale(0.001, 0.001, 0.001);
+    g.computeVertexNormals();
+    g.computeBoundingBox();
+    const m = new T.Mesh(
+      g,
+      new T.MeshStandardMaterial({
+        color,
+        roughness: sys === bone ? 0.61 : 0.43,
+      }),
+    );
+    m.name = label;
+    m.userData = {
+      sourceId: id,
+      sourceName: label,
+      anatomySystem: sys,
+      anatomyId: id
+        .replace(/_l$/, '_left')
+        .replace(/_r$/, '_right')
+        .replaceAll('_', '-'),
+      sourcePath: sys === nerve ? ['', 'Brain'] : [],
+      aliases: [],
+      isEnvelope: false,
+    };
+    body.add(m);
+    return m;
+  }
+  // Warped ellipsoid with a continuous seam, for soft tissue and bony landmarks.
+  function form(
+    id: string,
+    label: string,
+    sys: System,
+    c: Point,
+    r: Point,
+    color?: number,
+    angle = 0,
+    shape = '',
+  ) {
+    const g = new T.SphereGeometry(
+        1,
+        shape === 'brain' ? 100 : 40,
+        shape === 'brain' ? 72 : 28,
+      ),
+      p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      let x = p.getX(i),
+        y = p.getY(i),
+        z = p.getZ(i),
+        s = 1;
+      if (shape === 'skull') {
+        const socket = Math.exp(
+          -((Math.abs(x) - 0.426) ** 2 / 0.055 + (y + 0.37) ** 2 / 0.086),
+        );
+        z *= 1 - 0.46 * socket;
+        x *= 1 + 0.17 * y;
+      }
+      if (shape === 'brain') {
+        const a = 4 * x + 2 * Math.sin(4 * y) + z,
+          b = 5 * z + 1.4 * Math.sin(5 * x) + 2 * y;
+        const f =
+          Math.sin(a * 2.7) +
+          Math.sin(b * 3.6) +
+          Math.cos(12 * y + 2 * Math.sin(6 * z));
+        s =
+          1 - 0.075 * Math.exp(-5 * f * f) + 0.012 * Math.sin(18 * x + 10 * z);
+      }
+      if (shape === 'lung') {
+        x *= 1 - 0.32 * y;
+        z *= 1 - 0.24 * y;
+        y += 0.15 * x;
+      }
+      if (shape === 'kidney') {
+        x -=
+          Math.sign(c[0]) *
+          0.42 *
+          Math.exp(-11 * y * y - 3 * z * z) *
+          Math.min(x * Math.sign(c[0]), 0);
+      }
+      if (shape === 'heart') {
+        x *= 1 + 0.35 * y;
+        z *= 1 + 0.29 * y;
+      }
+      if (shape === 'liver') {
+        y *= 1 - 0.52 * x;
+        z *= 1 - 0.25 * x;
+      }
+      if (shape === 'gut') s += 0.038 * Math.cos(24 * y);
+      p.setXYZ(i, x * r[0] * s, y * r[1] * s, z * r[2] * s);
+    }
+    g.rotateZ(angle);
+    g.translate(...c);
+    return add(id, label, sys, g, color);
+  }
+  // Swept surface with varying calibre, using a parallel-transport frame.
+  function tract(
+    id: string,
+    label: string,
+    sys: System,
+    points: Point[],
+    r: number,
+    color?: number,
+    profile = 'tube',
+    depth = 1,
+  ) {
+    const curve = new T.CatmullRomCurve3(points.map(v)),
+      n = Math.max(24, points.length * 7);
+    const g = new T.TubeGeometry(
+        curve,
+        n,
+        1,
+        profile === 'tube' ? 10 : 20,
+        false,
+      ),
+      p = g.attributes.position;
+    const a = new T.Vector3(),
+      b = new T.Vector3();
+    for (let i = 0; i <= n; i++) {
+      const t = i / n;
+      curve.getPointAt(t, a);
+      let k =
+        profile === 'bone'
+          ? 0.7 + 0.63 * Math.exp(-((Math.min(t, 1 - t) * 10) ** 2))
+          : profile === 'muscle'
+            ? 0.105 + 0.9 * Math.sin(Math.PI * t) ** 0.68
+            : profile === 'colon'
+              ? 1 + 0.09 * Math.cos(t * 170)
+              : 1;
+      if (profile === 'bone' && (i === 0 || i === n)) k = 0.001;
+      for (let j = 0; j <= g.parameters.radialSegments; j++) {
+        const ix = i * (g.parameters.radialSegments + 1) + j;
+        b.fromBufferAttribute(p, ix)
+          .sub(a)
+          .multiplyScalar(k * r);
+        b.z *= depth;
+        b.add(a);
+        p.setXYZ(ix, b.x, b.y, b.z);
+      }
+    }
+    add(id, label, sys, g, color);
+  }
+  const hips = female ? 104 : 91,
+    arm = female ? 178 : 196;
+  for (const d of [-1, 1]) {
+    const suffix = d > 0 ? '_l' : '_r',
+      side = d > 0 ? ' · E' : ' · D',
+      word = d > 0 ? 'left' : 'right';
+    const pt = (x: number, y: number, z: number): Point => [d * x, y, z];
+    function link(
+      id: string,
+      label: string,
+      a: Point,
+      b: Point,
+      r: number,
+      sys: System = bone,
+      z = 1,
+    ) {
+      tract(
+        id + suffix,
+        label + side,
+        sys,
+        [pt(...a), pt(...b)],
+        r,
+        undefined,
+        sys === bone ? 'bone' : 'muscle',
+        z,
+      );
+      if (sys === bone && r > 10)
+        for (const [i, end] of [a, b].entries())
+          form(id + '_end_' + i + suffix, label + side, sys, pt(...end), [
+            r * 1.33,
+            r,
+            r * 1.29,
+          ]);
+    }
+    link('femur', 'Fêmur', [hips, 913, -10], [83, 500, 4], 21);
+    link('tibia', 'Tíbia', [78, 464, 4], [84, 84, 0], 17);
+    link('fibula', 'Fíbula', [108, 451, -3], [109, 78, -8], 8);
+    form(
+      'patella' + suffix,
+      'Patela' + side,
+      bone,
+      pt(83, 477, 35),
+      [23, 26, 13],
+    );
+    form(
+      'ilium' + suffix,
+      'Ílio' + side,
+      bone,
+      pt(hips - 22, 967, -47),
+      [63, 94, 24],
+      undefined,
+      -d * 0.46,
+    );
+    tract(
+      'pubis' + suffix,
+      'Púbis' + side,
+      bone,
+      [pt(hips, 938, -15), pt(70, 874, 28), pt(12, 901, 46), pt(0, 909, 46)],
+      15,
+    );
+    form(
+      'calcaneus' + suffix,
+      'Calcâneo' + side,
+      bone,
+      pt(91, 39, -16),
+      [30, 31, 47],
+    );
+    form('talus' + suffix, 'Tálus' + side, bone, pt(91, 64, 17), [30, 25, 35]);
+    const elbow = arm + 38,
+      wrist = arm + 87;
+    link('humerus', 'Úmero', [arm, 1408, -4], [elbow, 1110, -13], 16);
+    link('radius', 'Rádio', [elbow + 15, 1088, 6], [wrist + 13, 852, 29], 9);
+    link('ulna', 'Ulna', [elbow - 13, 1086, -9], [wrist - 11, 852, 14], 9);
+    tract(
+      'clavicle' + suffix,
+      'Clavícula' + side,
+      bone,
+      [
+        pt(10, 1425, 71),
+        pt(82, 1432, 65),
+        pt(142, 1441, 28),
+        pt(arm, 1430, -3),
+      ],
+      9,
+    );
+    form(
+      'scapula' + suffix,
+      'Escápula' + side,
+      bone,
+      pt(124, 1350, -84),
+      [54, 91, 13],
+      undefined,
+      -d * 0.43,
+    );
+    for (let j = 0; j < 5; j++) {
+      const x = wrist + (2 - j) * 16,
+        dx = (2 - j) * 3,
+        tx = 90 + (j - 2) * 16;
+      const id = ['first', 'second', 'third', 'fourth', 'fifth'][j];
+      link(
+        id + '_metacarpal_bone',
+        'Metacarpo ' + (j + 1),
+        [wrist + (2 - j) * 9, 839, 24],
+        [x, 766 + Math.abs(2 - j) * 7 + (j === 0 ? 23 : 0), 28],
+        5.2,
+      );
+      link(
+        'metatarsal_' + j,
+        'Metatarso ' + (j + 1),
+        [89 + (j - 2) * 9, 46, 47],
+        [tx, 26, 141 - j * 4],
+        6.6,
+      );
+      let y = 758 + Math.abs(2 - j) * 7 + (j === 0 ? 23 : 0),
+        z = 144 - j * 4;
+      for (let k = 0; k < (j === 0 ? 2 : 3); k++) {
+        const len = [32, 21, 16][k] * (j === 4 ? 0.78 : 1),
+          l = 19 - k * 4;
+        link(
+          'finger_' + j + '_' + k,
+          'Falange da mão',
+          [x + k * dx, y, 28],
+          [x + (k + 1) * dx, y - len, 28],
+          4.2 - k * 0.5,
+        );
+        link(
+          'toe_' + j + '_' + k,
+          'Falange do pé',
+          [tx, 23, z],
+          [tx, 19, z + l],
+          5 - k * 0.7,
+        );
+        z += l + 2;
+        y -= len + 3;
+      }
+    }
+    for (let j = 0; j < 12; j++) {
+      const y = 1420 - j * 22,
+        w = 98 + 55 * Math.sin(j * 0.245),
+        front = 85 - 16 * Math.cos(0.5 * j);
+      const points = [
+        pt(12, y, -87),
+        pt(w * 0.68, y - 4, -94),
+        pt(w, y - 23, -27),
+        pt(w * 0.83, y - 49, 48),
+      ];
+      if (j < 10)
+        points.push(
+          pt(
+            j < 7 ? 13 : 18 + (j - 6) * 19,
+            y - 37 + (j > 6 ? (j - 6) * 13 : 0),
+            front,
+          ),
+        );
+      tract(
+        'rib_' + (j + 1) + suffix,
+        'Costela ' + (j + 1) + side,
+        bone,
+        points,
+        5.7,
+        0xe4c6a0,
+        'tube',
+        0.9,
+      );
+    }
+    // Separate fusiform muscle bellies, tapered to their attachment sites.
+    link(
+      'deltoid_muscle',
+      'Deltoide',
+      [arm - 25, 1450, -1],
+      [arm + 20, 1280, 13],
+      51,
+      muscle,
+      1.08,
+    );
+    link(
+      'biceps_brachii',
+      'Bíceps braquial',
+      [arm, 1385, 19],
+      [elbow + 10, 1080, 16],
+      34,
+      muscle,
+    );
+    link(
+      'triceps_brachii',
+      'Tríceps braquial',
+      [arm, 1397, -25],
+      [elbow, 1096, -33],
+      35,
+      muscle,
+    );
+    for (let j = -1; j < 2; j++)
+      link(
+        'forearm_flexor_' + j,
+        'Flexores do antebraço',
+        [elbow + j * 23, 1110, 13],
+        [wrist + j * 13, 840, 31],
+        17,
+        muscle,
+        1.5,
+      );
+    link(
+      'rectus_femoris',
+      'Reto femoral',
+      [hips, 947, 39],
+      [83, 510, 32],
+      41,
+      muscle,
+      0.84,
+    );
+    link(
+      'vastus_lateralis',
+      'Vasto lateral',
+      [hips + 27, 907, 7],
+      [100, 505, 21],
+      43,
+      muscle,
+      1.13,
+    );
+    link(
+      'vastus_medialis',
+      'Vasto medial',
+      [hips - 15, 838, 18],
+      [60, 496, 30],
+      33,
+      muscle,
+    );
+    link(
+      'adductor_longus',
+      'Adutor longo',
+      [20, 894, 19],
+      [70, 636, -6],
+      34,
+      muscle,
+    );
+    link(
+      'biceps_femoris',
+      'Bíceps femoral',
+      [hips, 894, -57],
+      [99, 472, -30],
+      50,
+      muscle,
+    );
+    form(
+      'gluteus_maximus' + suffix,
+      'Glúteo máximo' + side,
+      muscle,
+      pt(hips - 19, 907, -82),
+      [80, 101, 56],
+    );
+    for (const i of [1, -1])
+      link(
+        'gastrocnemius_' + i,
+        'Gastrocnêmio',
+        [86 + i * 21, 477, -34],
+        [92, 154, -39],
+        29,
+        muscle,
+        1.45,
+      );
+    link(
+      'tibialis_anterior',
+      'Tibial anterior',
+      [105, 445, 17],
+      [83, 66, 35],
+      24,
+      muscle,
+    );
+    link(
+      'sternocleidomastoid',
+      'Esternocleidomastóideo',
+      [58, 1570, -25],
+      [21, 1424, 54],
+      13,
+      muscle,
+    );
+    link(
+      'trapezius',
+      'Trapézio',
+      [16, 1530, -66],
+      [arm, 1400, -40],
+      26,
+      muscle,
+    );
+    link(
+      'external_oblique',
+      'Oblíquo externo',
+      [139, 1228, 9],
+      [106, 968, 34],
+      34,
+      muscle,
+      1.48,
+    );
+    link(
+      'latissimus_dorsi',
+      'Latíssimo do dorso',
+      [arm - 10, 1360, -40],
+      [65, 973, -76],
+      66,
+      muscle,
+      0.42,
+    );
+    link(
+      'brachioradialis',
+      'Braquiorradial',
+      [elbow + 21, 1160, 7],
+      [wrist + 11, 875, 24],
+      19,
+      muscle,
+    );
+    link(
+      'sartorius',
+      'Sartório',
+      [hips + 36, 948, 49],
+      [56, 496, 43],
+      12,
+      muscle,
+    );
+    if (d < 0) {
+      form(
+        'pectoralis_major' + suffix,
+        'Peitoral maior' + side,
+        muscle,
+        pt(89, 1357, 84),
+        [84, 74, 25],
+        0xb74337,
+        -d * 0.14,
+      );
+      form(
+        'rectus_sheath' + suffix,
+        'Bainha do reto' + side,
+        muscle,
+        pt(47, 1094, 85),
+        [50, 147, 21],
+        0xad4944,
+      );
+      for (let j = 0; j < 7; j++)
+        link(
+          'pectoralis_major_' + j,
+          'Peitoral maior',
+          [10, 1422 - j * 23, 100],
+          [arm + 3, 1372 - j * 4, 34],
+          16,
+          muscle,
+          1.36,
+        );
+      for (let j = 0; j < 4; j++)
+        form(
+          'rectus_abdominis_' + j,
+          'Reto abdominal' + side,
+          muscle,
+          pt(38, 1194 - j * 65, 101 - j * 4),
+          [37, 37, 16],
+        );
+    }
+    form(
+      'kidney' + suffix,
+      'Rim' + side,
+      'urinary',
+      pt(62, 1136 + 11 * d, -44),
+      [32, 55, 29],
+      undefined,
+      -d * 0.2,
+      'kidney',
+    );
+    tract(
+      'ureter' + suffix,
+      'Ureter' + side,
+      'urinary',
+      [pt(42, 1132, -30), pt(48, 1020, -40), pt(25, 902, 21)],
+      3,
+    );
+    form(
+      'superior_lobe_of_' + word + '_lung',
+      'Lobo superior do pulmão' + side,
+      air,
+      pt(86, 1345, -4),
+      [52, 88, 72],
+      undefined,
+      0,
+      'lung',
+    );
+    form(
+      'inferior_lobe_of_' + word + '_lung',
+      'Lobo inferior do pulmão' + side,
+      air,
+      pt(91, 1264, -22),
+      [54, 59, 65],
+      0xba6c65,
+      0,
+      'lung',
+    );
+    tract(
+      word + '_main_bronchus',
+      'Brônquio principal' + side,
+      air,
+      [[0, 1364, -10], pt(47, 1337, -14), pt(85, 1310, -18)],
+      8,
+      0xe4c4a7,
+    );
+    for (const venous of [true, false]) {
+      const co = venous ? vein : 0xd8242a,
+        o = venous ? -9 : 4,
+        kind = venous ? 'vein' : 'artery';
+      const path = (id: string, label: string, ps: Point[], r: number) =>
+        tract(
+          id + '_' + kind + suffix,
+          (venous ? 'Veia ' : 'Artéria ') + label + side,
+          blood,
+          ps.map(([x, y, z]) => pt(x + o, y, z)),
+          r,
+          co,
+        );
+      path(
+        'carotid',
+        venous ? 'jugular' : 'carótida',
+        [
+          [11, 1390, 32],
+          [31, 1468, 23],
+          [33, 1545, 23],
+          [18, 1620, 18],
+        ],
+        5,
+      );
+      path(
+        'brachial',
+        'braquial',
+        [
+          [21, 1410, 35],
+          [150, 1414, 31],
+          [arm - 23, 1335, 32],
+          [elbow - 20, 1100, 28],
+          [wrist, 838, 47],
+        ],
+        4,
+      );
+      path(
+        'femoral',
+        'femoral',
+        [
+          [8, 1054, 4],
+          [54, 963, 49],
+          [66, 894, 75],
+          [61, 747, 69],
+          [58, 554, 47],
+          [67, 442, 21],
+          [89, 87, 25],
+        ],
+        5.1,
+      );
+      tract(
+        word + '_renal_' + kind,
+        (venous ? 'Veia' : 'Artéria') + ' renal' + side,
+        blood,
+        [[venous ? -15 : 9, 1140, -18], pt(38, 1137, -22), pt(57, 1142, -32)],
+        5,
+        co,
+      );
+    }
+    tract(
+      'sciatic_nerve' + suffix,
+      'Nervo isquiático' + side,
+      nerve,
+      [pt(25, 997, -62), pt(78, 874, -59), pt(88, 472, -51), pt(95, 101, -30)],
+      4,
+      cord,
+    );
+    // Cranial vault open anteriorly to show the folded hemispheres.
+    form(
+      'middle_frontal_gyrus' + suffix,
+      'Giro frontal médio' + side,
+      nerve,
+      pt(57, 1661, 39),
+      [21, 32, 29],
+      0xdb927b,
+      0,
+      'brain',
+    );
+    form(
+      'superior_frontal_gyrus' + suffix,
+      'Giro frontal superior' + side,
+      nerve,
+      pt(18, 1692, 31),
+      [18, 27, 48],
+      0xe2a08a,
+      0,
+      'brain',
+    );
+    form(
+      'supramarginal_gyrus' + suffix,
+      'Giro supramarginal' + side,
+      nerve,
+      pt(59, 1658, -32),
+      [21, 26, 17],
+      0xd58e77,
+      0,
+      'brain',
+    );
+    form(
+      'frontal_lobe' + suffix,
+      'Lobo frontal' + side,
+      nerve,
+      pt(33, 1661, 39),
+      [42, 57, 52],
+      0xe2a08a,
+      0,
+      'brain',
+    );
+    const folds: [string, string, number, number, number, number, number][] = [
+      ['precentral_gyrus', 'Giro pré-central', 56, 1673, 9, 46, 15],
+      ['postcentral_gyrus', 'Giro pós-central', 56, 1670, -11, 46, 15],
+      [
+        'superior_parietal_lobule',
+        'Lóbulo parietal superior',
+        39,
+        1686,
+        -34,
+        37,
+        31,
+      ],
+      ['angular_gyrus', 'Giro angular', 56, 1651, -48, 24, 23],
+      [
+        'superior_occipital_gyri',
+        'Giros occipitais superiores',
+        37,
+        1653,
+        -70,
+        39,
+        29,
+      ],
+      ['middle_temporal_gyrus', 'Giro temporal médio', 60, 1623, 0, 21, 61],
+    ];
+    for (const [id, label, x, y, z, h, w] of folds)
+      form(
+        id + suffix,
+        label + side,
+        nerve,
+        pt(x, y, z),
+        [x < 42 ? 37 : 23, h, w],
+        0xdb907e,
+        0,
+        'brain',
+      );
+    form(
+      'caudate_nucleus' + suffix,
+      'Núcleo caudado' + side,
+      nerve,
+      pt(19, 1658, 10),
+      [8, 10, 24],
+    );
+    form(
+      'putamen' + suffix,
+      'Putâmen' + side,
+      nerve,
+      pt(33, 1642, 8),
+      [8, 14, 21],
+    );
+    form(
+      'thalamus' + suffix,
+      'Tálamo' + side,
+      nerve,
+      pt(14, 1640, -6),
+      [13, 14, 25],
+      0x995f80,
+    );
+    form(
+      'cerebellum' + suffix,
+      'Cerebelo' + side,
+      nerve,
+      pt(24, 1601, -58),
+      [34, 24, 33],
+      0xb57575,
+      0,
+      'gut',
+    );
+    form(
+      'temporalis' + suffix,
+      'Temporal' + side,
+      muscle,
+      pt(66, 1614, 15),
+      [12, 46, 38],
+      0x993e33,
+    );
+    form(
+      'masseter' + suffix,
+      'Masseter' + side,
+      muscle,
+      pt(51, 1550, 41),
+      [12, 34, 21],
+    );
+    tract(
+      'orbital_rim' + suffix,
+      'Margem orbitária' + side,
+      bone,
+      [
+        pt(10, 1595, 81),
+        pt(20, 1615, 82),
+        pt(42, 1617, 76),
+        pt(55, 1601, 67),
+        pt(47, 1584, 70),
+        pt(24, 1582, 79),
+        pt(12, 1590, 81),
+      ],
+      5,
+    );
+    form(
+      'eye' + suffix,
+      'Bulbo ocular' + side,
+      bone,
+      pt(33, 1599, 75),
+      [12, 12, 12],
+      0xc4b4a4,
+    );
+    form(
+      'iris' + suffix,
+      'Íris' + side,
+      muscle,
+      pt(33, 1599, 86),
+      [6, 6, 2],
+      0x38636b,
+    );
+    form(
+      'pupil' + suffix,
+      'Pupila' + side,
+      muscle,
+      pt(33, 1599, 88),
+      [3, 3, 1],
+      0x112737,
+    );
+    form(
+      'zygomatic' + suffix,
+      'Osso zigomático' + side,
+      bone,
+      pt(50, 1579, 60),
+      [17, 22, 23],
+    );
+    tract(
+      'mandible' + suffix,
+      'Mandíbula',
+      bone,
+      [pt(58, 1580, 27), pt(47, 1527, 31), pt(20, 1514, 68), pt(0, 1513, 71)],
+      10,
+    );
+    form(
+      'maxilla' + suffix,
+      'Maxila' + side,
+      bone,
+      pt(19, 1564, 67),
+      [23, 19, 18],
+    );
+    for (let j = 0; j < 6; j++)
+      for (let k = 0; k < 2; k++)
+        form(
+          'tooth_' + j + '_' + k + suffix,
+          'Dente',
+          bone,
+          pt(4 + j * 7, 1535 + k * 10, 81 - j * j * 0.82),
+          [4.1, 6, 5],
+          0xfff4dc,
+        );
+    if (female) {
+      form(
+        'ovary' + suffix,
+        'Ovário' + side,
+        'reproductive',
+        pt(55, 931, 2),
+        [13, 19, 10],
+      );
+      tract(
+        'ampulla_of_uterine_tube' + suffix,
+        'Tuba uterina' + side,
+        'reproductive',
+        [pt(13, 940, 7), pt(43, 954, 7), pt(63, 936, 2)],
+        4,
+      );
+    }
+  }
+  for (let j = 0; j < 24; j++) {
+    const t = j / 23;
+    form(
+      'vertebra_' + j,
+      'Vértebra ' + (j + 1),
+      bone,
+      [0, 1560 - 23 * j, -65 + 14 * Math.cos(10 * t)],
+      [14 + t * 13, 11, 15 + t * 8],
+    );
+  }
+  tract(
+    'spinal_cord',
+    'Medula espinal',
+    nerve,
+    [
+      [0, 1595, -32],
+      [0, 1460, -69],
+      [0, 1250, -96],
+      [0, 1110, -73],
+    ],
+    7,
+    cord,
+  );
+  form('sternum', 'Esterno', bone, [0, 1347, 86], [15, 92, 9]);
+  form(
+    'frontal_bone',
+    'Osso frontal',
+    bone,
+    [0, 1617, 28],
+    [70, 57, 62],
+    0xddbb93,
+    0,
+    'skull',
+  );
+  form('occipital_bone', 'Osso occipital', bone, [0, 1622, -45], [71, 68, 58]);
+  form('nasal_bone', 'Osso nasal', bone, [0, 1590, 86], [10, 26, 10]);
+  for (const d of [-1, 1])
+    form(
+      'thyroid_lobe_' + d,
+      'Lobo tireoidiano',
+      'endocrine',
+      [d * 17, 1478, 38],
+      [11, 25, 10],
+      undefined,
+      -d * 0.22,
+    );
+  form('thyroid_gland', 'Tireoide', 'endocrine', [0, 1475, 42], [24, 17, 10]);
+  tract(
+    'trachea',
+    'Traqueia',
+    air,
+    [
+      [0, 1535, 24],
+      [0, 1433, 20],
+      [0, 1364, -10],
+    ],
+    12,
+    0xe3c7b8,
+  );
+  for (let i = 0; i < 14; i++)
+    form(
+      'tracheal_ring_' + i,
+      'Anel traqueal',
+      air,
+      [0, 1516 - i * 10, 24 - i * 1.87],
+      [13, 3, 13],
+      0xebdbc8,
+    );
+  form(
+    'middle_lobe_of_right_lung',
+    'Lobo médio direito',
+    air,
+    [-86, 1282, 44],
+    [45, 31, 24],
+  );
+  form(
+    'left_ventricle',
+    'Ventrículo esquerdo',
+    blood,
+    [34, 1276, 47],
+    [37, 52, 35],
+    0xa82427,
+    0.57,
+    'heart',
+  );
+  form(
+    'right_ventricle',
+    'Ventrículo direito',
+    blood,
+    [-2, 1287, 56],
+    [32, 42, 31],
+    0xb73932,
+    0.56,
+    'heart',
+  );
+  form(
+    'right_atrium',
+    'Átrio direito',
+    blood,
+    [-34, 1321, 31],
+    [25, 33, 29],
+    0xad4541,
+  );
+  form(
+    'left_atrium',
+    'Átrio esquerdo',
+    blood,
+    [18, 1328, 2],
+    [29, 26, 28],
+    0xad4541,
+  );
+  tract(
+    'ascending_aorta',
+    'Aorta ascendente',
+    blood,
+    [
+      [14, 1311, 43],
+      [-7, 1370, 41],
+      [13, 1393, 16],
+      [21, 1373, -24],
+      [16, 1225, -32],
+    ],
+    14,
+  );
+  tract(
+    'abdominal_aorta',
+    'Aorta abdominal',
+    blood,
+    [
+      [16, 1225, -32],
+      [10, 1142, -20],
+      [8, 1054, 4],
+    ],
+    10,
+  );
+  tract(
+    'superior_vena_cava',
+    'Veia cava superior',
+    blood,
+    [
+      [-27, 1415, 27],
+      [-31, 1360, 32],
+      [-32, 1334, 31],
+    ],
+    11,
+    vein,
+  );
+  tract(
+    'inferior_vena_cava',
+    'Veia cava inferior',
+    blood,
+    [
+      [-8, 1054, 4],
+      [-15, 1160, -27],
+      [-31, 1309, 21],
+    ],
+    12,
+    vein,
+  );
+  tract(
+    'anterior_interventricular_artery',
+    'Interventricular anterior',
+    blood,
+    [
+      [5, 1342, 56],
+      [12, 1311, 86],
+      [32, 1271, 89],
+      [52, 1246, 64],
+    ],
+    2.8,
+    0xf24226,
+  );
+  form(
+    'liver',
+    'Fígado',
+    gut,
+    [-43, 1187, 27],
+    [101, 56, 59],
+    0x8a352a,
+    0.07,
+    'liver',
+  );
+  form(
+    'gallbladder',
+    'Vesícula biliar',
+    gut,
+    [-47, 1147, 70],
+    [14, 32, 13],
+    0x83943e,
+    -0.54,
+  );
+  form(
+    'stomach',
+    'Estômago',
+    gut,
+    [64, 1160, 30],
+    [42, 65, 34],
+    0xe68d72,
+    -0.54,
+  );
+  form('spleen', 'Baço', gut, [117, 1171, -21], [24, 55, 37], 0x863952);
+  form(
+    'pancreas',
+    'Pâncreas',
+    gut,
+    [27, 1118, -9],
+    [76, 16, 21],
+    0xe6aa59,
+    0.14,
+  );
+  tract(
+    'duodenum',
+    'Duodeno',
+    gut,
+    [
+      [33, 1114, 22],
+      [-23, 1116, 9],
+      [-29, 1085, 4],
+      [11, 1078, 15],
+    ],
+    13,
+    0xe29c68,
+  );
+  const bowel: Point[] = [];
+  for (let j = 0; j < 65; j++)
+    bowel.push([
+      73 * Math.sin(j * 0.44),
+      1082 - j * 1.89 + 9 * Math.sin(j * 0.88),
+      49 + 17 * Math.cos(j * 0.73),
+    ]);
+  tract('jejunum', 'Alças do intestino delgado', gut, bowel, 11, 0xe29a75);
+  tract(
+    'colon',
+    'Cólon',
+    gut,
+    [
+      [-96, 963, 52],
+      [-104, 1113, 64],
+      [-58, 1117, 79],
+      [20, 1108, 82],
+      [99, 1128, 55],
+      [105, 978, 44],
+      [45, 966, 52],
+      [0, 936, -19],
+    ],
+    19,
+    0xbf6553,
+    'colon',
+  );
+  form('bladder', 'Bexiga', 'urinary', [0, 894, 43], [37, 37, 25], 0xe6ae84);
+  if (female)
+    form(
+      'body_of_uterus',
+      'Corpo do útero',
+      'reproductive',
+      [0, 917, 5],
+      [30, 39, 20],
+    );
+  else form('prostate', 'Próstata', 'reproductive', [0, 852, 29], [20, 15, 17]);
+  return body;
+}

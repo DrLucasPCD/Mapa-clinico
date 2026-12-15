@@ -90,3 +90,115 @@ test('renal example, staging boundaries and exclusions', () => {
   ])
     assert.equal(renalRisk({ ...p, egfr, acr }).category, g);
 });
+
+const { clinicalBody } = await import(await moduleUrl('clinical-body'));
+const { clinicalFocus } = await import(await moduleUrl('clinical-focus'));
+const { bloodEstimate } = await import(await moduleUrl('blood-estimate'));
+const { wall, dissection, fields } = await import(
+  await moduleUrl('dissection')
+);
+test('clinical targets match original geometry and chronology', () => {
+  for (const female of [false, true]) {
+    const group = clinicalBody(female);
+    const ids = new Set(group.children.map((m) => m.userData.sourceId));
+    assert.ok(group.children.length > 300);
+    for (const item of [
+      ...scenarios,
+      ...['2604', '87566', '164685', 'biliary'].map((id) => clinicalFocus(id)),
+    ]) {
+      if (!!item.female === female)
+        assert.ok(ids.has(item.target), item.target);
+    }
+    for (const m of group.children) {
+      assert.ok(m.geometry.attributes.position.array.every(Number.isFinite));
+      m.geometry.dispose();
+      m.material.dispose();
+    }
+  }
+  assert.ok(clinicalFocus('2604', 1).amount > clinicalFocus('2604', 0).amount);
+  assert.equal(clinicalFocus('87566').secondary, 'middle_temporal_gyrus_l');
+  assert.equal(clinicalFocus('unknown'), undefined);
+});
+test('surface ray opens one layer and virtual bleeding responds to pressure, undo and reset', () => {
+  const scene = new T.Group(),
+    layers = wall('abdomen');
+  scene.add(...layers);
+  scene.updateMatrixWorld(true);
+  const events = {};
+  const canvas = {
+    addEventListener(k, fn) {
+      events[k] = fn;
+    },
+    removeEventListener(k) {
+      delete events[k];
+    },
+    setPointerCapture() {},
+    getBoundingClientRect() {
+      return { width: 500, height: 500, left: 0, top: 0 };
+    },
+  };
+  const camera = new T.PerspectiveCamera(34, 1, 0.01, 10);
+  camera.position.fromArray(fields.abdomen.center);
+  camera.position.z += 0.64;
+  camera.updateMatrixWorld(true);
+  const cfg = {
+    width: 10,
+    field: 'abdomen',
+    tool: 'cut',
+    restart: 0,
+    undo: 0,
+    onStatus: (t) => (cfg.note = t),
+  };
+  const op = dissection(canvas, camera, scene, layers, () => cfg);
+  const count = layers[0].geometry.index.count,
+    next = layers[1].geometry.index.count;
+  const touch = { clientX: 250, clientY: 250, button: 0, pointerId: 1 };
+  events.pointerdown(touch);
+  events.pointermove({ ...touch, clientX: 266 });
+  events.pointerup(touch);
+  op.tick(performance.now() + 500);
+  assert.ok(layers[0].geometry.index.count < count);
+  assert.equal(layers[1].geometry.index.count, next);
+  assert.equal(scene.children.length, layers.length + 1);
+  cfg.tool = 'pressure';
+  events.pointerdown(touch);
+  assert.match(cfg.note, /interrompido/);
+  cfg.undo++;
+  op.tick(performance.now());
+  assert.equal(layers[0].geometry.index.count, count);
+  assert.equal(scene.children.length, layers.length);
+  cfg.tool = 'lift';
+  events.pointerdown(touch);
+  assert.equal(layers[0].userData.lifted, true);
+  cfg.restart++;
+  op.tick(performance.now());
+  assert.equal(layers[0].userData.lifted, false);
+  op.dispose();
+  assert.equal(Object.keys(events).length, 0);
+});
+test('fluid balance excludes irrigation and rejects missing or inconsistent values', () => {
+  const data = {
+    age: 42,
+    kg: 70,
+    cm: 170,
+    suction: 230,
+    irrigation: 150,
+    wet: 90,
+    dry: 40,
+    minutes: 30,
+    remaining: 15,
+  };
+  const example = bloodEstimate(false, data);
+  assert.equal(example.loss, 130);
+  assert.equal(example.projected, 195);
+  assert.ok(Math.abs(example.volume - 4660) < 5);
+  assert.ok(bloodEstimate(true, data).volume < example.volume);
+  for (const bad of [
+    { age: 12 },
+    { dry: 100 },
+    { irrigation: 350 },
+    { minutes: 0 },
+    { cm: NaN },
+  ])
+    assert.equal(bloodEstimate(false, { ...data, ...bad }), undefined);
+});

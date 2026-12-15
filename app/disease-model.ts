@@ -1,6 +1,23 @@
 // Geometric teaching parameters only. No conversion from severity to a diagnosis,
 // elapsed time, clinical stage or patient measurements.
 export const patterns = {
+  abscess: {
+    label: 'Abscesso',
+    color: '#f8bd5c',
+    description: 'O anel marca uma coleção de forma esquemática.',
+  },
+  fracture: {
+    label: 'Fratura',
+    color: '#ff7156',
+    description:
+      'A linha indica o local aproximado da fratura. O desvio real não foi reconstruído.',
+  },
+  stones: {
+    label: 'Cálculos',
+    color: '#f5c351',
+    description:
+      'As marcas indicam a presença de cálculos, sem reproduzir o número e a posição reais.',
+  },
   ischemia: {
     label: 'Isquemia focal',
     color: '#8d78ee',

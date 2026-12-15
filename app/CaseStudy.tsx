@@ -23,6 +23,7 @@ export default function CaseStudy({
   onPreviousCase,
   onNextCase,
   onOpenDicom,
+  onClinicalStep,
   onSequenceSlice,
   openQuestion = false,
 }: {
@@ -35,6 +36,7 @@ export default function CaseStudy({
   caseCount?: number;
   onPreviousCase?: () => void;
   onNextCase?: () => void;
+  onClinicalStep?: (index:number,blind:boolean)=>void;
   onSequenceSlice?: (index: number, total: number) => void;
 }) {
   const [index, setIndex] = useState(0),
@@ -45,6 +47,7 @@ export default function CaseStudy({
     [reveal, setReveal] = useState(false),
     [panel, setPanel] = useState<'cases' | 'images' | 'questions'>(openQuestion ? 'questions' : 'cases'),
     [fullscreen, setFullscreen] = useState(false);
+  useEffect(()=>{onClinicalStep?.(index,panel==='questions' && !reveal && answer===null)},[index,panel,reveal,answer,onClinicalStep]);
   const radiograph = useRef<HTMLDivElement>(null);
   const wheelDistance = useRef(0);
   const integration = imageIntegration(item.images, item.acquisition);

@@ -19,25 +19,40 @@ export function integratedProgress(raw: string | null): IntegratedProgress {
 }
 
 export function initialStudyRoute(hash: string): {
-  workspace: 'diseases' | 'semester5' | 'home' | 'plantao' | 'integrated' | 'lab';
+  workspace: 'case' | 'semester5' | 'home' | 'plantao' | 'integrated' | 'lab';
   brainPreset?: BrainScenarioId;
   reviewStep?: IntegratedReviewStep;
   ecgExercise?: string;
   semesterId?: string;
 } {
-  if (hash === '#atlas-doencas') return { workspace: 'diseases' };
+  if (hash === '#atlas-doencas' || hash === '#atlas')
+    return { workspace: 'case' };
   if (hash === '#plantao') return { workspace: 'plantao' };
   const [route, query] = hash.split('?', 2);
-  if (route === '#estudo-5') return { workspace: 'semester5', semesterId: new URLSearchParams(query).get('topico') ?? undefined };
-  if (route === '#ecg-holter') return { workspace: 'lab', ecgExercise: new URLSearchParams(query).get('exercicio') ?? undefined };
+  if (route === '#estudo-5')
+    return {
+      workspace: 'semester5',
+      semesterId: new URLSearchParams(query).get('topico') ?? undefined,
+    };
+  if (route === '#ecg-holter')
+    return {
+      workspace: 'lab',
+      ecgExercise: new URLSearchParams(query).get('exercicio') ?? undefined,
+    };
   if (route === '#encefalo-funcional') {
     const requested = new URLSearchParams(query).get('cenario');
-    const brainPreset = requested === 'seizure' || requested === 'stroke' || requested === 'delirium' ? requested : 'normal';
+    const brainPreset =
+      requested === 'seizure' ||
+      requested === 'stroke' ||
+      requested === 'delirium'
+        ? requested
+        : 'normal';
     return { workspace: 'lab', brainPreset };
   }
   if (route !== '#avc-integrado') return { workspace: 'home' };
   const review = new URLSearchParams(query).get('review');
   if (review === 'image') return { workspace: 'integrated', reviewStep: 1 };
-  if (review === 'localization') return { workspace: 'integrated', reviewStep: 2 };
+  if (review === 'localization')
+    return { workspace: 'integrated', reviewStep: 2 };
   return { workspace: 'integrated' };
 }

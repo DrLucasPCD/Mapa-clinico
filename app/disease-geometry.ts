@@ -3,7 +3,11 @@ import { diffuse, patterns, type Effect } from './disease-model';
 
 // Atlas GLBs are baked into a shared coordinate system, Y up and left = +X.
 // Anchor by vertex so a picked site survives rotation, rescaling and comparison.
-export function diseaseGeometry(mesh: T.Mesh, lateral: boolean) {
+export function diseaseGeometry(
+  mesh: T.Mesh,
+  lateral: boolean,
+  initialKind?: Effect['kind'],
+) {
   const geo = mesh.geometry;
   const pos = geo.getAttribute('position');
   const rest = pos.clone();
@@ -14,7 +18,11 @@ export function diseaseGeometry(mesh: T.Mesh, lateral: boolean) {
   const size = box.getSize(new T.Vector3());
   const span = Math.max(size.x, size.y, size.z);
   const candidate = center.clone();
-  if (lateral) candidate.x = box.min.x;
+  if (initialKind === 'fracture') candidate.y = box.min.y + 0.18 * size.y;
+  if (lateral)
+    candidate.x = mesh.userData.sourceId?.endsWith('_l')
+      ? box.max.x
+      : box.min.x;
   else candidate.z = box.max.z;
   const point = new T.Vector3();
   let initial = 0,
@@ -33,18 +41,20 @@ export function diseaseGeometry(mesh: T.Mesh, lateral: boolean) {
     intensity = { value: 0 },
     radius = { value: 0 },
     origin = { value: new T.Vector3() };
+  const shape = { value: 0 };
   const compile = material.onBeforeCompile.bind(material);
   material.customProgramCacheKey = () => 'anatomy-disease-v1';
   material.onBeforeCompile = (shader, renderer) => {
     compile(shader, renderer);
     Object.assign(shader.uniforms, {
+      focusShape: shape,
       focusColor: tint,
       focusAmount: intensity,
       focusRadius: radius,
       focusCenter: origin,
     });
     shader.fragmentShader =
-      'uniform vec3 focusColor,focusCenter; uniform float focusAmount,focusRadius;\n' +
+      'uniform float focusShape; uniform vec3 focusColor,focusCenter; uniform float focusAmount,focusRadius;\n' +
       shader.fragmentShader.replace(
         '#include <opaque_fragment>',
         `
@@ -53,6 +63,14 @@ export function diseaseGeometry(mesh: T.Mesh, lateral: boolean) {
     float halo = (1. - smoothstep(.48,1.13,border))*focusAmount;
     outgoingLight = mix(outgoingLight, focusColor*(.48+dot(outgoingLight,vec3(.33))), halo);
     outgoingLight += focusColor * .45 * focusAmount * (1.-smoothstep(.0,.047,abs(border-.9)));
+    if(focusShape==1.) {
+      float band=abs(restMM.y-focusCenter.y+.26*(restMM.x-focusCenter.x)+.25*sin(restMM.z*2.));
+      outgoingLight=mix(outgoingLight,focusColor,focusAmount*(1.-smoothstep(.45,1.1,band)));
+    }
+    if(focusShape==2.) {
+      outgoingLight=mix(outgoingLight,vec3(.22,.055,.04),focusAmount*(1.-smoothstep(.56,.69,r)));
+      outgoingLight+=focusAmount*focusColor*(1.-smoothstep(.04,.17,abs(r-.78)));
+    }
     #include <opaque_fragment>`,
       );
   };
@@ -62,6 +80,13 @@ export function diseaseGeometry(mesh: T.Mesh, lateral: boolean) {
   );
   const unit = blob.geometry.getAttribute('position').clone();
   blob.visible = false;
+  const extra = [-1, 1].map((side) => {
+    const stone = new T.Mesh(blob.geometry, blob.material);
+    stone.scale.setScalar(0.69);
+    stone.position.set(side * 1.27, side * 0.88, 0);
+    blob.add(stone);
+    return stone;
+  });
   mesh.add(blob);
   let key = '';
   function update(effect: Effect) {
@@ -102,17 +127,28 @@ export function diseaseGeometry(mesh: T.Mesh, lateral: boolean) {
     }
     geo.computeBoundingBox();
     geo.computeBoundingSphere();
+    shape.value = kind === 'fracture' ? 1 : kind === 'abscess' ? 2 : 0;
     tint.value.set(patterns[kind].color);
     origin.value.copy(focus).sub(center).multiplyScalar(1000);
     radius.value = 1000 * (isScale ? span * 3 : field);
     intensity.value = isScale
       ? t * 0.48
       : Math.min(1, t * 3) *
-        (kind === 'ischemia' || kind === 'swelling' ? 0.95 : 0.42);
-    blob.visible = t > 0 && ['cyst', 'bleed', 'mass'].includes(kind);
+        (kind === 'ischemia' ||
+        kind === 'abscess' ||
+        kind === 'fracture' ||
+        kind === 'swelling'
+          ? 0.95
+          : 0.42);
+    blob.visible = t > 0 && ['cyst', 'bleed', 'mass', 'stones'].includes(kind);
     if (!blob.visible) return;
+    for (const stone of extra) stone.visible = kind === 'stones';
     blob.position.copy(focus);
-    blob.scale.setScalar(span * (0.018 + t * (kind === 'mass' ? 0.092 : 0.15)));
+    blob.scale.setScalar(
+      span *
+        (0.018 +
+          t * (kind === 'stones' ? 0.055 : kind === 'mass' ? 0.092 : 0.15)),
+    );
     const cyst = kind === 'cyst';
     blob.material.color.copy(tint.value);
     blob.material.roughness = cyst ? 0.18 : 0.45;

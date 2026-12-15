@@ -80,7 +80,7 @@ const resultLabel: Record<string, string> = {
   plan: 'Nota de conduta',
 };
 type Links = {
-  onAtlas: (id: string, label: string) => void;
+  onAtlas: (id: string, label: string, caseId:string) => void;
   onCloseAtlas: () => void;
   onUltrasound: () => void;
   onVisual: (id: VisualId) => void;
@@ -729,7 +729,7 @@ function PlantaoSession({
               {atlas && (
                 <button
                   className="training-secondary"
-                  onClick={() => onAtlas(atlas.id, atlas.name)}
+                  onClick={() => onAtlas(atlas.id, atlas.name, scenario.id)}
                 >
                   Rever no Atlas 3D
                 </button>

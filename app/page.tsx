@@ -72,7 +72,11 @@ import StudyHome from './StudyHome';
 import { initialStudyRoute, integratedProgress, integratedProgressKey, type IntegratedProgress, type IntegratedReviewStep } from './study-home-state';
 
 const IntegratedClinicalCase = lazy(() => import('./IntegratedClinicalCase'));
-const DiseaseLab = lazy(() => import('./DiseaseLab'));
+import {useDissection} from './DissectionTools';
+import BloodPanel from './BloodPanel';
+import {clinicalFocus,type Focus as ClinicalFocus} from './clinical-focus';
+import {patterns,scenarios,type Scenario,type SavedModel} from './disease-model';
+import CaseAdjustments,{modelOf} from './CaseAdjustments';
 const Atlas = lazy(() => import('./Atlas'));
 const EcgLab = lazy(() => import('./EcgLab'));
 const Lab3D = lazy(() => import('./Lab3D'));
@@ -83,7 +87,7 @@ const CaseLibrary = lazy(() => import('./TrainingViews').then(module => ({ defau
 const ReviewCenter = lazy(() => import('./TrainingViews').then(module => ({ default: module.ReviewCenter })));
 const kneeOrgans = ['femur_r', 'tibia_r', 'patella_r'] as const;
 const SemesterStudy = lazy(() => import('./SemesterStudy'));
-type Workspace = 'diseases' | 'semester5' | 'home' | 'integrated' | 'case' | 'study' | 'imaging' | 'ultrasound' | 'paths' | 'plantao' | 'lab' | 'visual' | 'library' | 'review';
+type Workspace = 'semester5' | 'home' | 'integrated' | 'case' | 'study' | 'imaging' | 'ultrasound' | 'paths' | 'plantao' | 'lab' | 'visual' | 'library' | 'review';
 const systems = [
   ['all', 'Corpo integrado', Layers],
   ['skeletal', 'Esquelético', Bone],
@@ -131,7 +135,7 @@ function ClinicalApp() {
   const [labMode, setLabMode] = useState<'ecg' | '3d'>(initialRoute.brainPreset ? '3d' : 'ecg');
   const [labScope, setLabScope] = useState<LabScale>(initialRoute.brainPreset ? 'brain' : 'heart');
   const [brainPreset, setBrainPreset] = useState<BrainScenarioId | undefined>(initialRoute.brainPreset);
-  const [caseView, setCaseView] = useState<'overview' | 'atlas' | 'case' | 'publications'>('case');
+  const [caseView, setCaseView] = useState<'overview' | 'atlas' | 'case' | 'publications'>(initialRoute.workspace==='case'?'atlas':'case');
   const [pathEntry, setPathEntry] = useState<{ id: string; step: PathStep; question?: number }>();
   const [studyTopic, setStudyTopic] = useState<string>();
   const [openCaseQuestion, setOpenCaseQuestion] = useState(false);
@@ -178,6 +182,22 @@ function ClinicalApp() {
   const [region, setRegion] = useState<'all' | 'arm' | 'ankle'>('all');
   const [reset, setReset] = useState(0),
     [caseId, setCaseId] = useState('87566');
+  const [atlasMode,setAtlasMode]=useState<'body'|'focus'|'source'>(initialRoute.workspace==='case'?'body':'focus');
+  const op=useDissection();
+  const [plate,setPlate]=useState(true);
+  const [fine,setFine]=useState(true);
+  const [guided,setGuided]=useState(false);
+  const [scenario,setScenario]=useState<Scenario|undefined>(scenarios[0]);
+  const [custom,setCustom]=useState<SavedModel>(()=>modelOf(scenarios[0]));
+  const [placing,setPlacing]=useState(false);
+  const [shiftId,setShiftId]=useState('');
+  const [step,setStep]=useState({index:0,blind:false});
+  const [normal,setNormal]=useState(false);
+  const [nearby,setNearby]=useState(true);
+  const onClinicalStep=useCallback((index:number,blind:boolean)=>{
+    setStep({index,blind});
+    if (!blind && openCaseQuestion) setAtlasMode('focus');
+  },[openCaseQuestion]);
   const [pathology, setPathology] = useState(''),
     [query, setQuery] = useState(''),
     [hidden, setHidden] = useState<string[]>([]);
@@ -185,7 +205,7 @@ function ClinicalApp() {
     [mobileNav, setMobileNav] = useState(false),
     [saved, setSaved] = useState<string[]>([]);
   const workspaceTitles: Record<Workspace, string> = {
-    diseases: 'Atlas de doenças', home: 'Início', semester5: 'Áreas de estudo', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
+    home: 'Início', semester5: 'Áreas de estudo', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
     study: studyTab === 'quiz' ? 'Questões' : studyTab === 'vessels' ? 'Artérias e territórios' : 'Roteiro', imaging: 'Imagens',
     ultrasound: ultrasoundMode === 'echo' ? 'Ecocardiografia' : 'Ultrassom', paths: 'Percurso de estudo',
     plantao: 'Plantão', lab: labMode === 'ecg' ? 'ECG e Holter' : labScope === 'brain' ? 'Encéfalo 3D' : 'Laboratório 3D',
@@ -193,7 +213,7 @@ function ClinicalApp() {
   };
   // Preserve the opening context across areas. The trail is a breadcrumb, not
   // a repository for imported DICOM data or a promise to preserve every widget.
-  const workspaceState = { workspaceMode, caseId, caseView, studyTab, studyTopic, pathEntry, semesterEntry, integratedReviewStep,
+  const workspaceState = { atlasMode, guided,shiftId, workspaceMode, caseId, caseView, studyTab, studyTopic, pathEntry, semesterEntry, integratedReviewStep,
     labMode, labScope, ecgExercise, brainPreset, plantaoReview, plantaoStart, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
     selected, name, isolatedId, modelVariant, system, cut, plane, explode, motion, ankleMotion, ankleInversion, layoutMode,
     transparency, hidden, region, pathology, beating };
@@ -222,6 +242,7 @@ function ClinicalApp() {
     const point = previousWorkspace.state;
     returning.current = true;
     setWorkspaceTrail(items => items.slice(0, -1));
+    setAtlasMode(point.atlasMode);setGuided(point.guided);setShiftId(point.shiftId);setNormal(false);setPlacing(false);
     setWorkspaceMode(point.workspaceMode);
     setCaseId(point.caseId); setCaseView(point.caseView); setStudyTab(point.studyTab); setStudyTopic(point.studyTopic);
     setPathEntry(point.pathEntry); setSemesterEntry(point.semesterEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setLabScope(point.labScope); setEcgExercise(point.ecgExercise);
@@ -247,6 +268,14 @@ function ClinicalApp() {
   const n = Number(period),
     lesson = lessons.find((l) => selected.includes(l.id)),
     activeCase = cases.find((c) => c.id === caseId) ?? cases[0];
+  const clinicalPage=workspaceMode==='case' && caseView!=='publications';
+  const inShift=workspaceMode==='plantao' && plantaoAtlas;
+  const linked:ClinicalFocus|undefined=inShift? clinicalFocus(shiftId):clinicalPage ? (guided?custom:step.blind?undefined:clinicalFocus(activeCase.id,step.index)) :undefined;
+  const operating=op.enabled&&clinicalPage;
+  const finding=!operating&&atlasMode==='focus'?linked:undefined;
+  const builtIn=(clinicalPage||inShift)&&atlasMode!=='source' && !(finding&&(fine||guided&&clinicalPage&&!scenario));
+  const focusOrgans=useMemo(()=>finding&&!builtIn?[finding.target,...finding.context]:undefined,[finding?.target,finding?.context,builtIn]);
+  const variant=finding?(finding.female?'female':'male'):modelVariant;
   const catalogStructure = modelCatalog.find(entry => entry.id === selected) ??
     modelCatalog.find(entry => entry.aliases.includes(selected));
   const showAtlasSlice = workspaceMode === 'imaging' ||
@@ -255,7 +284,7 @@ function ClinicalApp() {
   const visibleSlice = showAtlasSlice && (isolatedId !== 'heart' || sliceMatchesHeart) ? slice : null;
   const atlasExercise = workspaceMode === 'visual' && visualTask === 'atlas-patella';
   const echoWorkspace = workspaceMode === 'ultrasound' && ultrasoundMode === 'echo';
-  const trainingWorkspace = echoWorkspace || ['diseases', 'home', 'semester5', 'integrated', 'plantao', 'lab', 'visual', 'library', 'review'].includes(workspaceMode);
+  const trainingWorkspace = echoWorkspace || ['home', 'semester5', 'integrated', 'plantao', 'lab', 'visual', 'library', 'review'].includes(workspaceMode);
   const showAtlas = !trainingWorkspace || atlasExercise || (workspaceMode === 'plantao' && plantaoAtlas);
   const needsModelCatalog = showAtlas || query.trim().length > 0 || drawer === 'structures';
   useEffect(() => {
@@ -301,8 +330,9 @@ function ClinicalApp() {
     setPathology('');
   };
   const focusStructure = (id: string, title: string) => {
-    setWorkspaceMode(current => ['diseases', 'home', 'integrated', 'lab', 'library', 'review', 'visual'].includes(current) ? 'case' : current);
+    setWorkspaceMode(current => ['home', 'integrated', 'lab', 'library', 'review', 'visual'].includes(current) ? 'case' : current);
     setCaseView('atlas');
+    op.open(false);setAtlasMode('source');setGuided(false);setNormal(false);
     if (workspaceMode === 'plantao') setPlantaoAtlas(true);
     if (id === 'heart') setModelVariant('male');
     choose(id, title);
@@ -356,6 +386,8 @@ function ClinicalApp() {
     }
   };
   const resetAtlas = () => {
+    op.open(false);
+    setNormal(false);setNearby(true);setPlacing(false);
     setWipe(undefined);
     setReset((v) => v + 1);
     setIsolatedId('');
@@ -394,7 +426,7 @@ function ClinicalApp() {
     setDrawer(null);
     window.scrollTo({ top: 0 });
   }
-  function openTraining(view: 'diseases' | 'plantao' | 'lab' | 'visual' | 'library' | 'review', review?: PlantaoReview) {
+  function openTraining(view: 'plantao' | 'lab' | 'visual' | 'library' | 'review', review?: PlantaoReview) {
     if (view === 'plantao') {
       setPlantaoVisited(true);
       setPlantaoAtlas(false);
@@ -428,14 +460,15 @@ function ClinicalApp() {
   }
   function openCase(id?: string, question = false) {
     if (id) setCaseId(id);
+    resetAtlas();setSelected('');setName('Corpo integrado');setAtlasMode(question?'body':'focus');setStep({index:0,blind:question});setGuided(false);setSlice(null);
     setOpenCaseQuestion(question);
     setWorkspaceMode('case');
     setCaseView('case');
     setMobileNav(false);
   }
   function openAtlas(view: typeof caseView = 'atlas') {
-    resetAtlas();
     openCase();
+    setAtlasMode(view==='atlas'?'body':'source');setSelected('');setName('Corpo integrado');
     setCaseView(view);
     if (view === 'publications') {
       requestAnimationFrame(() => document.querySelector('.publication-column')?.scrollIntoView({ behavior: 'smooth' }));
@@ -482,6 +515,10 @@ function ClinicalApp() {
     }
   }
   const locate = () => {
+    if(clinicalPage){
+      resetAtlas();setStep(old=>({...old,blind:false}));setAtlasMode('focus');
+      document.getElementById('atlas-panel')?.scrollIntoView({block:'nearest'});return;
+    }
     setRegion('all');
     setLayoutMode('assembled');
     setTransparency(0);
@@ -586,12 +623,11 @@ function ClinicalApp() {
           {navItem('Casos e prática', Library, () => openTraining('library'), workspaceMode === 'library' || workspaceMode === 'integrated' || workspaceMode === 'plantao')}
           {navItem('Áreas de estudo', BookOpen, () => openSemester(), workspaceMode === 'semester5')}
           {navItem('Minha revisão', ListChecks, () => openTraining('review'), workspaceMode === 'review')}
-          {navItem('Atlas de doenças', Activity, () => openTraining('diseases'), workspaceMode === 'diseases')}
+          {navItem('Atlas 3D', Layers, () => openAtlas(), workspaceMode === 'case' && caseView === 'atlas')}
           <details className="clinical-tools">
             <summary className="nav-item"><Layers /> Ferramentas de estudo <ChevronRight className="nav-chevron" /></summary>
             <div>
               <h2 className="nav-heading">Anatomia e imagem</h2>
-              {navItem('Atlas 3D', Layers, () => openAtlas(), workspaceMode === 'case' && caseView === 'atlas')}
               {navItem('Encéfalo funcional', Brain, () => openFunctionalBrain(), workspaceMode === 'lab' && labScope === 'brain' && brainPreset !== undefined)}
               <details className="nav-systems">
                 <summary className="nav-item"><Heart /> Sistemas do corpo <ChevronRight className="nav-chevron" /></summary>
@@ -642,7 +678,7 @@ function ClinicalApp() {
               </Suspense>
               <div className="atlas-help"><Move3D /> Arraste para girar · clique para selecionar</div>
             </section>
-          ) : <section className="atlas-column" id="atlas-panel">
+          ) : <section className={'atlas-column'+(operating?' operating':'')+(clinicalPage||inShift?' has-clinical-mode':'')} id="atlas-panel">
             <div className="column-tabs">
               <button className="active" onClick={() => setDrawer(null)}>
                 Atlas 3D
@@ -667,6 +703,15 @@ function ClinicalApp() {
               {(selected === 'heart' || selected === 'cerebrum') && <button className="atlas-lab-link"
                 aria-label="Explorar no Laboratório 3D" onClick={() => openImmersive(selected === 'heart' ? 'heart' : 'brain')}><Layers size={14}/> Lab 3D</button>}
             </div>
+            {(clinicalPage||inShift)&&<div className="clinical-mode">
+              {clinicalPage&&<button aria-pressed={operating} onClick={()=>{resetAtlas();setAtlasMode('body');op.open(!operating)}}>Dissecar</button>}
+              {!operating&&<button aria-pressed={plate} onClick={()=>setPlate(v=>!v)}>Legendas</button>}
+              <button aria-pressed={builtIn&&!finding} onClick={()=>{resetAtlas();setAtlasMode('body')}}>Corpo 3D</button>
+              {linked&&<button aria-pressed={!!finding} onClick={()=>{resetAtlas();setAtlasMode('focus')}}>Achado do caso</button>}
+              <button aria-pressed={atlasMode==='source'} onClick={()=>{resetAtlas();setAtlasMode('source')}}>Referência</button>
+            </div>}
+            {operating?op.controls:finding?<div className="clinical-focus-title"><strong>{finding.title||patterns[finding.kind].label}</strong>
+            <span>{finding.region}{finding.phase?' · '+finding.phase:''}</span></div>:<>
             <div className="atlas-search-row">
               <label>
                 <Search />
@@ -706,20 +751,27 @@ function ClinicalApp() {
                 </SelectContent>
               </Select>
             </div>
+            </>}
             <Suspense
               fallback={
                 <div className="atlas-loading">Preparando visualização 3D…</div>
               }
             >
               <Atlas
-                modelVariant={modelVariant}
-                slice={visibleSlice}
+                surgery={operating?op.state:undefined}
+                plate={!operating&&plate&&(clinicalPage||inShift)&&!placing}
+                originalBody={builtIn}
+                organs={focusOrgans}
+                disease={finding&&{...finding,amount:normal?0:finding.amount,showContext:nearby,
+                  onAnchor:guided&&placing?(anchor)=>{setCustom(m=>({...m,anchor}));setPlacing(false)}:undefined}}
+                modelVariant={variant}
+                slice={clinicalPage&&(guided||!finding)?null:visibleSlice}
                 system={system}
                 selected={selected}
                 isolate={isolate}
                 isolateSelection={isolatedId}
-                markers={atlasMarkers && !wipe}
-                wipe={wipe && (isolate || system !== 'all' || region !== 'all' ? {...wipe,mode:'scan'} : wipe)}
+                markers={!operating&&!finding && atlasMarkers && !wipe}
+                wipe={!finding && wipe ? (isolate || system !== 'all' || region !== 'all' ? {...wipe,mode:'scan'} : wipe) : undefined}
                 onWipe={setWipe}
                 onDetails={(id, label) => { choose(id, label); setLessonTab('anatomia'); setDrawer('lesson'); }}
                 explode={explode}
@@ -739,6 +791,12 @@ function ClinicalApp() {
                 ankleInversion={ankleInversion}
               />
             </Suspense>
+            {operating?null:finding?<div className="clinical-focus-actions">
+              <small>{placing?'Clique no órgão para posicionar o foco':'Ilustração anatômica · localização aproximada'}</small>
+              <div>{(!guided||scenario)&&<button aria-pressed={fine} onClick={()=>setFine(v=>!v)}>{fine?'Malha detalhada':'Malha autoral'}</button>}<button aria-pressed={normal} onClick={()=>setNormal(v=>!v)}>{normal?'Mostrar alteração':'Ver sem alteração'}</button>
+              {!!finding.context.length&&<button aria-pressed={nearby} onClick={()=>setNearby(v=>!v)}>{nearby?'Isolar':'Ver vizinhos'}</button>}
+              <button onClick={()=>setReset(r=>r+1)}>Recentrar</button></div>
+            </div>:<>
             <div className="atlas-float-tools">
               <button type="button" className={wipe ? 'active' : ''} aria-pressed={!!wipe}
                 onClick={() => setWipe(wipe ? undefined : { mode: 'skeleton', percent: 50 })}>
@@ -926,18 +984,20 @@ function ClinicalApp() {
                 </small>
               </div>
             </details>
-            <div className="atlas-selection" aria-live="polite">{name}<small>{modelVariant === 'female' ? 'Modelo feminino real · tronco e pelve' : 'Modelo masculino detalhado'}</small></div>
+            <div className="atlas-selection" aria-live="polite">{name}<small>{builtIn?'Corpo clínico · modelo didático':modelVariant === 'female' ? 'Modelo feminino real · tronco e pelve' : 'Modelo masculino detalhado'}</small></div>
             <div className="model-switch">
               <button className={modelVariant === 'male' ? 'active' : ''} onClick={() => changeModel('male')}>Masculino</button>
-              <button className={modelVariant === 'female' ? 'active' : ''} onClick={() => changeModel('female')}>Feminino · tronco</button>
+              <button className={modelVariant === 'female' ? 'active' : ''} onClick={() => changeModel('female')}>{builtIn?'Feminino':'Feminino · tronco'}</button>
             </div>
+            </>}
             {workspaceMode === 'paths' && <a className="path-atlas-return" href="#study-paths">Voltar ao percurso</a>}
           </section>)}
           <section className="case-column">
             {plantaoVisited && <div hidden={workspaceMode !== 'plantao'}><Suspense fallback={<p className="training-screen">Carregando plantão…</p>}>
               <Plantao key={plantaoReview ? plantaoReview.caseId + '/' + (plantaoReview.clinical ? 'clinical/' : '') + plantaoReview.decision : plantaoStart?.request ?? 'full'} review={plantaoReview} start={plantaoStart} visible={workspaceMode === 'plantao'}
-                onAtlas={(id, label) => {
+                onAtlas={(id, label, encounter) => {
                   focusPathStructure(id, label, true);
+                  setShiftId(encounter);setAtlasMode(clinicalFocus(encounter)?'focus':'source');setNearby(true);
                   requestAnimationFrame(() => document.getElementById('atlas-panel')?.scrollIntoView({ block: 'nearest' }));
                 }}
                 onCloseAtlas={() => setPlantaoAtlas(false)}
@@ -948,13 +1008,6 @@ function ClinicalApp() {
             {workspaceMode === 'home' ? <StudyHome progress={readIntegratedProgress()} area={homeCaseArea} setArea={setHomeCaseArea} onCase={() => openIntegrated()} onSemester={() => openSemester()} onEcg={() => openEcg()}
               onEcho={openEcho} onAtlas={() => openAtlas()} onImaging={openImaging} onPlantao={startPlantao}
               onReview={() => openTraining('review')} onLibrary={() => openTraining('library')} />
-            : workspaceMode === 'diseases' ? <Suspense fallback={<p role="status">Abrindo atlas de doenças…</p>}>
-              <DiseaseLab onAtlas={(id, label, female) => {
-                openAtlas();
-                setModelVariant(female ? 'female' : 'male');
-                focusStructure(id, label);
-              }} />
-            </Suspense>
             : workspaceMode === 'semester5' ? <Suspense fallback={<p role="status">Carregando áreas de estudo…</p>}>
               <SemesterStudy key={semesterEntry?.id ?? 'browse'} initialId={semesterEntry?.id} practice={semesterEntry?.practice} />
             </Suspense>
@@ -995,11 +1048,15 @@ function ClinicalApp() {
             ) : workspaceMode === 'study' ? <StudyPanel key={studyTopic ?? 'browse'} initialTopic={studyTopic} modelVariant={modelVariant} period={n} onLocate={focusStructure} initialTab={studyTab} /> : workspaceMode === 'imaging' ? <ImagingWorkbench onSlice={setSlice} casePreview={activeCase} period={n} onLocateCase={locate} onSelectCase={setCaseId} onFocusStructure={(id, label) => { if (modelVariant === 'female') setModelVariant('male'); focusStructure(id, label); }} onPreviewModality={modality => { const match = cases.find(item => item.modality === modality); if (match) setCaseId(match.id); }} dicomFiles={activeCase.acquisition?.kind === 'dicom-series' ? activeCase.acquisition.files : undefined} atlasPoint={atlasPoint} modelVariant={modelVariant} /> : workspaceMode === 'ultrasound' ? (echoWorkspace ? <Suspense fallback={<p role="status">Preparando simulador de eco…</p>}><EchoSimulator /></Suspense> : <UltrasoundSimulator key={ultrasoundCase} initialCaseId={ultrasoundCase} onSelectRegion={syncUltrasoundRegion} />) : <>
             <div className="case-switcher">
               <Select
-                value={caseId}
-                onValueChange={(v) => openCase(v || cases[0].id)}
+                value={guided?'guided-'+(scenario?.target??'custom'):caseId}
+                onValueChange={(v) => {
+                  const next=scenarios.find(s=>'guided-'+s.target===v);
+                  if(!next){openCase(v||cases[0].id);return;}
+                  openCase();setGuided(true);setScenario(next);setCustom(modelOf(next));
+                }}
               >
                 <SelectTrigger>
-                  <SelectValue>{activeCase.title}</SelectValue>
+                  <SelectValue>{guided?scenario?.title||custom.title||custom.region:activeCase.title}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {cases.map((c) => (
@@ -1007,10 +1064,14 @@ function ClinicalApp() {
                       {c.title}
                     </SelectItem>
                   ))}
+                  {scenarios.map(s=><SelectItem value={'guided-'+s.target} key={s.target}>Estudo · {s.title}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>
-            <CaseStudy
+            {operating&&<BloodPanel key={op.state.field} field={op.state.field} title={guided?custom.title:activeCase.title} female={modelVariant==='female'} />}
+            {guided?<CaseAdjustments scenario={scenario} setScenario={setScenario} model={custom} setModel={action=>{op.open(false);setCustom(action);setNormal(false);setAtlasMode('focus')}} placing={placing} setPlacing={setPlacing}
+                onAtlas={(id,label,female)=>{setModelVariant(female?'female':'male');focusStructure(id,label)}}/>:<CaseStudy
+              onClinicalStep={onClinicalStep}
               key={caseId + String(openCaseQuestion)}
               item={activeCase}
               period={n}
@@ -1033,7 +1094,7 @@ function ClinicalApp() {
                 )
               }
               onSequenceSlice={syncSequenceSlice}
-            />
+            />}
             </>}
           </section>
           {!trainingWorkspace && <section className="publication-column">

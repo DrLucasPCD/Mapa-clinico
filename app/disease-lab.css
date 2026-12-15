@@ -349,3 +349,236 @@
     padding: 6px;
   }
 }
+.has-clinical-mode .atlas-search-row {
+  top: 108px;
+}
+.has-clinical-mode .atlas-system-select {
+  top: 154px;
+}
+.has-clinical-mode.atlas-column .atlas-canvas {
+  top: 154px;
+  bottom: 90px;
+}
+.clinical-mode,
+.clinical-focus-actions > div {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+.clinical-mode,
+.clinical-focus-actions,
+.clinical-focus-title {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  z-index: 5;
+  text-align: center;
+}
+.clinical-mode {
+  top: 58px;
+  padding: 4px;
+  background: #051c29;
+  border-radius: 10px;
+  border: 1px solid #284553;
+}
+.clinical-mode button,
+.clinical-focus-actions button {
+  flex: 1;
+  color: #c4e0e9;
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 7px 3px;
+  cursor: pointer;
+}
+.clinical-mode button[aria-pressed='true'],
+.clinical-focus-actions button[aria-pressed='true'] {
+  background: #007d82;
+  color: white;
+}
+.clinical-focus-title {
+  top: 110px;
+  pointer-events: none;
+}
+.clinical-focus-title span,
+.clinical-focus-actions small {
+  display: block;
+  color: #9cdcd9;
+  font-size: 12px;
+}
+.clinical-focus-actions {
+  bottom: 14px;
+}
+.clinical-focus-actions button {
+  background: #143347;
+  border: 1px solid #355769;
+  margin-top: 8px;
+}
+.disease-lab > details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #00767c;
+}
+.atlas-plate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.atlas-plate button {
+  position: absolute;
+  z-index: 1;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  color: #eafaff;
+  background: #041f30e8;
+  border: 1px solid #568598;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font: 500 10px/1.25 system-ui;
+  max-width: 27%;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.atlas-plate button:hover,
+.atlas-plate button:focus-visible {
+  border-color: #6be8d2;
+  background: #05636d;
+}
+.atlas-plate i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1px;
+  background: #97e2d9ad;
+  transform-origin: 0 0;
+}
+.atlas-plate i:after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #87fff2;
+}
+.has-clinical-mode .atlas-float-tools {
+  z-index: 2;
+}
+.has-clinical-mode .atlas-float-tools:hover {
+  z-index: 6;
+}
+.atlas-column.operating .atlas-canvas {
+  top: 108px;
+  bottom: 178px;
+}
+.surgical-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 8px;
+  right: 8px;
+  z-index: 7;
+  background: #0c2635;
+  border: 1px solid #245363;
+  border-radius: 12px;
+  padding: 9px;
+  font-size: 11px;
+}
+.surgical-controls div {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.surgical-controls button,
+.surgical-controls select {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 6px 2px;
+  background: #1c4152;
+  flex: 1;
+  min-width: 0;
+}
+.surgical-controls select {
+  flex: 1.5;
+}
+.surgical-controls button[aria-pressed='true'] {
+  background: #00847e;
+  color: white;
+}
+.surgical-controls output,
+.surgical-controls small,
+.blood-panel small,
+.blood-panel output {
+  display: block;
+  margin-top: 4px;
+}
+.surgical-controls small {
+  color: #9ab8c8;
+}
+.surgical-controls input {
+  width: 65%;
+  vertical-align: middle;
+  margin-left: 12px;
+}
+.blood-panel {
+  padding: 13px;
+  font-size: 13px;
+  line-height: 1.45;
+  border-bottom: 1px solid #d6e4e8;
+  color: #183748;
+}
+.blood-panel summary,
+.blood-panel a {
+  color: #00676c;
+  font-weight: 650;
+  cursor: pointer;
+}
+.blood-panel .dl-fields {
+  margin: 8px 0;
+}
+.blood-panel input,
+.blood-panel select {
+  display: block;
+  border: 1px solid #cbd9dd;
+  border-radius: 5px;
+  padding: 4px;
+  width: 100%;
+  min-width: 0;
+}
+.blood-panel button,
+.blood-panel output {
+  background: #e5f6f6;
+  color: #005b61;
+  padding: 7px;
+  border-radius: 6px;
+}
+.bleed-reason {
+  margin: 10px 0;
+  background: #f7fafb;
+  padding: 8px;
+  border-radius: 9px;
+}
+.bleed-reason table {
+  font-size: 12px;
+  width: 100%;
+  text-align: center;
+  margin: 8px auto;
+}
+.bleed-reason td,
+.bleed-reason th {
+  padding: 4px 1px;
+  border-bottom: 1px solid #d7e4eb;
+}
+.bleed-reason button,
+.bleed-reason strong {
+  display: block;
+  margin: 6px 0;
+  width: 100%;
+  text-align: left;
+}
+.bleed-reason button[aria-pressed='true'] {
+  color: white;
+  background: #00777c;
+}
