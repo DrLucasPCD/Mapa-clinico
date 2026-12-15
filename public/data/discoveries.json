@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-14T00:52:23.575Z",
+  "lastChecked": "2026-12-15T06:35:55.406Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -94,6 +94,42 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
+      "id": "43182611",
+      "title": "The Heart Under Pressure: A Case of Tuberculous Cardiac Tamponade.",
+      "date": "2027",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43182611/",
+      "authors": "Rivas RP, Paulino S, Díaz-Fuentes G",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43182589",
+      "title": "Calvarial tuberculosis with epidural and subgaleal extension in a patient with previously treated multidrug-resistant pulmonary tuberculosis: A case report.",
+      "date": "2027",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43182589/",
+      "authors": "Alsharef FK, Alaglan A, Alharbi A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43182556",
+      "title": "Ovarian metastases from appendiceal goblet cell adenocarcinoma with low-T2 ovarian tumors: Imaging-pathologic correlation in two cases.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43182556/",
+      "authors": "Watanabe H, Morisaka H, Fukasawa H",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43182405",
+      "title": "Intramedullary spinal cord metastasis revealing an occult lung adenocarcinoma.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43182405/",
+      "authors": "Chaouche I, Ouazzani H, Akammar A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
       "id": "43179015",
       "title": "From a Cutaneous Nodule to Presumed Multisystem Sarcoidosis Amid Persistent Tuberculosis Uncertainty.",
       "date": "2027",
@@ -181,42 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43169541/",
       "authors": "Chaouche I, Ouazzani H, Akammar A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169455",
-      "title": "Primary diffuse large B-cell lymphoma of the patella in an 85-year-old patient: A case report.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169455/",
-      "authors": "Hashimoto K, Nishimura S, Hayashi M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169324",
-      "title": "Refractory hypertension in 11β-hydroxylase deficiency treated with bilateral adrenalectomy.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169324/",
-      "authors": "George E, Bhatt M, Arya AK",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169306",
-      "title": "Vascular plug embolization of a large congenital intrahepatic portal-hepatic shunt in a patient with hepatic encephalopathy: A case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169306/",
-      "authors": "Chahla B, Patel R, Ozen M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169300",
-      "title": "Serial contrast-enhanced CT evaluation of temporal changes in a broad ligament hernia: A case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169300/",
-      "authors": "Kokubo R, Honzawa R, Nagashima W",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
