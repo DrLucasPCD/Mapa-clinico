@@ -17,23 +17,36 @@ jobs:
         with:
           ref: main
       - name: Consultar casos com figuras reutilizáveis
-        run: python3 scripts/discover-visual-cases.py
+        id: discovery
+        run: |
+          status=0
+          python3 scripts/discover-visual-cases.py || status=$?
+          case "$status" in
+            0) echo "ready=true" >> "$GITHUB_OUTPUT" ;;
+            75)
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              echo "::warning title=Atualização adiada::Europe PMC temporariamente indisponível. Catálogo atual preservado."
+              echo "Europe PMC temporariamente indisponível. Nenhum catálogo foi publicado nesta execução." >> "$GITHUB_STEP_SUMMARY"
+              ;;
+            *) exit "$status" ;;
+          esac
       - name: Verificar quais legendas precisam de tradução
         id: captions
+        if: steps.discovery.outputs.ready == 'true'
         run: echo "pending=$(node scripts/visual-translation/translate.mjs --pending)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
-        if: steps.captions.outputs.pending == 'true'
+        if: steps.discovery.outputs.ready == 'true' && steps.captions.outputs.pending == 'true'
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: scripts/visual-translation/package-lock.json
       - uses: actions/cache@v4
-        if: steps.captions.outputs.pending == 'true'
+        if: steps.discovery.outputs.ready == 'true' && steps.captions.outputs.pending == 'true'
         with:
           path: ${{ runner.temp }}/mapa-visual-translation-models
           key: visual-marian-en-ptbr-q8-738ee4c
       - name: Traduzir títulos e legendas para português do Brasil
-        if: steps.captions.outputs.pending == 'true'
+        if: steps.discovery.outputs.ready == 'true' && steps.captions.outputs.pending == 'true'
         env:
           # The runner uses CPU inference; the pinned ONNX package bundles CPU binaries.
           ONNXRUNTIME_NODE_INSTALL_CUDA: 'skip'
@@ -42,6 +55,7 @@ jobs:
           npm ci --prefix scripts/visual-translation
           node scripts/visual-translation/translate.mjs
       - name: Publicar catálogo no GitHub
+        if: steps.discovery.outputs.ready == 'true'
         run: |
           git config user.name 'Mapa Clínico Bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
