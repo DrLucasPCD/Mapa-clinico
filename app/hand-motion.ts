@@ -103,3 +103,28 @@ export function filteredPose(raw: Pose, previous?: Pose, zero?: Pose): Pose {
     };
   });
 }
+
+// Kinematic cues only. These thresholds suppress small camera fluctuations.
+export function gestureDelta(previous: Pose, current: Pose, threshold = 5) {
+  return current.map(({ angles, spread }, i) => {
+    const delta = angles.map((a, k) => a - previous[i].angles[k]);
+    const largest = delta.reduce(
+      (a, b) => (Math.abs(b) > Math.abs(a) ? b : a),
+      0,
+    );
+    if (Math.abs(largest) >= threshold) {
+      if (
+        delta.some((x) => x >= threshold) &&
+        delta.some((x) => x <= -threshold)
+      )
+        return 'Movimento misto';
+      return largest > 0 ? 'Flexão' : 'Extensão';
+    }
+    if (Math.abs(spread - previous[i].spread) >= threshold)
+      return 'Desvio lateral';
+    return '';
+  });
+}
+export function motorSide(right: boolean) {
+  return right ? 'esquerdo' : 'direito';
+}

@@ -13,6 +13,8 @@ export type Frame = {
 type Props = {
   frame: Frame;
   digit: number;
+  moves: string[];
+  skin: number;
   isolated: boolean;
   hidden: string[];
   labels: boolean;
@@ -123,6 +125,10 @@ export default function HandView(props: Props) {
         camera.updateProjectionMatrix();
       }
       pose(frame.data, follow ? frame.world : undefined, frame.mirror);
+      if (!follow) {
+        root.scale.x = frame.mirror ?? 1;
+        root.updateMatrixWorld(true);
+      }
       controls.enabled = !follow;
       const group = jointGroups[digit];
       const anchor = isolated
@@ -171,9 +177,16 @@ export default function HandView(props: Props) {
         const { digit: d, layer } = m.userData;
         m.visible = (!isolated || digit === d) && !hidden.includes(layer);
         m.material.emissive.setHex(
-          d === digit && !isolated ? 0x411c06 : 0x000000,
+          cur.moves[d] && layer === 'Tendão'
+            ? 0x733e0a
+            : d === digit && !isolated
+              ? 0x411c06
+              : 0x000000,
         );
-        if (layer === 'Pele') m.material.opacity = d === digit ? 0.26 : 0.12;
+        if (layer === 'Pele')
+          m.material.opacity = m.userData.id.startsWith('nail_')
+            ? 0.9
+            : cur.skin;
       }
       renderer.render(scene, camera);
       const ids = [

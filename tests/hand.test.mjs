@@ -80,3 +80,24 @@ test('each phalanx follows its camera ray after wrist rotations and reflection',
     m.geometry.dispose();
   }
 });
+test('cortical cues follow the opposite side and distinguish simultaneous movements', async () => {
+  const { gestureDelta, motorSide } = await import('../app/hand-motion.ts');
+  assert.equal(motorSide(true), 'esquerdo');
+  assert.equal(motorSide(false), 'direito');
+  const before = preset(0.45),
+    after = preset(0.45);
+  after[0].angles[0] += 9;
+  after[1].angles[2] -= 10;
+  after[2].spread += 8;
+  after[3].angles[0] += 1;
+  after[4].angles[0] -= 9;
+  after[4].angles[2] += 10;
+  assert.deepEqual(gestureDelta(before, after), [
+    'Flexão',
+    'Extensão',
+    'Desvio lateral',
+    '',
+    'Movimento misto',
+  ]);
+  assert.ok(!gestureDelta(before, before).some(Boolean));
+});

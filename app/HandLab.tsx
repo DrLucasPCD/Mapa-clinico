@@ -1,3 +1,5 @@
+import HandCortex from './HandCortex';
+import { gestureDelta } from './hand-motion';
 import { useEffect, useState, useRef } from 'react';
 import {
   Camera,
@@ -65,6 +67,7 @@ export default function HandLab() {
   const [mode, modeTo] = useState<Mode>('demo');
   const [digit, select] = useState(1);
   const [isolated, isolate] = useState(false);
+  const [skin, tint] = useState(0.19);
   const [labels, toggleLabels] = useState(true);
   const [hidden, hide] = useState<string[]>([]);
   const [follow, track] = useState(true);
@@ -77,7 +80,27 @@ export default function HandLab() {
   const preview = useRef<HTMLVideoElement>(null);
   const cursor = useRef(0);
   const sample = useRef(0);
+  const [manualRight, switchSide] = useState(true);
+  const [moves, setMoves] = useState<string[]>([]);
+  const last = useRef<Frame>(frame);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const display = (f: Frame) => {
+    const now = performance.now();
+    const before = last.current;
+    if (f.mirror !== before.mirror) last.current = f;
+    else if (!f.world || now - sample.current >= 75) {
+      const delta = gestureDelta(before.data, f.data, f.world ? 5 : 0.4);
+      if (delta.some(Boolean)) {
+        setMoves(delta);
+        window.clearTimeout(timer.current);
+        timer.current = window.setTimeout(
+          () => setMoves([]),
+          f.world ? 350 : 800,
+        );
+      }
+      last.current = f;
+    }
     set(f);
     if (performance.now() - sample.current >= 75) {
       sample.current = performance.now();
@@ -86,7 +109,11 @@ export default function HandLab() {
   };
   function change(m: Mode) {
     if (mode !== m) {
-      if (mode === 'camera') set((f) => ({ data: f.data }));
+      setMoves([]);
+      if (mode === 'camera') {
+        switchSide(frame.mirror !== -1);
+        set((f) => ({ data: f.data }));
+      }
       if (m !== 'manual') record([]);
       note('');
       found(false);
@@ -183,6 +210,8 @@ export default function HandLab() {
           } else {
             found(false);
             note('Mostre a mão inteira · leitura pausada');
+            setMoves([]);
+            last.current = { data: preset(0) };
             previous = undefined;
             lastPoints = undefined;
             side = 0;
@@ -316,6 +345,14 @@ export default function HandLab() {
           </button>
         ))}
       </div>
+      <HandCortex
+        right={camera ? frame.mirror === 1 : manualRight}
+        manual={!camera}
+        paused={paused}
+        moves={moves}
+        select={select}
+        swap={() => switchSide((v) => !v)}
+      />
       <div className="hand-board">
         <aside className="hand-read">
           <h3>
@@ -424,6 +461,7 @@ export default function HandLab() {
             <button
               aria-label="Restaurar vista"
               onClick={() => {
+                tint(0.19);
                 reset((n) => n + 1);
                 isolate(false);
                 hide([]);
@@ -434,8 +472,23 @@ export default function HandLab() {
               <RotateCcw size={15} />
             </button>
           </div>
+          {!hidden.includes('Pele') && (
+            <label className="skin-opacity">
+              Pele{' '}
+              <input
+                type="range"
+                min="0.04"
+                max="1"
+                step=".01"
+                value={skin}
+                onChange={(e) => tint(e.target.valueAsNumber)}
+              />
+              {Math.round(skin * 100)}%
+            </label>
+          )}
           <HandView
-            {...{ frame, digit, isolated, labels, hidden, view, select }}
+            {...{ digit, isolated, labels, hidden, view, select, moves, skin }}
+            frame={camera ? frame : { ...frame, mirror: manualRight ? 1 : -1 }}
             follow={camera && follow}
           />
           <p>

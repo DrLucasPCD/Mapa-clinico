@@ -456,7 +456,7 @@ export function inDetail(field: Detail, id: string, system: string) {
   if (field === 'hand')
     return (
       id.endsWith('_r') &&
-      /^(scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|thenar|hypothenar|interosseous_|palmar_arch|median_nerve|ulnar_nerve|finger_|joint_\d|deep_\d|extensor_\d|superficial_\d|split_\d|pulley_|digital_)|metacarpal_bone/.test(
+      /^(scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|thenar|hypothenar|palmar_common|palmar_fork|palmar_deep|lumbrical_|lateral_band_|interosseous_|palmar_arch|median_nerve|ulnar_nerve|finger_|joint_\d|deep_\d|extensor_\d|superficial_\d|split_\d|pulley_|digital_)|metacarpal_bone/.test(
         id,
       )
     );

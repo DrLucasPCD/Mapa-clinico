@@ -177,16 +177,99 @@ export function createHand() {
     nerve,
     'Nervo',
   );
-  const palmSkin = oval(
+  // Tapered wrist, metacarpal arch, thenar pad and central palmar hollow.
+  const palm = new T.PlaneGeometry(1, 1, 48, 36);
+  for (let j = 0; j <= 36; j++)
+    for (let i = 0; i <= 48; i++) {
+      const t = j / 36,
+        a = (i * Math.PI) / 24,
+        x = Math.cos(a),
+        z = Math.sin(a);
+      const width = 26 + 18 * Math.sin(t * 2.25) - 6 * Math.pow(t, 10);
+      const pads =
+        5 * Math.exp(-((x - 0.65) ** 2) * 10) +
+        3 * Math.exp(-((x + 0.67) ** 2) * 12);
+      palm.attributes.position.setXYZ(
+        j * 49 + i,
+        width * x,
+        -11 + 96 * t - 10 * x * x * t * t,
+        3 + z * (15 + Math.max(0, z) * pads) * (1 - 0.36 * t ** 12),
+      );
+    }
+  palm.computeVertexNormals();
+  const palmSkin = add(
     root,
     'palm_skin',
     'Pele da palma',
-    [0, 43, 1],
-    [46, 53, 19],
-    0xe6a185,
     'skin',
+    palm,
+    0xe6a185,
     'Pele',
   );
+  palmSkin.material.side = T.DoubleSide;
+  // Common digital vessels and their two distal branches.
+  for (const [i, x] of [9, -9, -25].entries()) {
+    const y = i === 2 ? 48 : 54;
+    tube(
+      root,
+      'palmar_common_' + i,
+      'Artéria digital palmar comum ' + (i + 1),
+      'cardiovascular',
+      [
+        [x * 0.76, y, 16],
+        [x, 64, 14],
+        [x, 75 - i * 3, 10],
+      ],
+      1.16,
+      red,
+      'Vaso',
+    );
+    for (const side of [-1, 1])
+      tube(
+        root,
+        'palmar_fork_' + i + '_' + side,
+        'Ramo digital palmar',
+        'cardiovascular',
+        [
+          [x, 75 - i * 3, 10],
+          [x + side * 2, 79 - i * 3, 7],
+          [x + side * 3, 85 - i * 4, 4],
+        ],
+        0.77,
+        red,
+        'Vaso',
+      );
+  }
+  tube(
+    root,
+    'palmar_deep',
+    'Arco palmar profundo',
+    'cardiovascular',
+    [
+      [20, 1, 4],
+      [21, 28, 5],
+      [10, 41, 7],
+      [-9, 42, 7],
+      [-22, 36, 6],
+    ],
+    1.55,
+    red,
+    'Vaso',
+  );
+  for (const [i, x] of [14, -1, -16, -30].entries()) {
+    const belly = oval(
+      root,
+      'lumbrical_' + i,
+      'Lumbrical ' + (i + 1),
+      [0, 0, 0],
+      [3.2, 16, 3.3],
+      0xcb6552,
+      'muscular',
+      'Músculo',
+    );
+    belly.position.set(x + 4, 57 - i * 2, 10);
+    belly.rotation.z = -0.19;
+  }
   palmSkin.material.transparent = true;
   palmSkin.material.depthWrite = false;
   for (let k = 0; k < 3; k++) {
@@ -254,16 +337,38 @@ export function createHand() {
           0x91cfd6,
         );
       if (s || thumb) {
-        const skin = oval(
+        const envelope = new T.PlaneGeometry(1, 1, 24, 20);
+        const points = envelope.attributes.position;
+        for (let row = 0; row <= 20; row++)
+          for (let k = 0; k <= 24; k++) {
+            const t = row / 20,
+              phi = (k * Math.PI) / 12,
+              volar = Math.sin(phi);
+            const tip = last
+              ? Math.sqrt(Math.max(0, 1 - Math.max(0, (t - 0.58) / 0.42) ** 2))
+              : 1;
+            const crease =
+              volar > 0 ? 0.85 * Math.exp(-((t - 0.13) ** 2) * 440) : 0;
+            const radius =
+              r + 3.3 + 0.52 * Math.cos(t * 2 * Math.PI) - 0.72 * t - crease;
+            points.setXYZ(
+              row * 25 + k,
+              Math.cos(phi) * radius * tip,
+              t * (l + (last ? 4 : 0)),
+              tip * (volar * (radius + 0.7) + 1.35 + (last ? 1.1 * t : 0)),
+            );
+          }
+        envelope.computeVertexNormals();
+        const skin = add(
           parent,
           'skin_' + key,
           'Contorno' + n,
-          [0, l * 0.5, 0],
-          [r + 3.2, l * 0.5 + r * 0.97, r + 3.7],
-          0xf0a995,
           'skin',
+          envelope,
+          0xe7a685,
           'Pele',
         );
+        skin.material.side = T.DoubleSide;
         skin.material.transparent = true;
         skin.material.opacity = 0.18;
         skin.material.depthWrite = false;
@@ -335,6 +440,24 @@ export function createHand() {
               blue,
             );
       }
+      if (s && !thumb && !last) {
+        for (const side of [-1, 1]) {
+          const lateral = tube(
+            parent,
+            'lateral_band_' + key + '_' + side,
+            'Banda lateral do aparelho extensor' + n,
+            'muscular',
+            [
+              [side * (s === 1 ? 1.7 : 4.3), 0, -r],
+              [side * 4.5, l * 0.42, -r * 0.7],
+              [side * (s === 1 ? 4.3 : 1.8), l, -r + 0.35],
+            ],
+            0.88,
+            cream,
+          );
+          lateral.geometry.scale(1.16, 1, 1);
+        }
+      }
       if (s && !last) {
         const band = thumb ? 'oblíqua' : s === 1 ? 'A2' : 'A4';
         tube(
@@ -387,6 +510,7 @@ export function createHand() {
   const seams: (() => void)[] = [];
   for (const [i, groups] of jointGroups.entries()) {
     for (const kind of [
+      'skin',
       'extensor',
       'deep',
       'superficial',
@@ -411,7 +535,7 @@ export function createHand() {
           v2 = new V();
         const joint = groups[j],
           len = joint.position.y;
-        const stride = 10;
+        const stride = kind === 'skin' ? 25 : 10;
         const midpoint = new V(0, len, 0);
         seams.push(() => {
           q.identity().slerp(joint.quaternion, 0.5);
