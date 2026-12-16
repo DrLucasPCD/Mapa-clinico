@@ -932,7 +932,7 @@ function ClinicalApp() {
               {!!finding.context.length&&<button aria-pressed={nearby} onClick={()=>setNearby(v=>!v)}>{nearby?'Isolar':'Ver vizinhos'}</button>}
               <button onClick={()=>setReset(r=>r+1)}>Recentrar</button></div>
             </div>:<>
-            <><div className="atlas-float-tools">
+            <div className="atlas-float-tools">
               <button type="button" className={wipe ? 'active' : ''} aria-pressed={!!wipe}
                 onClick={() => setWipe(wipe ? undefined : { mode: 'skeleton', percent: 50 })}>
                 <Columns2 /><span>Comparar</span>
@@ -1120,7 +1120,7 @@ function ClinicalApp() {
                   deformação dos tecidos.
                 </small>
               </div>
-            </details></>}
+            </details>
             <div className="atlas-selection" aria-live="polite">{name||'Toque em uma estrutura para explorar'}<small>{builtIn?'Corpo clínico · modelo didático':modelVariant === 'female' ? 'Modelo feminino real · tronco e pelve' : 'Modelo masculino detalhado'}</small></div>
             {!atlasStudio&&<div className="model-switch">
               <button className={modelVariant === 'male' ? 'active' : ''} onClick={() => changeModel('male')}>Masculino</button>
