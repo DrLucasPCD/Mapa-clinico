@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-16T04:18:42.629Z",
+  "lastChecked": "2026-12-16T19:26:22.503Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -91,6 +91,15 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43050871/",
       "authors": "Shi W, Qian J, Wang G",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43195384",
+      "title": "Intrathoracic extramedullary hematopoiesis as the initial presentation of hereditary spherocytosis: A case report.",
+      "date": "2027",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43195384/",
+      "authors": "Murillo-Baquero N, Peña-Pinzón YS, García-Sanabria EJ",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -208,15 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43169862/",
       "authors": "Chiueh YH, Chen PY, Cho DY",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169541",
-      "title": "A rare case of distal femoral metastasis mimicking osteoarticular infection, revealing lung adenocarcinoma: Case report and literature review.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169541/",
-      "authors": "Chaouche I, Ouazzani H, Akammar A",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
