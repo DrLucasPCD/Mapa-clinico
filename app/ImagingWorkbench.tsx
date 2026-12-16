@@ -13,10 +13,12 @@ import { cardiacPhaseLabel, cineCandidates, createCardiacCine } from './cardiac-
 import LandmarkPanel from './LandmarkPanel';
 import RadiologyStudyGuide from './RadiologyStudyGuide';
 import CaseJourney from './CaseJourney';
+import {splArchive,splSource,splLicense,splSize,splSegment,type SplExam} from './spl-reference';
+import {representativeLesionVoxel} from './acquired-planes';
 import type { OverlayClip, OverlaySystem } from './registered-overlay';
 
 type AtlasPoint = {point:number[]; label:string; variant:'male'|'female'};
-type Props = { caseEmbedded?: boolean; atlasPoint?: AtlasPoint | null; modelVariant?: 'male'|'female'; dicomFiles?: string[]; casePreview?: ClinicalCase; period?: number; onLocateCase?: () => void; onSelectCase?: (id: string) => void; onFocusStructure?: (id: string, label: string) => void; onPreviewModality?: (modality: 'TC'|'RM'|'RX') => void; onSlice: (location: AtlasGuide | null) => void };
+type Props = { onBackToAtlas?:()=>void; caseEmbedded?: boolean; atlasPoint?: AtlasPoint | null; modelVariant?: 'male'|'female'; dicomFiles?: string[]; casePreview?: ClinicalCase; period?: number; onLocateCase?: () => void; onSelectCase?: (id: string) => void; onFocusStructure?: (id: string, label: string) => void; onPreviewModality?: (modality: 'TC'|'RM'|'RX') => void; onSlice: (location: AtlasGuide | null) => void };
 const CardiacCineViewer = lazy(() => import('./CardiacCineViewer'));
 const PatientVolume = lazy(() => import('./PatientVolume'));
 const PatientSlices = lazy(() => import('./PatientSlices'));
@@ -33,7 +35,10 @@ function intensityRange(series: DicomSeries) {
   return [low, high] as const;
 }
 
-export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, period = 2, onLocateCase, onSelectCase, onFocusStructure, onPreviewModality, atlasPoint, modelVariant = 'male', caseEmbedded = false }: Props) {
+export default function ImagingWorkbench({ onBackToAtlas, onSlice, dicomFiles, casePreview, period = 2, onLocateCase, onSelectCase, onFocusStructure, onPreviewModality, atlasPoint, modelVariant = 'male', caseEmbedded = false }: Props) {
+  const [spl,setSpl]=useState<SplExam|null>(null);
+  const [splId,setSplId]=useState(3);
+  const [splCursor,setSplCursor]=useState<MprCursor>();
   const [series, setSeries] = useState<DicomSeries[]>([]);
   const [seriesIndex, setSeriesIndex] = useState(0);
   const [sliceIndex, setSliceIndex] = useState(0);
@@ -71,6 +76,8 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
   const loadRevision = useRef(0);
   const automaticLoad = useRef<AbortController | null>(null);
   const current = series[seriesIndex];
+  const activeSpl=spl?.series===current?spl:null;
+  const splSelection=useMemo(()=>activeSpl?splSegment(activeSpl,splId):undefined,[activeSpl,splId]);
   const selected = current?.slices[sliceIndex];
   const initialCursor = transferred?.series === current ? transferred?.cursor : null;
   const switchSeries = (index: number) => {
@@ -130,10 +137,11 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
   const ww = Math.max(1, width ?? defaultWindow.width);
 
   useEffect(() => {
+    if(activeSpl)return;
     setSliceIndex(initialCursor?.slice ?? Math.floor((current?.slices.length ?? 1) / 2));
     setCenter(null);
     setWidth(null);
-  }, [current, initialCursor, seriesRevision]);
+  }, [current, initialCursor, seriesRevision, activeSpl]);
   useEffect(() => {
     if (!current) {
       onSlice(atlasSliceForSequence(casePreview?.acquisition, previewIndex, casePreview?.images.length ?? 0));
@@ -213,6 +221,7 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
       const result = await parseDicomFiles(Array.from(fileList));
       if (revision !== loadRevision.current) return;
       setTransferred(null);
+      setSpl(null);
       setSeries(result.series);
       setSeriesRevision(revision);
       setSeriesIndex(0);
@@ -230,7 +239,7 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
     const controller = new AbortController();
     automaticLoad.current = controller;
     let active = true;
-    setLoading(true); setErrors([]); setSeries([]); setSliceIndex(0);
+    setLoading(true); setErrors([]); setSeries([]); setSpl(null); setSliceIndex(0);
     void (async () => {
       try {
         if (dicomFiles.length > 400 || !dicomFiles.every(path => /^\/radiology\/[a-zA-Z0-9/_-]+\.dcm$/.test(path))) throw new Error('Lista de arquivos DICOM inválida.');
@@ -266,7 +275,27 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
     automaticLoad.current?.abort();
     automaticLoad.current = null;
     setTransferred(null); setLoading(false); setSeries([]); setSeriesIndex(0); setSliceIndex(0);
-    setErrors([]); setCenter(null); setWidth(null);
+    setErrors([]); setCenter(null); setWidth(null); setSpl(null);
+  };
+  const focusSpl=(exam:SplExam,id:number)=>{
+    const segment=splSegment(exam,id);
+    setSplId(id);
+    const cursor=segment?representativeLesionVoxel(segment.mask,exam.series):null;
+    if(cursor){setSplCursor(cursor);setSliceIndex(cursor.slice);setMprPoint(pixelCenter(exam.series.slices[cursor.slice],cursor.row,cursor.column)??null);}
+  };
+  const openSpl=async(file:File)=>{
+    automaticLoad.current?.abort();automaticLoad.current=null;
+    const revision=++loadRevision.current;
+    setLoading(true);setErrors([]);
+    try{
+      if(file.size!==splSize)throw new Error('Selecione o ZIP oficial de 34,9 MB, sem extrair.');
+      const {readSplArchive}=await import('./spl-abdomen');
+      const exam=await readSplArchive(await file.arrayBuffer());
+      if(revision!==loadRevision.current)return;
+      setTransferred(null);setSpl(exam);setSeries([exam.series]);setSeriesIndex(0);setSeriesRevision(revision);setCenter(45);setWidth(350);
+      focusSpl(exam,exam.labels.some(item=>item.id===3)?3:exam.labels[0].id);
+    }catch(error){if(revision===loadRevision.current)setErrors([error instanceof Error?error.message:'Falha ao abrir a demonstração SPL.']);}
+    finally{if(revision===loadRevision.current)setLoading(false);}
   };
   const move = (delta: number) => {
     setActivePlane('source');
@@ -288,6 +317,20 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
       {current && !showCine && <><button onClick={() => move(-1)} disabled={sliceIndex === 0}>← Corte anterior</button><button onClick={() => move(1)} disabled={sliceIndex === current.slices.length - 1}>Próximo corte →</button></>}
     </div>
     <p className="dicom-private">Selecione os arquivos DICOM da aquisição, inclusive se estiverem sem extensão. O exame e as marcações são processados neste navegador e ficam disponíveis enquanto a série estiver aberta.</p>
+    {!caseEmbedded&&<details id="spl-abdomen-import" className="advanced-imaging" open={activeSpl?true:undefined}>
+      <summary>Abdome SPL · tomografia e órgãos da mesma aquisição</summary>
+      <p>Abra um exame didático com rótulos anatômicos do mesmo conjunto. Os cortes e a superfície 3D compartilham os voxels da grade publicada, sem ajuste com outro corpo.</p>
+      <p><a href={splArchive} target="_blank" rel="noreferrer">Baixar ZIP oficial (34,9 MB) ↗</a> · <a href={splSource} target="_blank" rel="noreferrer">Créditos e fonte</a> · <a href={splLicense} target="_blank" rel="noreferrer">Termos da licença, parte B</a></p>
+      <p>Talos, Jakab e Kikinis · Surgical Planning Laboratory, Brigham and Women’s Hospital. Ao importar, use conforme os termos da fonte. O app não hospeda nem envia o ZIP. Importação local, apenas para estudo.</p>
+      {onBackToAtlas&&<button type="button" onClick={onBackToAtlas}>Voltar ao Atlas do abdome</button>}
+      <label className="dicom-upload">Abrir ZIP oficial no navegador<input type="file" aria-label="Abrir ZIP oficial do SPL" accept=".zip,application/zip" disabled={loading} onChange={(event)=>{const file=event.currentTarget.files?.[0];if(file)void openSpl(file);event.currentTarget.value='';}}/></label>
+      {activeSpl&&<div className="image-tools">
+        <label>Estrutura segmentada no SPL <select aria-label="Estrutura segmentada no SPL" value={splId} onChange={(event)=>focusSpl(activeSpl,Number(event.currentTarget.value))}>
+          <option value={0}>Sem máscara</option>{activeSpl.labels.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
+        </select></label>
+        <p role="status">{activeSpl.labels.length} rótulos presentes na TC NRRD. Grade original: 0,94 × 0,94 × 1,50 mm. Verde: máscara da estrutura. A reconstrução 3D aproxima os limites dos voxels, não certifica detalhe submilimétrico nem valida para diagnóstico.</p>
+      </div>}
+    </details>}
     {errors.length > 0 && <div className="error" role="alert">{errors.map((error) => <div key={error}>{error}</div>)}</div>}
     {!current && casePreview && <section className="case-imaging-preview" aria-label="Imagens do caso selecionado">
       <nav className="modality-tabs" aria-label="Modalidades">{(['TC','RM','RX'] as const).map(modality => <button key={modality} className={casePreview.modality === modality ? 'active' : ''} onClick={() => onPreviewModality?.(modality)}>{modality}</button>)}<button disabled>USG</button><button disabled>PET</button></nav>
@@ -305,7 +348,7 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
     {!current && !casePreview && <p className="plane-status">Selecione todos os arquivos de uma aquisição para agrupá-los por série e ordená-los pela posição física quando disponível.</p>}
     {current && <>
       {series.length > 1 && <label> Série <select aria-label="Selecionar série DICOM" value={seriesIndex} onChange={(event) => switchSeries(Number(event.target.value))}>{series.map((item, index) => <option value={index} key={item.id}>{item.modality} · série {index + 1} · {item.slices.length} {item.slices.length===1?'corte':'cortes'}{item.cardiacPhase ? ' · '+cardiacPhaseLabel(item) : ''}{item.slices.some(slice=>slice.velocity) ? ' · velocidade' : ''}</option>)}</select></label>}
-      {transferred?.series === current && <p className="plane-status">
+      {!activeSpl && transferred?.series === current && <p className="plane-status">
         {initialCursor ? 'A mira foi levada ao voxel mais próximo na série que compartilha o mesmo referencial.' :
           'A nova série foi aberta no centro. A transferência exige o mesmo referencial DICOM e cobertura do ponto escolhido.'}
       </p>}
@@ -349,8 +392,8 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
         <label>Largura da janela {Math.round(ww)}<input aria-label="Largura da janela" type="range" min="1" max={Math.max(1, Math.ceil(range[1] - range[0]))} value={ww} onChange={(event) => setWidth(Number(event.target.value))} /></label>
       </div>
       <Suspense fallback={<p className="plane-status">Preparando reconstruções…</p>}>
-        <TriPlanarViewer key={current.id+'-'+seriesIndex+'-'+seriesRevision} series={current} slice={sliceIndex} windowCenter={wc} windowWidth={ww} onSlice={setSliceIndex}
-          onPatientPoint={setTargetPoint} onCursorChange={setMprPoint} initialPosition={initialCursor ?? undefined} activePlane={activePlane} onActivePlane={setActivePlane} onLesionSurface={updateLesion} onReferenceSurface={updateOrganReference} spatialView={<>
+        <TriPlanarViewer key={current.id+'-'+seriesIndex+'-'+seriesRevision+(activeSpl?'-'+splId:'')} nativeReference={splSelection} fromSpl={Boolean(activeSpl)} series={current} slice={sliceIndex} windowCenter={wc} windowWidth={ww} onSlice={setSliceIndex}
+          onPatientPoint={setTargetPoint} onCursorChange={setMprPoint} initialPosition={activeSpl?splCursor:initialCursor ?? undefined} activePlane={activePlane} onActivePlane={setActivePlane} onLesionSurface={updateLesion} onReferenceSurface={updateOrganReference} spatialView={<>
             <div className="spatial-view-tabs" aria-label="Visualização do exame em 3D">
               <button aria-pressed={spatialMode==='slices' || !canRenderVolume} onClick={()=>setSpatialMode('slices')}>Pilhas e fusão</button>
               <button disabled={!canRenderVolume} aria-pressed={spatialMode==='volume' && canRenderVolume} onClick={()=>setSpatialMode('volume')}>Volume do exame</button>
@@ -358,14 +401,14 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
             <Suspense fallback={<p>Preparando visualização espacial…</p>}>
               {spatialMode==='volume' && canRenderVolume
                 ? <PatientVolume key={current.id} series={current} point={mprPoint} center={wc} width={ww} lesion={lesion?.series === current ? lesion.surface : null} organReference={organReference?.series === current ? organReference.reference : null}
-                    onReference={onFocusStructure ? () => { setRegion('thorax'); onFocusStructure('heart','Coração'); } : undefined} />
+                    onReference={!activeSpl && onFocusStructure ? () => { setRegion('thorax'); onFocusStructure('heart','Coração'); } : undefined} />
                 : <PatientSlices series={current} index={sliceIndex} windowCenter={wc} windowWidth={ww} onIndex={selectSourceSlice}
                     surface={surface ?? undefined} lesion={lesion?.series === current ? lesion.surface : null} organReference={organReference?.series === current ? organReference.reference : null} registration={registration} cursorPoint={mprPoint} overlaySystems={overlaySystems} overlayClip={overlayClip} />}
             </Suspense>
           </>} />
       </Suspense>
       <RadiologyStudyGuide ct={current.modality === 'CT'} onWindow={(level, span) => { setCenter(level); setWidth(span); }} />
-      {!caseEmbedded && <section className="overlay-panel" aria-label="Sobreposição anatômica registrada">
+      {!caseEmbedded && !activeSpl && <section className="overlay-panel" aria-label="Sobreposição anatômica registrada">
         <h3>Sobreposição neurovascular 3D</h3>
         <p role="status" className="plane-status">
           {registration ? 'Atlas com ajuste aproximado por marcos no visor espacial.'
@@ -378,7 +421,7 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
         {anatomicalPlanes && <label>Recorte anatômico<select aria-label="Plano de recorte da sobreposição" value={overlayClip} onChange={(event) => setOverlayClip(event.target.value as OverlayClip)}><option value="volume">Volume completo</option><option value="axial">Lâmina axial</option><option value="coronal">Lâmina coronal</option><option value="sagital">Lâmina sagital</option></select></label>}
         {registration && <p className="plane-status">Mova a mira nas reconstruções para deslocar o recorte selecionado.</p>}
       </section>}
-      <details className="advanced-imaging"><summary>Superfície de alta densidade · ajustes</summary><div className="segmentation-panel">
+      {!activeSpl&&<details className="advanced-imaging"><summary>Superfície de alta densidade · ajustes</summary><div className="segmentation-panel">
         <h3>Superfície 3D da TC</h3>
         <p>Separa voxels de alta densidade, como osso. Contraste e outros materiais também podem aparecer. A superfície acompanha as coordenadas dos cortes; não identifica órgãos automaticamente.</p>
         <label>Limiar de densidade (HU) <input aria-label="Limiar de densidade" type="number" min="-1000" max="3000" value={threshold} onChange={event => setThreshold(Number(event.target.value))} /></label>
@@ -388,8 +431,8 @@ export default function ImagingWorkbench({ onSlice, dicomFiles, casePreview, per
         {!eligibility.eligible && <p>{eligibility.reason}</p>}
         {segmentationError && <p role="alert">{segmentationError}</p>}
         {surface && <p>Superfície gerada · {(surface.indices.length/3).toLocaleString('pt-BR')} triângulos. Amostragem limitada a 128 voxels por eixo; detalhes pequenos podem se fundir ou aumentar.</p>}
-      </div></details>
-      {!caseEmbedded && <><LandmarkPanel series={current} atlasPoint={atlasPoint} targetPoint={targetPoint} modelVariant={modelVariant} onRegistration={setRegistration} />
+      </div></details>}
+      {!caseEmbedded && !activeSpl && <><LandmarkPanel series={current} atlasPoint={atlasPoint} targetPoint={targetPoint} modelVariant={modelVariant} onRegistration={setRegistration} />
       <label>Região de referência no atlas<select aria-label="Selecionar região no atlas" value={region} onChange={(event) => setRegion(event.target.value as Region)}><option value="head">Cabeça</option><option value="thorax">Tórax</option><option value="abdomen">Abdome</option><option value="body">Corpo</option></select></label>
       <p className="plane-status">No visor 3D do exame, os cortes seguem a posição registrada no DICOM. Para projetar o plano no corpo genérico do Atlas, ajuste os marcos correspondentes. A correspondência anatômica no Atlas é aproximada.</p></>}
       </>}

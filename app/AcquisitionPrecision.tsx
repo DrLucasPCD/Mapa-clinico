@@ -6,12 +6,13 @@ import { sliceFrame } from './patient-geometry';
 const mm = (value: number) =>
   value.toLocaleString('pt-BR', { maximumFractionDigits: 3 });
 
-export default function AcquisitionPrecision({ series, index, location, onSlice, mpr }: {
+export default function AcquisitionPrecision({ series, index, location, onSlice, mpr, format="DICOM" }: {
   series: DicomSeries;
   index: number;
   location?: readonly number[];
   onSlice: (index: number) => void;
   mpr: boolean;
+  format?: "DICOM" | "NRRD";
 }) {
   const offsets = useMemo(() => acquiredPlaneOffsets(series), [series]);
   const frame = series.slices[index] && sliceFrame(series.slices[index]);
@@ -32,7 +33,7 @@ export default function AcquisitionPrecision({ series, index, location, onSlice,
     onSlice(i);
     setResult(`Corte ${i + 1}, a ${mm(offsets[i])} mm do primeiro (diferença de ${mm(Math.abs(offsets[i] - target))} mm).`);
   };
-  return <section className="acquisition-precision" aria-label="Geometria e escala DICOM">
+  return <section className="acquisition-precision" aria-label={`Geometria e escala ${format}`}>
     <strong>Escala da aquisição</strong>
     <div className="mpr-coordinate">
       <span>Entre linhas: {mm(frame.rowSpacing)} mm</span>

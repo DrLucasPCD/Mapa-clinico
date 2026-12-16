@@ -12,13 +12,14 @@ export function useDicomReference(
   series: DicomSeries,
   enabled: boolean,
   onSurface?: (series: DicomSeries, reference: DicomReferenceSurface | null) => void,
+  nativeReference?: DicomSegment,
 ) {
   const [segments, setSegments] = useState<DicomSegment[]>([]);
   const [index, setIndex] = useState('0');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [completed, setCompleted] = useState<{ segment: DicomSegment; error?: string } | null>(null);
-  const selected = index === '' ? undefined : segments[Number(index)];
+  const selected = nativeReference ?? (index === '' ? undefined : segments[Number(index)]);
   const errorForSelected = completed?.segment === selected ? completed?.error : undefined;
 
   useEffect(() => {
@@ -80,7 +81,7 @@ export function useDicomReference(
     }
   }
   return {
-    segments, index, setIndex, loading, error: error || errorForSelected,
+    segments, selected, index, setIndex, loading, error: error || errorForSelected,
     reconstructing: Boolean(selected && completed?.segment !== selected),
     importFile,
     clear: () => { setSegments([]); setCompleted(null); setIndex('0'); setError(''); },

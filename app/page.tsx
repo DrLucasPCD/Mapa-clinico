@@ -508,6 +508,13 @@ function ClinicalApp() {
     setMobileNav(false);
     resetAtlas();
   }
+  function openSplImaging() {
+    openImaging();
+    requestAnimationFrame(()=>{
+      const details=document.querySelector<HTMLDetailsElement>('#spl-abdomen-import');
+      if(details){details.open=true;details.querySelector('summary')?.focus({preventScroll:true});details.scrollIntoView({block:'start'});}
+    });
+  }
 
   function openNavDrawer(panel: Drawer) {
     setDrawer(panel);
@@ -1080,9 +1087,9 @@ function ClinicalApp() {
                 onOpenStroke={() => openIntegrated()} />
             ) : workspaceMode==='case'&&caseView==='atlas' ? <Suspense fallback={<p role="status">Abrindo regiões do Atlas…</p>}>
                 <AtlasNavigator model={modelVariant} catalog={modelCatalog} selected={selected}
-                  onView={viewGuide} onAbdominalDissection={viewAbdominalDissection} onUltrasound={openUltrasound} onModel={changeModel} onCase={id=>id?openCase(id):openTraining('library')} onImaging={openImaging}
+                  onView={viewGuide} onAbdominalDissection={viewAbdominalDissection} onUltrasound={openUltrasound} onModel={changeModel} onCase={id=>id?openCase(id):openTraining('library')} onImaging={openImaging} onSplImaging={openSplImaging}
                   onLab={id=>{if(id==='hand'||id==='leg')openLab(id);else openImmersive(id);}} />
-               </Suspense> : workspaceMode === 'study' ? <StudyPanel key={studyTopic ?? 'browse'} initialTopic={studyTopic} modelVariant={modelVariant} period={n} onLocate={focusStructure} initialTab={studyTab} /> : workspaceMode === 'imaging' ? <ImagingWorkbench onSlice={setSlice} casePreview={activeCase} period={n} onLocateCase={locate} onSelectCase={setCaseId} onFocusStructure={(id, label) => { if (modelVariant === 'female') setModelVariant('male'); focusStructure(id, label); }} onPreviewModality={modality => { const match = cases.find(item => item.modality === modality); if (match) setCaseId(match.id); }} dicomFiles={activeCase.acquisition?.kind === 'dicom-series' ? activeCase.acquisition.files : undefined} atlasPoint={atlasPoint} modelVariant={modelVariant} /> : workspaceMode === 'ultrasound' ? (echoWorkspace ? <Suspense fallback={<p role="status">Preparando simulador de eco…</p>}><EchoSimulator /></Suspense> : <UltrasoundSimulator key={ultrasoundCase} initialCaseId={ultrasoundCase} onSelectRegion={syncUltrasoundRegion} />) : <>
+               </Suspense> : workspaceMode === 'study' ? <StudyPanel key={studyTopic ?? 'browse'} initialTopic={studyTopic} modelVariant={modelVariant} period={n} onLocate={focusStructure} initialTab={studyTab} /> : workspaceMode === 'imaging' ? <ImagingWorkbench onBackToAtlas={()=>openAtlas()} onSlice={setSlice} casePreview={activeCase} period={n} onLocateCase={locate} onSelectCase={setCaseId} onFocusStructure={(id, label) => { if (modelVariant === 'female') setModelVariant('male'); focusStructure(id, label); }} onPreviewModality={modality => { const match = cases.find(item => item.modality === modality); if (match) setCaseId(match.id); }} dicomFiles={activeCase.acquisition?.kind === 'dicom-series' ? activeCase.acquisition.files : undefined} atlasPoint={atlasPoint} modelVariant={modelVariant} /> : workspaceMode === 'ultrasound' ? (echoWorkspace ? <Suspense fallback={<p role="status">Preparando simulador de eco…</p>}><EchoSimulator /></Suspense> : <UltrasoundSimulator key={ultrasoundCase} initialCaseId={ultrasoundCase} onSelectRegion={syncUltrasoundRegion} />) : <>
             <div className="case-switcher">
               <Select
                 value={guided?'guided-'+(scenario?.target??'custom'):caseId}

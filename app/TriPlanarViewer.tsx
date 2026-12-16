@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import type { DicomSeries } from './dicom';
+import type { DicomSegment } from './dicom-seg';
 import { pixelCenter, sliceFrame } from './patient-geometry';
 import { cursorFromView, mprGeometry, regularVolumeGrid, viewDimensions, viewPixelIndex, viewSliceIndex, viewVoxel, type MprCursor, type MprView } from './mpr';
 import { brushSpacing, lesionColor, type BrushPoint, type LesionSurface } from './lesion-mask';
@@ -12,6 +13,8 @@ import { useDicomReference, type DicomReferenceSurface } from './useDicomReferen
 
 type Props = {
   spatialView?: ReactNode;
+  nativeReference?: DicomSegment;
+  fromSpl?: boolean;
   series: DicomSeries;
   slice: number;
   windowCenter: number;
@@ -39,7 +42,7 @@ const relativePoint = (event: MouseEvent<HTMLCanvasElement>) => {
   return { x: (event.clientX - bounds.left) / bounds.width, y: (event.clientY - bounds.top) / bounds.height };
 };
 
-export default function TriPlanarViewer({ series, slice, windowCenter, windowWidth, onSlice, onPatientPoint, onCursorChange, spatialView, onLesionSurface, onReferenceSurface, activePlane = 'source', onActivePlane, initialPosition }: Props) {
+export default function TriPlanarViewer({ series, slice, windowCenter, windowWidth, onSlice, onPatientPoint, onCursorChange, spatialView, onLesionSurface, onReferenceSurface, activePlane = 'source', onActivePlane, initialPosition, nativeReference, fromSpl }: Props) {
   const safeSlice = Math.max(0, Math.min(series.slices.length - 1, slice));
   const ultrasound = series.modality === 'US';
   const geometry = useMemo(() => {
@@ -52,7 +55,7 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
   const exportable = useMemo(() => Boolean(onLesionSurface && canExportDicomSeg(series)), [series, onLesionSurface]);
   const study = useLesionStudy(series, Boolean(geometry && onLesionSurface), onLesionSurface);
   const { mask, shown, tool } = study;
-  const reference = useDicomReference(series, Boolean(geometry && onReferenceSurface), onReferenceSurface);
+  const reference = useDicomReference(series, Boolean(geometry && onReferenceSurface), onReferenceSurface, nativeReference);
   const drawing = useRef<Stroke | null>(null);
   const [trail, setTrail] = useState<Stroke | null>(null);
   const [position, setPosition] = useState(() => initialPosition ?? { column: Math.floor(series.columns / 2), row: Math.floor(series.rows / 2) });
@@ -88,10 +91,12 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
         let gray = Math.max(0, Math.min(255, Math.round((value - low) / windowWidth * 255)));
         if (series.slices[0].invert) gray = 255 - gray;
         const offset = (y * size.width + x) * 4;
-        const marked = shown && mask.get(viewSliceIndex(view, cursor, y))?.[viewPixelIndex(series.columns, view, cursor, x, y)];
-        image.data[offset] = marked ? gray * .53 + 255 * .47 : gray;
-        image.data[offset + 1] = marked ? gray * .53 + 155 * .47 : gray;
-        image.data[offset + 2] = marked ? gray * .53 + 83 * .47 : gray;
+        const z=viewSliceIndex(view, cursor, y), pixel=viewPixelIndex(series.columns,view,cursor,x,y);
+        const marked = shown && mask.get(z)?.[pixel];
+        const organ=reference.selected?.mask.get(z)?.[pixel];
+        image.data[offset] = marked ? gray * .53 + 255 * .47 : organ ? gray*.5+45 : gray;
+        image.data[offset + 1] = marked ? gray * .53 + 155 * .47 : organ ? gray*.5+115 : gray;
+        image.data[offset + 2] = marked ? gray * .53 + 83 * .47 : organ ? gray*.5+60 : gray;
         image.data[offset + 3] = 255;
       }
       context.putImageData(image, 0, 0);
@@ -110,7 +115,7 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
         }
       }
     }
-  }, [cursor, geometry, mask, shown, measureEnd, measureStart, series, windowCenter, windowWidth]);
+  }, [cursor, geometry, mask, reference.selected, shown, measureEnd, measureStart, series, windowCenter, windowWidth]);
 
   const select = (view: MprView, event: MouseEvent<HTMLCanvasElement>) => {
     if (tool !== 'navigate') return;
@@ -222,12 +227,12 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
   const location = pixelCenter(series.slices[cursor.slice], cursor.row, cursor.column);
   return <section className="mpr-viewer" aria-label="Reconstruções multiplanares sincronizadas">
     <header><small>RECONSTRUÇÃO MULTIPLANAR</small><h3>Três planos sincronizados</h3><p>Clique para mover a mira. Role o mouse sobre uma imagem para navegar pelos cortes daquele plano; as três vistas e o volume 3D acompanham.</p></header>
-    {!ultrasound ? <AcquisitionPrecision series={series} index={safeSlice} location={location} onSlice={focusAcquired} mpr />
+    {!ultrasound ? <AcquisitionPrecision series={series} index={safeSlice} location={location} onSlice={focusAcquired} format={fromSpl?"NRRD":"DICOM"} mpr />
       : location && <div className="mpr-coordinate"><strong>Mira no volume</strong>{location.map((value, i) => <span key={i}>{'XYZ'[i]} {value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} mm</span>)}</div>}
-    <div className="mpr-measure-tools"><button aria-pressed={measureMode && tool === 'navigate'} onClick={() => { study.setTool('navigate'); setMeasureMode(value => tool !== 'navigate' || !value); setMeasureStart(null); setMeasureEnd(null); }}>{measureMode && tool === 'navigate' ? '✓ Medir distância' : 'Medir distância'}</button>{measureStart && <button onClick={() => { setMeasureStart(null); setMeasureEnd(null); }}>Limpar medida</button>}<output>{distance !== null ? `${distance.toFixed(1)} mm entre os pontos` : measureMode && tool === 'navigate' ? 'Clique em dois pontos no mesmo plano.' : 'Geometria DICOM em milímetros.'}</output></div>
+    <div className="mpr-measure-tools"><button aria-pressed={measureMode && tool === 'navigate'} onClick={() => { study.setTool('navigate'); setMeasureMode(value => tool !== 'navigate' || !value); setMeasureStart(null); setMeasureEnd(null); }}>{measureMode && tool === 'navigate' ? '✓ Medir distância' : 'Medir distância'}</button>{measureStart && <button onClick={() => { setMeasureStart(null); setMeasureEnd(null); }}>Limpar medida</button>}<output>{distance !== null ? `${distance.toFixed(1)} mm entre os pontos` : measureMode && tool === 'navigate' ? 'Clique em dois pontos no mesmo plano.' : fromSpl ? 'Grade NRRD em milímetros.' : 'Geometria DICOM em milímetros.'}</output></div>
     {onLesionSurface && <LesionControls study={study} slice={safeSlice} total={series.slices.length} canExport={exportable}
       onSlice={focusAcquired} onFocus={focusLesion} />}
-    {onReferenceSurface && <details className="acquisition-precision">
+    {onReferenceSurface && !fromSpl && <details className="acquisition-precision">
       <summary>Órgão ou estrutura segmentada no exame</summary>
       <p>Importe uma máscara DICOM SEG binária feita a partir desta mesma série. O órgão e a lesão usam as coordenadas da aquisição; não é o atlas genérico.</p>
       <div className="image-tools">
@@ -254,6 +259,8 @@ export default function TriPlanarViewer({ series, slice, windowCenter, windowWid
       {reference.error && <p role="alert">{reference.error}</p>}
       <small>O app não detecta órgãos nem lesões automaticamente. O resultado depende da máscara usada e da resolução original.</small>
     </details>}
+    {fromSpl&&reference.reconstructing&&<p role="status">Reconstruindo a superfície dos rótulos SPL…</p>}
+    {fromSpl&&reference.error&&<p role="alert">{reference.error}</p>}
     <div className="mpr-grid">{views.map(view => {
       const size = viewDimensions(series, view);
       const [dx, dy] = brushSpacing(series, view, geometry.stepMm);

@@ -43,6 +43,29 @@ segmentações identificadas por estrutura, de imagens com resolução suficient
 ou dissecções de referência, com redistribuição autorizada e revisão anatômica.
 O roteiro não extrapola a geometria dos modelos atuais.
 
+### TC e órgãos da mesma aquisição: SPL Abdominal Atlas
+Em **Atlas 3D → Abdome → Explorar TC e órgãos do mesmo exame · SPL**, abra o ZIP
+oficial de 34,9 MB diretamente no navegador. A edição pública conferida contém
+113 planos em grade NRRD LPS de 256 × 256 × 113 (0,9375 × 0,9375 × 1,5 mm)
+e 94 rótulos identificados no mapa. Inclui, por exemplo, fígado, vesícula,
+pâncreas, rins, tronco celíaco, artérias mesentéricas e estruturas da parede.
+A veia porta e a veia mesentérica superior, por exemplo, são um único rótulo
+na fonte; o app não desfaz essa união artificialmente.
+
+A escolha de uma estrutura leva a um voxel que realmente pertence ao rótulo,
+colore a máscara nas reconstruções e cria uma superfície no referencial da TC.
+O pacote é identificado pelo SHA-256 e TC/máscaras só são admitidas se
+compartilharem dimensões, origem e direções. A superfície aproxima os limites
+dos voxels; os contornos, variantes e patologias não foram validados para uso
+clínico. Não é reconstrução dos DICOM originais nem renomeia outros exames.
+
+Os dados não são hospedados, armazenados ou incluídos no repositório. O usuário
+obtém a [fonte oficial](https://www.openanatomy.org/atlas-pages/atlas-spl-abdomen.html)
+e pode consultar a [licença, Parte B](https://www.openanatomy.org/atlas-pages/slicer-license.html).
+Crédito: Florin Talos, Marianna Jakab e Ron Kikinis; Surgical Planning
+Laboratory, Brigham and Women’s Hospital. O importador não cobre outros
+pacotes NRRD nem completa estruturas que não foram rotuladas nesse acervo.
+
 ## Caso → imagem → posição em 3D
 - A TC e a RM da [publicação de Wang et al.](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2024712/full)
   mantêm a imagem do caso e abrem o **segmento VII didático**, sem projetar a lesão.

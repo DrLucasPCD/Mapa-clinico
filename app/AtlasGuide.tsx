@@ -16,6 +16,7 @@ type Props = {
   onModel:(next:DetailedModelVariant)=>void;
   onCase:(id?:string)=>void;
   onImaging:()=>void;
+  onSplImaging:()=>void;
   onAbdominalDissection:(detail:Detail)=>void;
   onUltrasound:(id?:UltrasoundCaseId)=>void;
   onLab:(kind:'hand'|'leg'|'heart'|'brain')=>void;
@@ -25,7 +26,7 @@ const labelFor=(e:DetailedCatalogEntry)=>{
   if(muscle)return muscle.name+' · '+(e.id.endsWith('-left')?'esquerdo':e.id.endsWith('-right')?'direito':e.name);
   return abdominalTerms[e.sourceId??'']??anatomyDisplayName(e.id,e.name,e.sourceId);
 };
-export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase,onImaging,onLab,onAbdominalDissection,onUltrasound}:Props) {
+export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase,onImaging,onSplImaging,onLab,onAbdominalDissection,onUltrasound}:Props) {
   const [folder,setFolder]=useState('abdome');
   const [group,setGroup]=useState(0);
   const [planeIndex,setPlaneIndex]=useState(0);
@@ -93,6 +94,7 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
       </li>)}</ul>
       {found.length>shown&&<button onClick={()=>setShown(v=>v+24)}>Mostrar mais estruturas</button>}
     </> : <output>{catalog.length?'Sem malhas desta camada no modelo selecionado. Escolha outra camada ou modelo.':'Carregando índice do modelo…'}</output>}
+    {folder==='abdome'&&<div className="atlas-guide-actions"><button onClick={onSplImaging}>Explorar TC e órgãos do mesmo exame · SPL</button></div>}
     {folder==='abdome'&&<details className="atlas-muscle-card"><summary>Dissecar abdome · modelo didático</summary>
       <p>Abra diretamente a camada. Incisões, segmentos e movimentos simulados não fazem parte da malha de referência e não representam um procedimento real.</p>
       <div className="atlas-guide-tabs">{abdominalDissection.map(([id,label])=><button key={id} onClick={()=>onAbdominalDissection(id)}>{label}</button>)}<button onClick={()=>onCase('PMC13855788-tc')}>Ver TC · exemplo do segmento VII</button></div>
