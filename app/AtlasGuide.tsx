@@ -1,4 +1,4 @@
-import {regionalTracks} from './regional-planes';
+import {regionalTracks,regionalTerms,regionalReading} from './regional-planes';
 import {useState} from 'react';
 import {atlasFolders, matchingAtlasGuide,abdominalTerms,abdominalNotes,abdominalDissection} from './atlas-guide';
 import type {Detail} from './dissection';
@@ -22,6 +22,7 @@ type Props = {
   onLab:(kind:'hand'|'leg'|'heart'|'brain')=>void;
 };
 const labelFor=(e:DetailedCatalogEntry)=>{
+  if(e.sourceId&&regionalTerms[e.sourceId])return regionalTerms[e.sourceId];
   const muscle=muscleCard(e.sourceId);
   if(muscle)return muscle.name+' · '+(e.id.endsWith('-left')?'esquerdo':e.id.endsWith('-right')?'direito':e.name);
   return abdominalTerms[e.sourceId??'']??anatomyDisplayName(e.id,e.name,e.sourceId);
@@ -81,6 +82,7 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
       <p className="atlas-plane-availability" aria-live="polite">{planeEntries.length ? `${planeEntries.length} malhas neste plano do modelo escolhido.` : 'Nenhuma malha deste plano no modelo escolhido.'}</p>
       {unavailable.length>0&&<details className="atlas-plane-missing"><summary>Faltam {unavailable.length} neste modelo</summary><ul>{unavailable.map(id=><li key={id}>{abdominalTerms[id]??id.replace(/_/g,' ')}</li>)}</ul><p>Trocar o modelo pode mostrar outras malhas. Os dois acervos nunca são sobrepostos.</p></details>}
       {activePlane.missing&&<p>{activePlane.missing}</p>}
+      {folder!=='abdome'&&<p><a href={regionalReading(folder,group)} target="_blank" rel="noreferrer">Leitura anatômica · OpenStax</a></p>}
       <a href={track.source} target="_blank" rel="noreferrer">{folder==='abdome'?'Referência anatômica · OpenStax':'Catálogo de malhas · Z-Anatomy / BodyParts3D'}</a>
     </section>}
     {subset.length ? <>
