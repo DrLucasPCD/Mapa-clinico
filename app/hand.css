@@ -513,3 +513,23 @@
 .hand-atlas-pane small a {
   color: #84f2df;
 }
+
+/* Placing live cerebral explanations below the 3D hand prevents gesture
+ * cards from pushing it vertically; the viewport must not flex with its row. */
+.hand-stage .hand-view {
+  flex: none;
+  height: clamp(300px, 48svh, 440px);
+}
+.hand-stage .motor-map {
+  margin: 14px 0 0;
+  grid-template-columns: minmax(110px, 36%) minmax(0, 1fr);
+}
+.hand-stage .motor-map > div:last-child {
+  grid-column: 1 / -1;
+}
+.hand-stage .motor-map h3 {
+  min-height: 2.6em;
+}
+.hand-stage .motor-map .hand-motor-moves {
+  height: 7.2rem;
+}

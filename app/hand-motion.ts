@@ -144,3 +144,24 @@ export function stabilizeSide(
     ? candidate
     : current;
 }
+
+/** Stabilize a wrist-relative skeleton; coherent translation is removed while
+ * flexion/rotation exceeding the sub-mm dead band gets a faster response. */
+export function stabilizeWorld(raw: Point[], prior?: Point[]): Point[] {
+  const wrist = raw[0];
+  return raw.map((p, i) => {
+    const x = p.x - wrist.x,
+      y = p.y - wrist.y,
+      z = p.z - wrist.z,
+      q = prior?.[i];
+    if (!q) return { x, y, z };
+    const dist = Math.hypot(x - q.x, y - q.y, z - q.z);
+    if (dist < 0.0011) return q;
+    const alpha = Math.min(0.78, 0.28 + dist * 18);
+    return {
+      x: q.x + alpha * (x - q.x),
+      y: q.y + alpha * (y - q.y),
+      z: q.z + alpha * (z - q.z),
+    };
+  });
+}

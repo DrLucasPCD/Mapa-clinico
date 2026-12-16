@@ -136,24 +136,10 @@ export default function HandView(props: Props) {
         : new T.Vector3(0, 84, 5);
       const dist = (isolated ? 355 : 405) / Math.min(1, camera.aspect);
       if (follow) {
-        const points = frame.image!;
-        // Match the unmirrored preview. Retain palm foreshortening and relative camera distance.
-        const mid = points[9],
-          wrist = points[0];
-        const palm = Math.hypot(
-          mid.x - wrist.x,
-          mid.y - wrist.y,
-          mid.z - wrist.z,
-        );
-        const zoom = T.MathUtils.clamp(palm * 4.4, 0.78, 1.05);
-        const center = isolated
-          ? anchor
-          : new T.Vector3(0, 74, 0).applyMatrix4(root.matrixWorld);
-        const dx = -(mid.x - 0.5) * 54,
-          dy = (mid.y - 0.5) * 60;
-        center.x += dx;
-        center.y += dy;
-        camera.position.copy(center).add(new T.Vector3(0, 0, dist / zoom));
+        // Keep the origin (wrist) at a fixed screen position. Changes in
+        // detector position/scale should not pan or zoom the lab camera.
+        const center = isolated ? anchor : new T.Vector3(0, 70, 0);
+        camera.position.copy(center).add(new T.Vector3(0, 0, dist));
         camera.up.set(0, 1, 0);
         camera.lookAt(center);
       } else if (

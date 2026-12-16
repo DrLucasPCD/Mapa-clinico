@@ -139,3 +139,32 @@ test('anatomical atlas has all 27 named hand bones on both sides', async () => {
       );
   }
 });
+
+test('wrist-relative stabilization rejects translation and sub-mm jitter, not flexion', async () => {
+  const { stabilizeWorld } = await import('../app/hand-motion.ts');
+  const neutral = [0, 1, 2, 3, 4].flatMap((d) =>
+    Array.from({ length: 4 }, (_, j) => ({
+      x: 0.032 - d * 0.017,
+      y: -0.05 - j * 0.018,
+      z: 0,
+    })),
+  );
+  neutral.unshift({ x: 0, y: 0, z: 0 });
+  const first = stabilizeWorld(neutral);
+  for (const drift of [-0.03, 0, 0.02, 0.05]) {
+    const translated = neutral.map((v, i) => ({
+      x: v.x + drift,
+      y: v.y - drift + (i === 8 ? 0.0004 : 0),
+      z: v.z + drift,
+    }));
+    assert.deepEqual(stabilizeWorld(translated, first), first);
+  }
+  const bent = neutral.map((p, i) =>
+    i === 8 ? { ...p, z: -0.021 } : i === 7 ? { ...p, z: -0.003 } : p,
+  );
+  let output = first;
+  for (let i = 0; i < 4; i++) output = stabilizeWorld(bent, output);
+  assert.ok(output[8].z < -0.018);
+  assert.ok(readHand(output)[1].angles[2] > 9);
+  assert.deepEqual(output[0], { x: 0, y: 0, z: 0 });
+});

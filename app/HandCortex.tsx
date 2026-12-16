@@ -80,9 +80,18 @@ export default function HandCortex({
           O lado indicado é o da mão da pessoa. O destaque mostra o hemisfério
           oposto, não o lado da tela.
         </p>
-        {moving && (
-          <ul className="hand-motor-moves" aria-label="Movimentos observados">
-            {moves.map(
+        <ul
+          className="hand-motor-moves"
+          aria-label="Movimentos observados"
+          tabIndex={0}
+        >
+          {!moving && (
+            <li>
+              <span>Nenhum movimento detectado agora.</span>
+            </li>
+          )}
+          {moving &&
+            moves.map(
               (m, i) =>
                 m && (
                   <li key={i}>
@@ -93,8 +102,7 @@ export default function HandCortex({
                   </li>
                 ),
             )}
-          </ul>
-        )}
+        </ul>
       </div>
       <div>
         <div className="hand-tools">

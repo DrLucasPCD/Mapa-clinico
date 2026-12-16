@@ -17,6 +17,7 @@ import {
   names,
   anatomicalSide,
   stabilizeSide,
+  stabilizeWorld,
   preset,
   joints,
   limits,
@@ -159,7 +160,8 @@ export default function HandLab() {
       vtime = -1,
       side = 0,
       candidate = 0,
-      agree = 0;
+      agree = 0,
+      seenAt = -Infinity;
     const video = preview.current!;
     function close() {
       stopped = true;
@@ -194,17 +196,8 @@ export default function HandLab() {
           const result = model!.detectForVideo(video, t);
           const raw = result.worldLandmarks[0],
             image = result.landmarks[0];
-          const world = raw?.map((p, i) => {
-            const prior = lastPoints?.[i];
-            if (!prior) return p;
-            return {
-              x: p.x * 0.68 + prior.x * 0.32,
-              y: p.y * 0.68 + prior.y * 0.32,
-              z: p.z * 0.68 + prior.z * 0.32,
-            };
-          });
-          const pose = world && readHand(world);
-          if (pose && image) {
+          const poseCheck = raw && readHand(raw);
+          if (poseCheck && image) {
             const prediction = result.handedness[0]?.[0];
             const vote =
               prediction && prediction.score >= 0.65
@@ -212,13 +205,30 @@ export default function HandLab() {
                 : 0;
             agree = vote && vote === candidate ? agree + 1 : 1;
             candidate = vote;
+            const oldSide = side;
             side = stabilizeSide(side, vote, prediction?.score ?? 0, agree);
             if (!side) {
               note('Confirmando se a mão é direita ou esquerda…');
               id = requestAnimationFrame(loop);
               return;
             }
-            const data = filteredPose(pose, previous);
+            if (vote && vote !== side) {
+              // Retain the prior pose while a possible side change is confirmed.
+              id = requestAnimationFrame(loop);
+              return;
+            }
+            const sameTrack = oldSide === side;
+            const world = stabilizeWorld(
+              raw,
+              sameTrack ? lastPoints : undefined,
+            );
+            const pose = readHand(world);
+            if (!pose) {
+              id = requestAnimationFrame(loop);
+              return;
+            }
+            const data = filteredPose(pose, sameTrack ? previous : undefined);
+            seenAt = t;
             previous = data;
             lastPoints = world;
             found(true);
@@ -226,15 +236,17 @@ export default function HandLab() {
             display({ world, image, data, anatomicalHand: side });
             note(side === 1 ? 'Direita · rastreando' : 'Esquerda · rastreando');
           } else {
-            found(false);
-            note('Mostre a mão inteira · leitura pausada');
-            setMoves([]);
-            last.current = { data: preset(0) };
-            previous = undefined;
-            lastPoints = undefined;
-            side = 0;
-            candidate = 0;
-            agree = 0;
+            if (t - seenAt > 360) {
+              found(false);
+              note('Mostre a mão inteira · leitura pausada');
+              setMoves([]);
+            }
+            if (t - seenAt > 900) {
+              last.current = { data: preset(0) };
+              previous = undefined;
+              lastPoints = undefined;
+              side = candidate = agree = 0;
+            }
           }
           if (t - start > 950) {
             speed(Math.round((1000 * frames) / (t - start)));
@@ -365,14 +377,6 @@ export default function HandLab() {
           </button>
         ))}
       </div>
-      <HandCortex
-        right={camera ? frame.anatomicalHand === 1 : manualRight}
-        manual={!camera}
-        paused={paused}
-        moves={moves}
-        select={select}
-        swap={() => switchSide((v) => !v)}
-      />
       <div className="hand-board">
         <aside className="hand-read">
           <h3>
@@ -522,7 +526,11 @@ export default function HandLab() {
               <HandAtlas
                 digit={digit}
                 isolated={isolated}
-                right={live ? frame.anatomicalHand === 1 : manualRight}
+                right={
+                  camera && frame.anatomicalHand
+                    ? frame.anatomicalHand === 1
+                    : manualRight
+                }
               />
             </Suspense>
           ) : (
@@ -614,6 +622,14 @@ export default function HandLab() {
               </div>
             </>
           )}
+          <HandCortex
+            right={camera ? frame.anatomicalHand === 1 : manualRight}
+            manual={!camera}
+            paused={paused}
+            moves={moves}
+            select={select}
+            swap={() => switchSide((v) => !v)}
+          />
         </div>
         <aside className="hand-tendons">
           <h3>
