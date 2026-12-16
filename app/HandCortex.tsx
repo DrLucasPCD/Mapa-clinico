@@ -68,32 +68,22 @@ export default function HandCortex({
   const [, title, desc, color] = regions[region];
   return (
     <section className="motor-map" aria-label="Mapa sensório-motor">
-      <div>
+      <div className="cortex-view">
+        <h3>Cérebro 3D</h3>
         <HandBrain right={right} moving={moving} region={region} levels={levels} />
-        <small>Arraste para girar · 2 cliques para voltar</small>
+        <div className="cortex-key"><strong>Motor · M1</strong><strong>Toque · S1</strong></div>
       </div>
-      <div>
-        <h3>
+      <div className="cortex-live">
+        <h3 className="cortex-side">
           {paused
             ? 'Rastreamento pausado'
             : moving
               ? active.length===2?'Movimento nas duas mãos':'Motor · hemisfério ' + (active[0]==='left'?'esquerdo':'direito')
               : tactile?'Toque · córtex sensorial':'Aguardando movimento ou toque'}
         </h3>
-        <div className="hand-tools">
-          {manual ? (
-            <button onClick={swap}>
-              Mão {right ? 'direita' : 'esquerda'} ⇄
-            </button>
-          ) : (
-            <span>
-              {paused
-                ? 'Mostre a mão inteira'
-                : 'Mão ' + (right ? 'direita' : 'esquerda')}
-            </span>
-          )}
-        </div>
-        <p><strong style={{color:'#42e6cd'}}>Motor (M1):</strong> quanto maior o movimento observado, mais forte a cor. <strong style={{color:'#ffb76a'}}>Sensorial (S1):</strong> acende separadamente quando há indício de toque. A mão direita corresponde principalmente ao hemisfério esquerdo, e vice-versa.</p>
+        {manual&&<div className="hand-tools cortex-hand-select">
+          <button onClick={swap}>Mão {right ? 'direita' : 'esquerda'} ⇄</button>
+        </div>}
         {!paused&&motor.filter(m=>m.level>0).map(m=>(
           <div key={m.side} className="cortex-activity">
             <span>Mão {m.side===1?'direita':'esquerda'} · {m.level<.34?'leve':m.level<.68?'moderado':'intenso'}</span>
@@ -115,8 +105,7 @@ export default function HandCortex({
         </ul>}
         {!manual&&!paused&&(
           <div className="cortex-object">
-            <button onClick={()=>confirmObject(right?1:-1,digit)}>Confirmar toque em objeto · {names[digit]}</button>
-            <small>A câmera não confirma contato com objetos. Use o botão para mostrar o toque no dedo selecionado.</small>
+            <button onClick={()=>confirmObject(right?1:-1,digit)} title="A câmera não confirma contato com objetos.">Confirmar toque em objeto · {names[digit]}</button>
           </div>
         )}
         <ul
@@ -124,9 +113,9 @@ export default function HandCortex({
           aria-label="Movimentos observados"
           tabIndex={0}
         >
-          {(!moving||!moves.some(Boolean)) && (
+          {(moving&&!moves.some(Boolean)) && (
             <li>
-              <span>{moving?'Movimento de punho ou da outra mão.':'Nenhum movimento detectado agora.'}</span>
+              <span>Movimento de punho ou da outra mão.</span>
             </li>
           )}
           {moving &&
@@ -137,13 +126,16 @@ export default function HandCortex({
                     <button onClick={() => select(i)}>
                       {names[i]} · {m}
                     </button>
-                    <span>{gestureContext[m]}</span>
+                    <span className="cortex-gesture-context">{gestureContext[m]}</span>
                   </li>
                 ),
             )}
         </ul>
       </div>
-      <div>
+      <details className="cortex-more">
+        <summary>Como ler o cérebro</summary>
+        <div className="cortex-notes">
+        <p><strong style={{color:'#42e6cd'}}>Motor (M1):</strong> quanto maior o movimento observado, mais forte a cor. <strong style={{color:'#ffb76a'}}>Sensorial (S1):</strong> acende separadamente quando há indício de toque. A mão direita corresponde principalmente ao hemisfério esquerdo, e vice-versa.</p>
         <div className="hand-tools">
           {regions.map(([name, , , ink], i) => (
             <button
@@ -168,7 +160,8 @@ export default function HandCortex({
           </a>
           . Em <a href="https://pubmed.ncbi.nlm.nih.gov/10933447/" target="_blank" rel="noreferrer">estudos de movimento da mão</a>, predomina o hemisfério oposto. O destaque didático indica a região principalmente relacionada a cada lado; não é a única região envolvida. O padrão varia com a tarefa e com a pessoa. A intensidade é visual e não mede força ou atividade cerebral. A câmera estima aproximação entre dedos e palma, mas não confirma contato. Veja o <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8046155/" target="_blank" rel="noreferrer">estudo que mapeou tato nos dedos e palma em S1</a>.
         </p>
-      </div>
+        </div>
+      </details>
     </section>
   );
 }

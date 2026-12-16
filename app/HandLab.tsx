@@ -2,7 +2,7 @@ import HandCortex from './HandCortex';
 import { handAssociation, type Side } from './hand-association';
 import {motorSignal, visualContacts, type MotorSignal, type TouchSignal} from './hand-sensorimotor';
 import { gestureDelta } from './hand-motion';
-import { useEffect, useState, useRef, lazy, Suspense } from 'react';
+import { useEffect, useLayoutEffect, useState, useRef, lazy, Suspense } from 'react';
 const HandAtlas = lazy(() => import('./HandAtlas'));
 import {
   Camera,
@@ -13,6 +13,9 @@ import {
   SlidersHorizontal,
   Scan,
   Activity,
+  ChevronsUp,
+  Maximize,
+  Settings2,
 } from 'lucide-react';
 import HandView, { type Frame } from './HandView';
 import {
@@ -69,6 +72,16 @@ function Trace({
   );
 }
 export default function HandLab() {
+  const shell=useRef<HTMLDialogElement>(null);
+  const [focus,setFocus]=useState(true);
+  const [settings,setSettings]=useState(false);
+  useLayoutEffect(()=>{
+    const el=shell.current;
+    if(!el)return;
+    if(el.open)el.close();
+    if(focus)el.showModal();
+    else el.show();
+  },[focus]);
   const [mode, modeTo] = useState<Mode>('demo');
   const [atlas, setAtlas] = useState(false);
   const [digit, select] = useState(1);
@@ -344,16 +357,20 @@ export default function HandLab() {
     });
   }
   return (
-    <section className="hand-lab" aria-label="Biomecânica da mão">
+    <dialog ref={shell} className={'hand-lab hand-workspace'+(focus?' hand-focus':'')} aria-labelledby="hand-workspace-title" onCancel={e=>{e.preventDefault();if(settings)setSettings(false);else setFocus(false);}}>
       <div className="hand-head">
         <div>
-          <h2>
+          <h2 id="hand-workspace-title">
             <Hand size={23} />
             Mão ao vivo
           </h2>
-          <p>Movimento, articulações e tendões</p>
+
         </div>
-        <div className="hand-tools">
+        <div className="hand-display-buttons">
+          <button id="hand-settings-trigger" aria-expanded={settings} aria-controls="hand-extra" onClick={()=>setSettings(v=>!v)}><Settings2 size={16}/> Ajustes</button>
+          <button onClick={()=>setFocus(v=>!v)}>{focus?<ChevronsUp size={16}/>:<Maximize size={16}/>} {focus?'Menu principal':'Tela inteira'}</button>
+        </div>
+        <div className="hand-tools hand-mode-buttons">
           <button
             aria-pressed={camera}
             onClick={() => change(camera ? 'manual' : 'camera')}
@@ -370,7 +387,7 @@ export default function HandLab() {
           </button>
           <button
             aria-pressed={mode === 'manual'}
-            onClick={() => change('manual')}
+            onClick={() => {change('manual');setSettings(true);}}
           >
             <SlidersHorizontal size={15} />
             Manual
@@ -395,52 +412,62 @@ export default function HandLab() {
           </button>
         ))}
       </div>
-      <div className="hand-board">
-        <aside className="hand-read">
-          <h3>
-            {title}{' '}
-            <em>
-              {live
-                ? fps + ' fps'
-                : camera
-                  ? 'Câmera'
-                  : mode === 'demo'
-                    ? 'Simulação'
-                    : 'Manual'}
-            </em>
-          </h3>
-          <p>
-            {thumb
-              ? 'Metacarpofalângica e interfalângica'
-              : 'Metacarpofalângica e interfalângicas proximal e distal'}
-          </p>
-          {a.map((value, j) => (
-            <label key={j} style={{ color: colors[j] }}>
-              {joints(digit)[j]}
-              <strong>{paused ? '—' : Math.round(value) + '°'}</strong>
-              <input
-                aria-label={joints(digit)[j] + ' do ' + title.toLowerCase()}
-                type="range"
-                min="0"
-                max={limits(digit)[j]}
-                value={Math.round(value)}
-                disabled={camera}
-                style={{ accentColor: colors[j] }}
-                onChange={(e) => manual(j, e.target.valueAsNumber)}
+      <div className="hand-scene" data-camera={camera}>
+        <section className="hand-scene-model" aria-label="Mãos virtuais">
+          <h3>Mãos virtuais</h3>
+          {atlas ? (
+            <Suspense fallback={<p>Carregando atlas da mão…</p>}>
+              <HandAtlas
+                digit={digit}
+                isolated={isolated}
+                right={
+                  camera && frame.anatomicalHand
+                    ? frame.anatomicalHand === 1
+                    : manualRight
+                }
               />
-            </label>
-          ))}
-          <Trace rows={samples} max={110} />
-          {!thumb && (
-            <p>
-              IFD / IFP{' '}
-              <strong>
-                {paused || a[1] < 5
-                  ? '—'
-                  : (a[2] / a[1]).toFixed(2).replace('.', ',')}
-              </strong>
-            </p>
+            </Suspense>
+          ) : (
+            <>
+              <HandView
+                {...{
+                  digit,
+                  isolated,
+                  labels,
+                  hidden,
+                  view,
+                  select,
+                  moves,
+                  skin,
+                }}
+                frame={
+                  camera
+                    ? frame
+                    : { ...frame, anatomicalHand: manualRight ? 1 : -1 }
+                }
+                liveHands={camera?liveHands:undefined}
+                follow={camera && follow}
+                mirrored={mirrored}
+                translate={translate}
+              />
+            </>
           )}
+        </section>
+          <HandCortex
+            right={camera ? (activeHand?.anatomicalHand??frame.anatomicalHand) === 1 : manualRight}
+            manual={!camera}
+            paused={paused}
+            moves={moves}
+            motor={camera?liveMotor:studyMotor?[{...studyMotor,side:manualRight?1:-1}]:[]}
+            touches={[...touches,...(objectTouch?[objectTouch]:[])]}
+            digit={digit}
+            confirmObject={confirmObject}
+            select={select}
+            swap={() => switchSide((v) => !v)}
+          />
+
+        <section className="hand-camera-card" aria-label="Prévia da câmera" hidden={!camera}>
+          <h3>Câmera ao vivo</h3>
           <div
             className={
               'hand-preview' + (mirrored ? ' hand-preview-mirror' : '')
@@ -474,30 +501,42 @@ export default function HandLab() {
               </svg>
             )}
           </div>
-          {camera && (
-            <small>
-              {mirrored ? 'Imagem espelhada' : 'Imagem sem espelho'} ·
-              direita/esquerda são os lados do seu corpo.
-            </small>
-          )}
           {status && <output aria-live="polite">{status}</output>}
-          {liveHands.length===2&&<div className="hand-tools" aria-label="Mão em estudo">
+          <button aria-pressed={mirrored} onClick={()=>setMirrored(v=>!v)}>Espelhar imagem</button>
+        </section>
+      </div>
+      {!camera&&status&&<output className="hand-status" aria-live="polite">{status}</output>}
+      <section className="hand-summary" aria-label="Detalhes do dedo selecionado">
+        <div>
+          <h3>Ângulos · {title}</h3>
+          {liveHands.length===2&&<div className="hand-tools hand-study-side" aria-label="Mão em estudo">
             {([1,-1] as const).map(side=><button key={side} aria-pressed={activeHand?.anatomicalHand===side} onClick={()=>{
               focusRef.current=side;setFocusSide(side);setMoves([]);record([]);const hand=liveHands.find(f=>f.anatomicalHand===side);if(hand){last.current=hand;set(hand)}
-            }}>{side===1?'Estudar direita':'Estudar esquerda'}</button>)}
+            }}>{side===1?'Direita':'Esquerda'}</button>)}
           </div>}
+
+          <div className="hand-values">
+            {a.map((value,j)=><span key={j}>{joints(digit)[j]} <b>{paused?'—':Math.round(value)+'°'}</b></span>)}
+          </div>
+        </div>
+        <div>
+          <h3>Tendões <small>· excursão estimada</small></h3>
+          <div className="hand-values">
+            {mm.map((value,j)=><span key={j}>{thumb?'Flexor longo':j?'Superficial':'Profundo'} <b>{paused?'—':value.toFixed(1).replace('.',',')+' mm'}</b></span>)}
+          </div>
+        </div>
+      </section>
+      <aside hidden={!settings} id="hand-extra" className="hand-extra" aria-label="Ajustes, gráficos e referências">
+        <div className="hand-extra-head"><h3>Ajustes e gráficos</h3><button onClick={()=>{setSettings(false);document.getElementById('hand-settings-trigger')?.focus()}}>Fechar ajustes</button></div>
+        <section className="hand-extra-controls">
+          <h4>Câmera e modelo</h4>
           {camera ? (
             <div className="hand-tools">
               <button aria-pressed={follow} onClick={() => track(!follow)}>
                 <Scan size={15} />{' '}
                 {follow ? 'Seguindo a câmera' : 'Vista livre'}
               </button>
-              <button
-                aria-pressed={mirrored}
-                onClick={() => setMirrored((v) => !v)}
-              >
-                Espelhar imagem
-              </button>
+
               <button
                 aria-pressed={translate}
                 disabled={!follow}
@@ -521,8 +560,6 @@ export default function HandLab() {
               ))}
             </div>
           )}
-        </aside>
-        <div className="hand-stage">
           <div
             className="hand-tools hand-skin-presets"
             aria-label="Modelo da mão"
@@ -567,20 +604,7 @@ export default function HandLab() {
               <RotateCcw size={15} />
             </button>
           </div>
-          {atlas ? (
-            <Suspense fallback={<p>Carregando atlas da mão…</p>}>
-              <HandAtlas
-                digit={digit}
-                isolated={isolated}
-                right={
-                  camera && frame.anatomicalHand
-                    ? frame.anatomicalHand === 1
-                    : manualRight
-                }
-              />
-            </Suspense>
-          ) : (
-            <>
+          {!atlas&&<>
               <div
                 className="hand-tools hand-skin-presets"
                 aria-label="Vista da mão"
@@ -618,34 +642,6 @@ export default function HandLab() {
                   {Math.round(skin * 100)}%
                 </label>
               )}
-              <HandView
-                {...{
-                  digit,
-                  isolated,
-                  labels,
-                  hidden,
-                  view,
-                  select,
-                  moves,
-                  skin,
-                }}
-                frame={
-                  camera
-                    ? frame
-                    : { ...frame, anatomicalHand: manualRight ? 1 : -1 }
-                }
-                liveHands={camera?liveHands:undefined}
-                follow={camera && follow}
-                mirrored={mirrored}
-                translate={translate}
-              />
-              <p>
-                {camera && follow
-                  ? mirrored
-                    ? 'Perspectiva da câmera · imagem espelhada'
-                    : 'Perspectiva da câmera · imagem sem espelho'
-                  : 'Arraste para girar · role para ampliar · toque para identificar'}
-              </p>
               <div className="hand-tools">
                 {[
                   'Pele',
@@ -671,22 +667,51 @@ export default function HandLab() {
                   </button>
                 ))}
               </div>
-            </>
+          </>}
+              <p>
+                {camera && follow
+                  ? mirrored
+                    ? 'Perspectiva da câmera · imagem espelhada'
+                    : 'Perspectiva da câmera · imagem sem espelho'
+                  : 'Arraste para girar · role para ampliar · toque para identificar'}
+              </p>
+        </section>
+        <section className="hand-read"><h4>Articulações · {title}{live?' · '+fps+' fps':''}</h4>
+          <p>
+            {thumb
+              ? 'Metacarpofalângica e interfalângica'
+              : 'Metacarpofalângica e interfalângicas proximal e distal'}
+          </p>
+          {a.map((value, j) => (
+            <label key={j} style={{ color: colors[j] }}>
+              {joints(digit)[j]}
+              <strong>{paused ? '—' : Math.round(value) + '°'}</strong>
+              <input
+                aria-label={joints(digit)[j] + ' do ' + title.toLowerCase()}
+                type="range"
+                min="0"
+                max={limits(digit)[j]}
+                value={Math.round(value)}
+                disabled={camera}
+                style={{ accentColor: colors[j] }}
+                onChange={(e) => manual(j, e.target.valueAsNumber)}
+              />
+            </label>
+          ))}
+          <Trace rows={samples} max={110} />
+          {!thumb && (
+            <p>
+              IFD / IFP{' '}
+              <strong>
+                {paused || a[1] < 5
+                  ? '—'
+                  : (a[2] / a[1]).toFixed(2).replace('.', ',')}
+              </strong>
+            </p>
           )}
-          <HandCortex
-            right={camera ? (activeHand?.anatomicalHand??frame.anatomicalHand) === 1 : manualRight}
-            manual={!camera}
-            paused={paused}
-            moves={moves}
-            motor={camera?liveMotor:studyMotor?[{...studyMotor,side:manualRight?1:-1}]:[]}
-            touches={[...touches,...(objectTouch?[objectTouch]:[])]}
-            digit={digit}
-            confirmObject={confirmObject}
-            select={select}
-            swap={() => switchSide((v) => !v)}
-          />
-        </div>
-        <aside className="hand-tendons">
+
+        </section>
+        <section className="hand-tendons">
           <h3>
             <Activity size={18} />
             Tendões
@@ -722,14 +747,13 @@ export default function HandLab() {
               ? 'Flexione a interfalângica. Veja o flexor longo chegar à falange distal. O cálculo exclui a articulação da base do polegar.'
               : 'Mova apenas a IFD no modo manual. O flexor profundo chega à falange distal. O superficial se insere na falange média, por isso seu gráfico não muda.'}
           </p>
-        </aside>
-      </div>
+        </section>
       <footer>
         Simulação educacional. Os ângulos são aproximados e podem falhar com
         dedos encobertos. O deslizamento é calculado pela soma dos ângulos em
         radianos multiplicados pelos braços de momento médios. A câmera processa
         até duas mãos localmente, sem gravar ou enviar imagens. A leitura de
-        ângulos, tendões e cérebro acompanha só a mão em estudo.{' '}
+        ângulos e tendões acompanha a mão em estudo; o cérebro representa as duas.{' '}
         <a
           href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3124620/"
           target="_blank"
@@ -746,6 +770,7 @@ export default function HandLab() {
           Anatomia
         </a>
       </footer>
-    </section>
+      </aside>
+    </dialog>
   );
 }
