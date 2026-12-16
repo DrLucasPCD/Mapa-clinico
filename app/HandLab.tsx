@@ -98,7 +98,10 @@ export default function HandLab() {
   const display = (f: Frame) => {
     const now = performance.now();
     const before = last.current;
-    if (f.anatomicalHand !== before.anatomicalHand) last.current = f;
+    if (f.anatomicalHand !== before.anatomicalHand) {
+      last.current=f;
+      if(f.world){setMoves([]);record([]);window.clearTimeout(timer.current);}
+    }
     else if (!f.world || now - sample.current >= 75) {
       const delta = gestureDelta(before.data, f.data, f.world ? 5 : 0.4);
       if (delta.some(Boolean)) {
