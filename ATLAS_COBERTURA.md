@@ -18,6 +18,17 @@ as do tronco/pelve femininos são NIH HRA, CC BY 4.0. Consulte
 | Mão / pé / articulações | Ossos, ligamentos selecionados, nervos e vasos; laboratórios de movimento preservados | Não representa parâmetros biomecânicos medidos nem todos os ligamentos/articulações como malhas separadas. |
 | Músculos / pele | Fáscias selecionadas; fichas de origem, inserção e ação para seis músculos | Não há ficha verificada de todas as 3.478 estruturas nem coordenadas de fixação. Pele, fáscias e dissecção são parciais. |
 
+## Coração, tórax, cabeça e pescoço: roteiros guiados
+
+No acervo masculino há nove roteiros com 28 planos de estudo. Eles separam
+câmaras e fluxo, aparelho valvar e circulação coronariana; topografia do tórax,
+árvore brônquica e hilos; base craniana e face, nervos cranianos e planos
+cervicais. Cada plano permite isolar uma malha presente e voltar ao conjunto.
+Leitura anatômica e catálogo de malhas têm links separados. A opção no modelo
+feminino troca o acervo, sem sobrepor os corpos. Os roteiros não equivalem a
+malhas independentes dos forames, volumes de segmentos pulmonares, fascículos
+ou simulação individual do aparelho valvar.
+
 ## Abdome: detalhes complementares
 Em cada camada a lista corresponde a um único acervo. O tronco feminino inclui
 ductos hepáticos e cístico, ramos porta direito/esquerdo, quatro porções do
@@ -29,6 +40,13 @@ Sem plexos celíaco/mesentérico individualizados, segmentação vascular comple
 ou todas as variantes. [OpenStax: fígado, pâncreas e vesícula](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder).
 
 ### Roteiros de relações em profundidade
+São cinco roteiros e 21 planos. O canal inguinal, a bainha do reto, a bolsa
+omental e a fáscia renal têm referências por estruturas vizinhas e estudos
+vinculados quando disponíveis, sem superfícies inventadas. Os roteiros separam
+os pedículos renais direito e esquerdo, situam o plexo celíaco e relacionam
+vasos pancreaticoduodenais e variantes dos ductos às malhas disponíveis.
+O padrão de cada acervo não é uma representação de todas as variantes.
+
 - **Parede:** linha alba e retos, oblíquos, plano profundo com transverso e
   parede posterior com psoas e rins. Sem bainha do reto e canal inguinal completos.
 - **Ductos:** hepáticos → cístico e colédoco → pâncreas e duodeno descendente.
