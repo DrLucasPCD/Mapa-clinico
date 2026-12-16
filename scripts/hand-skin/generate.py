@@ -34,7 +34,7 @@ for h,c,depth,width,xx in [(55,-.15,.67,1.05,-5),(70,.20,.54,.91,-5)]:
     palm+=depth*np.exp(-((y-curve)/width)**2-((x-xx)/27)**4)*np.clip(z/9,0,1)
 palm+=.55*np.exp(-((x-(11+.012*(y-34)**2))/1.55)**2-((y-42)/19)**4)*np.clip(z/10,0,1)
 field=palm.copy()
-def shaft(coords,bone,r0,r1,cap0,cap1):
+def shaft(coords,bone,r0,r1,cap0,cap1,distal=False):
     a,b,n,side=map(lambda p:np.asarray(p,dtype=float),[bone['start'],bone['end'],bone['normal'],bone['radial']])
     direction=b-a
     length=np.linalg.norm(direction)
@@ -43,6 +43,10 @@ def shaft(coords,bone,r0,r1,cap0,cap1):
     along=loc@direction
     t=np.clip(along/length,0,1)
     rad=r0+(r1-r0)*t
+    if distal:
+        # Distal pads get rounder toward their tips and slightly fuller
+        # on the palmar surface; the free nail edge remains on the dorsum.
+        rad=rad*(1-.115*np.clip((t-.74)/.26,0,1)**2)
     du=loc@side
     dv=loc@n
     depth=np.where(along<0,along/cap0,np.where(along>length,(along-length)/cap1,0))
@@ -54,7 +58,7 @@ for i,chain in enumerate(digits):
     for j,bone in enumerate(chain):
         if i and not j: continue
         r0,r1=size[i][j:j+2]
-        shape,t=shaft(grid,bone,r0,r1, r0*.78, r1*(.54 if j==len(chain)-1 else .67))
+        shape,t=shaft(grid,bone,r0,r1, r0*.78, r1*((.78,.92,.87,.83,.85)[i] if j==len(chain)-1 else .67),j==len(chain)-1)
         shape=shape.reshape(x.shape)
         dlevel=shape if dlevel is None else merge(dlevel,shape,3.6)
     # Reduce neighboring-digit blend beyond the bases, so gaps stay open.
@@ -115,8 +119,12 @@ for i,chain in enumerate(digits):
 xx,yy,zz=vert.T
 volar=np.clip((zz+2)/14,0,1)
 mottle=(np.sin(xx*.16+yy*.069)*np.sin(yy*.31+zz*.45)+.5*np.sin(xx*.28-yy*.28-zz*.3))
-tip=np.clip((yy-119)/58,0,1)
-skin=np.tile([.58,.327,.248],(N,1))+volar[:,None]*[.034,.035,.029]+mottle[:,None]*[.016,.012,.010]+tip[:,None]*[.025,-.017,-.010]
+tip=np.clip((yy-119)/59,0,1)
+# Low amplitude warmer distal volumes and ragged, faint dorsal pigment.
+tip_mottle=tip*(.6+np.sin(xx*.43-yy*.12+zz*.3)*.24)
+dorsal=np.clip((-zz-1)/9,0,1)
+freckle=dorsal*np.maximum(0,np.sin(xx*.32-yy*.19)*np.sin(xx*.21+yy*.22)-.64)
+skin=np.tile([.58,.327,.248],(N,1))+volar[:,None]*[.034,.035,.029]+mottle[:,None]*[.016,.012,.010]+tip_mottle[:,None]*[.034,-.018,-.007]-freckle[:,None]*[.018,.023,.021]
 pigment[:]=np.clip(skin*255,0,255).astype('u1')
 assert len(vert)<65535
 def pack(a):return base64.b64encode(a.tobytes()).decode()
