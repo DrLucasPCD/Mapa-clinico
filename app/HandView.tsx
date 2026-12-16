@@ -20,6 +20,7 @@ export type Frame = {
 };
 type Props = {
   frame: Frame;
+  liveHands?:readonly Frame[];
   digit: number;
   moves: string[];
   skin: number;
@@ -50,6 +51,9 @@ export default function HandView(props: Props) {
       return;
     }
     const { root, parts, pose, jointGroups } = createHand();
+    let second:ReturnType<typeof createHand>|undefined;
+    const paletteParts=()=>second?.root.visible?[...parts,...second.parts]:root.visible?parts:[];
+    let secondSide:number|undefined, secondWrist:T.Vector3|undefined, primaryWrist:T.Vector3|undefined;
     pose(preset(0));
     parts.push(createContinuousSkin(root, jointGroups));
     const canvas = renderer.domElement;
@@ -107,7 +111,7 @@ export default function HandView(props: Props) {
         camera,
       );
       const hit = ray.intersectObjects(
-        parts.filter((m) => m.visible && m.userData.layer !== 'Pele'),
+        paletteParts().filter((m) => m.visible && m.userData.layer !== 'Pele'),
       )[0];
       pick(hit?.object.userData.label ?? '');
       if (hit && hit.object.userData.digit >= 0)
@@ -133,6 +137,14 @@ export default function HandView(props: Props) {
       const { frame, digit, labels, hidden, isolated, view } = cur;
       if (last && (view !== last.view || isolated !== last.isolated)) pick('');
       const follow = cur.follow && !!frame.world;
+      const hands=cur.liveHands;
+      const primary=hands?.find(h=>h.anatomicalHand===frame.anatomicalHand);
+      const other=primary?hands?.find(h=>h!==primary):undefined;
+      const dual=!!(primary&&other&&!isolated);
+      root.visible=hands===undefined||!!primary;
+      if(dual&&!second){second=createHand();second.parts.push(createContinuousSkin(second.root,second.jointGroups));scene.add(second.root)}
+      if(second)second.root.visible=dual;
+      host.dataset.renderedHands=String((root.visible?1:0)+(dual?1:0));
       const w = host.clientWidth,
         h = host.clientHeight;
       if (!w || !h) return;
@@ -192,6 +204,27 @@ export default function HandView(props: Props) {
         root.scale.x = frame.anatomicalHand ?? 1;
         root.updateMatrixWorld(true);
       }
+      if(dual&&second&&other&&primary){
+        const place=(hand:Frame, role:number)=>{
+          const wrist=hand.image?.[0];
+          if(follow&&cur.translate&&wrist)return new T.Vector3((wrist.x-.5)*364,(.55-wrist.y)*320-24,0);
+          return new T.Vector3(role*112,0,0);
+        };
+        const primaryPosition=place(primary,primary.anatomicalHand??1);
+        if(!primaryWrist||last?.frame.anatomicalHand!==frame.anatomicalHand)primaryWrist=primaryPosition;
+        else primaryWrist.lerp(primaryPosition,.70);
+        root.position.copy(primaryWrist);
+        const otherPosition=place(other,other.anatomicalHand??-1);
+        if(secondSide!==other.anatomicalHand||!secondWrist)secondWrist=otherPosition;
+        else secondWrist.lerp(otherPosition,.55);
+        secondSide=other.anatomicalHand;
+        second.root.position.copy(secondWrist);
+        second.pose(other.data,follow?other.world:undefined,other.anatomicalHand,
+          follow&&other.world?(palmOrientation(other.world,other.anatomicalHand??1)??undefined):undefined,
+          cur.skin<.995||hidden.includes('Pele'));
+        if(!follow)second.root.scale.x=other.anatomicalHand??1;
+        scene.updateMatrixWorld(true);
+      }else{secondWrist=undefined;secondSide=undefined;primaryWrist=undefined}
       controls.enabled = !follow;
       const group = jointGroups[digit];
       const anchor = isolated
@@ -199,7 +232,14 @@ export default function HandView(props: Props) {
         : new T.Vector3(0, 84, 5);
       const dist =
         (isolated ? 355 : follow ? 510 : 405) / Math.min(1, camera.aspect);
-      if (follow) {
+      if(dual){
+        const center=new T.Vector3(0,62,0),distance=790/Math.min(1,camera.aspect);
+        if(follow){
+          camera.position.set(0,62,distance);camera.up.set(0,1,0);camera.lookAt(center);
+        }else if(!last||last.follow||last.liveHands?.length!==2||last.view!==view||resized){
+          controls.target.copy(center);camera.up.set(0,1,0);camera.position.copy(center).add(new T.Vector3(0,0,distance));controls.update();
+        }
+      } else if (follow) {
         // Center on the first pose, then keep the camera fixed. Bound
         // subsequent travel only when the model approaches a canvas edge.
         const limits = new T.Box3().expandByPoint(root.position);
@@ -213,7 +253,7 @@ export default function HandView(props: Props) {
           );
         }
         if (
-          !liveCenter ||
+          last?.liveHands?.length===2 || !liveCenter ||
           last?.frame.anatomicalHand !== frame.anatomicalHand ||
           last?.view !== view
         ) {
@@ -271,7 +311,7 @@ export default function HandView(props: Props) {
         camera.position.copy(anchor).addScaledVector(dir.normalize(), dist);
         controls.update();
       }
-      for (const m of parts) {
+      for (const m of paletteParts()) {
         const { digit: d, layer } = m.userData;
         const solid = cur.skin >= 0.995;
         const skinId = m.userData.id as string;
@@ -319,7 +359,7 @@ export default function HandView(props: Props) {
       const projected = ids
         .flatMap(([id, title]) => {
           const m = parts.find((p) => p.visible && p.userData.id === id);
-          if (!m || !labels) return [];
+          if (!m || !labels || !root.visible) return [];
           if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
           const p = m.geometry
             .boundingBox!.getCenter(new T.Vector3())
@@ -369,7 +409,7 @@ export default function HandView(props: Props) {
       canvas.removeEventListener('webglcontextrestored', restored);
       canvas.removeEventListener('pointerdown', down);
       canvas.removeEventListener('pointerup', tap);
-      for (const m of parts) {
+      for (const m of [...parts,...(second?.parts??[])]) {
         if (m instanceof T.SkinnedMesh) m.skeleton.dispose();
         m.geometry.dispose();
         m.material.dispose();

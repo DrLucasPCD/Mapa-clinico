@@ -1,4 +1,5 @@
 import HandBrain from './HandBrain';
+import {activeHemisphereIds} from './hand-association';
 import { useState } from 'react';
 import { names, motorSide } from './hand-motion';
 const gestureContext: Record<string, string> = {
@@ -35,6 +36,7 @@ export default function HandCortex({
   right,
   paused,
   moves,
+  movingSides,
   select,
   manual,
   swap,
@@ -42,17 +44,19 @@ export default function HandCortex({
   right: boolean;
   paused: boolean;
   moves: string[];
+  movingSides?:readonly number[];
   select: (i: number) => void;
   manual: boolean;
   swap: () => void;
 }) {
   const [region, choose] = useState(1);
-  const moving = !paused && moves.some(Boolean);
+  const active=movingSides?activeHemisphereIds(movingSides):undefined;
+  const moving = !paused && (active?active.length>0:moves.some(Boolean));
   const [, title, desc, color] = regions[region];
   return (
     <section className="motor-map" aria-label="Mapa sensório-motor">
       <div>
-        <HandBrain right={right} moving={moving} region={region} />
+        <HandBrain right={right} moving={moving} region={region} hemispheres={active} />
         <small>Arraste para girar · 2 cliques para voltar</small>
       </div>
       <div>
@@ -60,7 +64,7 @@ export default function HandCortex({
           {paused
             ? 'Rastreamento pausado'
             : moving
-              ? 'Hemisfério ' + motorSide(right)
+              ? active?.length===2?'Hemisférios esquerdo e direito':'Hemisfério ' + (active?.length===1?(active[0]==='left'?'esquerdo':'direito'):motorSide(right))
               : 'Aguardando movimento'}
         </h3>
         <div className="hand-tools">
@@ -77,7 +81,7 @@ export default function HandCortex({
           )}
         </div>
         <p>
-          O lado indicado é o da mão da pessoa. O destaque mostra o hemisfério
+          Mão direita → córtex motor esquerdo; mão esquerda → córtex motor direito. O lado indicado é o da mão da pessoa. O destaque mostra o hemisfério
           oposto, não o lado da tela.
         </p>
         <ul
@@ -85,9 +89,9 @@ export default function HandCortex({
           aria-label="Movimentos observados"
           tabIndex={0}
         >
-          {!moving && (
+          {(!moving||!moves.some(Boolean)) && (
             <li>
-              <span>Nenhum movimento detectado agora.</span>
+              <span>{moving?'Movimento de punho ou da outra mão.':'Nenhum movimento detectado agora.'}</span>
             </li>
           )}
           {moving &&
@@ -127,8 +131,7 @@ export default function HandCortex({
           >
             redes sobrepostas no córtex sensório-motor
           </a>
-          . As cores são um esquema de ensino: o padrão varia com a tarefa e com
-          a pessoa. A câmera mede o movimento da mão, não a atividade cerebral.
+          . Em <a href="https://pubmed.ncbi.nlm.nih.gov/10933447/" target="_blank" rel="noreferrer">estudos de movimento da mão</a>, predomina o hemisfério oposto. O destaque didático indica a região principalmente relacionada a cada lado; não é a única região envolvida. O padrão varia com a tarefa e com a pessoa. A câmera mede o movimento da mão, não a atividade cerebral.
         </p>
       </div>
     </section>

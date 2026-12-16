@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { loadDetailedManifest, loadDetailedModel } from './detailed-models';
 import { brainRegions } from './brain-function';
 
-type State = { right: boolean; moving: boolean; region: number; leg?: boolean };
+type State = { right: boolean; moving: boolean; region: number; leg?: boolean; hemispheres?:readonly ('left'|'right')[] };
 export default function HandBrain(props: State) {
   const host = useRef<HTMLDivElement>(null);
   const [status, note] = useState('Carregando encéfalo 3D…');
@@ -17,9 +17,10 @@ export default function HandBrain(props: State) {
       moving: props.moving,
       region: props.region,
       leg: props.leg,
+      hemispheres:props.hemispheres,
     };
     draw.current(latest.current);
-  }, [props.right, props.moving, props.region, props.leg]);
+  }, [props.right, props.moving, props.region, props.leg,props.hemispheres]);
   useEffect(() => {
     const el = host.current!;
     let dead = false,
@@ -94,19 +95,17 @@ export default function HandBrain(props: State) {
         // Contralateral meshes in this atlas include mirrored winding.
         orientAtlas(m.geometry);
       }
-      draw.current = ({ right, moving, region }) => {
-        const motor = right
-          ? brainRegions.leftMotor.mesh
-          : brainRegions.motor.mesh;
-        const keys = [
-          latest.current.leg
-            ? ''
-            : motor.replace('precentral', 'middle-frontal'),
-          motor,
-          motor.replace('precentral', 'postcentral'),
-        ];
+      draw.current = ({ right, moving, region,hemispheres }) => {
+        const keys = new Map<string,number>();
+        for(const side of hemispheres??[right?'left':'right']){
+          const motor=side==='left'?brainRegions.leftMotor.mesh:brainRegions.motor.mesh;
+          if(!latest.current.leg)keys.set(motor.replace('precentral','middle-frontal'),0);
+          keys.set(motor,1);
+          keys.set(motor.replace('precentral','postcentral'),2);
+        }
+        el.dataset.motorHemispheres=moving?(hemispheres??[right?'left':'right']).join(','):'';
         for (const m of targets) {
-          const k = keys.indexOf(m.userData.anatomyId);
+          const k = keys.get(m.userData.anatomyId)??-1;
           const mat = m.material;
           mat.emissive.setHex(0);
           mat.color.setHex(0xca9b8c);
@@ -144,7 +143,7 @@ export default function HandBrain(props: State) {
             );
         }
         for (const m of targets) {
-          const use = moving && keys.includes(m.userData.anatomyId);
+          const use = moving && keys.has(m.userData.anatomyId);
           if (m.material.vertexColors !== use) {
             m.material.vertexColors = use;
             m.material.needsUpdate = true;

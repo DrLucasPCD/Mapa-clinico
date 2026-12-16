@@ -1,4 +1,5 @@
 import HandCortex from './HandCortex';
+import { handAssociation, handMotionObserved, type Side } from './hand-association';
 import { gestureDelta } from './hand-motion';
 import { useEffect, useState, useRef, lazy, Suspense } from 'react';
 const HandAtlas = lazy(() => import('./HandAtlas'));
@@ -15,8 +16,6 @@ import {
 import HandView, { type Frame } from './HandView';
 import {
   names,
-  anatomicalSide,
-  stabilizeSide,
   stabilizeWorld,
   alignHandProjection,
   preset,
@@ -84,7 +83,10 @@ export default function HandLab() {
   const [history, record] = useState<Pose[]>([]);
   const [status, note] = useState('');
   const [fps, speed] = useState(0);
-  const [detected, found] = useState(false);
+  const [movingSides,setMovingSides]=useState<Side[]>([]);
+  const [liveHands, setLiveHands] = useState<Frame[]>([]);
+  const [focusSide,setFocusSide]=useState<Side>(1);
+  const focusRef=useRef<Side>(1);
   const preview = useRef<HTMLVideoElement>(null);
   const cursor = useRef(0);
   const sample = useRef(0);
@@ -126,7 +128,8 @@ export default function HandLab() {
       }
       if (m !== 'manual') record([]);
       note('');
-      found(false);
+      setLiveHands([]);
+      setMovingSides([]);
       speed(0);
       modeTo(m);
     }
@@ -154,18 +157,9 @@ export default function HandLab() {
       model:
         | Awaited<ReturnType<typeof import('./hand-tracker').tracker>>
         | undefined;
-    let lastPoints: Frame['world'];
-    let renderedPoints: Frame['world'];
-    let id = 0,
-      then = 0,
-      previous: Pose | undefined,
-      frames = 0,
-      start = performance.now(),
-      vtime = -1,
-      side = 0,
-      candidate = 0,
-      agree = 0,
-      seenAt = -Infinity;
+    const associate=handAssociation(p=>!!readHand(p));
+    const tracks=new Map<Side,{at:number;movingUntil:number;world:NonNullable<Frame['world']>;frame:Frame}>();
+    let id=0,then=0,frames=0,start=performance.now(),vtime=-1, frameAt=0, stale=false;
     const video = preview.current!;
     function close() {
       stopped = true;
@@ -181,7 +175,8 @@ export default function HandLab() {
       set((f) => ({ data: f.data }));
       note(message);
       modeTo('manual');
-      found(false);
+      setLiveHands([]);
+      setMovingSides([]);
     }
     const onVisibility = () => {
       if (document.hidden) stop('Câmera desligada ao sair da página.');
@@ -189,6 +184,7 @@ export default function HandLab() {
     document.addEventListener('visibilitychange', onVisibility);
     function loop(t: number) {
       if (stopped) return;
+      if(frameAt&&t-frameAt>480&&!stale){stale=true;setLiveHands([]);setMoves([]);setMovingSides([]);note('Imagem da câmera pausada');}
       if (
         t - then >= 55 &&
         video.readyState >= 2 &&
@@ -196,76 +192,35 @@ export default function HandLab() {
       ) {
         then = t;
         vtime = video.currentTime;
+        stale=false;frameAt=t;
         try {
           const result = model!.detectForVideo(video, t);
-          const raw = result.worldLandmarks[0],
-            image = result.landmarks[0];
-          const poseCheck = raw && readHand(raw);
-          if (poseCheck && image) {
-            const prediction = result.handedness[0]?.[0];
-            const vote =
-              prediction && prediction.score >= 0.65
-                ? anatomicalSide(prediction.categoryName)
-                : 0;
-            agree = vote && vote === candidate ? agree + 1 : 1;
-            candidate = vote;
-            const oldSide = side;
-            side = stabilizeSide(side, vote, prediction?.score ?? 0, agree);
-            if (!side) {
-              note('Confirmando se a mão é direita ou esquerda…');
-              id = requestAnimationFrame(loop);
-              return;
-            }
-            if (vote && vote !== side) {
-              // Retain the prior pose while a possible side change is confirmed.
-              id = requestAnimationFrame(loop);
-              return;
-            }
-            const sameTrack = oldSide === side;
-            const world = stabilizeWorld(
-              raw,
-              sameTrack ? lastPoints : undefined,
-            );
-            const pose = readHand(world);
-            if (!pose) {
-              id = requestAnimationFrame(loop);
-              return;
-            }
-            const data = filteredPose(pose, sameTrack ? previous : undefined);
-            seenAt = t;
-            previous = data;
-            lastPoints = world;
-            found(true);
-            frames++;
-            const renderWorld = alignHandProjection(
-              world,
-              image,
-              video.videoWidth / video.videoHeight,
-            );
-            renderedPoints = stabilizeWorld(
-              renderWorld,
-              sameTrack ? renderedPoints : undefined,
-            );
-            display({
-              world: renderedPoints,
-              image,
-              data,
-              anatomicalHand: side,
-            });
-            note(side === 1 ? 'Direita · rastreando' : 'Esquerda · rastreando');
-          } else {
-            if (t - seenAt > 360) {
-              found(false);
-              note('Mostre a mão inteira · leitura pausada');
-              setMoves([]);
-            }
-            if (t - seenAt > 900) {
-              last.current = { data: preset(0) };
-              previous = undefined;
-              lastPoints = renderedPoints = undefined;
-              side = candidate = agree = 0;
-            }
+          const observations=associate(result,t);
+          for (const observation of observations) {
+            const {side, image}=observation;
+            const saved=tracks.get(side);
+            const prior=saved&&t-saved.at<360?saved:undefined;
+            const world=stabilizeWorld(observation.world,prior?.world);
+            const pose=readHand(world);
+            if(!pose)continue;
+            const render=alignHandProjection(world,image,video.videoWidth/video.videoHeight);
+            const frame:Frame={world:stabilizeWorld(render,prior?.frame.world),image,data:filteredPose(pose,prior?.frame.data),anatomicalHand:side};
+            const movingUntil=handMotionObserved(frame,prior?.frame)?t+460:prior?.movingUntil??0;
+            tracks.set(side,{at:t,movingUntil,world,frame});
           }
+          const hands=observations.flatMap(o=>{const track=tracks.get(o.side);return track?.at===t?[track.frame]:[]});
+          setLiveHands(hands);
+          setMovingSides(observations.filter(o=>(tracks.get(o.side)?.movingUntil??0)>t).map(o=>o.side));
+          const active=hands.find(hand=>hand.anatomicalHand===focusRef.current)??hands[0];
+          if(active){
+            frames++;
+            display(active);
+            note(hands.length===2?'Duas mãos · rastreando':active.anatomicalHand===1?'Direita · rastreando':'Esquerda · rastreando');
+          }else{
+            note('Mostre as mãos inteiras e separadas · leitura pausada');
+            setMoves([]);
+          }
+          for(const [side,track] of tracks)if(t-track.at>=480)tracks.delete(side);
           if (t - start > 950) {
             speed(Math.round((1000 * frames) / (t - start)));
             frames = 0;
@@ -329,8 +284,9 @@ export default function HandLab() {
     mm = excursion(digit, a);
   const samples = history.map((p) => p[digit].angles);
   const camera = mode === 'camera',
-    live = camera && detected,
-    paused = camera && !detected;
+    live = camera && liveHands.length>0,
+    paused = camera && !liveHands.length;
+  const activeHand=liveHands.find(hand=>hand.anatomicalHand===focusSide)??liveHands[0];
   const title = names[digit],
     thumb = digit === 0;
   function manual(j: number, v: number) {
@@ -458,19 +414,19 @@ export default function HandLab() {
             />
             {live && (
               <svg viewBox="0 0 1 1" preserveAspectRatio="none">
-                {frame.image?.map(({ x, y }, i) => (
+                {liveHands.flatMap(hand=>hand.image?.map(({ x, y }, i) => (
                   <circle
-                    key={i}
+                    key={hand.anatomicalHand+':'+i}
                     cx={x}
                     cy={y}
                     r=".012"
                     fill={
                       i > digit * 4 && i <= digit * 4 + 4
-                        ? '#ffbd64'
-                        : '#43fbe4'
+                        && hand===activeHand ? '#ffbd64'
+                        : hand.anatomicalHand===1?'#43fbe4':'#b4a4ff'
                     }
                   />
-                ))}
+                ))??[])}
               </svg>
             )}
           </div>
@@ -480,7 +436,12 @@ export default function HandLab() {
               direita/esquerda são os lados do seu corpo.
             </small>
           )}
-          {status && <output>{status}</output>}
+          {status && <output aria-live="polite">{status}</output>}
+          {liveHands.length===2&&<div className="hand-tools" aria-label="Mão em estudo">
+            {([1,-1] as const).map(side=><button key={side} aria-pressed={activeHand?.anatomicalHand===side} onClick={()=>{
+              focusRef.current=side;setFocusSide(side);setMoves([]);record([]);const hand=liveHands.find(f=>f.anatomicalHand===side);if(hand){last.current=hand;set(hand)}
+            }}>{side===1?'Estudar direita':'Estudar esquerda'}</button>)}
+          </div>}
           {camera ? (
             <div className="hand-tools">
               <button aria-pressed={follow} onClick={() => track(!follow)}>
@@ -629,6 +590,7 @@ export default function HandLab() {
                     ? frame
                     : { ...frame, anatomicalHand: manualRight ? 1 : -1 }
                 }
+                liveHands={camera?liveHands:undefined}
                 follow={camera && follow}
                 mirrored={mirrored}
                 translate={translate}
@@ -668,10 +630,11 @@ export default function HandLab() {
             </>
           )}
           <HandCortex
-            right={camera ? frame.anatomicalHand === 1 : manualRight}
+            right={camera ? (activeHand?.anatomicalHand??frame.anatomicalHand) === 1 : manualRight}
             manual={!camera}
             paused={paused}
             moves={moves}
+            movingSides={camera?movingSides:undefined}
             select={select}
             swap={() => switchSide((v) => !v)}
           />
@@ -718,7 +681,8 @@ export default function HandLab() {
         Simulação educacional. Os ângulos são aproximados e podem falhar com
         dedos encobertos. O deslizamento é calculado pela soma dos ângulos em
         radianos multiplicados pelos braços de momento médios. A câmera processa
-        uma mão localmente, sem gravar ou enviar imagens.{' '}
+        até duas mãos localmente, sem gravar ou enviar imagens. A leitura de
+        ângulos, tendões e cérebro acompanha só a mão em estudo.{' '}
         <a
           href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3124620/"
           target="_blank"
