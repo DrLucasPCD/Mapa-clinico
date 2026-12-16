@@ -14,7 +14,8 @@ import {clinicalBody} from './clinical-body';
 import {diseaseGeometry} from './disease-geometry';
 import type {Effect} from './disease-model';
 import AtlasSurface from './AtlasSurface';
-import { loadDetailedModel, detailedStructureMatches, loadStandaloneSkin } from './detailed-models';
+import { loadDetailedModel, detailedStructureMatches, loadStandaloneSkin, getDetailedCatalog, detailedModelBounds } from './detailed-models';
+import { keyForAtlasScope, pendingUnifiedFiles, unifiedFilter, type UnifiedEntry } from './atlas-unified';
 import { relativeSlice, type AtlasGuide } from './atlas-slice';
 import { atlasMetricCut, atlasMetricPlanes, atlasMetricRange, type AtlasMetricPlane } from './atlas-metric';
 import './atlas-metric.css';
@@ -32,6 +33,13 @@ export type AtlasProps = {
   sourceOverview?: string;
   studio?: boolean;
   frameRegion?: boolean;
+  /** Assemble one reference body; visibility does not rebuild the viewer. */
+  unified?: boolean;
+  visibleSystems?: readonly string[];
+  visibleStructures?: readonly string[];
+  /** Increment only on explicit ‘frame visible structures’ action. */
+  frameRequest?: number;
+  frameStructures?: readonly string[];
   studioSkin?: boolean;
   standaloneSkinUrl?: string;
   studioSkeleton?: boolean;
@@ -71,6 +79,7 @@ export default function Atlas(props: AtlasProps) {
   const host = useRef<HTMLDivElement>(null),
     current = useRef(props);
   current.current = props;
+  const buildOrgansKey=props.unified?keyForAtlasScope(props.organs):props.organs;
   const metricBounds = useRef<((selection: string) => T.Box3 | null) | null>(null);
   const metricClip = useRef<{ plane: AtlasMetricPlane; metres: number } | null>(null);
   const [metricRevision, setMetricRevision] = useState(0);
@@ -161,23 +170,39 @@ export default function Atlas(props: AtlasProps) {
     let visibleMarkerMeshes: T.Mesh[] = [];
     const match = (m: T.Mesh, id: string) =>
       detailedStructureMatches(m, id);
-    const loading = props.standaloneSkinUrl ? loadStandaloneSkin(props.standaloneSkinUrl) : props.studioSkin ? Promise.resolve().then(()=>{
+    const unified=Boolean(props.unified&&!props.surgery&&!props.originalBody&&!props.disease&&!props.standaloneSkinUrl&&!props.studioSkin);
+    const variant=props.modelVariant??'male';
+    const loadPriority = (p:AtlasProps)=>({systems:p.visibleSystems,structures:p.visibleStructures,system:p.system});
+    let catalog:UnifiedEntry[]=[];
+    let askingCatalog=false, catalogError=false, pendingLayer=false, requestedFilterChanged=false;
+    let oldSystems:AtlasProps['visibleSystems'],oldStructures:AtlasProps['visibleStructures'],oldSystem:string|undefined;
+    const residentFiles=new Set<string>(),failedFiles=new Set<string>();
+    let layerPredicate:ReturnType<typeof unifiedFilter>|null=null;
+    let framedRequest=props.frameRequest??0;
+    let meshRevision=0,visibilitySignature="";
+    if(unified)renderer.domElement.dataset.atlasModel=variant;
+    const loadBase = () => props.standaloneSkinUrl ? loadStandaloneSkin(props.standaloneSkinUrl) : props.studioSkin ? Promise.resolve().then(()=>{
       const [skin,...otherLayers]=wall('abdomen');
       otherLayers.forEach(m=>{m.geometry.dispose();(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>mat.dispose());});
       const group=new T.Group();group.add(skin);return group;
     }) : props.originalBody ? Promise.resolve().then(() => clinicalBody(props.modelVariant === 'female')) : loadDetailedModel(props.modelVariant ?? 'male', (message) => { if (!disposed) setStatus(message); }, props.organs, props.sourceOverview, props.studioSkeleton, ()=>disposed);
-    loading.then(
-      (group) => {
+    function acceptGroup(group:T.Group,first:boolean) {
         if (disposed) { group.traverse((o) => { if (o instanceof T.Mesh) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); } }); return; }
-        model = group;
-        lastReset=-1;
-        if(props.surgery){
+        const incoming=group.children.slice();
+        if(first){
+          model=group;
+          lastReset=-1;
+          scene.add(model);
+        }else{
+          model.add(...group.children.slice());
+        }
+        if(first&&props.surgery){
           for(const layer of wall(props.surgery.field))model.add(layer);
           operation=dissection(renderer.domElement,camera,model,meshes,()=>current.current.surgery);
         }
-        scene.add(model);
         model.updateMatrixWorld(true);
-        model.traverse((o) => {
+        const batch=first?model.children:incoming;
+        for(const obj of batch)obj.traverse((o) => {
           if (!(o instanceof T.Mesh)) return;
           const m = o as T.Mesh;
           const source = Array.isArray(m.material) ? m.material : [m.material];
@@ -201,13 +226,17 @@ export default function Atlas(props: AtlasProps) {
           m.userData.center = m.geometry
             .boundingBox!.getCenter(new T.Vector3())
             .applyMatrix4(m.matrixWorld);
+          if(unified)m.userData.unifiedEntry={
+            sourceId:m.userData.sourceId,id:m.userData.anatomyId,
+            system:m.userData.anatomySystem,aliases:m.userData.aliases,envelope:Boolean(m.userData.isEnvelope),
+          };
           meshes.push(m);
         });
         // The GLB contains several mesh fragments per selectable structure.
         // Derive their bounds from the loaded geometry, then move each whole
         // structure as a unit when the catalogue/grid view is requested.
         const grouped = new Map<string, T.Box3>();
-        meshes.forEach((mesh) => {
+        if(!unified)meshes.forEach((mesh) => {
           const id = String(mesh.userData.anatomyId || mesh.uuid);
           const box = grouped.get(id) ?? new T.Box3();
           box.expandByObject(mesh);
@@ -229,7 +258,9 @@ export default function Atlas(props: AtlasProps) {
             secondary=meshes.find(mesh=>mesh.userData.sourceId===disease.secondary);
             if(secondary) additional=diseaseGeometry(secondary,disease.lateral,disease.kind);
           }
-        } else if(!props.surgery) heartRig = prepareHeartMotion(meshes.filter(mesh => mesh.userData.isHeart));
+        } else if(!props.surgery && !heartRig && meshes.some(mesh=>mesh.userData.isHeart))
+          heartRig = prepareHeartMotion(meshes.filter(mesh => mesh.userData.isHeart));
+        ++meshRevision;
         const groups: AtlasGroup[] = [];
         grouped.forEach((box, id) => {
           const center = box.getCenter(new T.Vector3());
@@ -249,12 +280,45 @@ export default function Atlas(props: AtlasProps) {
             new T.Vector3(target.x, target.y, target.z).sub(center),
           );
         });
-        setStatus('');
-      },
-    ).catch((error) => {
-      console.error('Falha no modelo anatômico', error);
-      if (!disposed) setStatus('Não foi possível carregar o modelo. Verifique a conexão e tente novamente.');
-    });
+    }
+    function showFailure(error:unknown){
+      if(disposed)return;
+      console.error('Falha no modelo anatômico',error);
+      setStatus('Não foi possível carregar o modelo. Verifique a conexão e tente novamente.');
+    }
+    if(unified){
+      acceptGroup(new T.Group(),true);
+      askingCatalog=true;
+      const selection=props.organs&&new Set(props.organs);
+      getDetailedCatalog(variant).then(rows=>{
+        if(disposed)return;
+        catalog=selection?rows.filter(row=>selection.has(row.sourceId)):rows;
+        askingCatalog=false;
+        refreshUnified();
+      }).catch(error=>{askingCatalog=false;catalogError=true;showFailure(error);});
+    }else loadBase().then(group=>{acceptGroup(group,true);if(!disposed)setStatus('');}).catch(showFailure);
+    function refreshUnified(){
+      if(!unified||askingCatalog||catalogError||pendingLayer||disposed)return;
+      const filter=loadPriority(current.current);
+      const next=pendingUnifiedFiles(catalog,filter,residentFiles,failedFiles)[0];
+      if(!next)return;
+      pendingLayer=true;
+      lastEmpty=undefined;
+      setStatus('Carregando camadas do mesmo modelo…');
+      loadDetailedModel(variant,undefined,catalog.filter(row=>row.sourceFile===next).map(row=>row.sourceId!),undefined,false,()=>disposed).then(group=>{
+        if(disposed)return acceptGroup(group,false);
+        acceptGroup(group,false);
+        residentFiles.add(next);
+      }).catch(error=>{
+        if(disposed)return;
+        failedFiles.add(next);console.warn('Camada anatômica indisponível',next,error);
+      }).finally(()=>{
+        pendingLayer=false;
+        if(disposed)return;
+        lastEmpty=undefined;
+        refreshUnified();
+      });
+    }
     const resize = () => {
       if (contextIsLost) return;
       const w = el.clientWidth,
@@ -448,6 +512,14 @@ export default function Atlas(props: AtlasProps) {
         }
       }
       renderedSlice = p.slice;
+      if(unified&&(oldSystems!==p.visibleSystems||oldStructures!==p.visibleStructures||oldSystem!==p.system||!layerPredicate)){
+        oldSystems=p.visibleSystems;oldStructures=p.visibleStructures;oldSystem=p.system;
+        layerPredicate=unifiedFilter(loadPriority(p));
+        ++meshRevision;
+        lastEmpty=undefined;
+        requestedFilterChanged=true;
+        refreshUnified();
+      }
       surface.split.value = p.wipe ? renderer.domElement.width * p.wipe.percent / 100 : -1;
       if (meshes.length && p.wipe && lastMode !== p.wipe.mode) {
         lastMode = p.wipe.mode;
@@ -460,7 +532,9 @@ export default function Atlas(props: AtlasProps) {
           center = groupCenters.get(id) ?? (m.userData.center as T.Vector3),
           inRegion = inAtlasRegion(p.region, id, center);
         m.visible =
-          (p.system === 'all' ? (!m.userData.isEnvelope || p.isolate) : sys === p.system) &&
+          (unified&&layerPredicate
+            ?layerPredicate(m.userData.unifiedEntry as UnifiedEntry)
+            :p.system === 'all' ? (!m.userData.isEnvelope || p.isolate) : sys === p.system) &&
           inRegion &&
           (!p.isolate || match(m, isolated)) &&
           !p.hidden.some((id) => match(m, id));
@@ -474,6 +548,7 @@ export default function Atlas(props: AtlasProps) {
           m.visible=m.visible && (m.userData.territory===n || sourceId==='segmental_portal_'+n || sourceId==='portal_vein' || (n>1&&sourceId===(n<=4?'left_portal_branch':'right_portal_branch')));
         }
         if (p.disease) m.visible = m === affected || m === secondary || (p.disease.showContext && p.disease.context.includes(m.userData.sourceId));
+        if(unified&&!m.visible)continue;
         m.position.copy(m.userData.original);
         m.scale.copy(m.userData.scale);
         m.quaternion.copy(m.userData.quaternion);
@@ -555,16 +630,38 @@ export default function Atlas(props: AtlasProps) {
           }
         });
       }
-      if (meshes.length) {
+      if(unified){
+        const signature=[meshRevision,p.isolate?isolated:'',p.region,p.hidden.join(',')].join(':');
+        if(signature!==visibilitySignature){
+          visibilitySignature=signature;
+          const visible=meshes.filter(mesh=>mesh.visible);
+          // Same-source public atlas metadata: useful for update/interaction QA,
+          // without sending transforms or causing React to re-render the viewer.
+          renderer.domElement.dataset.atlasVisibleCount=String(visible.length);
+          renderer.domElement.dataset.atlasVisibleSystems=Array.from(new Set(visible.map(mesh=>String(mesh.userData.anatomySystem)))).join(',');
+          if(p.visibleStructures)renderer.domElement.dataset.atlasVisibleStructures=visible.map(mesh=>String(mesh.userData.sourceId)).join(',');
+          else delete renderer.domElement.dataset.atlasVisibleStructures;
+        }
+      }
+      if ((!unified&&meshes.length)||(unified&&!pendingLayer&&!askingCatalog&&!catalogError)) {
         const empty = !meshes.some(m => m.visible);
-        if (empty !== lastEmpty) { lastEmpty = empty; setStatus(empty ? 'Nenhuma estrutura disponível com estes filtros. Use Resetar ou escolha outro sistema/modelo.' : ''); }
+        if (empty !== lastEmpty||requestedFilterChanged) {
+          lastEmpty=empty;requestedFilterChanged=false;
+          const requestedFailures=unified&&failedFiles.size&&catalog.some(entry=>
+            Boolean(entry.sourceFile&&failedFiles.has(entry.sourceFile))&&(layerPredicate?.(entry)??false));
+          setStatus(requestedFailures
+            ?'Uma camada deste modelo não carregou. As demais permanecem disponíveis.'
+            :empty?'Nenhuma estrutura disponível com estes filtros.':'');
+        }
       }
       if (lastReset !== p.reset) {
         lastReset = p.reset;
         controls.target.set(0, 0.9, 0);
         camera.position.set(0, 0.95, 3.7);
-        if(studio&&meshes.length){
-          const box=new T.Box3(); meshes.filter(m=>!m.userData.isEnvelope).forEach(m=>box.expandByObject(m));
+        if(unified||studio&&meshes.length){
+          const box=new T.Box3();
+          if(unified){box.copy(detailedModelBounds(variant));
+          }else meshes.filter(m=>!m.userData.isEnvelope).forEach(m=>box.expandByObject(m));
           if(!box.isEmpty()){
             const size=box.getSize(new T.Vector3()), center=box.getCenter(new T.Vector3());
             const halfFov=T.MathUtils.degToRad(camera.fov*0.5);
@@ -583,7 +680,21 @@ export default function Atlas(props: AtlasProps) {
             ? p.region
             : p.organs ? 'selected-organs' : '';
       const focus = [focusKey,p.surgery?.detail,p.surgery?.segment, p.region, p.layoutMode, p.system].join(':');
-      if (focus !== lastFocus) {
+      if(unified && !pendingLayer && !askingCatalog && p.frameRequest!==undefined && p.frameRequest!==framedRequest){
+        framedRequest=p.frameRequest;
+        const box=new T.Box3();
+        const targets=p.frameStructures&&unifiedFilter({structures:p.frameStructures});
+        const visible=meshes.filter(m=>m.visible);
+        const focused=targets?visible.filter(m=>targets(m.userData.unifiedEntry as UnifiedEntry)):visible;
+        (focused.length?focused:visible).forEach(m=>box.expandByObject(m));
+        if(!box.isEmpty()){
+          const size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
+          const distance=Math.max(size.y,size.x/camera.aspect)*.62/Math.tan(T.MathUtils.degToRad(camera.fov*.5))+size.z*.65;
+          const direction=camera.position.clone().sub(controls.target).normalize();
+          controls.target.copy(center);camera.position.copy(center).addScaledVector(direction,Math.max(.06,distance));
+        }
+      }
+      if (!unified && focus !== lastFocus) {
         if(p.surgery && plate){plate.dispose();plate=undefined;}
         if (focus) {
           const box = new T.Box3();
@@ -636,7 +747,7 @@ export default function Atlas(props: AtlasProps) {
           if(time-lastPlate>50){plate.draw();lastPlate=time;}
         } else if(plate){plate.dispose();plate=undefined;}
         if (p.markers && meshes.length) {
-          const key = [p.selected, isolated, p.system, p.region, p.hidden.join(','), p.reset].join(':');
+          const key = [p.selected, isolated, p.system, p.region, p.hidden.join(','), p.reset,meshRevision].join(':');
           if (markerKey !== key) {
             markerKey = key;
             visibleMarkerMeshes = meshes.filter(m => m.visible);
@@ -705,7 +816,7 @@ export default function Atlas(props: AtlasProps) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [props.modelVariant, props.organs, props.originalBody, props.sourceOverview, props.studio, props.studioSkin, props.standaloneSkinUrl, props.studioSkeleton, props.surgery?.field, props.disease?.target, props.disease?.secondary, props.disease?.lateral, props.disease?.kind, rendererAttempt]);
+  }, [props.modelVariant, buildOrgansKey, props.unified, props.originalBody, props.sourceOverview, props.studio, props.studioSkin, props.standaloneSkinUrl, props.studioSkeleton, props.surgery?.field, props.disease?.target, props.disease?.secondary, props.disease?.lateral, props.disease?.kind, rendererAttempt]);
   const metricSelection = props.isolate ? props.isolateSelection ?? props.selected : props.selected;
   const metricAxis = atlasMetricPlanes[metricPlane];
   const metricAvailable = !props.explode && !props.beating && !props.motion && !props.ankleMotion &&

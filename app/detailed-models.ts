@@ -55,6 +55,18 @@ export const DETAILED_MODEL_CATALOG = {
   },
 } as const;
 
+// One immutable metre transform per reference dataset. The female
+// offset is the original median alignment of 66 homologous structures;
+// all meshes retain their relative positions and physical scale.
+const detailedOffset=(variant:DetailedModelVariant)=>variant==='male'
+  ?new THREE.Vector3(0,0.0003824472868535467,0.005783102513088)
+  :new THREE.Vector3(0.008577220142603874,0.8434303684788143,0.04654541239142418);
+export function detailedModelBounds(variant:DetailedModelVariant){
+  const {min,max}=DETAILED_MODEL_CATALOG[variant].sourceBounds;
+  const offset=detailedOffset(variant);
+  return new THREE.Box3(new THREE.Vector3(...min).add(offset).multiplyScalar(SCALE),
+    new THREE.Vector3(...max).add(offset).multiplyScalar(SCALE));
+}
 const manifestCache = new Map<DetailedModelVariant, Promise<DetailedManifest>>();
 
 export function loadDetailedManifest(variant: DetailedModelVariant): Promise<DetailedManifest> {
@@ -76,6 +88,7 @@ export type DetailedCatalogEntry = {
   objectCount: 1;
   sourceId: string;
   sourceName: string;
+  sourceFile: string;
   aliases: string[];
 };
 
@@ -89,6 +102,7 @@ export async function getDetailedCatalog(variant: DetailedModelVariant): Promise
     objectCount: 1,
     sourceId: organ.organ_id,
     sourceName: organ.node,
+    sourceFile: organ.mesh_file,
     aliases: aliasesForDetailedStructure(organ),
   }));
 }
@@ -183,12 +197,7 @@ export async function loadDetailedModel(
     });
   }
 
-  // Male source is already a 1.743 m standing body. The female source is a
-  // true 0.77 m trunk; its offset is the median alignment of 66 homologous
-  // structures, so it keeps physical scale instead of being stretched.
-  const offset = variant === 'male'
-    ? new THREE.Vector3(0, 0.0003824472868535467, 0.005783102513088)
-    : new THREE.Vector3(0.008577220142603874, 0.8434303684788143, 0.04654541239142418);
+  const offset = detailedOffset(variant);
   const root = new THREE.Group();
   root.name = `detailed-${variant}`;
   root.userData = {
