@@ -533,3 +533,8 @@
 .hand-stage .motor-map .hand-motor-moves {
   height: 7.2rem;
 }
+.hand-preview-mirror video,
+.hand-preview-mirror svg,
+.hand-view canvas.hand-mirror {
+  transform: scaleX(-1);
+}

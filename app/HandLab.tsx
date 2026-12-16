@@ -75,6 +75,7 @@ export default function HandLab() {
   const [skin, tint] = useState(1);
   const [labels, toggleLabels] = useState(true);
   const [hidden, hide] = useState<string[]>([]);
+  const [mirrored, setMirrored] = useState(false);
   const [follow, track] = useState(true);
   const [view, reset] = useState(0);
   const [frame, set] = useState<Frame>({ data: preset(0.18) });
@@ -423,13 +424,20 @@ export default function HandLab() {
               </strong>
             </p>
           )}
-          <div className="hand-preview" hidden={!camera}>
+          <div
+            className={
+              'hand-preview' + (mirrored ? ' hand-preview-mirror' : '')
+            }
+            hidden={!camera}
+          >
             <video
               autoPlay
               muted
               playsInline
               ref={preview}
-              aria-label="Câmera sem espelhamento"
+              aria-label={
+                mirrored ? 'Câmera espelhada' : 'Câmera sem espelhamento'
+              }
             />
             {live && (
               <svg viewBox="0 0 1 1" preserveAspectRatio="none">
@@ -451,15 +459,24 @@ export default function HandLab() {
           </div>
           {camera && (
             <small>
-              Imagem sem espelho · direita/esquerda são os lados do seu corpo.
+              {mirrored ? 'Imagem espelhada' : 'Imagem sem espelho'} ·
+              direita/esquerda são os lados do seu corpo.
             </small>
           )}
           {status && <output>{status}</output>}
           {camera ? (
-            <button aria-pressed={follow} onClick={() => track(!follow)}>
-              <Scan size={15} />
-              {follow ? 'Seguindo a câmera' : 'Vista livre'}
-            </button>
+            <div className="hand-tools">
+              <button aria-pressed={follow} onClick={() => track(!follow)}>
+                <Scan size={15} />{' '}
+                {follow ? 'Seguindo a câmera' : 'Vista livre'}
+              </button>
+              <button
+                aria-pressed={mirrored}
+                onClick={() => setMirrored((v) => !v)}
+              >
+                Espelhar imagem
+              </button>
+            </div>
           ) : (
             <div className="hand-tools">
               {['Abrir', 'Fechar'].map((v, i) => (
@@ -589,10 +606,13 @@ export default function HandLab() {
                     : { ...frame, anatomicalHand: manualRight ? 1 : -1 }
                 }
                 follow={camera && follow}
+                mirrored={mirrored}
               />
               <p>
                 {camera && follow
-                  ? 'Perspectiva da câmera sem espelho · mostre o punho e os dedos'
+                  ? mirrored
+                    ? 'Perspectiva da câmera · imagem espelhada'
+                    : 'Perspectiva da câmera · imagem sem espelho'
                   : 'Arraste para girar · role para ampliar · toque para identificar'}
               </p>
               <div className="hand-tools">

@@ -7,6 +7,31 @@ const ivory = 0xeac796,
   blue = 0x4697cf,
   cream = 0xffefd2,
   nerve = 0xf7bd4a;
+/** Basis from wrist + MCP landmarks, not screen X or visibility of the thumb. */
+export function palmOrientation(world: Point[], side: number) {
+  const point = (i: number) => new V(world[i].x, -world[i].y, -world[i].z);
+  const up = point(5)
+    .add(point(9))
+    .add(point(13))
+    .add(point(17))
+    .multiplyScalar(0.25)
+    .sub(point(0));
+  const across = point(5).sub(point(17)).multiplyScalar(side);
+  if (up.lengthSq() < 0.000001 || across.lengthSq() < 0.000001) return null;
+  up.normalize();
+  across.normalize();
+  const normal = across.cross(up);
+  if (!Number.isFinite(normal.lengthSq()) || normal.lengthSq() < 0.09)
+    return null;
+  normal.normalize();
+  return new T.Quaternion().setFromRotationMatrix(
+    new T.Matrix4().makeBasis(up.clone().cross(normal), up, normal),
+  );
+}
+/** Mirror presentation only; projected labels and pointer X use this too. */
+export function presentationX(x: number, mirrored: boolean) {
+  return mirrored ? -x : x;
+}
 export function createHand() {
   const root = new T.Group();
   const skinTone = new T.Color(0xd39a7d);
@@ -601,20 +626,20 @@ export function createHand() {
   }
   const skinSurfaces = parts.filter((p) => p.userData.id.startsWith('skin_'));
   const up = new V(0, 1, 0);
-  function pose(data: Pose, world?: Point[], anatomicalHand = 1) {
-    root.quaternion.identity();
-    root.scale.set(1, 1, 1);
-    const pts = world?.map((p) => new V(p.x, -p.y, -p.z));
+  function pose(
+    data: Pose,
+    world?: Point[],
+    anatomicalHand = 1,
+    displayed?: T.Quaternion,
+  ) {
+    const facing = world ? palmOrientation(world, anatomicalHand) : null;
+    if (world && !facing && displayed) return; // Keep the last coherent 3D pose.
+    const pts =
+      world && facing ? world.map((p) => new V(p.x, -p.y, -p.z)) : undefined;
+    root.quaternion.copy(facing ?? new T.Quaternion());
+    root.scale.set(anatomicalHand, 1, 1);
     const ray = (a: number, b: number) =>
       pts![b].clone().sub(pts![a]).normalize();
-    if (pts) {
-      const y = ray(0, 9),
-        z = ray(17, 5).multiplyScalar(anatomicalHand).cross(y).normalize();
-      root.quaternion.setFromRotationMatrix(
-        new T.Matrix4().makeBasis(y.clone().cross(z), y, z),
-      );
-      root.scale.x = anatomicalHand;
-    }
     jointGroups.forEach((groups, i) => {
       const { spread, angles } = data[i];
       const inv = root.quaternion.clone().invert();
@@ -650,6 +675,7 @@ export function createHand() {
         }
       });
     });
+    if (pts && displayed) root.quaternion.copy(displayed);
     for (const bend of seams) bend();
     for (const p of skinSurfaces) p.geometry.computeVertexNormals();
     root.updateMatrixWorld(true);

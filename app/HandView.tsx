@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { createHand } from './hand-model';
+import { createHand, palmOrientation, presentationX } from './hand-model';
 import { joints, type Pose, type Point } from './hand-motion';
 
 export type Frame = {
@@ -19,6 +19,7 @@ type Props = {
   hidden: string[];
   labels: boolean;
   follow: boolean;
+  mirrored?: boolean;
   view: number;
   select: (n: number) => void;
 };
@@ -71,6 +72,9 @@ export default function HandView(props: Props) {
     };
     controls.addEventListener('change', refresh);
     let start: T.Vector2;
+    let mirrored = false,
+      facing: T.Quaternion | undefined,
+      trackedSide: number | undefined;
     function down(e: PointerEvent) {
       start = new T.Vector2(e.clientX, e.clientY);
     }
@@ -81,7 +85,10 @@ export default function HandView(props: Props) {
       const rect = canvas.getBoundingClientRect();
       ray.setFromCamera(
         new T.Vector2(
-          ((e.clientX - rect.left) * 2) / rect.width - 1,
+          presentationX(
+            ((e.clientX - rect.left) * 2) / rect.width - 1,
+            mirrored,
+          ),
           1 - ((e.clientY - rect.top) * 2) / rect.height,
         ),
         camera,
@@ -124,7 +131,31 @@ export default function HandView(props: Props) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       }
-      pose(frame.data, follow ? frame.world : undefined, frame.anatomicalHand);
+      const reflect = cur.follow && !!cur.mirrored;
+      if (mirrored !== reflect) {
+        mirrored = reflect;
+        canvas.classList.toggle('hand-mirror', mirrored);
+      }
+      if (follow) {
+        const target = palmOrientation(frame.world!, frame.anatomicalHand ?? 1);
+        if (
+          target &&
+          (!facing || !last?.follow || trackedSide !== frame.anatomicalHand)
+        )
+          facing = target;
+        else if (target && facing && last?.frame.world !== frame.world) {
+          const angle = facing.angleTo(target);
+          if (angle > Math.PI / 180)
+            facing.rotateTowards(target, Math.min(angle * 0.55, Math.PI / 9));
+        }
+        trackedSide = frame.anatomicalHand;
+      } else facing = undefined;
+      pose(
+        frame.data,
+        follow ? frame.world : undefined,
+        frame.anatomicalHand,
+        facing,
+      );
       if (!follow) {
         root.scale.x = frame.anatomicalHand ?? 1;
         root.updateMatrixWorld(true);
@@ -209,7 +240,13 @@ export default function HandView(props: Props) {
             .project(camera);
           return Math.abs(p.x) > 1 || Math.abs(p.y) > 1
             ? []
-            : [{ x: ((1 + p.x) * w) / 2, y: ((1 - p.y) * h) / 2, title }];
+            : [
+                {
+                  x: ((1 + presentationX(p.x, mirrored)) * w) / 2,
+                  y: ((1 - p.y) * h) / 2,
+                  title,
+                },
+              ];
         })
         .sort((a, b) => a.y - b.y);
       lines.forEach(({ line, label }, i) => {

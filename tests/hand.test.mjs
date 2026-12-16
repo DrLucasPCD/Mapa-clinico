@@ -168,3 +168,45 @@ test('wrist-relative stabilization rejects translation and sub-mm jitter, not fl
   assert.ok(readHand(output)[1].angles[2] > 9);
   assert.deepEqual(output[0], { x: 0, y: 0, z: 0 });
 });
+
+test('camera follows true palm roll, yaw and dorsal turn without relabeling either hand', async () => {
+  const { palmOrientation, presentationX } =
+    await import('../app/hand-model.ts');
+  const { motorSide } = await import('../app/hand-motion.ts');
+  for (const side of [-1, 1]) {
+    const neutral = Array.from({ length: 21 }, () => new T.Vector3());
+    for (const [i, x] of [
+      [5, 0.03],
+      [9, 0.01],
+      [13, -0.01],
+      [17, -0.03],
+    ])
+      neutral[i].set(x * side, 0.08, 0);
+    for (const angles of [
+      [0, 0, 0],
+      [0.47, 0.76, 0.84],
+      [0, Math.PI, 0],
+      [0.5, Math.PI / 2, -0.64],
+    ]) {
+      const expected = new T.Quaternion().setFromEuler(new T.Euler(...angles));
+      const raw = neutral.map((p) =>
+        p
+          .clone()
+          .applyQuaternion(expected)
+          .multiply(new T.Vector3(1, -1, -1)),
+      );
+      const got = palmOrientation(raw, side);
+      assert.ok(got && got.angleTo(expected) < 1e-6);
+      assert.equal(presentationX(0.49, true), -0.49);
+      assert.equal(presentationX(0.49, false), 0.49);
+      assert.equal(motorSide(side === 1), side === 1 ? 'esquerdo' : 'direito');
+    }
+    assert.equal(
+      palmOrientation(
+        neutral.map(() => new T.Vector3()),
+        side,
+      ),
+      null,
+    );
+  }
+});
