@@ -115,3 +115,27 @@ test('camera handedness is anatomical, not screen side; uncertain predictions do
   assert.equal(stabilizeSide(1, -1, 0.63, 5), 1);
   assert.equal(stabilizeSide(1, -1, 0.9, 5), -1);
 });
+
+test('anatomical atlas has all 27 named hand bones on both sides', async () => {
+  const { handAtlasCatalog } = await import('../app/hand-atlas-data.ts');
+  const { readFileSync } = await import('node:fs');
+  const { organs } = JSON.parse(
+    readFileSync(
+      new URL('../public/models/detailed/manifest.json', import.meta.url),
+      'utf8',
+    ),
+  );
+  for (const side of [false, true]) {
+    const records = handAtlasCatalog(side);
+    assert.equal(records.filter((x) => x.layer === 0).length, 27);
+    assert.equal(
+      records.filter((x) => x.layer === 0 && x.digit === 1).length,
+      4,
+    );
+    for (const item of records)
+      assert.ok(
+        organs.some((o) => o.organ_id === item.id),
+        item.id,
+      );
+  }
+});

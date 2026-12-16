@@ -1,6 +1,7 @@
 import HandCortex from './HandCortex';
 import { gestureDelta } from './hand-motion';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, lazy, Suspense } from 'react';
+const HandAtlas = lazy(() => import('./HandAtlas'));
 import {
   Camera,
   Hand,
@@ -67,6 +68,7 @@ function Trace({
 }
 export default function HandLab() {
   const [mode, modeTo] = useState<Mode>('demo');
+  const [atlas, setAtlas] = useState(false);
   const [digit, select] = useState(1);
   const [isolated, isolate] = useState(false);
   const [skin, tint] = useState(1);
@@ -471,6 +473,17 @@ export default function HandLab() {
           )}
         </aside>
         <div className="hand-stage">
+          <div
+            className="hand-tools hand-skin-presets"
+            aria-label="Modelo da mão"
+          >
+            <button aria-pressed={!atlas} onClick={() => setAtlas(false)}>
+              Mão animada
+            </button>
+            <button aria-pressed={atlas} onClick={() => setAtlas(true)}>
+              Atlas anatômico
+            </button>
+          </div>
           <div className="hand-tools">
             <button aria-pressed={!isolated} onClick={() => isolate(false)}>
               Mão inteira
@@ -479,8 +492,10 @@ export default function HandLab() {
               aria-pressed={isolated}
               onClick={() => {
                 isolate(true);
-                tint(0.18);
-                track(false);
+                if (!atlas) {
+                  tint(0.18);
+                  track(false);
+                }
               }}
             >
               Isolar dedo
@@ -502,89 +517,114 @@ export default function HandLab() {
               <RotateCcw size={15} />
             </button>
           </div>
-          <div
-            className="hand-tools hand-skin-presets"
-            aria-label="Vista da mão"
-          >
-            <button
-              aria-pressed={skin === 1}
-              onClick={() => {
-                tint(1);
-                hide((old) => old.filter((p) => p !== 'Pele'));
-              }}
-            >
-              Superfície
-            </button>
-            <button
-              aria-pressed={skin <= 0.24}
-              onClick={() => {
-                tint(0.18);
-                hide((old) => old.filter((p) => p !== 'Pele'));
-              }}
-            >
-              Ver por dentro
-            </button>
-          </div>
-          {!hidden.includes('Pele') && (
-            <label className="skin-opacity">
-              Pele{' '}
-              <input
-                type="range"
-                min="0.04"
-                max="1"
-                step=".01"
-                value={skin}
-                onChange={(e) => tint(e.target.valueAsNumber)}
+          {atlas ? (
+            <Suspense fallback={<p>Carregando atlas da mão…</p>}>
+              <HandAtlas
+                digit={digit}
+                isolated={isolated}
+                right={live ? frame.anatomicalHand === 1 : manualRight}
               />
-              {Math.round(skin * 100)}%
-            </label>
-          )}
-          <HandView
-            {...{ digit, isolated, labels, hidden, view, select, moves, skin }}
-            frame={
-              camera
-                ? frame
-                : { ...frame, anatomicalHand: manualRight ? 1 : -1 }
-            }
-            follow={camera && follow}
-          />
-          <p>
-            {camera && follow
-              ? 'Perspectiva espelhada · mostre o punho e os dedos'
-              : 'Arraste para girar · role para ampliar · toque para identificar'}
-          </p>
-          <div className="hand-tools">
-            {[
-              'Pele',
-              'Osso',
-              'Tendão',
-              'Polia',
-              'Vaso',
-              'Nervo',
-              'Músculo',
-            ].map((name) => (
-              <button
-                key={name}
-                aria-pressed={!hidden.includes(name)}
-                onClick={() =>
-                  hide((h) =>
-                    h.includes(name)
-                      ? h.filter((x) => x !== name)
-                      : [...h, name],
-                  )
-                }
+            </Suspense>
+          ) : (
+            <>
+              <div
+                className="hand-tools hand-skin-presets"
+                aria-label="Vista da mão"
               >
-                {name}
-              </button>
-            ))}
-          </div>
+                <button
+                  aria-pressed={skin === 1}
+                  onClick={() => {
+                    tint(1);
+                    hide((old) => old.filter((p) => p !== 'Pele'));
+                  }}
+                >
+                  Superfície
+                </button>
+                <button
+                  aria-pressed={skin <= 0.24}
+                  onClick={() => {
+                    tint(0.18);
+                    hide((old) => old.filter((p) => p !== 'Pele'));
+                  }}
+                >
+                  Ver por dentro
+                </button>
+              </div>
+              {!hidden.includes('Pele') && (
+                <label className="skin-opacity">
+                  Pele{' '}
+                  <input
+                    type="range"
+                    min="0.04"
+                    max="1"
+                    step=".01"
+                    value={skin}
+                    onChange={(e) => tint(e.target.valueAsNumber)}
+                  />
+                  {Math.round(skin * 100)}%
+                </label>
+              )}
+              <HandView
+                {...{
+                  digit,
+                  isolated,
+                  labels,
+                  hidden,
+                  view,
+                  select,
+                  moves,
+                  skin,
+                }}
+                frame={
+                  camera
+                    ? frame
+                    : { ...frame, anatomicalHand: manualRight ? 1 : -1 }
+                }
+                follow={camera && follow}
+              />
+              <p>
+                {camera && follow
+                  ? 'Perspectiva da câmera sem espelho · mostre o punho e os dedos'
+                  : 'Arraste para girar · role para ampliar · toque para identificar'}
+              </p>
+              <div className="hand-tools">
+                {[
+                  'Pele',
+                  'Osso',
+                  'Tendão',
+                  'Polia',
+                  'Vaso',
+                  'Nervo',
+                  'Músculo',
+                ].map((name) => (
+                  <button
+                    key={name}
+                    aria-pressed={!hidden.includes(name)}
+                    onClick={() =>
+                      hide((h) =>
+                        h.includes(name)
+                          ? h.filter((x) => x !== name)
+                          : [...h, name],
+                      )
+                    }
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </div>
         <aside className="hand-tendons">
           <h3>
             <Activity size={18} />
             Tendões
           </h3>
-          <p>Excursão estimada a partir da extensão</p>
+          <p>
+            {atlas
+              ? 'Estimativa da mão animada (não do Atlas)'
+              : 'Excursão estimada a partir da extensão'}
+          </p>
           {mm.map((value, j) => (
             <div key={j} className="hand-metric">
               <p>
