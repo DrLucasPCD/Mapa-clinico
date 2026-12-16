@@ -1,5 +1,6 @@
 import HandCortex from './HandCortex';
-import { handAssociation, handMotionObserved, type Side } from './hand-association';
+import { handAssociation, type Side } from './hand-association';
+import {motorSignal, visualContacts, type MotorSignal, type TouchSignal} from './hand-sensorimotor';
 import { gestureDelta } from './hand-motion';
 import { useEffect, useState, useRef, lazy, Suspense } from 'react';
 const HandAtlas = lazy(() => import('./HandAtlas'));
@@ -83,7 +84,13 @@ export default function HandLab() {
   const [history, record] = useState<Pose[]>([]);
   const [status, note] = useState('');
   const [fps, speed] = useState(0);
-  const [movingSides,setMovingSides]=useState<Side[]>([]);
+  const [liveMotor,setLiveMotor]=useState<MotorSignal[]>([]);
+  const [studyMotor,setStudyMotor]=useState<MotorSignal>();
+  const [touches,setTouches]=useState<TouchSignal[]>([]);
+  const [objectTouch,setObjectTouch]=useState<TouchSignal>();
+  const studyAt=useRef(0);
+  const previousStudy=useRef<MotorSignal|undefined>(undefined);
+  const objectTimer=useRef<number|undefined>(undefined);
   const [liveHands, setLiveHands] = useState<Frame[]>([]);
   const [focusSide,setFocusSide]=useState<Side>(1);
   const focusRef=useRef<Side>(1);
@@ -94,10 +101,25 @@ export default function HandLab() {
   const [moves, setMoves] = useState<string[]>([]);
   const last = useRef<Frame>(frame);
   const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => {
+    window.clearTimeout(timer.current);
+    window.clearTimeout(objectTimer.current);
+  }, []);
+  function confirmObject(side:Side,digit:number){
+    setObjectTouch({side,digits:[digit],palm:false,kind:'object'});
+    window.clearTimeout(objectTimer.current);
+    objectTimer.current=window.setTimeout(()=>setObjectTouch(undefined),1400);
+  }
   const display = (f: Frame) => {
     const now = performance.now();
     const before = last.current;
+    if (!f.world) {
+      const ms=studyAt.current?now-studyAt.current:55;
+      studyAt.current=now;
+      const signal=motorSignal(1,f,before,ms,previousStudy.current);
+      previousStudy.current=signal;
+      setStudyMotor(signal);
+    }
     if (f.anatomicalHand !== before.anatomicalHand) {
       last.current=f;
       if(f.world){setMoves([]);record([]);window.clearTimeout(timer.current);}
@@ -125,6 +147,9 @@ export default function HandLab() {
   function change(m: Mode) {
     if (mode !== m) {
       setMoves([]);
+      setStudyMotor(undefined);
+      previousStudy.current=undefined;
+      studyAt.current=0;
       if (mode === 'camera') {
         switchSide(frame.anatomicalHand !== -1);
         set((f) => ({ data: f.data }));
@@ -132,7 +157,9 @@ export default function HandLab() {
       if (m !== 'manual') record([]);
       note('');
       setLiveHands([]);
-      setMovingSides([]);
+      setLiveMotor([]);
+      setTouches([]);
+      setObjectTouch(undefined);
       speed(0);
       modeTo(m);
     }
@@ -141,6 +168,11 @@ export default function HandLab() {
       isolate(false);
     }
   }
+  useEffect(()=>{
+    if(mode!=='manual'||!studyMotor?.level)return;
+    const timeout=setTimeout(()=>{setStudyMotor(undefined);previousStudy.current=undefined},440);
+    return ()=>clearTimeout(timeout);
+  },[mode,studyMotor]);
   useEffect(() => {
     if (mode === 'demo') {
       const id = window.setInterval(() => {
@@ -161,7 +193,8 @@ export default function HandLab() {
         | Awaited<ReturnType<typeof import('./hand-tracker').tracker>>
         | undefined;
     const associate=handAssociation(p=>!!readHand(p));
-    const tracks=new Map<Side,{at:number;movingUntil:number;world:NonNullable<Frame['world']>;frame:Frame}>();
+    const contact=visualContacts();
+    const tracks=new Map<Side,{at:number;motor:MotorSignal;world:NonNullable<Frame['world']>;frame:Frame}>();
     let id=0,then=0,frames=0,start=performance.now(),vtime=-1, frameAt=0, stale=false;
     const video = preview.current!;
     function close() {
@@ -177,9 +210,12 @@ export default function HandLab() {
       close();
       set((f) => ({ data: f.data }));
       note(message);
+      setMoves([]);
       modeTo('manual');
       setLiveHands([]);
-      setMovingSides([]);
+      setLiveMotor([]);
+      setTouches([]);
+      setObjectTouch(undefined);
     }
     const onVisibility = () => {
       if (document.hidden) stop('Câmera desligada ao sair da página.');
@@ -187,7 +223,7 @@ export default function HandLab() {
     document.addEventListener('visibilitychange', onVisibility);
     function loop(t: number) {
       if (stopped) return;
-      if(frameAt&&t-frameAt>480&&!stale){stale=true;setLiveHands([]);setMoves([]);setMovingSides([]);note('Imagem da câmera pausada');}
+      if(frameAt&&t-frameAt>480&&!stale){stale=true;setLiveHands([]);setMoves([]);setLiveMotor([]);setTouches([]);setObjectTouch(undefined);note('Imagem da câmera pausada');}
       if (
         t - then >= 55 &&
         video.readyState >= 2 &&
@@ -195,25 +231,30 @@ export default function HandLab() {
       ) {
         then = t;
         vtime = video.currentTime;
+        const priorFrameAt=frameAt;
         stale=false;frameAt=t;
         try {
           const result = model!.detectForVideo(video, t);
           const observations=associate(result,t);
+          const aspect=video.videoWidth/video.videoHeight||1;
           for (const observation of observations) {
             const {side, image}=observation;
             const saved=tracks.get(side);
-            const prior=saved&&t-saved.at<360?saved:undefined;
+            const prior=saved&&t-saved.at<200?saved:undefined;
             const world=stabilizeWorld(observation.world,prior?.world);
             const pose=readHand(world);
             if(!pose)continue;
             const render=alignHandProjection(world,image,video.videoWidth/video.videoHeight);
             const frame:Frame={world:stabilizeWorld(render,prior?.frame.world),image,data:filteredPose(pose,prior?.frame.data),anatomicalHand:side};
-            const movingUntil=handMotionObserved(frame,prior?.frame)?t+460:prior?.movingUntil??0;
-            tracks.set(side,{at:t,movingUntil,world,frame});
+            const motorPrior=prior?.at===priorFrameAt?prior:undefined;
+            const motor=motorSignal(side,frame,motorPrior?.frame,motorPrior?t-motorPrior.at:55,motorPrior?.motor,aspect);
+            tracks.set(side,{at:t,motor,world,frame});
           }
           const hands=observations.flatMap(o=>{const track=tracks.get(o.side);return track?.at===t?[track.frame]:[]});
           setLiveHands(hands);
-          setMovingSides(observations.filter(o=>(tracks.get(o.side)?.movingUntil??0)>t).map(o=>o.side));
+          setLiveMotor(observations.flatMap(o=>{const track=tracks.get(o.side);return track?.at===t?[track.motor]:[]}));
+          setTouches(contact(observations,t,aspect));
+          setObjectTouch(old=>old&&!observations.some(o=>o.side===old.side)?undefined:old);
           const active=hands.find(hand=>hand.anatomicalHand===focusRef.current)??hands[0];
           if(active){
             frames++;
@@ -637,7 +678,10 @@ export default function HandLab() {
             manual={!camera}
             paused={paused}
             moves={moves}
-            movingSides={camera?movingSides:undefined}
+            motor={camera?liveMotor:studyMotor?[{...studyMotor,side:manualRight?1:-1}]:[]}
+            touches={[...touches,...(objectTouch?[objectTouch]:[])]}
+            digit={digit}
+            confirmObject={confirmObject}
             select={select}
             swap={() => switchSide((v) => !v)}
           />

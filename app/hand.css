@@ -538,3 +538,12 @@
 .hand-view canvas.hand-mirror {
   transform: scaleX(-1);
 }
+
+.cortex-activity { display:grid; grid-template-columns:minmax(8rem,1fr) minmax(3rem,1fr); align-items:center; gap:.5rem; margin:.35rem 0; }
+.cortex-meter { height:.35rem; background:#253b40; border-radius:1rem; overflow:hidden; }
+.cortex-meter i { display:block; height:100%; background:#42e6cd; }
+.cortex-touch { margin:.45rem 0; padding-inline-start:1rem; color:#ffb76a; font-size:.82rem; }
+.cortex-object { margin:.6rem 0; }
+.cortex-object small { display:block; margin-top:.35rem; }
+.cortex-digits { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.3rem .6rem; padding:0; margin:0; list-style:none; font-size:.76rem; }
+.cortex-digits li { color:#86e7d9; }

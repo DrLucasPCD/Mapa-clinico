@@ -1,7 +1,8 @@
-import HandBrain from './HandBrain';
-import {activeHemisphereIds} from './hand-association';
+import HandBrain, {type CortexLevels} from './HandBrain';
+import type {Side} from './hand-association';
+import type {MotorSignal,TouchSignal} from './hand-sensorimotor';
 import { useState } from 'react';
-import { names, motorSide } from './hand-motion';
+import { names } from './hand-motion';
 const gestureContext: Record<string, string> = {
   Flexão:
     'Dobra as articulações do dedo. Na preensão, combine o comando dos flexores com tato e posição para dosar a força.',
@@ -16,7 +17,7 @@ const regions = [
   [
     'Região pré-motora',
     'Preparação',
-    'Participa da escolha e preparação dos gestos, como ajustar a mão antes de uma pinça.',
+    'Participa da escolha e preparação dos gestos. A câmera não distingue preparação antes do movimento, então ela não recebe um sinal ao vivo.',
     '#bcabff',
   ],
   [
@@ -36,7 +37,10 @@ export default function HandCortex({
   right,
   paused,
   moves,
-  movingSides,
+  motor,
+  touches,
+  digit,
+  confirmObject,
   select,
   manual,
   swap,
@@ -44,19 +48,28 @@ export default function HandCortex({
   right: boolean;
   paused: boolean;
   moves: string[];
-  movingSides?:readonly number[];
+  motor:MotorSignal[];
+  touches:TouchSignal[];
+  digit:number;
+  confirmObject:(side:Side,digit:number)=>void;
   select: (i: number) => void;
   manual: boolean;
   swap: () => void;
 }) {
   const [region, choose] = useState(1);
-  const active=movingSides?activeHemisphereIds(movingSides):undefined;
-  const moving = !paused && (active?active.length>0:moves.some(Boolean));
+  const levels:CortexLevels={motor:{left:0,right:0},sensory:{left:0,right:0}};
+  if(!paused){
+    for(const m of motor)levels.motor[m.side===1?'left':'right']=m.level;
+    for(const touch of touches)levels.sensory[touch.side===1?'left':'right']=1;
+  }
+  const active=(['left','right'] as const).filter(side=>levels.motor[side]>.045);
+  const moving=active.length>0;
+  const tactile=!paused&&touches.length>0;
   const [, title, desc, color] = regions[region];
   return (
     <section className="motor-map" aria-label="Mapa sensório-motor">
       <div>
-        <HandBrain right={right} moving={moving} region={region} hemispheres={active} />
+        <HandBrain right={right} moving={moving} region={region} levels={levels} />
         <small>Arraste para girar · 2 cliques para voltar</small>
       </div>
       <div>
@@ -64,8 +77,8 @@ export default function HandCortex({
           {paused
             ? 'Rastreamento pausado'
             : moving
-              ? active?.length===2?'Hemisférios esquerdo e direito':'Hemisfério ' + (active?.length===1?(active[0]==='left'?'esquerdo':'direito'):motorSide(right))
-              : 'Aguardando movimento'}
+              ? active.length===2?'Movimento nas duas mãos':'Motor · hemisfério ' + (active[0]==='left'?'esquerdo':'direito')
+              : tactile?'Toque · córtex sensorial':'Aguardando movimento ou toque'}
         </h3>
         <div className="hand-tools">
           {manual ? (
@@ -80,10 +93,32 @@ export default function HandCortex({
             </span>
           )}
         </div>
-        <p>
-          Mão direita → córtex motor esquerdo; mão esquerda → córtex motor direito. O lado indicado é o da mão da pessoa. O destaque mostra o hemisfério
-          oposto, não o lado da tela.
-        </p>
+        <p><strong style={{color:'#42e6cd'}}>Motor (M1):</strong> quanto maior o movimento observado, mais forte a cor. <strong style={{color:'#ffb76a'}}>Sensorial (S1):</strong> acende separadamente quando há indício de toque. A mão direita corresponde principalmente ao hemisfério esquerdo, e vice-versa.</p>
+        {!paused&&motor.filter(m=>m.level>0).map(m=>(
+          <div key={m.side} className="cortex-activity">
+            <span>Mão {m.side===1?'direita':'esquerda'} · {m.level<.34?'leve':m.level<.68?'moderado':'intenso'}</span>
+            <div className="cortex-meter" aria-hidden="true"><i style={{width:(m.level*100)+'%'}} /></div>
+            {m.digits.some(d=>d>.08)&&<ul className="cortex-digits" aria-label="Intensidade relativa por dedo">
+              {m.digits.map((d,i)=>d>.08&&<li key={i}>
+                {names[i]} <span>{d<.34?'leve':d<.68?'moderado':'intenso'}</span>
+              </li>)}
+            </ul>}
+          </div>
+        ))}
+        {tactile&&<ul className="cortex-touch" aria-label="Toques representados">
+          {touches.map(s=>(
+            <li key={s.side+':'+s.kind}>
+              {s.kind==='object'?'Toque em objeto informado':'Possível toque '+(s.kind==='finger'?'entre dedos':'na palma')} · mão {s.side===1?'direita':'esquerda'}
+              {s.digits.length?' · '+s.digits.map(i=>names[i]).join(', '):''}{s.palm?' · palma':''}
+            </li>
+          ))}
+        </ul>}
+        {!manual&&!paused&&(
+          <div className="cortex-object">
+            <button onClick={()=>confirmObject(right?1:-1,digit)}>Confirmar toque em objeto · {names[digit]}</button>
+            <small>A câmera não confirma contato com objetos. Use o botão para mostrar o toque no dedo selecionado.</small>
+          </div>
+        )}
         <ul
           className="hand-motor-moves"
           aria-label="Movimentos observados"
@@ -131,7 +166,7 @@ export default function HandCortex({
           >
             redes sobrepostas no córtex sensório-motor
           </a>
-          . Em <a href="https://pubmed.ncbi.nlm.nih.gov/10933447/" target="_blank" rel="noreferrer">estudos de movimento da mão</a>, predomina o hemisfério oposto. O destaque didático indica a região principalmente relacionada a cada lado; não é a única região envolvida. O padrão varia com a tarefa e com a pessoa. A câmera mede o movimento da mão, não a atividade cerebral.
+          . Em <a href="https://pubmed.ncbi.nlm.nih.gov/10933447/" target="_blank" rel="noreferrer">estudos de movimento da mão</a>, predomina o hemisfério oposto. O destaque didático indica a região principalmente relacionada a cada lado; não é a única região envolvida. O padrão varia com a tarefa e com a pessoa. A intensidade é visual e não mede força ou atividade cerebral. A câmera estima aproximação entre dedos e palma, mas não confirma contato. Veja o <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8046155/" target="_blank" rel="noreferrer">estudo que mapeou tato nos dedos e palma em S1</a>.
         </p>
       </div>
     </section>

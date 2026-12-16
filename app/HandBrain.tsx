@@ -5,22 +5,18 @@ import { useEffect, useRef, useState } from 'react';
 import { loadDetailedManifest, loadDetailedModel } from './detailed-models';
 import { brainRegions } from './brain-function';
 
-type State = { right: boolean; moving: boolean; region: number; leg?: boolean; hemispheres?:readonly ('left'|'right')[] };
+type Hemisphere='left'|'right';
+export type CortexLevels={motor:Record<Hemisphere,number>;sensory:Record<Hemisphere,number>};
+type State = { levels?:CortexLevels; right: boolean; moving: boolean; region: number; leg?: boolean; hemispheres?:readonly ('left'|'right')[] };
 export default function HandBrain(props: State) {
   const host = useRef<HTMLDivElement>(null);
   const [status, note] = useState('Carregando encéfalo 3D…');
   const draw = useRef<(s: State) => void>(() => {});
   const latest = useRef(props);
   useEffect(() => {
-    latest.current = {
-      right: props.right,
-      moving: props.moving,
-      region: props.region,
-      leg: props.leg,
-      hemispheres:props.hemispheres,
-    };
-    draw.current(latest.current);
-  }, [props.right, props.moving, props.region, props.leg,props.hemispheres]);
+    latest.current = props;
+    draw.current(props);
+  }, [props.right, props.moving, props.region, props.leg,props.hemispheres,props.levels]);
   useEffect(() => {
     const el = host.current!;
     let dead = false,
@@ -95,7 +91,49 @@ export default function HandBrain(props: State) {
         // Contralateral meshes in this atlas include mirrored winding.
         orientAtlas(m.geometry);
       }
-      draw.current = ({ right, moving, region,hemispheres }) => {
+      const shaderLevels=new Map<T.MeshStandardMaterial,{value:number}>();
+      const sides=['left','right'] as const;
+      draw.current = ({ right, moving, region,hemispheres,levels }) => {
+        if(levels){
+          const pairs=sides.map(side=>{
+            const motor=side==='left'?brainRegions.leftMotor.mesh:brainRegions.motor.mesh;
+            return {side,motor,sensory:motor.replace('precentral','postcentral')};
+          });
+          el.dataset.motorHemispheres=sides.filter(s=>levels.motor[s]>.045).join(',');
+          el.dataset.sensoryHemispheres=sides.filter(s=>levels.sensory[s]>0).join(',');
+          el.dataset.motorLevels=sides.map(s=>levels.motor[s].toFixed(3)).join(',');
+          for(const m of targets){
+            const id=m.userData.anatomyId;
+            const pair=pairs.find(p=>p.motor===id||p.sensory===id);
+            if(!pair)continue;
+            const motor=id===pair.motor;
+            let uniform=shaderLevels.get(m.material);
+            if(!uniform){
+              uniform={value:0};
+              shaderLevels.set(m.material,uniform);
+              const intensity=uniform;
+              const positions=m.geometry.attributes.position;
+              const weights=new Float32Array(positions.count);
+              for(let i=0;i<positions.count;i++){
+                const lateral=Math.abs(positions.getX(i)-center.x)/size.x;
+                weights[i]=Math.exp(-(((lateral-.245)/.095)**2));
+              }
+              m.geometry.setAttribute('cortexWeight',new T.BufferAttribute(weights,1));
+              const ink=new T.Color(motor?0x42e6cd:0xffb76a);
+              m.material.onBeforeCompile=(shader)=>{
+                shader.uniforms.cortexIntensity=intensity;
+                shader.uniforms.cortexInk={value:ink};
+                shader.vertexShader='attribute float cortexWeight; varying float vCortexWeight;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCortexWeight=cortexWeight;');
+                shader.fragmentShader='uniform float cortexIntensity; uniform vec3 cortexInk; varying float vCortexWeight;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,cortexInk,clamp(cortexIntensity*vCortexWeight,0.0,1.0));');
+              };
+              m.material.needsUpdate=true;
+            }
+            const strength=motor?levels.motor[pair.side]:levels.sensory[pair.side];
+            uniform.value=strength>0?(motor ? .22 + .78 * strength : strength):0;
+          }
+          render();
+          return;
+        }
         const keys = new Map<string,number>();
         for(const side of hemispheres??[right?'left':'right']){
           const motor=side==='left'?brainRegions.leftMotor.mesh:brainRegions.motor.mesh;
