@@ -96,10 +96,12 @@ export default function HandLab() {
       if (delta.some(Boolean)) {
         setMoves(delta);
         window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(
-          () => setMoves([]),
-          f.world ? 350 : 800,
-        );
+        // Leave manual changes visible for study until the next gesture or mode.
+        if (f.world || mode === 'demo')
+          timer.current = window.setTimeout(
+            () => setMoves([]),
+            f.world ? 700 : 1000,
+          );
       }
       last.current = f;
     }
