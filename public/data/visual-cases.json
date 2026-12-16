@@ -1,6 +1,108 @@
 {
-  "checkedAt": "2026-12-14T01:17:22+00:00",
+  "checkedAt": "2026-12-16T04:30:07+00:00",
   "items": [
+    {
+      "id": "PMC13869320-usg",
+      "pmcid": "PMC13869320",
+      "title": "Left Atrial Myxoma Mimicking Thrombus on Computed Tomography With Multiterritorial Systemic Embolization in an Elderly Woman: A Case Report",
+      "authors": "Rueda Góez S, Zapata Naranjo M, Suárez Poveda T, Roldán Pérez M.",
+      "date": "2026-12-15",
+      "modality": "USG",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13869320.1/cureus-0018-00000119666-i03.webp",
+      "caption": "Transthoracic echocardiogram, apical four-chamber viewLA: left atrium; LV: left ventricle; RA: right atrium; RV: right ventricleMobile, heterogeneous left atrial mass measuring 50 × 32 mm with poorly defined margins (arrow), apparently attached to the interatrial septum with areas of contact with the lateral wall; at surgery, the pedicle was located on the inferior atrial wall below the ostia of the right pulmonary veins. Myxoma was the leading diagnostic consideration",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869320/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Míxoma Atrial esquerdo que mimetiza o trombo na tomografia computadorizada com embolização sistêmica multiterritorial em uma mulher idosa: um relatório de caso",
+        "caption": "Ecocardiograma transthoracic, vista apical de quatro câmarasLA: átrio esquerdo; LV: ventrículo esquerdo; AR: átrio direito; VD: ventrículo direitoMóvel, massa atrial esquerda heterogênea medindo 50  32 mm com margens mal definidas (seta), aparentemente ligada ao septo interatrial com áreas de contato com a parede lateral; na cirurgia, o ânglo estava localizado na parede atrial inferior abaixo da asia das veias pulmonares. Myxoma foi a principal consideração diagnóstica"
+      }
+    },
+    {
+      "id": "PMC13869320-tc",
+      "pmcid": "PMC13869320",
+      "title": "Left Atrial Myxoma Mimicking Thrombus on Computed Tomography With Multiterritorial Systemic Embolization in an Elderly Woman: A Case Report",
+      "authors": "Rueda Góez S, Zapata Naranjo M, Suárez Poveda T, Roldán Pérez M.",
+      "date": "2026-12-15",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13869320.1/cureus-0018-00000119666-i01.webp",
+      "caption": "Contrast-enhanced CT of the chest (arterial phase) and abdomen (portal venous phase)CT: computed tomography(A) Axial image at the level of the heart showing an oval, lobulated intraluminal mass in the left atrium (white arrow). (B) Sagittal reconstruction showing the intracavitary left atrial mass with heterogeneous enhancement (black arrow). (C) Axial abdominal image showing wedge-shaped hypodense areas in the renal parenchyma, consistent with established infarcts (blue arrows). (D) Coronal abdominal reconstruction showing the multifocal distribution of bilateral splenic and renal infarcts (red arrows)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869320/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Míxoma Atrial esquerdo que mimetiza o trombo na tomografia computadorizada com embolização sistêmica multiterritorial em uma mulher idosa: um relatório de caso",
+        "caption": "TC de contraste do tórax (fase arterial) e abdômen (faso venoso portal) TC: tomografia computadorizada (A) Imagem axial no nível do coração mostrando uma massa intraluminal oval e lobulada no átrio esquerdo (seta branca). (B) reconstrução sagital mostrando a massa atrial esquerda intracavitary com realce heterogêneo (seta preta). (C) Uma imagem abdominal de forma axial mostrando áreas hipodensas em forma de cunha na parênquima renal, consistente com infartos estabelecidos (setas azuis). (D) Reconstrução abdominal coronal mostrando a distribuição multifocal de infartos esplênicos e renais bilaterais (setas vermelhas)"
+      }
+    },
+    {
+      "id": "PMC13869320-rm",
+      "pmcid": "PMC13869320",
+      "title": "Left Atrial Myxoma Mimicking Thrombus on Computed Tomography With Multiterritorial Systemic Embolization in an Elderly Woman: A Case Report",
+      "authors": "Rueda Góez S, Zapata Naranjo M, Suárez Poveda T, Roldán Pérez M.",
+      "date": "2026-12-15",
+      "modality": "RM",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13869320.1/cureus-0018-00000119666-i02.webp",
+      "caption": "Brain MRIMRI: magnetic resonance imaging; FLAIR: fluid-attenuated inversion recovery(A) Axial T2-weighted image showing cortical and subcortical hyperintense areas (white arrows). (B) Axial FLAIR image showing the same lesions with better delineation from cerebrospinal fluid (black arrows). (C) Axial diffusion-weighted image showing restricted diffusion in multiple cortical and subcortical foci (red arrows). (D) Apparent diffusion coefficient map at the same level showing hypointensity in the corresponding areas (blue arrows), consistent with acute infarcts in a distribution suggestive of cardioembolism",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869320/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Míxoma Atrial esquerdo que mimetiza o trombo na tomografia computadorizada com embolização sistêmica multiterritorial em uma mulher idosa: um relatório de caso",
+        "caption": "MRIRI cerebral: ressonância magnética; FLAIR: recuperação de inversão atenuada por fluido (A) Uma imagem de T2 com peso de T 2 mostrando áreas hiperintensas corticais e subcorticais (setas brancas). (B) Uma imagem de FLAIR que mostra as mesmas lesões com melhor delineação do líquido cefalorraquidiano (setas pretas). (C) Uma imagem ponderada por difusão de uma imagem de difusão de difusão limitada em múltiplos focos corticais e subcorticais (setas vermelhas). (D) Mapa de coeficiente de difusão aparente no mesmo nível mostrando hipointensidade nas áreas correspondentes (setas azuis), consistente com infartos agudos em uma distribuição sugestiva de cardioembolismo"
+      }
+    },
+    {
+      "id": "PMC13864810-tc",
+      "pmcid": "PMC13864810",
+      "title": "Case Report: Bedside thoracic ultrasound as a diagnostic clue to costal osteochondroma in persistent pneumothorax",
+      "authors": "Ferrara A, Polistina G, Annunziata A, Cauteruccio R, Cicalese M, Rega R, Valentino M, Di Somma C, Gaglione G, Gaglione P, Fiorentino G.",
+      "date": "2026-12-15",
+      "modality": "TC",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13864810.1/fmed-13-1980671-g002.webp",
+      "caption": "Intraoperative findings and thoracoscopic resection of the costal exostosis. (A) Thoracoscopic view of the pedunculated intrathoracic exostosis arising from the left fifth rib and projecting into the pleural cavity. In this projection the lesion appears rounded; its curved profile was characterized on CT (Figures 1C–E). (B) Positioning of the endoscopic rib cutter at the base of the lesion. (C) Appearance of the resection site after the exostosis had been divided flush with the parietal surface.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13864810/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Relatório de caso: ultrassonografia de Bedside thoracic como uma pista diagnóstica para osteocondroma costal em pneumothorax persistente",
+        "caption": "Achados intraoperatórios e ressecção thoracoscópica da exostose costal. (A) Visão toracoscópica da exostose intratorácica pediculada, decorrente da quinta costela esquerda e projetando-se na cavidade pleural. Nesta projeção a lesão aparece arredondada, seu perfil curvo foi caracterizado na TC (Figuras 1CE). (B) Posicionamento do cortador de costela endoscópico na base da lesão. (C) A aparência do local de ressecção após a exostose tinha sido dividida flush com a superfície parietal."
+      }
+    },
+    {
+      "id": "PMC13864595-rx",
+      "pmcid": "PMC13864595",
+      "title": "Aggressive metastatic squamous cell carcinoma in a thoroughbred mare during gestation and the postpartum period: case report",
+      "authors": "de Moura Alonso J, de Moraes Muhlbauer AC, Medeiros GC, Ramos AT, Piccoli RJ, Zimermann FC, Costa FA, Goetten ALF, Ortlieb IF, de Souza IA, Barreta MH, Teixeira L.",
+      "date": "2026-12-14",
+      "modality": "RX",
+      "label": "Fig. 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13864595.1/11259_2026_11671_Fig1_HTML.webp",
+      "caption": "Clinical and radiographic appearance of the 10-year-old chestnut Thoroughbred mare nodules region. (A) Cranial nodule (2.6 cm in diameter); (B) Caudal nodule (10.3 cm in length); (C) Caudal nodule (6.9 cm in width); (D) Right temporal region, laterolateral radiographic projection. Nodule outlined by a metallic marker (black arrow). No adjacent bone abnormalities were observed",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13864595/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Carcinoma de células escamosas metastáticas agressivas em uma égua de sangue puro durante a gestação e o período pós-parto: relatório de caso",
+        "caption": "Aparência clínica e radiográfica da região de nódulos de égua de 10 anos de idade. (A) Nódulo craniano (2,6 cm de diâmetro); (B) nódulo caudal (10,3 cm de comprimento); (C) nódulo Caudal (6,9 cm de largura); (D) região temporal direita, projeção radiográfica lateral. Nódulo delineado por um marcador metálico (seta preta). Não foram observadas anormalidades ósseas adjacentes"
+      }
+    },
+    {
+      "id": "PMC13863446-rm",
+      "pmcid": "PMC13863446",
+      "title": "Ovarian Torsion at 20 Weeks of Gestation Mistaken for a Pedunculated Fibroid and Polycystic Ovary With Re-torsion After Laparoscopic Detorsion: A Case Report",
+      "authors": "Hassan D, Meky D, Hussein R.",
+      "date": "2026-12-12",
+      "modality": "RM",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13863446.1/cureus-0018-00000121080-i01.webp",
+      "caption": "Axial T2-weighted MRI at 20 weeks of gestation showing the enlarged, oedematous right ovaryThe right ovary (arrow) lies in the right iliac fossa, lateral to the gravid uterus (U) and above the pelvic brim. It is enlarged (calipers, 29.4 mm in this plane; 5.5 × 2.9 × 4.2 cm overall) with diffusely hyperintense, oedematous stroma. No leiomyoma was identified.MRI: magnetic resonance imaging",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13863446/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Torção Ovariana em 20 semanas de gestação, confundida com um ovario de fibrose e policística com retorsão após detorção laparoscópica: um relatório de caso",
+        "caption": "Uma ressonância magnética de T2 com 20 semanas de gestação mostrando ovary direito aumentado e edematous O ovario direito (seta) está na fossa ilíaca direita, lateral ao útero órvico (U) e acima da borda pélvica. É alargada (caliptas, 29,4 mm neste plano; 5,5  2,9  4,2 cm no total) com estroma difuso hiperintenso, edemaso. Nenhum leiomioma foi identificado. Ressonância magnética"
+      }
+    },
     {
       "id": "PMC13855788-tc",
       "pmcid": "PMC13855788",
@@ -33,6 +135,40 @@
       "translation": {
         "title": "Gravidez hepática tratada com ablação por micro-ondas guiada por ultrassom após resposta subótima ao metotrexato, seguida de duas gravidezes espontâneas e partos a termo: um relatório de caso com acompanhamento de 8 anos",
         "caption": "Achados de ressonância magnética de gravidez hepática. (A) A imagem de T2 mostrou lesão no segmento VII do lobo hepático direito com intensidade de sinal marcadamente alta, margens relativamente bem definidas e sinal interno relativamente homogêneo; sem sinais óbvios de hemorragia. (B) A imagem ponderada em T1 com contraste mostrou realce do anel periférico da lesão com sinal interno heterogêneo, sugerindo um possível saco gestacional em combinação com a história; não foram observados sinais óbvios de hemorragia intra-abdominal ou coleta de fluido subdiafragmático."
+      }
+    },
+    {
+      "id": "PMC13862659-tc",
+      "pmcid": "PMC13862659",
+      "title": "Multifocal central nervous system lesions in Lyme neuroborreliosis",
+      "authors": "Han E, Nierobisch N, Otto F, Togni C, Herwerth M, Capecchi F, Weller D, Kana V, Schmick A.",
+      "date": "2026-12-11",
+      "modality": "TC",
+      "label": "Fig. 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13862659.1/415_2026_14303_Fig1_HTML.webp",
+      "caption": "Non-contrast head CT, showing hypodense areas in the right subfrontoinsular white matter, internal capsule, and external capsule (arrows)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13862659/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Lesões do sistema nervoso central multifocais na neuroborreliose de Lyme",
+        "caption": "TC de cabeça sem contraste, mostrando áreas hipodensas na substância branca subfrontoinsular direita, cápsula interna e cápsula externa (setas)"
+      }
+    },
+    {
+      "id": "PMC13862659-rm",
+      "pmcid": "PMC13862659",
+      "title": "Multifocal central nervous system lesions in Lyme neuroborreliosis",
+      "authors": "Han E, Nierobisch N, Otto F, Togni C, Herwerth M, Capecchi F, Weller D, Kana V, Schmick A.",
+      "date": "2026-12-11",
+      "modality": "RM",
+      "label": "Fig. 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13862659.1/415_2026_14303_Fig2_HTML.webp",
+      "caption": "a Brain MRI, FLAIR sequence (axial, sagittal, coronal): FLAIR-weighted hyperintensities in the posterior limb of the internal capsule bilaterally, right thalamus, subcortical temporal regions bilaterally, and subfrontoinsular regions bilaterally (acute presentation). b Brain MRI, FLAIR sequence: regression of FLAIR-weighted hyperintensities after treatment, 3-month follow-up",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13862659/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Lesões do sistema nervoso central multifocais na neuroborreliose de Lyme",
+        "caption": "a RM cerebral, sequência de FLAIR (axial, sagital, coronal): hiperintensidades ponderadas por FLAY no membro posterior da cápsula interna bilateralmente, tálamo direito, regiões temporais subcorticais bilateralmente e regiões subfronto-insulares bilateralmente (apresentação acuda). b RM do cérebro, sequência FLAI: regressão de hiperintensões ponderadas pelo FLAH após o tratamento, seguimento de 3 meses"
       }
     },
     {
@@ -393,57 +529,6 @@
       }
     },
     {
-      "id": "PMC13843229-rm",
-      "pmcid": "PMC13843229",
-      "title": "Superior vena cava syndrome from an intrapericardial bronchogenic cyst mimicking a pericardial cyst: recurrence after aspiration and the role of multimodality imaging",
-      "authors": "Alizadeh Asl A, Kaviani R, Eftekhari SS, Fatemeh A, Ariannia A, FarajiAzad H.",
-      "date": "2026-12-07",
-      "modality": "RM",
-      "label": "Fig. 3",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843229.1/12947_2026_391_Fig3_HTML.webp",
-      "caption": "Cardiac magnetic resonance characterization of the paracardiac cystic mass. A, B Axial cardiac magnetic resonance images demonstrating a well-circumscribed cystic mass in the paracardiac/intrapericardial region (blue asterisk), adjacent to the great vessels, with signal characteristics consistent with complex cystic content. C, D Multiplanar cardiac magnetic resonance images showing the lesion (blue asterisk) posterior to the ascending aorta and superior to the left atrium, with mass effect on adjacent cardiovascular structures. Overall, cardiac magnetic resonance imaging demonstrated high T1- and T2-weighted/STIR signal intensity, absence of first-pass or early enhancement, and only fine septal late gadolinium enhancement, supporting bronchogenic cyst as the leading imaging diagnosis",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843229/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Síndrome de vena cava superior de cisto broncogênico intrapericardial imitando cisto pericardial: recorrência após aspiração e o papel da imagem multimodalidade",
-        "caption": "Caracterização da ressonância magnética cardíaca da massa cística paracardical. A, B, A, imagens de ressonância magnética cardíaca, demonstrando uma massa cística bem circunscrita na região paracardical/intrapericardial (asterisco azul), adjacente aos grandes vasos, com características de sinal consistentes com conteúdo cístico complexo. C, D Imagens de ressonância magnética cardíaca multiplanar mostrando a lesão (asterisco azul) posterior à ponta ascendente e superior ao átrio esquerdo, com efeito de massa sobre estruturas cardiovasculares adjacentes. Em geral, a ressonância magnética cardíaca demonstrou alta intensidade de sinal T1 e T2 / STIR, ausência de primeiro passo ou realce precoce, e apenas realce de gadolínio tardio septal fino, apoiando o cisto broncogênico como o principal diagnóstico de imagem"
-      }
-    },
-    {
-      "id": "PMC13840943-tc",
-      "pmcid": "PMC13840943",
-      "title": "Incidental detection of presumed infectious spondylodiscitis on cardiac MRI: the value of extra-cardiac assessment",
-      "authors": "Vo LN, Lam LD, Naganawa S, Ghasemiesfe A.",
-      "date": "2026-12-06",
-      "modality": "TC",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840943.1/omag227f2.webp",
-      "caption": "Sagittal non-contrast CT of the thoracic spine demonstrates destructive endplate erosions at the T9-T10 disc space associated with osseous sclerosis, height loss of vertebral body, and cortical disruption with bony fragments causing moderate canal stenosis, consistent with spondylodiscitis. Kyphotic angulation measures approximately 29.5° by the cobb method (measurement lines).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840943/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Detecção acidental de espondilodiscite infecciosa presumida em ressonância magnética cardíaca: o valor da avaliação extra-cárdica",
-        "caption": "A TC não-contraste sagital da coluna thoracic demonstra erosões destrutivas no espaço de disco T9-T10 associadas à esclerose asséptica, perda de altura do corpo vertebral e ruptura cortical com fragmentos ósseos causando estenose moderada do canal, consistente com espondilodiscite. A angulação quifótica mede aproximadamente 29.55% pelo método cobb (linhas de medição)."
-      }
-    },
-    {
-      "id": "PMC13840943-rm",
-      "pmcid": "PMC13840943",
-      "title": "Incidental detection of presumed infectious spondylodiscitis on cardiac MRI: the value of extra-cardiac assessment",
-      "authors": "Vo LN, Lam LD, Naganawa S, Ghasemiesfe A.",
-      "date": "2026-12-06",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840943.1/omag227f1.webp",
-      "caption": "Sagittal phase-sensitive inversion recovery late gadolinium enhancement cardiac MRI demonstrating incidental abnormal enhancement within T9 and T10 vertebral bodies and pedicles, with adjacent soft tissue enhancement in the prevertebral and epidural spaces (arrows) and abscess formation suggestive of infectious spondylodiscitis.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840943/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Detecção acidental de espondilodiscite infecciosa presumida em ressonância magnética cardíaca: o valor da avaliação extra-cárdica",
-        "caption": "Recuperação de inversão sensível à fase sagital RM cardíaca demonstrando melhora anormal incidental dentro de corpos e ídicles T9 e T10, com melhora adjacente de tecidos moles nos espaços pré-vertebrais e epidural (setas) e formação de abscesso sugestivo de espondilodiscite infecciosa."
-      }
-    },
-    {
       "id": "PMC13840656-usg",
       "pmcid": "PMC13840656",
       "title": "Pediatric Soft-Tissue Sarcoma With a Novel NPHP3::BRAF Fusion Mimicking Fibrous Hamartoma of Infancy: A Case Report",
@@ -461,40 +546,6 @@
       }
     },
     {
-      "id": "PMC13840656-rm",
-      "pmcid": "PMC13840656",
-      "title": "Pediatric Soft-Tissue Sarcoma With a Novel NPHP3::BRAF Fusion Mimicking Fibrous Hamartoma of Infancy: A Case Report",
-      "authors": "Alrabah F, Jawadi A, Alamri N, Khdary H, Alogayyel N, Aldakhil M, Almanea AK, Alshammari N.",
-      "date": "2026-12-06",
-      "modality": "RM",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840656.1/cureus-0018-00000120761-i02.webp",
-      "caption": "Magnetic resonance imaging of the left leg subcutaneous lesion.Magnetic resonance imaging of the left leg at four months of age. (A) Sagittal fat-suppressed image showing an ill-defined, heterogeneous subcutaneous lesion along the anterior aspect of the leg (yellow arrows). (B) Axial T1-weighted image showing the lesion within the anterior subcutaneous tissue (yellow arrow), containing fat with low-signal fibrous trabeculation, inseparable from the superficial fascia, and without invasion of the underlying extensor compartment. The lesion measured approximately 0.9 × 1.9 × 8.2 cm (anteroposterior × transverse × craniocaudal).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840656/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Sarcoma de tecido mole pediátrico com um romance NPHP3::BRAF Fusão mimando Fibrous Hamartoma de Infância: Um relatório de caso",
-        "caption": "Ressonância magnética da lesão subcutânea da perna esquerda. Ressonância magnética da perna esquerda aos 4 meses de idade. (A) Imagem de gordura sagital, com supressão mostrando uma lesão subcutânea mal definida e heterogênea ao longo do aspecto anterior da perna (setas amarelas). (B) Uma imagem com T1 de tamanho de uma imagem que mostra a lesão no tecido subcutâneo anterior (seta amarela), contendo gordura com trabeculação fibrosa de baixo sinal, inseparável da fáscia superficial, e sem invasão do compartimento extensor subjacente. A lesão mediu aproximadamente 0,9  1,9  8,2 cm (anteropóstero  transversal  craniocaudal)."
-      }
-    },
-    {
-      "id": "PMC13839577-tc",
-      "pmcid": "PMC13839577",
-      "title": "Intraoperative Localization of Metallic Shrapnel Using a Handheld Magnetometer (Sentimag®): A Novel Application",
-      "authors": "Abughararah T, Alsabban A, Hariri BS, Alzahrani A, Moamina A.",
-      "date": "2026-12-05",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13839577.1/cureus-0018-00000120725-i01.webp",
-      "caption": "Thoracic CT (axial view) showing fragment 1",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13839577/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Localização intraoperatória de estilhaços metálicos usando um magnetômetro portátil (Sentimag): uma aplicação nova",
-        "caption": "TC Thoracic (uma visão axial) mostrando fragmento 1"
-      }
-    },
-    {
       "id": "PMC13839317-rx",
       "pmcid": "PMC13839317",
       "title": "Management of Periodontal Abscess Through the Use of a Collagen Hydrogel: A Case Report",
@@ -509,23 +560,6 @@
       "translation": {
         "title": "Gestão do Abscesso Periodontal através do uso de um Collagen Hydrogel: Um relatório de caso",
         "caption": "Condição radiográfica de 1,6 após 3 meses do início do estudo."
-      }
-    },
-    {
-      "id": "PMC13860224-tc",
-      "pmcid": "PMC13860224",
-      "title": "Unilateral Bony Ankylosis of the Temporomandibular Joint in a 2-Year-Old Child with Spinal Muscular Atrophy Type 1: Guided Gap Arthroplasty and Mandibular Nerve Block Analgesia",
-      "authors": "Franck K, Lievens M, Eggermont TG, Bauters A, Herregods N, Coopman R.",
-      "date": "2026-12-04",
-      "modality": "TC",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13860224.1/jcm-15-09525-g002.webp",
-      "caption": "(A,B) Preoperative coronal and sagittal computed tomography images demonstrate complete osseous ankylosis of the right temporomandibular joint (TMJ). White arrow indicates the ankylotic TMJ (24.1 × 17.6 mm; mediolateral × anteroposterior). (C) The left TMJ appears normal.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13860224/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Anquilosis óssea unilateral da articulação temporomandibular em uma criança de 2 anos com atrofia muscular espinhal tipo 1: artroplastia de gap guiada e analgesia do bloco nervoso mandibular",
-        "caption": "(A,B) As imagens pré-operatórias de tomografia computadorizada coronal e sagital demonstram anquilose asséptica completa da articulação temporomandibular direita (TMJ). Seta branca indica a ATM anquilótica (24,1  17,6 mm; mediolateral  anteroposterior). (C) A ATM esquerda parece normal."
       }
     },
     {
