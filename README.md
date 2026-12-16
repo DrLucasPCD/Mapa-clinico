@@ -159,3 +159,6 @@ A atualização diária traduz títulos e legendas em inglês para português do
 Abra `#mao` no Laboratório integrado ou pelo botão **Mão ao vivo** no Atlas. O navegador só solicita câmera ao escolher **Usar câmera** em HTTPS ou localhost. Os 21 pontos de uma mão são processados no dispositivo. O espelhamento acompanha a prévia. Enquadramento e proporções são aproximados. Mostre o punho e os cinco dedos. Oclusões e trocas de mão reduzem a precisão. Demonstração e controles manuais funcionam sem câmera. A estimativa de excursão usa braços de momento constantes, ignora a articulação carpometacarpal do polegar e não constitui goniometria clínica.
 
 Em `#atlas`, use **Dissecar** e selecione o campo e a vista. O abdome tem planos de vias biliares, tubo digestivo, vasos abdominais e vias urinárias. O campo da mão direita tem uma vista profunda. As camadas e conexões são modelos didáticos simplificados. [Circulação portal](https://www.ncbi.nlm.nih.gov/books/NBK554589/) e [anatomia renal](https://www.ncbi.nlm.nih.gov/books/NBK482385/).
+
+A navegação por regiões do Atlas usa o acervo existente. Veja a
+[matriz de cobertura, lacunas e limites do vínculo com exames](ATLAS_COBERTURA.md).

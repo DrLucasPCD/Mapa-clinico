@@ -78,6 +78,9 @@ import BloodPanel from './BloodPanel';
 import {clinicalFocus,type Focus as ClinicalFocus} from './clinical-focus';
 import {patterns,scenarios,type Scenario,type SavedModel} from './disease-model';
 import CaseAdjustments,{modelOf} from './CaseAdjustments';
+import { canonicalAtlasId,ultrasoundAtlasReference } from './atlas-guide';
+import type {Detail} from './dissection';
+const AtlasNavigator=lazy(()=>import('./AtlasGuide'));
 const Atlas = lazy(() => import('./Atlas'));
 const LegLab = lazy(() => import('./LegLab'));
 const HandLab = lazy(() => import('./HandLab'));
@@ -157,9 +160,12 @@ function ClinicalApp() {
   const [modelVariant, setModelVariant] = useState<'male' | 'female'>('male');
   const [modelCatalog, setModelCatalog] = useState<DetailedCatalogEntry[]>([]);
   const [slice, setSlice] = useState<AtlasGuide | null>(null);
+  const [guideMeshes,setGuideMeshes]=useState<string[]|undefined>();
   const [atlasPoint, setAtlasPoint] = useState<{ point: number[]; label: string; variant: 'male' | 'female' } | null>(null);
   const openStudy = (tab: typeof studyTab, topic?: string) => { setStudyTopic(topic); setStudyTab(tab); setWorkspaceMode('study'); setMobileNav(false); };
-  const changeModel = (variant: typeof modelVariant) => { setModelVariant(variant); resetAtlas(); setSelected(''); setName(variant === 'female' ? 'Tronco feminino' : 'Corpo masculino'); };
+  const changeModel = (variant: typeof modelVariant) => {
+    setModelVariant(variant); resetAtlas(); setSelected(''); setName(variant === 'female' ? 'Tronco feminino' : 'Corpo masculino');
+  };
   const [lessonTab, setLessonTab] = useState<'anatomia' | 'funcao' | 'clinica'>(
     'anatomia',
   );
@@ -277,7 +283,10 @@ function ClinicalApp() {
   const operating=op.enabled&&clinicalPage;
   const finding=!operating&&atlasMode==='focus'?linked:undefined;
   const builtIn=(clinicalPage||inShift)&&atlasMode!=='source' && !(finding&&(fine||guided&&clinicalPage&&!scenario));
-  const focusOrgans=useMemo(()=>finding&&!builtIn?[finding.target,...finding.context]:undefined,[finding?.target,finding?.context,builtIn]);
+  const focusOrgans=useMemo(()=>{
+    if (finding && !builtIn) return Array.from(new Set([finding.target, ...(finding.secondary?[finding.secondary]:[]), ...finding.context]));
+    if(atlasMode==='source'&&(clinicalPage||workspaceMode==='ultrasound')&&guideMeshes?.length)return guideMeshes;
+  },[finding?.target,finding?.secondary,finding?.context,builtIn,atlasMode,clinicalPage,workspaceMode,guideMeshes]);
   const variant=finding?(finding.female?'female':'male'):modelVariant;
   const catalogStructure = modelCatalog.find(entry => entry.id === selected) ??
     modelCatalog.find(entry => entry.aliases.includes(selected));
@@ -335,6 +344,7 @@ function ClinicalApp() {
   const focusStructure = (id: string, title: string) => {
     setWorkspaceMode(current => ['home', 'integrated', 'lab', 'library', 'review', 'visual'].includes(current) ? 'case' : current);
     setCaseView('atlas');
+    setGuideMeshes(undefined);
     op.open(false);setAtlasMode('source');setGuided(false);setNormal(false);
     if (workspaceMode === 'plantao') setPlantaoAtlas(true);
     if (id === 'heart') setModelVariant('male');
@@ -349,14 +359,10 @@ function ClinicalApp() {
     setMobileNav(false);
   };
   const syncUltrasoundRegion = useCallback((zone: UltrasoundZone) => {
-    const target = ultrasoundZones[zone];
-    setSystem('all');
-    setSelected(target.atlasId);
-    setName(target.label);
-    setRegion('all');
-    setIsolatedId(target.atlasId);
-    setPathology('');
-    setHidden([]);
+    const target=ultrasoundZones[zone], ids=ultrasoundAtlasReference[zone];
+    setModelVariant('male');setAtlasMode('source');setGuideMeshes([...ids]);
+    setSystem('all');setSelected(canonicalAtlasId(ids[0]));setName(target.label);
+    setRegion('all');setIsolatedId('');setPathology('');setHidden([]);
   }, []);
   const openPaths = (entry?: typeof pathEntry) => {
     setPathEntry(entry);
@@ -389,6 +395,7 @@ function ClinicalApp() {
     }
   };
   const resetAtlas = () => {
+    setGuideMeshes(undefined);
     op.open(false);
     setNormal(false);setNearby(true);setPlacing(false);
     setWipe(undefined);
@@ -479,6 +486,23 @@ function ClinicalApp() {
       window.scrollTo({ top: 0 });
     }
   }
+  function viewGuide(ids:string[], id:string, label:string) {
+    resetAtlas();
+    setAtlasMode('source');setGuided(false);setName(label);setSelected(id);
+    setGuideMeshes(ids);
+    if(window.matchMedia('(max-width:850px)').matches)
+      requestAnimationFrame(()=>document.getElementById('atlas-panel')?.scrollIntoView({block:'start'}));
+  }
+  function viewAbdominalDissection(detail:Detail, segment=0){
+    resetAtlas();setAtlasMode('body');op.open(true,detail,segment);
+    setName('Dissecção abdominal');
+    requestAnimationFrame(()=>document.getElementById('atlas-panel')?.scrollIntoView({block:'nearest'}));
+  }
+  function viewCaseReference(source:string,label:string) {
+    setModelVariant('male');
+    viewGuide([source],canonicalAtlasId(source),label);
+    setCaseView('case');
+  }
   function openImaging() {
     setWorkspaceMode('imaging');
     setMobileNav(false);
@@ -518,6 +542,7 @@ function ClinicalApp() {
     }
   }
   const locate = () => {
+    if (activeCase.id==='PMC13855788-tc') {viewAbdominalDissection('hepatic',7);return;}
     if(clinicalPage){
       resetAtlas();setStep(old=>({...old,blind:false}));setAtlasMode('focus');
       document.getElementById('atlas-panel')?.scrollIntoView({block:'nearest'});return;
@@ -712,7 +737,7 @@ function ClinicalApp() {
               {clinicalPage&&<button onClick={()=>openLab('leg')}>Perna ao vivo</button>}
               {!operating&&<button aria-pressed={plate} onClick={()=>setPlate(v=>!v)}>Legendas</button>}
               <button aria-pressed={builtIn&&!finding} onClick={()=>{resetAtlas();setAtlasMode('body')}}>Corpo 3D</button>
-              {linked&&<button aria-pressed={!!finding} onClick={()=>{resetAtlas();setAtlasMode('focus')}}>Achado do caso</button>}
+              {linked&&caseView!=='atlas'&&<button aria-pressed={!!finding} onClick={()=>{resetAtlas();setAtlasMode('focus')}}>Achado do caso</button>}
               <button aria-pressed={atlasMode==='source'} onClick={()=>{resetAtlas();setAtlasMode('source')}}>Referência</button>
             </div>}
             {operating?op.controls:finding?<div className="clinical-focus-title"><strong>{finding.title||patterns[finding.kind].label}</strong>
@@ -770,7 +795,7 @@ function ClinicalApp() {
                 disease={finding&&{...finding,amount:normal?0:finding.amount,showContext:nearby,
                   onAnchor:guided&&placing?(anchor)=>{setCustom(m=>({...m,anchor}));setPlacing(false)}:undefined}}
                 modelVariant={variant}
-                slice={clinicalPage&&(guided||!finding)?null:visibleSlice}
+                slice={clinicalPage&&(guided||!finding&&!(guideMeshes?.length&&caseView==='case'))?null:visibleSlice}
                 system={system}
                 selected={selected}
                 isolate={isolate}
@@ -1052,7 +1077,11 @@ function ClinicalApp() {
               <StudyPaths period={n} entry={pathEntry} modelVariant={modelVariant} onLocate={focusPathStructure}
                 onOpenBiliary={() => openUltrasound('27525')}
                 onOpenStroke={() => openIntegrated()} />
-            ) : workspaceMode === 'study' ? <StudyPanel key={studyTopic ?? 'browse'} initialTopic={studyTopic} modelVariant={modelVariant} period={n} onLocate={focusStructure} initialTab={studyTab} /> : workspaceMode === 'imaging' ? <ImagingWorkbench onSlice={setSlice} casePreview={activeCase} period={n} onLocateCase={locate} onSelectCase={setCaseId} onFocusStructure={(id, label) => { if (modelVariant === 'female') setModelVariant('male'); focusStructure(id, label); }} onPreviewModality={modality => { const match = cases.find(item => item.modality === modality); if (match) setCaseId(match.id); }} dicomFiles={activeCase.acquisition?.kind === 'dicom-series' ? activeCase.acquisition.files : undefined} atlasPoint={atlasPoint} modelVariant={modelVariant} /> : workspaceMode === 'ultrasound' ? (echoWorkspace ? <Suspense fallback={<p role="status">Preparando simulador de eco…</p>}><EchoSimulator /></Suspense> : <UltrasoundSimulator key={ultrasoundCase} initialCaseId={ultrasoundCase} onSelectRegion={syncUltrasoundRegion} />) : <>
+            ) : workspaceMode==='case'&&caseView==='atlas' ? <Suspense fallback={<p role="status">Abrindo regiões do Atlas…</p>}>
+                <AtlasNavigator model={modelVariant} catalog={modelCatalog} selected={selected}
+                  onView={viewGuide} onAbdominalDissection={viewAbdominalDissection} onUltrasound={()=>openUltrasound('148000')} onModel={changeModel} onCase={id=>id?openCase(id):openTraining('library')} onImaging={openImaging}
+                  onLab={id=>{if(id==='hand'||id==='leg')openLab(id);else openImmersive(id);}} />
+               </Suspense> : workspaceMode === 'study' ? <StudyPanel key={studyTopic ?? 'browse'} initialTopic={studyTopic} modelVariant={modelVariant} period={n} onLocate={focusStructure} initialTab={studyTab} /> : workspaceMode === 'imaging' ? <ImagingWorkbench onSlice={setSlice} casePreview={activeCase} period={n} onLocateCase={locate} onSelectCase={setCaseId} onFocusStructure={(id, label) => { if (modelVariant === 'female') setModelVariant('male'); focusStructure(id, label); }} onPreviewModality={modality => { const match = cases.find(item => item.modality === modality); if (match) setCaseId(match.id); }} dicomFiles={activeCase.acquisition?.kind === 'dicom-series' ? activeCase.acquisition.files : undefined} atlasPoint={atlasPoint} modelVariant={modelVariant} /> : workspaceMode === 'ultrasound' ? (echoWorkspace ? <Suspense fallback={<p role="status">Preparando simulador de eco…</p>}><EchoSimulator /></Suspense> : <UltrasoundSimulator key={ultrasoundCase} initialCaseId={ultrasoundCase} onSelectRegion={syncUltrasoundRegion} />) : <>
             <div className="case-switcher">
               <Select
                 value={guided?'guided-'+(scenario?.target??'custom'):caseId}
@@ -1085,6 +1114,8 @@ function ClinicalApp() {
               openQuestion={openCaseQuestion}
               onOpenDicom={openImaging}
               onLocate={locate}
+              onAtlasReference={viewCaseReference}
+              onHepaticSegment={()=>viewAbdominalDissection('hepatic',7)}
               caseIndex={cases.indexOf(activeCase)}
               caseCount={cases.length}
               onPreviousCase={() =>

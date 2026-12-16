@@ -13,9 +13,10 @@ export function useDissection() {
     [undo, back] = useState(0),
     [restart, reset] = useState(0),
     [status, note] = useState('');
-  function open(value: boolean) {
+  function open(value: boolean, preset?: Detail, initialSegment=0) {
     change('orbit');
-    setDetail(undefined);
+    setDetail(preset);
+    if(preset){ region('abdomen');pick(initialSegment);fade(true); }
     enable(value);
     note('');
   }

@@ -58,11 +58,19 @@ test('Clinical highlights preserve documented laterality', () => {
 });
 test('Cases retain attribution, imaging files, and valid answer keys', async () => {
   for (const c of cases) {
-    assert.match(c.source, /^https:\/\/radiopaedia\.org\/cases\/\d+$/);
+    const external = c.id === 'PMC13855788-tc';
+    if (external) {
+      assert.match(c.source, /^https:\/\/www\.frontiersin\.org\/journals\/medicine\/articles\/10\.3389\/fmed\.2026\.2024712\/full$/);
+      assert.match(c.author, /CC BY 4\.0/);
+    } else assert.match(c.source, /^https:\/\/radiopaedia\.org\/cases\/\d+$/);
     assert(c.author);
     assert(c.correct >= 0 && c.correct < c.options.length);
     assert(c.explanation.length > 80);
     for (const im of c.images) {
+      if (external) {
+        assert.match(im.src, /^https:\/\/pmc-oa-opendata\.s3\.amazonaws\.com\/PMC13855788\.1\/fmed-13-2024712-g00[12]\.webp$/);
+        continue;
+      }
       await access('public' + im.src);
       const b = await readFile('public' + im.src);
       assert.equal(b.readUInt16BE(0), 0xffd8);

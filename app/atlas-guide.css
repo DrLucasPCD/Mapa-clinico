@@ -1,0 +1,21 @@
+.atlas-guide {padding:clamp(.8rem,2vw,1.4rem);border:1px solid #c8dce4;border-radius:12px;background:#fff;color:#122c3c;min-width:0}
+.atlas-guide h2{font-size:clamp(1.1rem,3vw,1.55rem);margin:.25rem 0}
+.atlas-guide p{margin:.55rem 0;font-size:.88rem}
+.atlas-guide label{display:block;margin:.7rem 0;font-size:.84rem;font-weight:600}
+.atlas-guide input,.atlas-guide select{display:block;min-height:44px;width:100%;padding:.55rem;border:1px solid #acc6ce;border-radius:7px;background:#f5fafb;color:#173749;margin-top:.25rem;font:inherit}
+.atlas-guide button,.atlas-case-references button{min-height:44px;padding:.35rem .6rem;border:1px solid #bcd5d9;border-radius:8px;text-align:start;background:#eef7f7;color:#0b4048}
+.atlas-guide button[aria-pressed=true]{border-color:#08777b;background:#08777b;color:#fff}
+.atlas-guide-tabs,.atlas-guide-actions{display:flex;gap:.35rem;flex-wrap:wrap;margin:.5rem 0}
+.atlas-guide-tabs span{font-size:.78rem;opacity:.85}
+.atlas-guide-structures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:6px;list-style:none;padding:0}
+.atlas-guide-structures button{width:100%;height:100%}
+.atlas-guide footer{border-top:1px solid #d9e6ea;margin-top:.8rem;padding-top:.55rem}
+.atlas-guide a{color:#086369;text-decoration:underline}
+.atlas-case-references {display:grid;gap:.4rem;margin: .65rem 0}
+.atlas-case-references small{display:block}
+.atlas-muscle-card{padding:.7rem;margin:.7rem 0;border-radius:.65rem;background:#edf7fa}
+.atlas-muscle-card h3{margin:0 0 .45rem;font-size:1rem}
+.atlas-muscle-card dl{margin:.3rem 0}
+.atlas-muscle-card dt{font-weight:700}
+.atlas-muscle-card dd{margin:0 0 .4rem;font-size:.86rem}
+.atlas-guide .atlas-abdominal-note{background:#e8f5f4;border-inline-start:3px solid #188788;padding:.65rem;border-radius:6px}

@@ -12,6 +12,7 @@ import {
 import { Slider } from '@/components/ui/slider';
 import type { ClinicalCase } from './content';
 import './panels.css';
+import { caseAtlasReferences } from './atlas-guide';
 import { imageIntegration } from './image-integration';
 import { CASE_JOURNEY_STORAGE_KEY, readCaseJourneyRecords } from './CaseJourney';
 export default function CaseStudy({
@@ -25,6 +26,8 @@ export default function CaseStudy({
   onOpenDicom,
   onClinicalStep,
   onSequenceSlice,
+  onAtlasReference,
+  onHepaticSegment,
   openQuestion = false,
 }: {
   onOpenDicom?: () => void;
@@ -37,6 +40,8 @@ export default function CaseStudy({
   onPreviousCase?: () => void;
   onNextCase?: () => void;
   onClinicalStep?: (index:number,blind:boolean)=>void;
+  onHepaticSegment?:()=>void;
+  onAtlasReference?: (sourceId:string,label:string)=>void;
   onSequenceSlice?: (index: number, total: number) => void;
 }) {
   const [index, setIndex] = useState(0),
@@ -157,6 +162,10 @@ export default function CaseStudy({
         <strong><ScanLine size={16} /> {integration.title}</strong>
         <p>{integration.description}</p>
         <div><button onClick={onLocate}>Mostrar região no Atlas</button>{onOpenDicom && <button onClick={onOpenDicom}>{integration.mode === 'dicom' ? 'Carregar 3D deste exame' : 'Abrir DICOM local / 3D do exame'}</button>}</div>
+        {onAtlasReference && panel!=='questions' && caseAtlasReferences[item.id]?.length>0 && <div className="atlas-case-references" aria-label="Estruturas de referência na imagem">
+          {caseAtlasReferences[item.id].map(ref=><button key={ref.sourceId} onClick={()=>onAtlasReference(ref.sourceId,ref.label)}>{ref.label}<small>{ref.description}</small></button>)}
+        </div>}
+        {onHepaticSegment && /^PMC13855788-(tc|rm)$/.test(item.id) && panel!=='questions' && <div className="atlas-case-references"><button type="button" onClick={onHepaticSegment}>Fígado · segmento VII<small>Localização relatada no artigo, perto do diafragma. O destaque é um segmento didático, não a lesão registrada no exame.</small></button><a href="https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2024712/full" target="_blank" rel="noreferrer">Fonte e imagens originais</a></div>}
         <details><summary>Como o aplicativo escolhe a integração?</summary><p>A classificação usa os arquivos disponíveis neste caso. Uma sequência só é tratada como cortes quando sua ordem de aquisição foi verificada. Datas diferentes, modalidades diferentes ou várias imagens não comprovam uma série. Para posicionamento espacial das fatias, são necessárias posição, orientação e espaçamento DICOM. Isso não cria uma segmentação de órgãos.</p></details>
       </aside>
       {integration.mode === 'sequence' && <div className="sequence-navigation"><div><strong>FLAIR axial · corte {index + 1} de {item.images.length}</strong><span><button aria-label="Corte anterior" disabled={index === 0} onClick={() => { setIndex(value => Math.max(0, value - 1)); setZoom(1); }}>←</button><button aria-label="Próximo corte" disabled={index === item.images.length - 1} onClick={() => { setIndex(value => Math.min(item.images.length - 1, value + 1)); setZoom(1); }}>→</button></span></div><input aria-label="Corte da sequência" type="range" min={0} max={item.images.length - 1} value={index} onChange={e => {setIndex(Number(e.target.value));setZoom(1)}} /><small>O plano axial no Atlas acompanha este controle pela posição relativa da pilha.</small></div>}
