@@ -473,3 +473,13 @@
   color: #c3dce9;
   font-size: 0.82rem;
 }
+.hand-skin-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: center;
+  margin: 0.55rem 0;
+}
+.hand-skin-presets button {
+  min-height: 42px;
+}

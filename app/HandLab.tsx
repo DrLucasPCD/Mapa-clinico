@@ -90,7 +90,7 @@ export default function HandLab() {
   const display = (f: Frame) => {
     const now = performance.now();
     const before = last.current;
-    if (f.mirror !== before.mirror) last.current = f;
+    if (f.anatomicalHand !== before.anatomicalHand) last.current = f;
     else if (!f.world || now - sample.current >= 75) {
       const delta = gestureDelta(before.data, f.data, f.world ? 5 : 0.4);
       if (delta.some(Boolean)) {
@@ -113,7 +113,7 @@ export default function HandLab() {
     if (mode !== m) {
       setMoves([]);
       if (mode === 'camera') {
-        switchSide(frame.mirror !== -1);
+        switchSide(frame.anatomicalHand !== -1);
         set((f) => ({ data: f.data }));
       }
       if (m !== 'manual') record([]);
@@ -219,7 +219,7 @@ export default function HandLab() {
             lastPoints = world;
             found(true);
             frames++;
-            display({ world, image, data, mirror: side });
+            display({ world, image, data, anatomicalHand: side });
             note(side === 1 ? 'Direita · rastreando' : 'Esquerda · rastreando');
           } else {
             found(false);
@@ -362,7 +362,7 @@ export default function HandLab() {
         ))}
       </div>
       <HandCortex
-        right={camera ? frame.mirror === 1 : manualRight}
+        right={camera ? frame.anatomicalHand === 1 : manualRight}
         manual={!camera}
         paused={paused}
         moves={moves}
@@ -477,6 +477,7 @@ export default function HandLab() {
               aria-pressed={isolated}
               onClick={() => {
                 isolate(true);
+                tint(0.18);
                 track(false);
               }}
             >
@@ -499,6 +500,29 @@ export default function HandLab() {
               <RotateCcw size={15} />
             </button>
           </div>
+          <div
+            className="hand-tools hand-skin-presets"
+            aria-label="Vista da mão"
+          >
+            <button
+              aria-pressed={skin === 1}
+              onClick={() => {
+                tint(1);
+                hide((old) => old.filter((p) => p !== 'Pele'));
+              }}
+            >
+              Superfície
+            </button>
+            <button
+              aria-pressed={skin <= 0.24}
+              onClick={() => {
+                tint(0.18);
+                hide((old) => old.filter((p) => p !== 'Pele'));
+              }}
+            >
+              Ver por dentro
+            </button>
+          </div>
           {!hidden.includes('Pele') && (
             <label className="skin-opacity">
               Pele{' '}
@@ -515,7 +539,11 @@ export default function HandLab() {
           )}
           <HandView
             {...{ digit, isolated, labels, hidden, view, select, moves, skin }}
-            frame={camera ? frame : { ...frame, mirror: manualRight ? 1 : -1 }}
+            frame={
+              camera
+                ? frame
+                : { ...frame, anatomicalHand: manualRight ? 1 : -1 }
+            }
             follow={camera && follow}
           />
           <p>

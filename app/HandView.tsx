@@ -8,7 +8,7 @@ export type Frame = {
   data: Pose;
   world?: Point[];
   image?: Point[];
-  mirror?: number;
+  anatomicalHand?: number;
 };
 type Props = {
   frame: Frame;
@@ -124,9 +124,9 @@ export default function HandView(props: Props) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       }
-      pose(frame.data, follow ? frame.world : undefined, frame.mirror);
+      pose(frame.data, follow ? frame.world : undefined, frame.anatomicalHand);
       if (!follow) {
-        root.scale.x = frame.mirror ?? 1;
+        root.scale.x = frame.anatomicalHand ?? 1;
         root.updateMatrixWorld(true);
       }
       controls.enabled = !follow;
@@ -175,7 +175,10 @@ export default function HandView(props: Props) {
       }
       for (const m of parts) {
         const { digit: d, layer } = m.userData;
-        m.visible = (!isolated || digit === d) && !hidden.includes(layer);
+        m.visible =
+          (!isolated || digit === d) &&
+          !hidden.includes(layer) &&
+          (cur.skin < 0.995 || hidden.includes('Pele') || layer === 'Pele');
         m.material.emissive.setHex(
           cur.moves[d] && layer === 'Tendão'
             ? 0x733e0a
@@ -194,18 +197,21 @@ export default function HandView(props: Props) {
         }
       }
       renderer.render(scene, camera);
-      const ids = [
-        ...joints(digit).map((title, k) => [
-          'joint_' + digit + '_' + (k + 1),
-          title,
-        ]),
-        ['deep_' + digit + '_1', digit ? 'Profundo' : 'Flexor longo'],
-        [
-          digit ? 'superficial_' + digit + '_1' : 'pulley_0_1',
-          digit ? 'Superficial' : 'Polia oblíqua',
-        ],
-        ['extensor_' + digit + '_2', 'Extensor'],
-      ];
+      const ids =
+        cur.skin >= 0.995 && !hidden.includes('Pele')
+          ? []
+          : [
+              ...joints(digit).map((title, k) => [
+                'joint_' + digit + '_' + (k + 1),
+                title,
+              ]),
+              ['deep_' + digit + '_1', digit ? 'Profundo' : 'Flexor longo'],
+              [
+                digit ? 'superficial_' + digit + '_1' : 'pulley_0_1',
+                digit ? 'Superficial' : 'Polia oblíqua',
+              ],
+              ['extensor_' + digit + '_2', 'Extensor'],
+            ];
       const projected = ids
         .flatMap(([id, title]) => {
           const m = parts.find((p) => p.visible && p.userData.id === id);

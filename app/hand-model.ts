@@ -599,8 +599,9 @@ export function createHand() {
       }
     }
   }
+  const skinSurfaces = parts.filter((p) => p.userData.id.startsWith('skin_'));
   const up = new V(0, 1, 0);
-  function pose(data: Pose, world?: Point[], mirror = 1) {
+  function pose(data: Pose, world?: Point[], anatomicalHand = 1) {
     root.quaternion.identity();
     root.scale.set(1, 1, 1);
     const pts = world?.map((p) => new V(p.x, -p.y, -p.z));
@@ -608,11 +609,11 @@ export function createHand() {
       pts![b].clone().sub(pts![a]).normalize();
     if (pts) {
       const y = ray(0, 9),
-        z = ray(17, 5).multiplyScalar(mirror).cross(y).normalize();
+        z = ray(17, 5).multiplyScalar(anatomicalHand).cross(y).normalize();
       root.quaternion.setFromRotationMatrix(
         new T.Matrix4().makeBasis(y.clone().cross(z), y, z),
       );
-      root.scale.x = mirror;
+      root.scale.x = anatomicalHand;
     }
     jointGroups.forEach((groups, i) => {
       const { spread, angles } = data[i];
@@ -621,7 +622,7 @@ export function createHand() {
         if (pts && (s || !i)) {
           const idx = (i ? 0 : 1) + i * 4 + s;
           const v = ray(idx, idx + 1).applyQuaternion(inv);
-          v.x *= mirror;
+          v.x *= anatomicalHand;
           group.quaternion.setFromUnitVectors(up, v);
         } else if (s === 0)
           group.rotation.set(
@@ -641,7 +642,7 @@ export function createHand() {
         if (pts) {
           // Express the next bone in the already rotated parent frame.
           const local = group.quaternion.clone();
-          if (mirror < 0) {
+          if (anatomicalHand < 0) {
             local.y *= -1;
             local.z *= -1;
           }
@@ -650,6 +651,7 @@ export function createHand() {
       });
     });
     for (const bend of seams) bend();
+    for (const p of skinSurfaces) p.geometry.computeVertexNormals();
     root.updateMatrixWorld(true);
   }
   return { root, parts, pose, jointGroups };
