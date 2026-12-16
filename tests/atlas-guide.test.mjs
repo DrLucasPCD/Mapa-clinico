@@ -42,8 +42,8 @@ test('abdominal navigation exposes actual complementary assets without mixing da
 });
 test('layered abdominal dissection never mixes model variants and preserves the source mesh order', async()=>{
   const {abdominalTracks,presentAbdominalStructures}=await import('../app/abdominal-planes.ts');
-  assert.equal(abdominalTracks.parede.planes.length,4);
-  assert.equal(abdominalTracks.biliopancreatico.planes.length,3);
+  assert.equal(abdominalTracks.parede.planes.length,6);
+  assert.equal(abdominalTracks.biliopancreatico.planes.length,5);
   for(const track of Object.values(abdominalTracks))for(const plane of track.planes){
     assert.ok(presentAbdominalStructures([...male,...female],plane.structures).length>0,plane.title);
     for(const model of [male,female]){
@@ -54,4 +54,15 @@ test('layered abdominal dissection never mixes model variants and preserves the 
   const first=abdominalTracks.biliopancreatico.planes[0].structures;
   assert.ok(presentAbdominalStructures(female,first).some(e=>e.sourceId==='common_hepatic_duct'));
   assert.ok(!presentAbdominalStructures(male,first).some(e=>e.sourceId==='common_hepatic_duct'));
+});
+
+test('abdominal deep planes preserve renal side and source coverage',async()=>{
+  const {abdominalTracks}=await import('../app/abdominal-planes.ts');
+  for(const track of Object.values(abdominalTracks))for(const plane of track.planes.filter(p=>p.pmid)){
+    assert.match(plane.pmid,/^[0-9]+$/);
+    for(const id of plane.structures)assert.ok([...male,...female].some(e=>e.sourceId===id),id);
+  }
+  const [,right,left]=abdominalTracks.renal.planes;
+  assert.ok(right.structures.every(id=>/right|_r$/.test(id)));
+  assert.ok(left.structures.every(id=>/left|_l$/.test(id)));
 });

@@ -40,7 +40,7 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
   const query=filter.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
   const found=subset.filter(entry=>!query||[labelFor(entry),entry.name,entry.latin].filter(Boolean).join(' ')
     .normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(query));
-  const track=folder==='abdome'?abdominalTracks[group===1?'biliopancreatico':group===6?'peritoneo':group===8?'parede':'']:model==='male'?regionalTracks[folder]?.[group]:undefined;
+  const track=folder==='abdome'?abdominalTracks[group===1?'biliopancreatico':group===3?'celiaco':group===7?'renal':group===6?'peritoneo':group===8?'parede':'']:model==='male'?regionalTracks[folder]?.[group]:undefined;
   const activePlane=track?.planes[Math.min(planeIndex,track.planes.length-1)];
   const planeEntries=presentAbdominalStructures(catalog,activePlane?.structures??[]);
   const unavailable=activePlane?.structures.filter(id=>!catalog.some(entry=>entry.sourceId===id))??[];
@@ -82,6 +82,7 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
       <p className="atlas-plane-availability" aria-live="polite">{planeEntries.length ? `${planeEntries.length} malhas neste plano do modelo escolhido.` : 'Nenhuma malha deste plano no modelo escolhido.'}</p>
       {unavailable.length>0&&<details className="atlas-plane-missing"><summary>Faltam {unavailable.length} neste modelo</summary><ul>{unavailable.map(id=><li key={id}>{abdominalTerms[id]??id.replace(/_/g,' ')}</li>)}</ul><p>Trocar o modelo pode mostrar outras malhas. Os dois acervos nunca são sobrepostos.</p></details>}
       {activePlane.missing&&<p>{activePlane.missing}</p>}
+      {'pmid' in activePlane&&activePlane.pmid&&<p><a href={'https://pubmed.ncbi.nlm.nih.gov/'+activePlane.pmid+'/'} target="_blank" rel="noreferrer">Estudo deste plano · PubMed {activePlane.pmid}</a></p>}
       {folder!=='abdome'&&<p><a href={regionalReading(folder,group)} target="_blank" rel="noreferrer">Leitura anatômica · OpenStax</a></p>}
       <a href={track.source} target="_blank" rel="noreferrer">{folder==='abdome'?'Referência anatômica · OpenStax':'Catálogo de malhas · Z-Anatomy / BodyParts3D'}</a>
     </section>}
