@@ -1,0 +1,529 @@
+import { useEffect, useState, useRef } from 'react';
+import {
+  Camera,
+  Hand,
+  Pause,
+  Play,
+  RotateCcw,
+  SlidersHorizontal,
+  Scan,
+  Activity,
+} from 'lucide-react';
+import HandView, { type Frame } from './HandView';
+import {
+  names,
+  preset,
+  joints,
+  limits,
+  filteredPose,
+  excursion,
+  readHand,
+  type Pose,
+} from './hand-motion';
+import './hand.css';
+type Mode = 'demo' | 'camera' | 'manual';
+const colors = ['#49e6cd', '#ffbb65', '#af9bff'];
+function Trace({
+  rows,
+  max,
+  inks = colors,
+}: {
+  rows: number[][];
+  max: number;
+  inks?: string[];
+}) {
+  return (
+    <svg viewBox="0 0 210 64" preserveAspectRatio="none" aria-hidden="true">
+      {[1, 2, 3].map((n) => (
+        <path
+          key={n}
+          d={'M0 ' + n * 16 + ' h210 M' + n * 52 + ' 0v64'}
+          stroke="#264454"
+          strokeWidth=".75"
+        />
+      ))}
+      {inks.map(
+        (c, i) =>
+          rows[0]?.[i] != null && (
+            <polyline
+              key={i}
+              fill="none"
+              strokeWidth="1.9"
+              stroke={c}
+              points={rows
+                .map((r, k) =>
+                  [210 - (100 - k) * 2.1, 61 - (r[i] / max) * 58].join(','),
+                )
+                .join(' ')}
+            />
+          ),
+      )}
+    </svg>
+  );
+}
+export default function HandLab() {
+  const [mode, modeTo] = useState<Mode>('demo');
+  const [digit, select] = useState(1);
+  const [isolated, isolate] = useState(false);
+  const [labels, toggleLabels] = useState(true);
+  const [hidden, hide] = useState<string[]>([]);
+  const [follow, track] = useState(true);
+  const [view, reset] = useState(0);
+  const [frame, set] = useState<Frame>({ data: preset(0.18) });
+  const [history, record] = useState<Pose[]>([]);
+  const [status, note] = useState('');
+  const [fps, speed] = useState(0);
+  const [detected, found] = useState(false);
+  const preview = useRef<HTMLVideoElement>(null);
+  const cursor = useRef(0);
+  const sample = useRef(0);
+  const display = (f: Frame) => {
+    set(f);
+    if (performance.now() - sample.current >= 75) {
+      sample.current = performance.now();
+      record((a) => [...a.slice(-100), f.data]);
+    }
+  };
+  function change(m: Mode) {
+    if (mode !== m) {
+      if (mode === 'camera') set((f) => ({ data: f.data }));
+      if (m !== 'manual') record([]);
+      note('');
+      found(false);
+      speed(0);
+      modeTo(m);
+    }
+    if (m === 'camera') {
+      track(true);
+      isolate(false);
+    }
+  }
+  useEffect(() => {
+    if (mode === 'demo') {
+      const id = window.setInterval(() => {
+        if (document.hidden) return;
+        const t = (cursor.current += 0.051);
+        display({
+          data: names.map(
+            (_, i) => preset((1 - Math.cos(t + 0.17 * i)) * 0.45)[i],
+          ),
+        });
+      }, 40);
+      return () => clearInterval(id);
+    }
+    if (mode !== 'camera') return;
+    let stopped = false,
+      stream: MediaStream | undefined,
+      model:
+        | Awaited<ReturnType<typeof import('./hand-tracker').tracker>>
+        | undefined;
+    let lastPoints: Frame['world'];
+    let id = 0,
+      then = 0,
+      previous: Pose | undefined,
+      frames = 0,
+      start = performance.now(),
+      vtime = -1,
+      side = 0;
+    const video = preview.current!;
+    function close() {
+      stopped = true;
+      cancelAnimationFrame(id);
+      stream?.getTracks().forEach((t) => t.stop());
+      video.srcObject = null;
+      model?.close();
+      model = undefined;
+    }
+    function stop(message: string) {
+      if (stopped) return;
+      close();
+      set((f) => ({ data: f.data }));
+      note(message);
+      modeTo('manual');
+      found(false);
+    }
+    const onVisibility = () => {
+      if (document.hidden) stop('Câmera desligada ao sair da página.');
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    function loop(t: number) {
+      if (stopped) return;
+      if (
+        t - then >= 55 &&
+        video.readyState >= 2 &&
+        video.currentTime !== vtime
+      ) {
+        then = t;
+        vtime = video.currentTime;
+        try {
+          const result = model!.detectForVideo(video, t);
+          const raw = result.worldLandmarks[0],
+            image = result.landmarks[0];
+          const world = raw?.map((p, i) => {
+            const prior = lastPoints?.[i];
+            if (!prior) return p;
+            return {
+              x: p.x * 0.68 + prior.x * 0.32,
+              y: p.y * 0.68 + prior.y * 0.32,
+              z: p.z * 0.68 + prior.z * 0.32,
+            };
+          });
+          const pose = world && readHand(world);
+          if (pose && image) {
+            const prediction = result.handedness[0][0];
+            if (!side || prediction.score > 0.8)
+              side = prediction.categoryName === 'Left' ? 1 : -1;
+            const data = filteredPose(pose, previous);
+            previous = data;
+            lastPoints = world;
+            found(true);
+            frames++;
+            display({ world, image, data, mirror: side });
+            note(side === 1 ? 'Direita · rastreando' : 'Esquerda · rastreando');
+          } else {
+            found(false);
+            note('Mostre a mão inteira · leitura pausada');
+            previous = undefined;
+            lastPoints = undefined;
+            side = 0;
+          }
+          if (t - start > 950) {
+            speed(Math.round((1000 * frames) / (t - start)));
+            frames = 0;
+            start = t;
+          }
+        } catch {
+          stop('Rastreamento interrompido. Tente ligar a câmera novamente.');
+          return;
+        }
+      }
+      id = requestAnimationFrame(loop);
+    }
+    async function open() {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        stop('Câmera indisponível. Abra em HTTPS ou use o controle manual.');
+        return;
+      }
+      note('Aguardando permissão…');
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: false,
+          video: {
+            width: { ideal: 640 },
+            height: { ideal: 480 },
+            facingMode: 'user',
+          },
+        });
+        if (stopped) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        stream.getVideoTracks()[0].onended = () =>
+          stop('A câmera foi desconectada.');
+        video.srcObject = stream;
+        await video.play();
+        if (stopped) return;
+        note('Carregando rastreamento local…');
+        const mod = await import('./hand-tracker');
+        if (stopped) return;
+        model = await mod.tracker();
+        if (stopped) {
+          model.close();
+          return;
+        }
+        id = requestAnimationFrame(loop);
+      } catch (e) {
+        stop(
+          e instanceof DOMException && e.name === 'NotAllowedError'
+            ? 'Acesso negado. Libere a câmera no navegador ou use o modo manual.'
+            : 'Não foi possível iniciar a câmera ou carregar o rastreamento. Use o modo manual.',
+        );
+      }
+    }
+    void open();
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      close();
+    };
+  }, [mode]);
+  const a = frame.data[digit].angles,
+    mm = excursion(digit, a);
+  const samples = history.map((p) => p[digit].angles);
+  const camera = mode === 'camera',
+    live = camera && detected,
+    paused = camera && !detected;
+  const title = names[digit],
+    thumb = digit === 0;
+  function manual(j: number, v: number) {
+    if (mode !== 'manual') change('manual');
+    display({
+      data: frame.data.map((p, i) =>
+        i === digit
+          ? { ...p, angles: a.map((value, k) => (k === j ? v : value)) }
+          : p,
+      ),
+    });
+  }
+  return (
+    <section className="hand-lab" aria-label="Biomecânica da mão">
+      <div className="hand-head">
+        <div>
+          <h2>
+            <Hand size={23} />
+            Mão ao vivo
+          </h2>
+          <p>Movimento, articulações e tendões</p>
+        </div>
+        <div className="hand-tools">
+          <button
+            aria-pressed={camera}
+            onClick={() => change(camera ? 'manual' : 'camera')}
+          >
+            <Camera size={16} />
+            {camera ? 'Desligar câmera' : 'Usar câmera'}
+          </button>
+          <button
+            aria-pressed={mode === 'demo'}
+            onClick={() => change(mode === 'demo' ? 'manual' : 'demo')}
+          >
+            {mode === 'demo' ? <Pause size={15} /> : <Play size={15} />}{' '}
+            Demonstração
+          </button>
+          <button
+            aria-pressed={mode === 'manual'}
+            onClick={() => change('manual')}
+          >
+            <SlidersHorizontal size={15} />
+            Manual
+          </button>
+        </div>
+      </div>
+      <div className="hand-tabs">
+        {names.map((name, i) => (
+          <button
+            key={name}
+            aria-pressed={digit === i}
+            onClick={() => select(i)}
+          >
+            {name}
+            <small>
+              {paused
+                ? '—'
+                : frame.data[i].angles
+                    .map((x) => Math.round(x) + '°')
+                    .join(' · ')}
+            </small>
+          </button>
+        ))}
+      </div>
+      <div className="hand-board">
+        <aside className="hand-read">
+          <h3>
+            {title}{' '}
+            <em>
+              {live
+                ? fps + ' fps'
+                : camera
+                  ? 'Câmera'
+                  : mode === 'demo'
+                    ? 'Simulação'
+                    : 'Manual'}
+            </em>
+          </h3>
+          <p>
+            {thumb
+              ? 'Metacarpofalângica e interfalângica'
+              : 'Metacarpofalângica e interfalângicas proximal e distal'}
+          </p>
+          {a.map((value, j) => (
+            <label key={j} style={{ color: colors[j] }}>
+              {joints(digit)[j]}
+              <strong>{paused ? '—' : Math.round(value) + '°'}</strong>
+              <input
+                aria-label={joints(digit)[j] + ' do ' + title.toLowerCase()}
+                type="range"
+                min="0"
+                max={limits(digit)[j]}
+                value={Math.round(value)}
+                disabled={camera}
+                style={{ accentColor: colors[j] }}
+                onChange={(e) => manual(j, e.target.valueAsNumber)}
+              />
+            </label>
+          ))}
+          <Trace rows={samples} max={110} />
+          {!thumb && (
+            <p>
+              IFD / IFP{' '}
+              <strong>
+                {paused || a[1] < 5
+                  ? '—'
+                  : (a[2] / a[1]).toFixed(2).replace('.', ',')}
+              </strong>
+            </p>
+          )}
+          <div className="hand-preview" hidden={!camera}>
+            <video autoPlay muted playsInline ref={preview} />
+            {live && (
+              <svg viewBox="0 0 1 1" preserveAspectRatio="none">
+                {frame.image?.map(({ x, y }, i) => (
+                  <circle
+                    key={i}
+                    cx={x}
+                    cy={y}
+                    r=".012"
+                    fill={
+                      i > digit * 4 && i <= digit * 4 + 4
+                        ? '#ffbd64'
+                        : '#43fbe4'
+                    }
+                  />
+                ))}
+              </svg>
+            )}
+          </div>
+          {status && <output>{status}</output>}
+          {camera ? (
+            <button aria-pressed={follow} onClick={() => track(!follow)}>
+              <Scan size={15} />
+              {follow ? 'Seguindo a câmera' : 'Vista livre'}
+            </button>
+          ) : (
+            <div className="hand-tools">
+              {['Abrir', 'Fechar'].map((v, i) => (
+                <button
+                  key={v}
+                  onClick={() => {
+                    change('manual');
+                    display({ data: preset(i) });
+                  }}
+                >
+                  {v} mão
+                </button>
+              ))}
+            </div>
+          )}
+        </aside>
+        <div className="hand-stage">
+          <div className="hand-tools">
+            <button aria-pressed={!isolated} onClick={() => isolate(false)}>
+              Mão inteira
+            </button>
+            <button
+              aria-pressed={isolated}
+              onClick={() => {
+                isolate(true);
+                track(false);
+              }}
+            >
+              Isolar dedo
+            </button>
+            <button aria-pressed={labels} onClick={() => toggleLabels(!labels)}>
+              Legendas
+            </button>
+            <button
+              aria-label="Restaurar vista"
+              onClick={() => {
+                reset((n) => n + 1);
+                isolate(false);
+                hide([]);
+                track(true);
+                toggleLabels(true);
+              }}
+            >
+              <RotateCcw size={15} />
+            </button>
+          </div>
+          <HandView
+            {...{ frame, digit, isolated, labels, hidden, view, select }}
+            follow={camera && follow}
+          />
+          <p>
+            {camera && follow
+              ? 'Perspectiva espelhada · mostre o punho e os dedos'
+              : 'Arraste para girar · role para ampliar · toque para identificar'}
+          </p>
+          <div className="hand-tools">
+            {[
+              'Pele',
+              'Osso',
+              'Tendão',
+              'Polia',
+              'Vaso',
+              'Nervo',
+              'Músculo',
+            ].map((name) => (
+              <button
+                key={name}
+                aria-pressed={!hidden.includes(name)}
+                onClick={() =>
+                  hide((h) =>
+                    h.includes(name)
+                      ? h.filter((x) => x !== name)
+                      : [...h, name],
+                  )
+                }
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
+        <aside className="hand-tendons">
+          <h3>
+            <Activity size={18} />
+            Tendões
+          </h3>
+          <p>Excursão estimada a partir da extensão</p>
+          {mm.map((value, j) => (
+            <div key={j} className="hand-metric">
+              <p>
+                {thumb
+                  ? 'Flexor longo do polegar'
+                  : j
+                    ? 'Flexor superficial'
+                    : 'Flexor profundo'}
+              </p>
+              <b>
+                {paused ? '—' : value.toFixed(1).replace('.', ',')}{' '}
+                <small>mm</small>
+              </b>
+              <Trace
+                rows={samples.map((row) => [excursion(digit, row)[j]])}
+                inks={[j ? '#70bdfd' : '#fc8b73']}
+                max={thumb ? 40 : j ? 48 : 65}
+              />
+            </div>
+          ))}
+          <h4>Experimente</h4>
+          <p>
+            {thumb
+              ? 'Flexione a interfalângica. Veja o flexor longo chegar à falange distal. O cálculo exclui a articulação da base do polegar.'
+              : 'Mova apenas a IFD no modo manual. O flexor profundo chega à falange distal. O superficial se insere na falange média, por isso seu gráfico não muda.'}
+          </p>
+        </aside>
+      </div>
+      <footer>
+        Simulação educacional. Os ângulos são aproximados e podem falhar com
+        dedos encobertos. O deslizamento é calculado pela soma dos ângulos em
+        radianos multiplicados pelos braços de momento médios. A câmera processa
+        uma mão localmente, sem gravar ou enviar imagens.{' '}
+        <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3124620/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Modelo biomecânico
+        </a>{' '}
+        ·{' '}
+        <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11558498/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Anatomia
+        </a>
+      </footer>
+    </section>
+  );
+}

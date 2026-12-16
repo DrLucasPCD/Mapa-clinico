@@ -76,3 +76,9 @@ O Laboratório 3D usa coordenadas de conformações e ligações obtidas da API 
 - Diffusion Studio, **piper-wasm 1.0.0**, wrapper declarado MIT, https://github.com/diffusion-studio/piper-wasm . O pacote inclui o fonemizador Piper e dados e código do **eSpeak NG**, GPLv3 ou posterior, https://github.com/rhasspy/espeak-ng . Os componentes compilados mantêm suas licenças próprias. Fontes e receita de compilação estão no repositório do pacote e nos upstreams https://github.com/wide-video/piper-phonemize e https://github.com/wide-video/piper-wasm .
 
 A voz Faber continua sendo a revisão Trelis identificada acima. A adaptação da inferência local no app usa tensores Piper e geração de WAV no worker; não há serviço pago de TTS.
+
+## Mão ao vivo
+
+MediaPipe Tasks Vision 0.10.35, Google, Apache 2.0. [Código e licença](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE). [Hand Landmarker, modelo float16 v1](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) sem modificação. SHA-256 `fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1`. [Documentação](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js).
+
+A geometria é autoral. A simulação usa as médias da tabela 1 de [Moment arms of the human digital flexors](https://pmc.ncbi.nlm.nih.gov/articles/PMC3124620/). O produto de braço médio e rotação é uma aproximação didática e não mede o deslizamento real do tendão.

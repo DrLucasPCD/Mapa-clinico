@@ -1,0 +1,82 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import { createHand } from '../app/hand-model.ts';
+import {
+  readHand,
+  excursion,
+  filteredPose,
+  preset,
+} from '../app/hand-motion.ts';
+import { initialStudyRoute } from '../app/study-home-state.ts';
+test('hand route and all five digit excursion profiles', () => {
+  assert.deepEqual(initialStudyRoute('#mao'), { workspace: 'lab', hand: true });
+  assert.deepEqual(excursion(0, [0, 90]), [(11.74 * Math.PI) / 2]);
+  for (const i of [1, 2, 3, 4]) {
+    const [deep, superficial] = excursion(i, [0, 0, 45]);
+    assert.ok(deep > 0);
+    assert.equal(superficial, 0);
+  }
+  assert.equal(excursion(1, [90, 0, 0])[0], (15.48 * Math.PI) / 2);
+  assert.equal(readHand([]), null);
+  assert.equal(readHand(Array(21).fill(new T.Vector3())), null);
+  assert.equal(filteredPose(preset(1), undefined, preset(1))[1].angles[0], 0);
+});
+test('each phalanx follows its camera ray after wrist rotations and reflection', () => {
+  const { jointGroups, pose, parts } = createHand();
+  const points = [new T.Vector3()];
+  for (let d = 0; d < 5; d++) {
+    const base = new T.Vector3(2 - d, -4, 0);
+    points.push(
+      base,
+      base.clone().add(new T.Vector3(0.15, -1, 0)),
+      base.clone().add(new T.Vector3(0.15, -1, -1)),
+      base.clone().add(new T.Vector3(0.15, -0.3, -1.7)),
+    );
+  }
+  for (const mirror of [-1, 1])
+    for (const a of [0, 0.8, 2.8]) {
+      const input = points.map((p) =>
+        p.clone().applyEuler(new T.Euler(a, 0.7 * a, 0.33)),
+      );
+      const data = readHand(input);
+      assert.ok(Math.abs(data[2].angles[1] - 90) < 1e-5);
+      pose(data, input, mirror);
+      jointGroups.forEach((groups, d) =>
+        groups.forEach((g, j) => {
+          if (d && j === 0) return;
+          const k = (d ? 0 : 1) + d * 4 + j;
+          const observed = input[k]
+            .clone()
+            .sub(input[k + 1])
+            .normalize();
+          const rendered = new T.Vector3(0, 1, 0).transformDirection(
+            g.matrixWorld,
+          );
+          assert.ok(rendered.distanceTo(observed) < 1e-6);
+        }),
+      );
+    }
+  for (const n of [0, 0.5, 1, 0]) {
+    pose(preset(n));
+    for (const kind of ['deep', 'extensor']) {
+      const find = (i) => parts.find((m) => m.userData.id === kind + '_1_' + i);
+      for (let j = 1; j <= 3; j++) {
+        const a = find(j - 1),
+          b = find(j),
+          v = a.geometry.attributes.position;
+        const end = new T.Vector3()
+          .fromBufferAttribute(v, v.count - 10)
+          .applyMatrix4(a.matrixWorld);
+        const start = new T.Vector3()
+          .fromBufferAttribute(b.geometry.attributes.position, 0)
+          .applyMatrix4(b.matrixWorld);
+        assert.ok(end.distanceTo(start) < 0.0001);
+      }
+    }
+  }
+  for (const m of parts) {
+    m.material.dispose();
+    m.geometry.dispose();
+  }
+});

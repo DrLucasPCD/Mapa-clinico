@@ -20,6 +20,7 @@ export function integratedProgress(raw: string | null): IntegratedProgress {
 
 export function initialStudyRoute(hash: string): {
   workspace: 'case' | 'semester5' | 'home' | 'plantao' | 'integrated' | 'lab';
+  hand?: boolean;
   brainPreset?: BrainScenarioId;
   reviewStep?: IntegratedReviewStep;
   ecgExercise?: string;
@@ -34,6 +35,7 @@ export function initialStudyRoute(hash: string): {
       workspace: 'semester5',
       semesterId: new URLSearchParams(query).get('topico') ?? undefined,
     };
+  if (route === '#mao') return {workspace:'lab',hand:true};
   if (route === '#ecg-holter')
     return {
       workspace: 'lab',

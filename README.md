@@ -153,3 +153,9 @@ O gerador usa os casos que correspondem aos filtros do Modo Plantão. Ele altern
 ### Traduzir legendas do Treino Visual
 
 A atualização diária traduz títulos e legendas em inglês para português do Brasil com o modelo [OPUS-MT](https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-pt). O catálogo mantém os textos originais e reutiliza a tradução enquanto título e legenda estiverem iguais. Traduções novas são identificadas na interface como automáticas.
+
+## Mão e dissecção regional
+
+Abra `#mao` no Laboratório integrado ou pelo botão **Mão ao vivo** no Atlas. O navegador só solicita câmera ao escolher **Usar câmera** em HTTPS ou localhost. Os 21 pontos de uma mão são processados no dispositivo. O espelhamento acompanha a prévia. Enquadramento e proporções são aproximados. Mostre o punho e os cinco dedos. Oclusões e trocas de mão reduzem a precisão. Demonstração e controles manuais funcionam sem câmera. A estimativa de excursão usa braços de momento constantes, ignora a articulação carpometacarpal do polegar e não constitui goniometria clínica.
+
+Em `#atlas`, use **Dissecar** e selecione o campo e a vista. O abdome tem planos de vias biliares, tubo digestivo, vasos abdominais e vias urinárias. O campo da mão direita tem uma vista profunda. As camadas e conexões são modelos didáticos simplificados. [Circulação portal](https://www.ncbi.nlm.nih.gov/books/NBK554589/) e [anatomia renal](https://www.ncbi.nlm.nih.gov/books/NBK482385/).

@@ -34,7 +34,7 @@ const overview = [
   'deltoid_muscle_r',
   'superior_lobe_of_left_lung',
   'left_ventricle',
-  'colon',
+  'transverse_colon',
   'rectus_femoris_r',
   'patella_l',
   'tibia_l',
@@ -47,7 +47,7 @@ export function anatomyPlate(
   select: (id: string, label: string) => void,
 ) {
   const point = new Vector3();
-  const rows = (ids ?? overview).slice(0, 8).flatMap((id, i) => {
+  const rows = (ids ?? overview).slice(0, 10).flatMap((id, i) => {
     const m = meshes.find((x) => x.userData.sourceId === id);
     if (!m) return [];
     const label = captions[id] ?? m.userData.sourceName;

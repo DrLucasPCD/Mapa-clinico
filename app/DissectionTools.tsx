@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import type { Field, Surgery, Tool } from './dissection';
+import type { Detail, Field, Surgery, Tool } from './dissection';
 export function useDissection() {
-  const [deep, setDeep] = useState(false);
+  const [detail, setDetail] = useState<Detail>();
+  const deep = !!detail;
   const [enabled, enable] = useState(false);
   const [tool, change] = useState<Tool>('orbit'),
     [field, region] = useState<Field>('abdomen'),
@@ -11,12 +12,13 @@ export function useDissection() {
     [status, note] = useState('');
   function open(value: boolean) {
     change('orbit');
-    setDeep(false);
+    setDetail(undefined);
     enable(value);
     note('');
   }
   const state: Surgery = {
     deep,
+    detail,
     tool,
     field,
     width,
@@ -31,7 +33,7 @@ export function useDissection() {
           aria-label="Campo de dissecção"
           value={field}
           onChange={(e) => {
-            setDeep(false);
+            setDetail(undefined);
             region(e.target.value as Field);
             change('orbit');
             note('');
@@ -41,16 +43,32 @@ export function useDissection() {
           <option value="chest">Tórax</option>
           <option value="hand">Mão direita</option>
         </select>
-        {field !== 'hand' && (
-          <button
-            aria-pressed={deep}
-            onClick={() => {
-              setDeep(!deep);
+        {field === 'abdomen' ? (
+          <select
+            aria-label="Plano abdominal"
+            value={detail ?? ''}
+            onChange={(e) => {
+              setDetail((e.target.value || undefined) as Detail | undefined);
               change('orbit');
               note('');
             }}
           >
-            {deep ? 'Campo' : field === 'chest' ? 'Brônquios' : 'Vias biliares'}
+            <option value="">Campo completo</option>
+            <option value="abdomen">Vias biliares</option>
+            <option value="bowel">Tubo digestivo</option>
+            <option value="vessels">Vasos abdominais</option>
+            <option value="renal">Vias urinárias</option>
+          </select>
+        ) : (
+          <button
+            aria-pressed={deep}
+            onClick={() => {
+              setDetail(deep ? undefined : field);
+              change('orbit');
+              note('');
+            }}
+          >
+            {deep ? 'Campo' : field === 'hand' ? 'Mão profunda' : 'Brônquios'}
           </button>
         )}
         <button onClick={() => back((x) => x + 1)}>Desfazer</button>

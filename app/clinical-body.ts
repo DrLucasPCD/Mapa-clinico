@@ -1,3 +1,4 @@
+import { createHand } from './hand-model';
 import * as T from 'three';
 
 // Original teaching geometry. Coordinates in mm, standing, +X to patient left.
@@ -115,7 +116,18 @@ export function clinicalBody(female = false) {
         x *= 1 + 0.35 * y;
         z *= 1 + 0.29 * y;
       }
+      if (shape === 'stomach') {
+        x += 0.28 * (1 - y * y);
+        z *= 1 + 0.22 * y;
+        x *= 1 + 0.25 * y;
+      }
+      if (shape === 'pancreas') {
+        s += 0.055 * Math.sin(42 * x + 4 * z) * Math.sin(10 * y);
+        y *= 1 - 0.39 * x;
+      }
       if (shape === 'liver') {
+        s -= 0.1 * Math.exp(-((x - 0.45) ** 2) * 140) * Math.max(0, z);
+
         y *= 1 - 0.52 * x;
         z *= 1 - 0.25 * x;
       }
@@ -157,9 +169,7 @@ export function clinicalBody(female = false) {
           ? 0.7 + 0.63 * Math.exp(-((Math.min(t, 1 - t) * 10) ** 2))
           : profile === 'muscle'
             ? 0.105 + 0.9 * Math.sin(Math.PI * t) ** 0.68
-            : profile === 'colon'
-              ? 1 + 0.09 * Math.cos(t * 170)
-              : 1;
+            : 1;
       if (profile === 'bone' && (i === 0 || i === n)) k = 0.001;
       for (let j = 0; j <= g.parameters.radialSegments; j++) {
         const ix = i * (g.parameters.radialSegments + 1) + j;
@@ -267,46 +277,134 @@ export function clinicalBody(female = false) {
       undefined,
       -d * 0.43,
     );
-    for (let j = 0; j < 5; j++) {
-      const x = wrist + (2 - j) * 16,
-        dx = (2 - j) * 3,
-        tx = 90 + (j - 2) * 16;
-      const id = ['first', 'second', 'third', 'fourth', 'fifth'][j];
-      link(
-        id + '_metacarpal_bone',
-        'Metacarpo ' + (j + 1),
-        [wrist + (2 - j) * 9, 839, 24],
-        [x, 766 + Math.abs(2 - j) * 7 + (j === 0 ? 23 : 0), 28],
-        5.2,
+    // Bake the articulated laboratory hand into atlas space, one selectable mesh per structure.
+    for (const [key, name, shift] of [
+      ['radial', 'radial', 17],
+      ['ulnar', 'ulnar', -18],
+    ] as const)
+      tract(
+        key + '_artery' + suffix,
+        'Artéria ' + name + side,
+        blood,
+        [
+          pt(elbow - 16, 1100, 28),
+          pt(elbow + shift + 18, 985, 32),
+          pt(wrist + shift, 857, 38),
+          pt(wrist + shift, 828, 40),
+          pt(wrist + (shift > 0 ? 24 : -22), shift > 0 ? 805 : 818, 41),
+        ],
+        2.5,
       );
+    const hand = createHand();
+    hand.pose(
+      Array.from({ length: 5 }, (_, i) => ({
+        angles: [0, 0, 0],
+        spread: [36, 7, 0, -7, -13][i],
+      })),
+    );
+    const place = new T.Matrix4()
+      .makeScale(d, -1, 1)
+      .setPosition(d * wrist, 850, 25);
+    for (const m of hand.parts) {
+      const { id, label, system } = m.userData;
+      m.material.dispose();
+      if (system === 'skin') {
+        m.geometry.dispose();
+        continue;
+      }
+      const g = m.geometry.applyMatrix4(m.matrixWorld).applyMatrix4(place);
+      if (d > 0 && g.index)
+        for (let k = 0; k < g.index.count; k += 3) {
+          const b = g.index.getX(k + 1);
+          g.index.setX(k + 1, g.index.getX(k + 2));
+          g.index.setX(k + 2, b);
+        }
+      add(id + suffix, label + side, system, g, m.material.color.getHex());
+    }
+    for (const [id, name, x, z] of [
+      ['navicular', 'Navicular', 78, 47],
+      ['cuboid', 'Cuboide', 109, 54],
+      ['medial_cuneiform', 'Cuneiforme medial', 63, 68],
+      ['intermediate_cuneiform', 'Cuneiforme intermédio', 80, 68],
+      ['lateral_cuneiform', 'Cuneiforme lateral', 96, 68],
+    ] as const)
+      form(id + suffix, name + side, bone, pt(x, 42, z), [10, 12, 12]);
+    tract(
+      'achilles' + suffix,
+      'Tendão calcâneo' + side,
+      muscle,
+      [pt(91, 220, -21), pt(91, 109, -22), pt(91, 54, -46)],
+      6,
+      0xe3c79e,
+    );
+    for (const sign of [-1, 1]) {
+      const medial = sign < 0;
+      const arc: Point[] = Array.from({ length: 14 }, (_, k) => {
+        const a = -1.9 + (k * 3.8) / 13;
+        return pt(
+          81 + sign * (13 + 10 * Math.cos(a)),
+          482,
+          4 + 18 * Math.sin(a),
+        );
+      });
+      tract(
+        (medial ? 'medial' : 'lateral') + '_meniscus' + suffix,
+        (medial ? 'Menisco medial' : 'Menisco lateral') + side,
+        bone,
+        arc,
+        3.7,
+        0xaed1cb,
+      );
+    }
+    tract(
+      'acl' + suffix,
+      'Ligamento cruzado anterior' + side,
+      bone,
+      [pt(80, 470, 14), pt(85, 483, 2), pt(92, 497, -6)],
+      3.8,
+      0xffedcc,
+    );
+    tract(
+      'pcl' + suffix,
+      'Ligamento cruzado posterior' + side,
+      bone,
+      [pt(78, 469, -12), pt(76, 482, -4), pt(71, 496, 8)],
+      4,
+      0xe9dfc2,
+    );
+    tract(
+      'patellar_ligament' + suffix,
+      'Ligamento patelar' + side,
+      bone,
+      [pt(83, 464, 41), pt(81, 448, 33), pt(79, 427, 18)],
+      7,
+      0xe7cfab,
+      'tube',
+      0.43,
+    );
+    for (let j = 0; j < 5; j++) {
+      const tx = 90 + (j - 2) * 16;
       link(
         'metatarsal_' + j,
         'Metatarso ' + (j + 1),
-        [89 + (j - 2) * 9, 46, 47],
+        [89 + (j - 2) * 12, 41, 70],
         [tx, 26, 141 - j * 4],
         6.6,
       );
-      let y = 758 + Math.abs(2 - j) * 7 + (j === 0 ? 23 : 0),
-        z = 144 - j * 4;
+      let z = 144 - j * 4;
       for (let k = 0; k < (j === 0 ? 2 : 3); k++) {
-        const len = [32, 21, 16][k] * (j === 4 ? 0.78 : 1),
-          l = 19 - k * 4;
-        link(
-          'finger_' + j + '_' + k,
-          'Falange da mão',
-          [x + k * dx, y, 28],
-          [x + (k + 1) * dx, y - len, 28],
-          4.2 - k * 0.5,
-        );
+        const l = 19 - k * 4;
         link(
           'toe_' + j + '_' + k,
-          'Falange do pé',
+          'Falange ' +
+            (k === 0 ? 'proximal' : j === 0 || k === 2 ? 'distal' : 'média') +
+            ' · ' +
+            (j === 0 ? 'hálux' : j + 1 + 'º dedo do pé'),
           [tx, 23, z],
           [tx, 19, z + l],
           5 - k * 0.7,
         );
         z += l + 2;
-        y -= len + 3;
       }
     }
     for (let j = 0; j < 12; j++) {
@@ -538,6 +636,39 @@ export function clinicalBody(female = false) {
       -d * 0.2,
       'kidney',
     );
+    const hilum: Point = pt(42, 1132, -30);
+    form(
+      'renal_pelvis' + suffix,
+      'Pelve renal' + side,
+      'urinary',
+      hilum,
+      [10, 14, 8],
+      0xedb673,
+    );
+    for (const j of [-1, 0, 1]) {
+      const calyx = pt(60, 1136 + j * 22, -33);
+      tract(
+        'major_calyx_' + (j + 1) + suffix,
+        'Cálice renal maior' + side,
+        'urinary',
+        [hilum, pt(52, 1135 + j * 11, -31), calyx],
+        3.8,
+        0xe6ba77,
+      );
+      for (const k of [-1, 1])
+        tract(
+          'minor_calyx_' + (j + 1) + '_' + (k + 1) + suffix,
+          'Cálice renal menor' + side,
+          'urinary',
+          [
+            calyx,
+            pt(67, 1135 + j * 26, -33 + k * 6),
+            pt(73, 1135 + j * 29, -33 + k * 11),
+          ],
+          2.4,
+          0xffdb9b,
+        );
+    }
     tract(
       'ureter' + suffix,
       'Ureter' + side,
@@ -685,7 +816,7 @@ export function clinicalBody(female = false) {
           [150, 1414, 31],
           [arm - 23, 1335, 32],
           [elbow - 20, 1100, 28],
-          [wrist, 838, 47],
+          ...(venous ? [[wrist, 838, 47] as Point] : []),
         ],
         4,
       );
@@ -693,9 +824,9 @@ export function clinicalBody(female = false) {
         'femoral',
         'femoral',
         [
-          [8, 1054, 4],
-          [54, 963, 49],
-          [66, 894, 75],
+          [80, 913, 46],
+          [72, 853, 55],
+
           [61, 747, 69],
           [58, 554, 47],
           [67, 442, 21],
@@ -1239,6 +1370,7 @@ export function clinicalBody(female = false) {
     [42, 65, 34],
     0xe68d72,
     -0.54,
+    'stomach',
   );
   form('spleen', 'Baço', gut, [117, 1171, -21], [24, 55, 37], 0x863952);
   form(
@@ -1249,6 +1381,7 @@ export function clinicalBody(female = false) {
     [76, 16, 21],
     0xe6aa59,
     0.14,
+    'pancreas',
   );
   tract(
     'duodenum',
@@ -1263,32 +1396,358 @@ export function clinicalBody(female = false) {
     13,
     0xe29c68,
   );
-  const bowel: Point[] = [];
-  for (let j = 0; j < 65; j++)
-    bowel.push([
-      73 * Math.sin(j * 0.44),
-      1082 - j * 1.89 + 9 * Math.sin(j * 0.88),
-      49 + 17 * Math.cos(j * 0.73),
-    ]);
-  tract('jejunum', 'Alças do intestino delgado', gut, bowel, 11, 0xe29a75);
   tract(
-    'colon',
-    'Cólon',
+    'esophagus',
+    'Esôfago',
     gut,
     [
-      [-96, 963, 52],
-      [-104, 1113, 64],
-      [-58, 1117, 79],
-      [20, 1108, 82],
-      [99, 1128, 55],
-      [105, 978, 44],
-      [45, 966, 52],
-      [0, 936, -19],
+      [0, 1460, -13],
+      [5, 1330, -13],
+      [10, 1250, -4],
+      [40, 1191, 16],
     ],
-    19,
-    0xbf6553,
-    'colon',
+    10,
+    0xd88d73,
   );
+  tract(
+    'pylorus',
+    'Piloro',
+    gut,
+    [
+      [51, 1120, 28],
+      [41, 1116, 25],
+      [33, 1114, 22],
+    ],
+    12,
+    0xe49573,
+  );
+  const bowel: Point[] = [
+    [11, 1078, 15],
+    [28, 1094, 28],
+  ];
+  for (let j = 0; j <= 50; j++) {
+    const t = j / 10,
+      angle = t * Math.PI;
+    bowel.push([
+      (61 + 6 * Math.cos(2.6 * t)) * Math.cos(angle),
+      1084 - 23 * t + 5 * Math.sin(2 * angle),
+      50 + 17 * Math.sin(angle) + 6 * Math.sin(angle * 2),
+    ]);
+  }
+  bowel.push([-92, 974, 52]);
+  tract('jejunum', 'Jejuno', gut, bowel.slice(0, 25), 11, 0xedaa83);
+  tract('ileum', 'Íleo', gut, bowel.slice(23), 10, 0xd58c69);
+  form('cecum', 'Ceco', gut, [-96, 969, 52], [20, 26, 19], 0xbc644f);
+  tract(
+    'appendix',
+    'Apêndice vermiforme',
+    gut,
+    [
+      [-91, 956, 47],
+      [-83, 944, 45],
+      [-66, 946, 31],
+      [-70, 963, 21],
+    ],
+    4,
+    0xbb624d,
+  );
+  // One centreline and transported frame. Split at common rings for independent dissection.
+  const gutPath: Point[] = [
+    [-96, 969, 52],
+    [-104, 1044, 48],
+    [-103, 1094, 61],
+    [-87, 1108, 74],
+    [-42, 1101, 87],
+    [18, 1096, 88],
+    [76, 1119, 70],
+    [99, 1128, 55],
+    [103, 1089, 49],
+    [105, 978, 44],
+    [73, 950, 42],
+    [32, 969, 33],
+    [-7, 953, 6],
+    [0, 936, -19],
+  ];
+  const curve = new T.CatmullRomCurve3(gutPath.map(v));
+  const count = 416,
+    radial = 24;
+  const tube = new T.TubeGeometry(curve, count, 1, radial, false);
+  const rings = tube.attributes.position,
+    center = new T.Vector3(),
+    pos = new T.Vector3();
+  for (let j = 0; j <= count; j++) {
+    const t = j / count;
+    curve.getPointAt(t, center);
+    for (let k = 0; k <= radial; k++) {
+      const index = j * (radial + 1) + k,
+        phi = (k * 2 * Math.PI) / radial;
+      const sulcus =
+        (0.5 +
+          0.5 * Math.cos(2 * Math.PI * t * 28 + 0.48 * Math.sin(3 * phi))) **
+        3;
+      const radius =
+        (20 - 3 * t) * (1 - 0.19 * sulcus + 0.045 * Math.cos(phi * 3));
+      pos
+        .fromBufferAttribute(rings, index)
+        .sub(center)
+        .multiplyScalar(radius)
+        .add(center);
+      rings.setXYZ(index, pos.x, pos.y, pos.z);
+    }
+  }
+  function colon(id: string, label: string, from: number, to: number) {
+    const g = new T.BufferGeometry();
+    const offset = from * (radial + 1);
+    g.setAttribute(
+      'position',
+      new T.Float32BufferAttribute(
+        rings.array.slice(offset * 3, (to + 1) * (radial + 1) * 3),
+        3,
+      ),
+    );
+    g.setIndex(
+      Array.from(
+        tube.index!.array.slice(from * radial * 6, to * radial * 6),
+        (n) => n - offset,
+      ),
+    );
+    add(id, label, gut, g, 0xba6250);
+  }
+  colon('ascending_colon', 'Cólon ascendente', 0, 96);
+  colon('transverse_colon', 'Cólon transverso', 96, 216);
+  colon('descending_colon', 'Cólon descendente', 216, 305);
+  colon('sigmoid_colon', 'Cólon sigmoide', 305, count);
+  tube.dispose();
+  tract(
+    'rectum',
+    'Reto',
+    gut,
+    [
+      [0, 936, -19],
+      [0, 895, -34],
+      [0, 855, -21],
+    ],
+    15,
+    0xa75548,
+  );
+  const vessel = (id: string, n: string, p: Point[], r: number, v = false) =>
+    tract(id, n, blood, p, r, v ? vein : 0xd63934);
+  const celiac: Point = [7, 1163, 4],
+    confluence: Point = [0, 1125, -18],
+    porta: Point = [-22, 1173, 19];
+  vessel('celiac_trunk', 'Tronco celíaco', [[12, 1163, -23], celiac], 5);
+  vessel(
+    'common_hepatic_artery',
+    'Artéria hepática comum',
+    [celiac, [-7, 1153, 11], [6, 1138, 24]],
+    3.3,
+  );
+  vessel(
+    'left_hepatic_artery',
+    'Artéria hepática esquerda',
+    [
+      [-13, 1174, 40],
+      [9, 1189, 38],
+      [23, 1190, 35],
+    ],
+    2,
+  );
+  vessel(
+    'gastroduodenal_artery',
+    'Artéria gastroduodenal',
+    [
+      [6, 1138, 24],
+      [-14, 1124, 4],
+      [-24, 1105, 6],
+    ],
+    2.4,
+  );
+  vessel(
+    'left_gastric_artery',
+    'Artéria gástrica esquerda',
+    [celiac, [26, 1198, 5], [39, 1190, 17], [34, 1157, 25]],
+    2,
+  );
+  vessel(
+    'splenic_artery',
+    'Artéria esplênica',
+    [
+      celiac,
+      [28, 1144, -4],
+      [49, 1152, -8],
+      [66, 1137, -9],
+      [83, 1146, -12],
+      [110, 1166, -16],
+    ],
+    3.4,
+  );
+  vessel(
+    'portal_vein',
+    'Veia porta hepática',
+    [confluence, [-12, 1149, 1], porta],
+    6,
+    true,
+  );
+  vessel(
+    'right_portal_branch',
+    'Ramo direito da veia porta',
+    [porta, [-39, 1181, 19], [-85, 1194, 22]],
+    4,
+    true,
+  );
+  vessel(
+    'left_portal_branch',
+    'Ramo esquerdo da veia porta',
+    [porta, [9, 1183, 23], [30, 1197, 18]],
+    3.6,
+    true,
+  );
+  vessel(
+    'splenic_vein',
+    'Veia esplênica',
+    [[113, 1160, -26], [92, 1126, -26], [45, 1121, -25], confluence],
+    4.2,
+    true,
+  );
+  vessel(
+    'superior_mesenteric_vein',
+    'Veia mesentérica superior',
+    [[-42, 993, 20], [-14, 1046, 9], [0, 1097, -3], confluence],
+    4.8,
+    true,
+  );
+  vessel(
+    'inferior_mesenteric_vein',
+    'Veia mesentérica inferior',
+    [
+      [65, 960, 22],
+      [75, 1056, 8],
+      [45, 1121, -25],
+    ],
+    3,
+    true,
+  );
+  vessel(
+    'superior_mesenteric_artery',
+    'Artéria mesentérica superior',
+    [
+      [11, 1136, -21],
+      [11, 1093, 1],
+      [-9, 1046, 17],
+      [-48, 991, 24],
+    ],
+    4,
+  );
+  vessel(
+    'inferior_mesenteric_artery',
+    'Artéria mesentérica inferior',
+    [
+      [9, 1083, -15],
+      [39, 1046, 0],
+      [52, 982, 19],
+      [19, 955, 11],
+    ],
+    3,
+  );
+  vessel(
+    'ileocolic_artery',
+    'Artéria ileocólica',
+    [
+      [-9, 1046, 17],
+      [-63, 1021, 28],
+      [-95, 972, 44],
+    ],
+    2.5,
+  );
+  vessel(
+    'middle_colic_artery',
+    'Artéria cólica média',
+    [
+      [11, 1093, 1],
+      [2, 1102, 46],
+      [14, 1096, 78],
+    ],
+    2.4,
+  );
+  vessel(
+    'left_colic_artery',
+    'Artéria cólica esquerda',
+    [
+      [39, 1046, 0],
+      [81, 1069, 18],
+      [99, 1119, 41],
+    ],
+    2.3,
+  );
+  for (const j of [0, 1, 2, 3]) {
+    const y = 1088 - j * 14;
+    vessel(
+      'intestinal_branch_' + j,
+      j < 2 ? 'Ramo jejunal' : 'Ramo ileal',
+      [
+        [7 - j * 5, y, 7 + j * 3],
+        [20 + j * 2, y - 10, 19],
+        [51 - j * 4, y - 18, 31],
+      ],
+      1.7,
+    );
+  }
+  for (const d of [-1, 1]) {
+    const suffix = d < 0 ? '_r' : '_l',
+      side = d < 0 ? ' · D' : ' · E';
+    vessel(
+      'common_iliac_artery' + suffix,
+      'Artéria ilíaca comum' + side,
+      [
+        [8, 1054, 4],
+        [d * 31, 1017, 0],
+        [d * 46, 984, -12],
+      ],
+      5,
+    );
+    vessel(
+      'common_iliac_vein' + suffix,
+      'Veia ilíaca comum' + side,
+      [
+        [-8, 1054, 4],
+        [d * 30, 1010, -12],
+        [d * 41, 982, -18],
+      ],
+      6,
+      true,
+    );
+    vessel(
+      'external_iliac_vein' + suffix,
+      'Veia ilíaca externa' + side,
+      [
+        [d * 41, 982, -18],
+        [d * 56, 965, 15],
+        [d * 71, 913, 46],
+      ],
+      5,
+      true,
+    );
+    vessel(
+      'internal_iliac_artery' + suffix,
+      'Artéria ilíaca interna' + side,
+      [
+        [d * 46, 984, -12],
+        [d * 42, 943, -19],
+        [d * 27, 909, -10],
+      ],
+      3.6,
+    );
+    vessel(
+      'external_iliac_artery' + suffix,
+      'Artéria ilíaca externa' + side,
+      [
+        [d * 46, 984, -12],
+        [d * 60, 965, 18],
+        [d * 84, 913, 46],
+      ],
+      4.8,
+    );
+  }
   form('bladder', 'Bexiga', 'urinary', [0, 894, 43], [37, 37, 25], 0xe6ae84);
   if (female)
     form(

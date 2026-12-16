@@ -12,6 +12,7 @@ async function moduleUrl(name) {
   );
   for (const mod of [
     'heart-model',
+    'hand-model',
     'anatomy-surface',
     'flow-cell',
     'disease-model',
@@ -209,7 +210,7 @@ test('operative detail layers have named native meshes in both variants', async 
   );
   for (const female of [false, true]) {
     const model = clinicalBody(female);
-    for (const field of ['chest', 'abdomen']) {
+    for (const field of Object.keys(detailLabels)) {
       const ids = model.children
         .filter((m) =>
           inDetail(field, m.userData.sourceId, m.userData.anatomySystem),

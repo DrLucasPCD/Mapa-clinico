@@ -5,7 +5,7 @@ const files = (await readdir('dist/assets')).map((f) => '/assets/' + f);
 const shellFiles = (
   await Promise.all(
     files.map(async (file) =>
-      !/\/(patient-(ai|voice)|piper_phonemize|ort-wasm)/.test(file) &&
+      !/\/(hand-tracker|vision_wasm|patient-(ai|voice)|piper_phonemize|ort-wasm)/.test(file) &&
       (await stat('dist' + file)).size < 2_000_000
         ? file
         : null,

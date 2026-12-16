@@ -2,7 +2,9 @@ import * as T from 'three';
 
 export type Tool = 'orbit' | 'cut' | 'lift' | 'pressure' | 'clear';
 export type Field = 'abdomen' | 'chest' | 'hand';
+export type Detail = Field | 'bowel' | 'vessels' | 'renal';
 export type Surgery = {
+  detail?: Detail;
   deep?: boolean;
   tool: Tool;
   field: Field;
@@ -349,9 +351,68 @@ export const detailLabels = {
     'inferior_lobar_bronchus_r',
     'inferior_lobar_bronchus_l',
   ],
-  hand: [],
+  hand: [
+    'scaphoid_r',
+    'median_nerve_r',
+    'palmar_arch_r',
+    'superficial_1_1_r',
+    'pulley_1_1_r',
+    'deep_2_2_r',
+    'digital_artery_3_2_r',
+    'ulnar_nerve_r',
+  ],
+  bowel: [
+    'duodenum',
+    'jejunum',
+    'ileum',
+    'cecum',
+    'appendix',
+    'ascending_colon',
+    'transverse_colon',
+    'descending_colon',
+    'sigmoid_colon',
+    'rectum',
+  ],
+  vessels: [
+    'celiac_trunk',
+    'portal_vein',
+    'splenic_vein',
+    'superior_mesenteric_artery',
+    'superior_mesenteric_vein',
+    'inferior_mesenteric_artery',
+    'common_iliac_artery_r',
+  ],
+  renal: [
+    'renal_pelvis_l',
+    'major_calyx_2_r',
+    'minor_calyx_0_0_l',
+    'left_renal_artery',
+    'right_renal_vein',
+    'ureter_l',
+    'bladder',
+  ],
 };
-export function inDetail(field: Field, id: string, system: string) {
+export function inDetail(field: Detail, id: string, system: string) {
+  if (field === 'hand')
+    return (
+      id.endsWith('_r') &&
+      /^(scaphoid|lunate|triquetrum|pisiform|trapezium|trapezoid|capitate|hamate|thenar|hypothenar|interosseous_|palmar_arch|median_nerve|ulnar_nerve|finger_|joint_\d|deep_\d|extensor_\d|superficial_\d|split_\d|pulley_|digital_)|metacarpal_bone/.test(
+        id,
+      )
+    );
+  if (field === 'bowel')
+    return (
+      detailLabels.bowel.includes(id) || ['stomach', 'pylorus'].includes(id)
+    );
+  if (field === 'vessels')
+    return (
+      system === 'cardiovascular' &&
+      /intestinal_branch|portal|splenic|mesenteric|iliac|colic|hepatic|gastric|gastroduodenal|celiac|abdominal_aorta|inferior_vena_cava|renal/.test(
+        id,
+      )
+    );
+  if (field === 'renal') return system === 'urinary' || id.includes('_renal_');
+
   if (field === 'chest')
     return system === 'respiratory' && !id.endsWith('_lung');
   if (field === 'abdomen')

@@ -1,0 +1,354 @@
+.hand-lab {
+  container-type: inline-size;
+  background: #081b27;
+  color: #f1f9ff;
+  border-radius: 16px;
+  margin: 10px;
+  padding: clamp(10px, 1.35vw, 22px);
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  --accent: #53e6cf;
+  --line: #294351;
+}
+.hand-lab h2,
+.hand-lab h3,
+.hand-lab h4,
+.hand-lab p {
+  margin: 0;
+  color: inherit;
+  line-height: 1.4;
+}
+.hand-lab h2,
+.hand-lab h3,
+.hand-lab h4,
+.hand-lab button,
+.hand-tools,
+.hand-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hand-lab h2 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+  font-weight: 750;
+}
+.hand-lab h3 {
+  font-size: 18px;
+  font-weight: 670;
+}
+.hand-lab h4 {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 14px;
+}
+.hand-lab p,
+.hand-lab footer {
+  color: #aac4d2;
+  font-size: 13px;
+}
+.hand-lab :is(h2, h3) svg,
+.hand-lab a {
+  color: var(--accent);
+}
+.hand-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.hand-tools {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.hand-lab button {
+  justify-content: center;
+  cursor: pointer;
+  background: #102c3b;
+  color: #bdd1dc;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 11px;
+}
+.hand-lab button:hover {
+  border-color: #7cbdc7;
+  color: white;
+}
+.hand-lab button[aria-pressed='true'] {
+  background: #105052;
+  color: #c2fff6;
+  border-color: #1db8af;
+}
+.hand-lab .hand-head button:first-child {
+  background: #0c968d;
+  color: #fff;
+  border-color: #21b2aa;
+}
+.hand-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.hand-tabs button {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px;
+}
+.hand-tabs small {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.hand-board {
+  display: grid;
+  grid-template-columns: minmax(205px, 21%) 1fr minmax(204px, 21%);
+  gap: 10px;
+}
+.hand-board > * {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  min-width: 0;
+}
+.hand-board aside {
+  background: #0e2532;
+  padding: 15px;
+}
+.hand-board aside > p {
+  margin-top: 5px;
+}
+.hand-read em {
+  font-style: normal;
+  font-size: 11px;
+  margin-left: auto;
+  font-weight: 550;
+  color: var(--accent);
+}
+.hand-read label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-top: 11px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.hand-read strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.hand-read p strong {
+  float: right;
+  font-size: 15px;
+  color: white;
+}
+.hand-read input {
+  grid-column: span 2;
+  width: 100%;
+  height: 14px;
+  margin: 3px 0 0;
+  cursor: pointer;
+}
+.hand-read > svg,
+.hand-metric svg {
+  display: block;
+  width: 100%;
+  height: 66px;
+  margin: 10px 0 6px;
+  background: #071c29;
+  border-radius: 6px;
+}
+.hand-read .hand-tools,
+.hand-read > button {
+  margin-top: 17px;
+  clear: both;
+}
+.hand-read button {
+  flex: 1;
+  font-size: 12px;
+  padding: 7px 3px;
+}
+.hand-preview {
+  position: relative;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #03121a;
+}
+.hand-preview video,
+.hand-preview svg {
+  transform: scaleX(-1);
+  width: 100%;
+  display: block;
+}
+.hand-preview svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.hand-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px;
+  background: radial-gradient(ellipse at center, #194458, #081f2b 59%, #041622);
+  min-height: 555px;
+}
+.hand-stage .hand-tools {
+  justify-content: center;
+  z-index: 1;
+}
+.hand-stage .hand-tools:last-child button {
+  font-size: 11px;
+  padding: 5px 8px;
+}
+.hand-stage .hand-tools:last-child button[aria-pressed='true'] {
+  background: #103847;
+  border-color: #286578;
+  color: #ace9e5;
+}
+.hand-stage .hand-tools:last-child button[aria-pressed='false'] {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+.hand-stage > p {
+  text-align: center;
+  font-size: 12px;
+  margin: 3px auto 10px;
+}
+.hand-view {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hand-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.hand-view span,
+.hand-view b,
+.hand-view i {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.hand-view span,
+.hand-view b {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 540;
+  background: #031720ef;
+  border: 1px solid #668693;
+  border-radius: 6px;
+  transform: translateY(-50%);
+  padding: 4px 7px;
+}
+.hand-view b {
+  bottom: 2px;
+  left: 50%;
+  width: max-content;
+  max-width: 95%;
+  transform: translateX(-50%);
+  color: #8cffe6;
+}
+.hand-view i {
+  z-index: 1;
+  left: 0;
+  top: 0;
+  transform-origin: left;
+  background: #bde7ec9c;
+  height: 1px;
+}
+.hand-view i:after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  background: #60ffdf;
+  box-shadow: 0 0 7px #53faef;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.hand-metric {
+  margin-top: 15px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.hand-metric b {
+  font-size: 30px;
+  line-height: 1.4;
+  font-weight: 640;
+  color: #fc8b73;
+  font-variant-numeric: tabular-nums;
+}
+.hand-metric + .hand-metric b {
+  color: #70bdfd;
+}
+.hand-metric small {
+  font-size: 15px;
+  font-weight: 500;
+}
+.hand-lab footer {
+  margin: 14px 3px 0;
+  font-size: 12px;
+}
+@container (max-width:860px) {
+  .hand-board {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hand-stage {
+    grid-column: 1/-1;
+    grid-row: 1;
+    min-height: 490px;
+  }
+  .hand-tabs button {
+    justify-content: center;
+  }
+  .hand-preview {
+    max-width: 220px;
+  }
+}
+@container (max-width:540px) {
+  .hand-board {
+    display: flex;
+    flex-direction: column;
+  }
+  .hand-stage {
+    order: -1;
+    min-height: 445px;
+  }
+  .hand-tabs button,
+  .hand-stage button,
+  .hand-head button {
+    padding: 7px 4px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .hand-tabs small {
+    display: none;
+  }
+  .hand-tabs {
+    gap: 3px;
+  }
+  .hand-stage {
+    padding: 6px;
+  }
+  .hand-preview {
+    max-width: 180px;
+  }
+  .hand-tools {
+    gap: 3px;
+  }
+  .hand-view span {
+    font-size: 10px;
+    padding: 2px 4px;
+  }
+}

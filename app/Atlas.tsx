@@ -450,7 +450,7 @@ export default function Atlas(props: AtlasProps) {
           inRegion &&
           (!p.isolate || match(m, isolated)) &&
           !p.hidden.some((id) => match(m, id));
-        if(p.surgery)m.visible=!m.userData.lifted&&(!p.surgery.deep||inDetail(p.surgery.field,m.userData.sourceId,sys));
+        if(p.surgery)m.visible=!m.userData.lifted&&(!p.surgery.deep||inDetail(p.surgery.detail??p.surgery.field,m.userData.sourceId,sys));
         if (p.disease) m.visible = m === affected || m === secondary || (p.disease.showContext && p.disease.context.includes(m.userData.sourceId));
         m.position.copy(m.userData.original);
         m.scale.copy(m.userData.scale);
@@ -511,7 +511,7 @@ export default function Atlas(props: AtlasProps) {
           m.position.sub(pivot).applyQuaternion(q).add(pivot);
           m.quaternion.premultiply(q);
         }
-        const opacity =
+        const opacity = p.surgery?.detail==="renal" && m.userData.sourceId?.startsWith("kidney") ? .23 :
           p.disease && m !== affected && m !== secondary ? .54 : 1 - (Math.min(100, Math.max(0, p.transparency ?? 0)) / 100) * 0.82;
         materials.forEach((mat, index) => {
           mat.color.copy(m.userData.colors[index]);
@@ -545,8 +545,9 @@ export default function Atlas(props: AtlasProps) {
           : p.region && p.region !== 'all'
             ? p.region
             : p.organs ? 'selected-organs' : '';
-      const focus = [focusKey,p.surgery?.deep, p.region, p.layoutMode, p.system].join(':');
+      const focus = [focusKey,p.surgery?.detail, p.region, p.layoutMode, p.system].join(':');
       if (focus !== lastFocus) {
+        if(p.surgery && plate){plate.dispose();plate=undefined;}
         if (focus) {
           const box = new T.Box3();
           if (affected) {
@@ -562,13 +563,15 @@ export default function Atlas(props: AtlasProps) {
             if(p.surgery){
               const view=fields[p.surgery.field];
               c.fromArray(view.center);
-              if(p.surgery.deep && p.surgery.field==='abdomen')c.set(-.008,1.146,.034);
+              if(p.surgery.detail==='bowel'||p.surgery.detail==='renal')c.set(0,1.027,.035);
+              if(p.surgery.field==='hand')c.set(props.modelVariant==='female'?-.265:-.283,.76,.025);
+              if(p.surgery.detail==='abdomen')c.set(-.008,1.146,.034);
               if(p.surgery.deep && p.surgery.field==='chest')c.set(0,1.38,0);
             }
             controls.target.copy(c);
             camera.position
               .copy(c)
-              .add(p.surgery ? new T.Vector3(0,0,(p.surgery.deep?(p.surgery.field==="abdomen"?.22:.38):fields[p.surgery.field].height)*1.65/Math.min(1,camera.aspect)) : p.disease
+              .add(p.surgery ? new T.Vector3(0,0,(p.surgery.deep?(p.surgery.detail==="abdomen"?.22:p.surgery.field==="hand"?.26:.44):fields[p.surgery.field].height)*1.65/Math.min(1,camera.aspect)) : p.disease
                 ? new T.Vector3(p.disease.lateral ? (p.disease.target.endsWith("_l") ? 1 : -1) : 0, 0, p.disease.lateral ? 0 : 1)
                   .multiplyScalar(Math.max(size * (p.originalBody ? 2.45 : 2.8) / Math.min(1, camera.aspect), .005))
                 : new T.Vector3(0, 0, Math.max(size * 1.7, 0.06)));
@@ -579,7 +582,7 @@ export default function Atlas(props: AtlasProps) {
       try {
         renderer.render(scene, camera);
         if((p.plate||p.surgery?.deep&&p.surgery.tool==='orbit')&&labels.current&&meshes.length){
-          const ids=p.surgery?.deep?detailLabels[p.surgery.field]:p.disease?[p.disease.target,...p.disease.context]:undefined;
+          const ids=p.surgery?.deep?detailLabels[p.surgery.detail??p.surgery.field]:p.disease?[p.disease.target,...p.disease.context]:undefined;
           plate??=anatomyPlate(labels.current,camera,meshes,ids,(id,label)=>current.current.onDetails?.(id,label));
           if(time-lastPlate>50){plate.draw();lastPlate=time;}
         } else if(plate){plate.dispose();plate=undefined;}

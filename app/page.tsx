@@ -3,6 +3,7 @@ import { readStudyValue, writeStudyValue } from './study-profiles';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import {
+  Hand,
   Activity,
   ArrowLeft,
   ArrowUpRight,
@@ -78,6 +79,7 @@ import {clinicalFocus,type Focus as ClinicalFocus} from './clinical-focus';
 import {patterns,scenarios,type Scenario,type SavedModel} from './disease-model';
 import CaseAdjustments,{modelOf} from './CaseAdjustments';
 const Atlas = lazy(() => import('./Atlas'));
+const HandLab = lazy(() => import('./HandLab'));
 const EcgLab = lazy(() => import('./EcgLab'));
 const Lab3D = lazy(() => import('./Lab3D'));
 const EchoSimulator = lazy(() => import('./EchoSimulator'));
@@ -132,7 +134,7 @@ function ClinicalApp() {
   const [semesterEntry, setSemesterEntry] = useState<{ id: string; practice: boolean } | undefined>(initialRoute.semesterId ? { id: initialRoute.semesterId, practice: false } : undefined);
   const [integratedReviewStep, setIntegratedReviewStep] = useState<IntegratedReviewStep | undefined>(initialRoute.reviewStep);
   const [ecgExercise, setEcgExercise] = useState(initialRoute.ecgExercise);
-  const [labMode, setLabMode] = useState<'ecg' | '3d'>(initialRoute.brainPreset ? '3d' : 'ecg');
+  const [labMode, setLabMode] = useState<'ecg' | '3d' | 'hand'>(initialRoute.hand?'hand':initialRoute.brainPreset ? '3d' : 'ecg');
   const [labScope, setLabScope] = useState<LabScale>(initialRoute.brainPreset ? 'brain' : 'heart');
   const [brainPreset, setBrainPreset] = useState<BrainScenarioId | undefined>(initialRoute.brainPreset);
   const [caseView, setCaseView] = useState<'overview' | 'atlas' | 'case' | 'publications'>(initialRoute.workspace==='case'?'atlas':'case');
@@ -208,7 +210,7 @@ function ClinicalApp() {
     home: 'Início', semester5: 'Áreas de estudo', integrated: 'Caso de AVC', case: caseView === 'atlas' ? 'Atlas 3D' : caseView === 'publications' ? 'Publicações' : 'Caso clínico',
     study: studyTab === 'quiz' ? 'Questões' : studyTab === 'vessels' ? 'Artérias e territórios' : 'Roteiro', imaging: 'Imagens',
     ultrasound: ultrasoundMode === 'echo' ? 'Ecocardiografia' : 'Ultrassom', paths: 'Percurso de estudo',
-    plantao: 'Plantão', lab: labMode === 'ecg' ? 'ECG e Holter' : labScope === 'brain' ? 'Encéfalo 3D' : 'Laboratório 3D',
+    plantao: 'Plantão', lab: labMode === 'hand'?'Mão ao vivo':labMode === 'ecg' ? 'ECG e Holter' : labScope === 'brain' ? 'Encéfalo 3D' : 'Laboratório 3D',
     visual: 'Treino visual', library: 'Casos e prática', review: 'Minha revisão',
   };
   // Preserve the opening context across areas. The trail is a breadcrumb, not
@@ -705,6 +707,7 @@ function ClinicalApp() {
             </div>
             {(clinicalPage||inShift)&&<div className="clinical-mode">
               {clinicalPage&&<button aria-pressed={operating} onClick={()=>{resetAtlas();setAtlasMode('body');op.open(!operating)}}>Dissecar</button>}
+              {clinicalPage&&<button onClick={()=>openLab('hand')}>Mão ao vivo</button>}
               {!operating&&<button aria-pressed={plate} onClick={()=>setPlate(v=>!v)}>Legendas</button>}
               <button aria-pressed={builtIn&&!finding} onClick={()=>{resetAtlas();setAtlasMode('body')}}>Corpo 3D</button>
               {linked&&<button aria-pressed={!!finding} onClick={()=>{resetAtlas();setAtlasMode('focus')}}>Achado do caso</button>}
@@ -1022,11 +1025,12 @@ function ClinicalApp() {
                 <nav aria-label="Ferramentas do laboratório">
                   <button type="button" aria-pressed={labMode === 'ecg'} onClick={() => setLabMode('ecg')}><Activity size={16} /> ECG e Holter</button>
                   <button type="button" aria-pressed={labMode === '3d'} onClick={() => setLabMode('3d')}><Layers size={16} /> Anatomia 3D</button>
+                  <button type="button" aria-pressed={labMode==='hand'} onClick={()=>setLabMode('hand')}><Hand size={16}/> Mão ao vivo</button>
                   <button type="button" onClick={openEcho}><Activity size={16} /> Ecocardiografia</button>
                 </nav>
               </header>
               <Suspense fallback={<p className="training-screen" role="status">Carregando laboratório…</p>}>
-                {labMode === 'ecg' ? <EcgLab key={ecgExercise ?? 'learn'} initialExercise={ecgExercise} onAnatomy={() => openImmersive('heart')} />
+                {labMode === 'hand'?<HandLab/>:labMode === 'ecg' ? <EcgLab key={ecgExercise ?? 'learn'} initialExercise={ecgExercise} onAnatomy={() => openImmersive('heart')} />
                 : <Lab3D key={brainPreset ?? 'anatomy'} initialBrainScenario={brainPreset} scope={labScope} setScope={setLabScope} period={n} onImaging={openImaging} onEcg={() => openEcg()}
                     onStroke={() => openIntegrated(integratedReviewStep)}
                     onAtlas={scope => focusPathStructure(scope === 'heart' ? 'heart' : 'cerebrum', scope === 'heart' ? 'Coração' : 'Encéfalo', true)} />}
