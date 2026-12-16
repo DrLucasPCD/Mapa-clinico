@@ -61,6 +61,13 @@ export function tissueFinish(system: string, id: string, path: string[]) {
     else if (/pancreas/.test(id)) color = '#df9b64';
     else if (/spleen/.test(id)) color = '#853f54';
     else if (/kidney|renal_cortex/.test(id)) color = '#a44237';
+    // Muted study colors keep touching pelvic structures distinguishable,
+    // without implying these hues encode pathology or exact in-vivo color.
+    else if (/^(urinary_bladder|(?:fundus_of|neck_of|trigone_of)_bladder(?:_base|_dome)?)$/.test(id)) color = '#d8b38b';
+    else if (/^(ureter_[lr]|ureteric_orifice_[lr]|urethra|renal_pelvis_[lr])$/.test(id)) color = '#e3cd9f';
+    else if (/^rectum$|^(ascend|descend|transverse|sigmoid).*colon$/.test(id)) color = '#ad7461';
+    else if (/^prostate$/.test(id)) color = '#bc798d';
+    else if (/_of_uterus$/.test(id)) color = '#ce8f9d';
     else if (system === 'lymphatic') color = '#71a176';
     else if (system === 'reproductive') color = '#cd8590';
     else if (system === 'endocrine') color = '#d79458';

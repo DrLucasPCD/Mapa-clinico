@@ -31,6 +31,7 @@ export type AtlasProps = {
   originalBody?: boolean;
   sourceOverview?: string;
   studio?: boolean;
+  frameRegion?: boolean;
   studioSkin?: boolean;
   standaloneSkinUrl?: string;
   studioSkeleton?: boolean;
@@ -606,13 +607,17 @@ export default function Atlas(props: AtlasProps) {
               if(p.surgery.detail==='abdomen')c.set(-.008,1.146,.034);
               if(p.surgery.deep && p.surgery.field==='chest')c.set(0,1.38,0);
             }
+            const extent=box.getSize(new T.Vector3());
+            const fitted=p.frameRegion
+              ? Math.max(extent.y,extent.x/camera.aspect)*.59/Math.tan(T.MathUtils.degToRad(camera.fov/2))+extent.z*.6
+              : size*1.7;
             controls.target.copy(c);
             camera.position
               .copy(c)
               .add(p.surgery ? new T.Vector3(0,0,(p.surgery.deep?(p.surgery.detail==="abdomen"?.22:p.surgery.detail==="hepatic"||p.surgery.detail==="foregut"?.29:p.surgery.field==="hand"?.26:.44):fields[p.surgery.field].height)*1.65/Math.min(1,camera.aspect)) : p.disease
                 ? new T.Vector3(p.disease.lateral ? (p.disease.target.endsWith("_l") ? 1 : -1) : 0, 0, p.disease.lateral ? 0 : 1)
                   .multiplyScalar(Math.max(size * (p.originalBody ? 2.45 : 2.8) / Math.min(1, camera.aspect), .005))
-                : new T.Vector3(0, 0, Math.max(size * 1.7, 0.06)));
+                : new T.Vector3(0, 0, Math.max(fitted, 0.06)));
           }
         } else lastFocus = '';
       }
