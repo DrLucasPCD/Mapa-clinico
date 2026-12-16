@@ -28,6 +28,21 @@ vistas didáticas (incluindo mesentério/peritônio e oito segmentos de Couinaud
 Sem plexos celíaco/mesentérico individualizados, segmentação vascular completa
 ou todas as variantes. [OpenStax: fígado, pâncreas e vesícula](https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder).
 
+### Roteiros de relações em profundidade
+- **Parede:** linha alba e retos, oblíquos, plano profundo com transverso e
+  parede posterior com psoas e rins. Sem bainha do reto e canal inguinal completos.
+- **Ductos:** hepáticos → cístico e colédoco → pâncreas e duodeno descendente.
+  A ampola, quando presente no acervo, é selecionável; não há todos os
+  esfíncteres individuais nem variantes. Link para o estudo de colelitíase.
+- **Peritônio:** referências ligamentares, omento maior e omento menor, mais link
+  para janela FAST. Volume peritoneal contínuo, bolsa omental e recessos não foram
+  reconstruídos como malhas. A janela FAST não registra nem segmenta espaços.
+
+Para representar recessos, fáscias e microvasos ausentes, seriam necessárias
+segmentações identificadas por estrutura, de imagens com resolução suficiente
+ou dissecções de referência, com redistribuição autorizada e revisão anatômica.
+O roteiro não extrapola a geometria dos modelos atuais.
+
 ## Caso → imagem → posição em 3D
 - A TC e a RM da [publicação de Wang et al.](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2026.2024712/full)
   mantêm a imagem do caso e abrem o **segmento VII didático**, sem projetar a lesão.

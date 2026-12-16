@@ -740,6 +740,7 @@ function ClinicalApp() {
               {linked&&caseView!=='atlas'&&<button aria-pressed={!!finding} onClick={()=>{resetAtlas();setAtlasMode('focus')}}>Achado do caso</button>}
               <button aria-pressed={atlasMode==='source'} onClick={()=>{resetAtlas();setAtlasMode('source')}}>Referência</button>
             </div>}
+            {clinicalPage&&caseView==='atlas'&&!operating&&guideMeshes?.length ? <div className="clinical-mode"><button type="button" onClick={()=>{const section=document.getElementById('atlas-plane-current')??document.getElementById('atlas-guide-title');section?.focus({preventScroll:true});section?.scrollIntoView({block:'start'});}}>Voltar à camada estudada</button></div> : null}
             {operating?op.controls:finding?<div className="clinical-focus-title"><strong>{finding.title||patterns[finding.kind].label}</strong>
             <span>{finding.region}{finding.phase?' · '+finding.phase:''}</span></div>:<>
             <div className="atlas-search-row">
@@ -1079,7 +1080,7 @@ function ClinicalApp() {
                 onOpenStroke={() => openIntegrated()} />
             ) : workspaceMode==='case'&&caseView==='atlas' ? <Suspense fallback={<p role="status">Abrindo regiões do Atlas…</p>}>
                 <AtlasNavigator model={modelVariant} catalog={modelCatalog} selected={selected}
-                  onView={viewGuide} onAbdominalDissection={viewAbdominalDissection} onUltrasound={()=>openUltrasound('148000')} onModel={changeModel} onCase={id=>id?openCase(id):openTraining('library')} onImaging={openImaging}
+                  onView={viewGuide} onAbdominalDissection={viewAbdominalDissection} onUltrasound={openUltrasound} onModel={changeModel} onCase={id=>id?openCase(id):openTraining('library')} onImaging={openImaging}
                   onLab={id=>{if(id==='hand'||id==='leg')openLab(id);else openImmersive(id);}} />
                </Suspense> : workspaceMode === 'study' ? <StudyPanel key={studyTopic ?? 'browse'} initialTopic={studyTopic} modelVariant={modelVariant} period={n} onLocate={focusStructure} initialTab={studyTab} /> : workspaceMode === 'imaging' ? <ImagingWorkbench onSlice={setSlice} casePreview={activeCase} period={n} onLocateCase={locate} onSelectCase={setCaseId} onFocusStructure={(id, label) => { if (modelVariant === 'female') setModelVariant('male'); focusStructure(id, label); }} onPreviewModality={modality => { const match = cases.find(item => item.modality === modality); if (match) setCaseId(match.id); }} dicomFiles={activeCase.acquisition?.kind === 'dicom-series' ? activeCase.acquisition.files : undefined} atlasPoint={atlasPoint} modelVariant={modelVariant} /> : workspaceMode === 'ultrasound' ? (echoWorkspace ? <Suspense fallback={<p role="status">Preparando simulador de eco…</p>}><EchoSimulator /></Suspense> : <UltrasoundSimulator key={ultrasoundCase} initialCaseId={ultrasoundCase} onSelectRegion={syncUltrasoundRegion} />) : <>
             <div className="case-switcher">

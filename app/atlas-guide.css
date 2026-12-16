@@ -19,3 +19,10 @@
 .atlas-muscle-card dt{font-weight:700}
 .atlas-muscle-card dd{margin:0 0 .4rem;font-size:.86rem}
 .atlas-guide .atlas-abdominal-note{background:#e8f5f4;border-inline-start:3px solid #188788;padding:.65rem;border-radius:6px}
+.atlas-plane{border:1px solid #587380;border-radius:14px;padding:.9rem;margin:.8rem 0;background:#18303718;min-width:0}
+.atlas-plane h3{margin:.1rem 0 .55rem;font-size:1rem}
+.atlas-plane-steps{display:flex;flex-wrap:wrap;gap:.42rem;padding:0;margin:.55rem 0;list-style:none}
+.atlas-plane-steps button{height:auto;min-height:44px;white-space:normal;text-align:left;font-size:.85rem}
+.atlas-plane-steps button[aria-current=step]{box-shadow:inset 0 0 0 2px #159985;font-weight:700}
+.atlas-plane .atlas-guide-structures button{min-height:44px}
+.atlas-plane-availability{font-size:.86rem}

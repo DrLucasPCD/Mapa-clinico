@@ -40,3 +40,18 @@ test('abdominal navigation exposes actual complementary assets without mixing da
     for(const id of ids) assert.ok(male.some(e=>e.sourceId===id),id);
   assert.notEqual(ultrasoundAtlasReference['right-kidney'][0],ultrasoundAtlasReference['left-kidney'][0]);
 });
+test('layered abdominal dissection never mixes model variants and preserves the source mesh order', async()=>{
+  const {abdominalTracks,presentAbdominalStructures}=await import('../app/abdominal-planes.ts');
+  assert.equal(abdominalTracks.parede.planes.length,4);
+  assert.equal(abdominalTracks.biliopancreatico.planes.length,3);
+  for(const track of Object.values(abdominalTracks))for(const plane of track.planes){
+    assert.ok(presentAbdominalStructures([...male,...female],plane.structures).length>0,plane.title);
+    for(const model of [male,female]){
+      const present=presentAbdominalStructures(model,plane.structures);
+      assert.deepEqual(present.map(e=>e.sourceId),plane.structures.filter(id=>model.some(e=>e.sourceId===id)));
+    }
+  }
+  const first=abdominalTracks.biliopancreatico.planes[0].structures;
+  assert.ok(presentAbdominalStructures(female,first).some(e=>e.sourceId==='common_hepatic_duct'));
+  assert.ok(!presentAbdominalStructures(male,first).some(e=>e.sourceId==='common_hepatic_duct'));
+});

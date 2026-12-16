@@ -1,8 +1,10 @@
 import {useState} from 'react';
 import {atlasFolders, matchingAtlasGuide,abdominalTerms,abdominalNotes,abdominalDissection} from './atlas-guide';
 import type {Detail} from './dissection';
+import type {UltrasoundCaseId} from './ultrasound-data';
 import type {DetailedCatalogEntry,DetailedModelVariant} from './detailed-catalog';
 import {anatomyDisplayName} from './anatomy-details';
+import {abdominalTracks,presentAbdominalStructures} from './abdominal-planes';
 import {muscleCard} from './atlas-muscle-guide';
 import './atlas-guide.css';
 type Props = {
@@ -14,7 +16,7 @@ type Props = {
   onCase:(id?:string)=>void;
   onImaging:()=>void;
   onAbdominalDissection:(detail:Detail)=>void;
-  onUltrasound:()=>void;
+  onUltrasound:(id?:UltrasoundCaseId)=>void;
   onLab:(kind:'hand'|'leg'|'heart'|'brain')=>void;
 };
 const labelFor=(e:DetailedCatalogEntry)=>{
@@ -25,6 +27,7 @@ const labelFor=(e:DetailedCatalogEntry)=>{
 export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase,onImaging,onLab,onAbdominalDissection,onUltrasound}:Props) {
   const [folder,setFolder]=useState('abdome');
   const [group,setGroup]=useState(0);
+  const [planeIndex,setPlaneIndex]=useState(0);
   const [shown,setShown]=useState(16);
   const [filter,setFilter]=useState('');
   const node=atlasFolders[folder];
@@ -34,24 +37,49 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
   const query=filter.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
   const found=subset.filter(entry=>!query||[labelFor(entry),entry.name,entry.latin].filter(Boolean).join(' ')
     .normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(query));
+  const track=folder==='abdome'?abdominalTracks[group===1?'biliopancreatico':group===6?'peritoneo':group===8?'parede':'']:undefined;
+  const activePlane=track?.planes[Math.min(planeIndex,track.planes.length-1)];
+  const planeEntries=presentAbdominalStructures(catalog,activePlane?.structures??[]);
+  const unavailable=activePlane?.structures.filter(id=>!catalog.some(entry=>entry.sourceId===id))??[];
+  const showPlane=(entries:DetailedCatalogEntry[], title:string)=>
+    onView(entries.map(entry=>entry.sourceId!), '', title);
   const lab=folder==='encefalo'?'brain':folder==='coracao'?'heart':folder==='superior'?'hand':folder==='inferior'?'leg':null;
   return <section className="atlas-guide card" aria-labelledby="atlas-guide-title">
-    <header><small>ATLAS · ACERVO ANATÔMICO</small><h2 id="atlas-guide-title">Encontre estruturas em 3D</h2>
+    <header><small>ATLAS · ACERVO ANATÔMICO</small><h2 id="atlas-guide-title" tabIndex={-1}>Encontre estruturas em 3D</h2>
     <p>Escolha uma região e uma camada. A vista abre as malhas da seleção, sem carregar o corpo inteiro.</p></header>
     <label>Modelo anatômico <select value={model} onChange={e=>onModel(e.target.value==='female'?'female':'male')}>
       <option value="male">Masculino · corpo inteiro</option><option value="female">Feminino · tronco e pelve</option>
     </select></label>
-    <label>Região <select value={folder} onChange={e=>{setFolder(e.target.value);setGroup(0);setShown(16);setFilter('')}}>
+    <label>Região <select value={folder} onChange={e=>{setFolder(e.target.value);setGroup(0);setPlaneIndex(0);setShown(16);setFilter('')}}>
       {Object.entries(atlasFolders).map(([key,value])=><option key={key} value={key}>{value.label}</option>)}
     </select></label>
     <p>{node.description}</p>
     <div className="atlas-guide-tabs" aria-label="Camadas da região">
       {node.groups.map((g,i)=>{
         const count=matchingAtlasGuide(catalog,g).length;
-        return <button key={g.label} aria-pressed={i===group} onClick={()=>{setGroup(i);setShown(16);setFilter('')}}>{g.label} <span>{count}</span></button>;
+        return <button key={g.label} aria-pressed={i===group} onClick={()=>{setGroup(i);setPlaneIndex(0);setShown(16);setFilter('')}}>{g.label} <span>{count}</span></button>;
       })}
     </div>
     {folder==='abdome'&&<p className="atlas-abdominal-note">{abdominalNotes[group]}</p>}
+    {track&&activePlane&&<section id="atlas-plane-current" tabIndex={-1} className="atlas-plane" aria-label={track.title}>
+      <h3>{track.title}</h3>
+      <ol className="atlas-plane-steps" aria-label="Planos do roteiro">
+        {track.planes.map((plane,index)=><li key={plane.title}><button type="button" aria-current={index===planeIndex?'step':undefined} onClick={()=>setPlaneIndex(index)}>{index+1}. {plane.title}</button></li>)}
+      </ol>
+      <p>{activePlane.relation}</p>
+      <div className="atlas-guide-actions">
+        {group===1&&<button type="button" onClick={()=>onUltrasound('27525')}>Ver cálculo na vesícula · USG</button>}
+        {group===6&&<button type="button" onClick={()=>onUltrasound('64279')}>Ver janela hepatorrenal · FAST</button>}
+        <button type="button" disabled={!planeEntries.length} onClick={()=>showPlane(planeEntries,activePlane.title)}>{planeEntries.some(entry=>entry.id===selected)?'Voltar ao conjunto':'Ver conjunto deste plano'}</button>
+      </div>
+      <ul className="atlas-guide-structures" aria-label="Estruturas do plano">
+        {planeEntries.map(entry=><li key={entry.id}><button type="button" aria-pressed={selected===entry.id} onClick={()=>onView([entry.sourceId!],entry.id,labelFor(entry))}>{labelFor(entry)}</button></li>)}
+      </ul>
+      <p className="atlas-plane-availability" aria-live="polite">{planeEntries.length ? `${planeEntries.length} malhas neste plano do modelo escolhido.` : 'Nenhuma malha deste plano no modelo escolhido.'}</p>
+      {unavailable.length>0&&<details className="atlas-plane-missing"><summary>Faltam {unavailable.length} neste modelo</summary><ul>{unavailable.map(id=><li key={id}>{abdominalTerms[id]??id.replace(/_/g,' ')}</li>)}</ul><p>Trocar o modelo pode mostrar outras malhas. Os dois acervos nunca são sobrepostos.</p></details>}
+      {activePlane.missing&&<p>{activePlane.missing}</p>}
+      <a href={track.source} target="_blank" rel="noreferrer">Referência anatômica · OpenStax</a>
+    </section>}
     {subset.length ? <>
       <div className="atlas-guide-actions"><button type="button" onClick={()=>onView(subset.slice(0,region.limit??90).map(e=>e.sourceId!), '', region.label)}>Ver grupo em 3D</button>
       {lab&&<button onClick={()=>onLab(lab)}>{lab==='hand'?'Mão ao vivo':lab==='leg'?'Perna ao vivo':'Abrir Laboratório 3D'}</button>}</div>
