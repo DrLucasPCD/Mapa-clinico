@@ -14,7 +14,7 @@ import {clinicalBody} from './clinical-body';
 import {diseaseGeometry} from './disease-geometry';
 import type {Effect} from './disease-model';
 import AtlasSurface from './AtlasSurface';
-import { loadDetailedModel, detailedStructureMatches } from './detailed-models';
+import { loadDetailedModel, detailedStructureMatches, loadStandaloneSkin } from './detailed-models';
 import { relativeSlice, type AtlasGuide } from './atlas-slice';
 import { atlasMetricCut, atlasMetricPlanes, atlasMetricRange, type AtlasMetricPlane } from './atlas-metric';
 import './atlas-metric.css';
@@ -32,6 +32,7 @@ export type AtlasProps = {
   sourceOverview?: string;
   studio?: boolean;
   studioSkin?: boolean;
+  standaloneSkinUrl?: string;
   studioSkeleton?: boolean;
   disease?: Effect & {context:string[]; secondary?:string; lateral:boolean; showContext:boolean; onAnchor?:(index:number)=>void};
   wipe?: Wipe;
@@ -159,7 +160,7 @@ export default function Atlas(props: AtlasProps) {
     let visibleMarkerMeshes: T.Mesh[] = [];
     const match = (m: T.Mesh, id: string) =>
       detailedStructureMatches(m, id);
-    const loading = props.studioSkin ? Promise.resolve().then(()=>{
+    const loading = props.standaloneSkinUrl ? loadStandaloneSkin(props.standaloneSkinUrl) : props.studioSkin ? Promise.resolve().then(()=>{
       const [skin,...otherLayers]=wall('abdomen');
       otherLayers.forEach(m=>{m.geometry.dispose();(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>mat.dispose());});
       const group=new T.Group();group.add(skin);return group;
@@ -699,7 +700,7 @@ export default function Atlas(props: AtlasProps) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [props.modelVariant, props.organs, props.originalBody, props.sourceOverview, props.studio, props.studioSkin, props.studioSkeleton, props.surgery?.field, props.disease?.target, props.disease?.secondary, props.disease?.lateral, props.disease?.kind, rendererAttempt]);
+  }, [props.modelVariant, props.organs, props.originalBody, props.sourceOverview, props.studio, props.studioSkin, props.standaloneSkinUrl, props.studioSkeleton, props.surgery?.field, props.disease?.target, props.disease?.secondary, props.disease?.lateral, props.disease?.kind, rendererAttempt]);
   const metricSelection = props.isolate ? props.isolateSelection ?? props.selected : props.selected;
   const metricAxis = atlasMetricPlanes[metricPlane];
   const metricAvailable = !props.explode && !props.beating && !props.motion && !props.ankleMotion &&
@@ -736,7 +737,7 @@ export default function Atlas(props: AtlasProps) {
         onDetails={props.onDetails && currentPoint ? () => props.onDetails?.(currentPoint.id, currentPoint.name) : undefined}
       />}
     </AtlasSurface>
-    {!props.disease && !props.originalBody && !props.studioSkin && <details className="atlas-metric-panel" open={metric} onToggle={event => setMetric(event.currentTarget.open)}>
+    {!props.disease && !props.originalBody && !props.studioSkin && !props.standaloneSkinUrl && <details className="atlas-metric-panel" open={metric} onToggle={event => setMetric(event.currentTarget.open)}>
       <summary>Cortes em milímetros · modelo de referência</summary>
       {metric && <div>
         <p>Passo de 1 mm no <strong>modelo genérico</strong>. Essa é a posição do plano de corte na malha, não uma medida do paciente nem a resolução anatômica do modelo.</p>

@@ -120,6 +120,24 @@ function loadGlb(loader: GLTFLoader, url: string): Promise<THREE.Group> {
   return new Promise((resolve, reject) => loader.load(url, (gltf) => resolve(gltf.scene), undefined, reject));
 }
 
+/** Independent anatomical surface: never registered to the study model. */
+export async function loadStandaloneSkin(url:string):Promise<THREE.Group>{
+  const raw=await loadGlb(new GLTFLoader(),url);
+  raw.updateMatrixWorld(true);
+  const root=new THREE.Group();
+  raw.traverse(object=>{
+    if(!(object instanceof THREE.Mesh))return;
+    const geometry=object.geometry.clone().applyMatrix4(object.matrixWorld);
+    const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:0xbb8e79,roughness:.72,metalness:0}));
+    mesh.name='Pele';
+    mesh.userData={sourceId:'fma7163',anatomyId:'fma7163',sourceName:'Pele de referência · BodyParts3D',anatomySystem:'integumentary',aliases:[],sourcePath:[]};
+    root.add(mesh);
+    object.geometry.dispose();
+    (Array.isArray(object.material)?object.material:[object.material]).forEach(m=>m.dispose());
+  });
+  return root;
+}
+
 /** Load one complete atlas and return independent meshes in legacy metre coordinates. */
 export async function loadDetailedModel(
   variant: DetailedModelVariant,

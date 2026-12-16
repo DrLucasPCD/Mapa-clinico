@@ -58,6 +58,7 @@ import UltrasoundSimulator from './UltrasoundSimulator';
 import { ultrasoundZones, type UltrasoundCaseId, type UltrasoundZone } from './ultrasound-data';
 import { useWipe } from './LayerWipe';
 import type { AtlasGuide } from './atlas-slice';
+import {standaloneSkinUrl} from './atlas-studio-skin';
 import { atlasStudioIntegrated, atlasStudioViscera, atlasAbdomenLayers, type AtlasAbdomenLayer } from './atlas-studio';
 import { getDetailedCatalog, type DetailedCatalogEntry } from './detailed-catalog';
 import { atlasSliceForSequence } from './image-integration';
@@ -194,6 +195,7 @@ function ClinicalApp() {
   const [reset, setReset] = useState(0),
     [caseId, setCaseId] = useState('87566');
   const [atlasMode,setAtlasMode]=useState<'body'|'focus'|'source'|'overview'|'overview-organs'|'atlas-abdomen'>(initialRoute.workspace==='case'?'overview':'focus');
+  const [standaloneSkin,setStandaloneSkin]=useState(false);
   const [atlasAbdomenLayer,setAtlasAbdomenLayer]=useState<AtlasAbdomenLayer>('skin');
   const op=useDissection();
   const [plate,setPlate]=useState(false);
@@ -290,6 +292,7 @@ function ClinicalApp() {
   const sourceOverview=atlasStudio&&(atlasMode==='overview'||overviewOrgans);
   const studioAbdomen=atlasStudio&&atlasMode==='atlas-abdomen';
   const studioSkin=studioAbdomen&&atlasAbdomenLayer==='skin';
+  const comparingSkin=studioSkin&&modelVariant==='male'&&standaloneSkin&&!!standaloneSkinUrl;
   const studioIntegrated=atlasStudio&&atlasMode==='body';
   const builtIn=!studioAbdomen&&!studioIntegrated&&!sourceOverview&&(clinicalPage||inShift)&&atlasMode!=='source' && !(finding&&(fine||guided&&clinicalPage&&!scenario));
   const focusOrgans=useMemo(()=>{
@@ -506,7 +509,7 @@ function ClinicalApp() {
       requestAnimationFrame(()=>document.getElementById('atlas-panel')?.scrollIntoView({block:'start'}));
   }
   function openAbdomenLayers(layer:AtlasAbdomenLayer = 'skin'){
-    resetAtlas();op.open(false);setGuideMeshes(undefined);setAtlasAbdomenLayer(layer);
+    resetAtlas();op.open(false);setGuideMeshes(undefined);setStandaloneSkin(false);setAtlasAbdomenLayer(layer);
     setAtlasMode('atlas-abdomen');setSelected('');setName(atlasAbdomenLayers[layer].label);
     requestAnimationFrame(()=>document.getElementById('atlas-abdomen-layers')?.focus({preventScroll:true}));
   }
@@ -757,7 +760,7 @@ function ClinicalApp() {
             </div>
             {atlasStudio&&<>
               <div className="atlas-studio-intro"><small>ACERVO ANATÔMICO</small><h2>{studioAbdomen?'Abdômen por camadas':'Atlas 3D'}</h2>
-                <p>{studioAbdomen?(atlasAbdomenLayer==='skin'?'Pele · modelo didático':variant==='male'?'Z-Anatomy / BodyParts3D · malhas de referência':'NIH HRA · malhas disponíveis do abdômen'):sourceOverview?(variant==='female'?'NIH HRA · tronco e pelve':'Z-Anatomy / BodyParts3D · referência anatômica'):studioIntegrated?(variant==='female'?'NIH HRA · tronco e pelve · sem malhas musculares nesta composição':'Composição do mesmo acervo: ossos, músculos e órgãos selecionados · Z-Anatomy / BodyParts3D'):'Explore as relações anatômicas em 3D.'}</p>
+                <p>{studioAbdomen?(comparingSkin?'BodyParts3D / DBCLS · FMA7163 · modelo independente':atlasAbdomenLayer==='skin'?'Pele · modelo didático':variant==='male'?'Z-Anatomy / BodyParts3D · malhas de referência':'NIH HRA · malhas disponíveis do abdômen'):sourceOverview?(variant==='female'?'NIH HRA · tronco e pelve':'Z-Anatomy / BodyParts3D · referência anatômica'):studioIntegrated?(variant==='female'?'NIH HRA · tronco e pelve · sem malhas musculares nesta composição':'Composição do mesmo acervo: ossos, músculos e órgãos selecionados · Z-Anatomy / BodyParts3D'):'Explore as relações anatômicas em 3D.'}</p>
               </div>
               <nav className="atlas-studio-layers" aria-label="Camadas do Atlas">
                 {(['skeletal','muscular','viscera'] as const).map(layer=>{
@@ -776,7 +779,10 @@ function ClinicalApp() {
                     disabled={layer!=='skin'&&!atlasAbdomenLayers[layer][modelVariant].length} aria-pressed={atlasAbdomenLayer===layer}
                     onClick={()=>openAbdomenLayers(layer)}>{atlasAbdomenLayers[layer].label}</button>)}
                 </nav>
-                <p className="atlas-studio-note">{atlasAbdomenLayers[atlasAbdomenLayer].observation} {variant==='female'?'A parede muscular não está disponível neste acervo.':''}</p>
+                <p className="atlas-studio-note">{comparingSkin?'Pele de um modelo independente. Não coincide com os músculos ou vísceras deste atlas.':atlasAbdomenLayers[atlasAbdomenLayer].observation} {variant==='female'?'A parede muscular não está disponível neste acervo.':''}</p>
+                {studioSkin&&variant==='male'&&standaloneSkinUrl&&<button type="button" className="atlas-reveal" aria-pressed={comparingSkin}
+                  onClick={()=>{resetAtlas();setSelected('');setName('');setStandaloneSkin(v=>!v)}}>{comparingSkin?'Voltar à janela didática':'Comparar pele de referência · BodyParts3D'}</button>}
+                {comparingSkin&&<p className="atlas-studio-note">BodyParts3D © Database Center for Life Science (DBCLS) · <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noreferrer">Fonte FMA7163</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Malha simplificada e reorientada para visualização.</p>}
                 {atlasAbdomenLayer==='skin'&&<button className="atlas-reveal" onClick={()=>openAbdomenLayers(variant==='male'?'wall':'viscera')}>{variant==='male'?'Ocultar pele e ver parede muscular':'Ocultar pele e ver vísceras disponíveis'}</button>}
               </>}
               {overviewOrgans&&variant==='female'&&<p className="atlas-studio-note">Estruturas abdominais do acervo feminino; o coração e os pulmões não estão nesta coleção.</p>}
@@ -788,7 +794,7 @@ function ClinicalApp() {
             {studioAbdomen&&<div className="atlas-studio-simulator"><button onClick={()=>viewAbdominalDissection('abdomen')}>Abrir simulador de incisão</button><small>Modelo didático separado das malhas de referência.</small></div>}
             {(clinicalPage||inShift)&&<div className="clinical-mode">
               {atlasStudio&&<button aria-pressed={sourceOverview&&!overviewOrgans&&system==='all'} onClick={()=>{resetAtlas();setAtlasMode('overview');setSelected('');setName('')}}>Visão inicial</button>}
-              
+
               {clinicalPage&&!atlasStudio&&<button aria-pressed={operating} onClick={()=>{resetAtlas();setAtlasMode('body');op.open(!operating)}}>{caseView==='atlas'?'Fechar simulador':'Dissecar'}</button>}
               {clinicalPage&&<button onClick={()=>openLab('hand')}>Mão ao vivo</button>}
               {clinicalPage&&<button onClick={()=>openLab('leg')}>Perna ao vivo</button>}
@@ -847,7 +853,8 @@ function ClinicalApp() {
             >
               <Atlas
                 studio={atlasStudio}
-                studioSkin={studioSkin}
+                studioSkin={studioSkin&&!comparingSkin}
+                standaloneSkinUrl={comparingSkin?standaloneSkinUrl:undefined}
                 studioSkeleton={studioIntegrated&&variant==='male'}
                 sourceOverview={sourceOverview&&!overviewOrgans ? (system==='all'?'skeletal':system) : undefined}
                 surgery={operating?op.state:undefined}
@@ -1078,7 +1085,7 @@ function ClinicalApp() {
                 </small>
               </div>
             </details></>}
-            <div className="atlas-selection" aria-live="polite">{name||'Toque em uma estrutura para explorar'}<small>{studioSkin?'Pele esquemática · sem vínculo com o acervo':builtIn?'Corpo clínico · modelo didático':modelVariant === 'female' ? 'Modelo feminino real · tronco e pelve' : 'Modelo masculino detalhado'}</small></div>
+            <div className="atlas-selection" aria-live="polite">{name||'Toque em uma estrutura para explorar'}<small>{comparingSkin?'Pele de referência · modelo independente':studioSkin?'Pele esquemática · sem vínculo com o acervo':builtIn?'Corpo clínico · modelo didático':modelVariant === 'female' ? 'Modelo feminino real · tronco e pelve' : 'Modelo masculino detalhado'}</small></div>
             {!atlasStudio&&<div className="model-switch">
               <button className={modelVariant === 'male' ? 'active' : ''} onClick={() => changeModel('male')}>Masculino</button>
               <button className={modelVariant === 'female' ? 'active' : ''} onClick={() => changeModel('female')}>{builtIn?'Feminino':'Feminino · tronco'}</button>
