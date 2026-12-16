@@ -1,4 +1,5 @@
 import {
+  abdominalMuscle,
   foregut,
   hepaticVolumes,
   liverSegments,
@@ -43,12 +44,13 @@ export function clinicalBody(female = false) {
     color: number = palette[sys],
   ) {
     g.scale(0.001, 0.001, 0.001);
-    g.computeVertexNormals();
+    if(!g.userData.sharedNormals)g.computeVertexNormals();
     g.computeBoundingBox();
     const m = new T.Mesh(
       g,
       new T.MeshStandardMaterial({
-        color,
+        color:g.hasAttribute('color')?0xffffff:color,
+        vertexColors:g.hasAttribute('color'),
         roughness: sys === bone ? 0.61 : 0.43,
       }),
     );
@@ -118,6 +120,13 @@ export function clinicalBody(female = false) {
           0.42 *
           Math.exp(-11 * y * y - 3 * z * z) *
           Math.min(x * Math.sign(c[0]), 0);
+      }
+      if (shape === 'spleen') {
+        // Curved diaphragmatic face and a shallower visceral hilar side.
+        x*=.84+.18*y;
+        z*=.80+.14*y;
+        if(x<0)x+=.29*Math.exp(-8*y*y-4*z*z)*(-x);
+        y+=.11*z;
       }
       if (shape === 'heart') {
         x *= 1 + 0.35 * y;
@@ -547,15 +556,10 @@ export function clinicalBody(female = false) {
       26,
       muscle,
     );
-    link(
-      'external_oblique',
-      'Oblíquo externo',
-      [139, 1228, 9],
-      [106, 968, 34],
-      34,
-      muscle,
-      1.48,
-    );
+    add('external_oblique'+suffix,'Oblíquo externo'+side,muscle,abdominalMuscle('oblique',d));
+    add('rectus_sheath'+suffix,'Bainha do reto'+side,muscle,abdominalMuscle('sheath',d));
+    for(let j=0;j<4;j++)add('rectus_abdominis_'+j+(d<0?'':suffix),'Reto abdominal'+side,
+      muscle,abdominalMuscle('rectus',d,j));
     link(
       'latissimus_dorsi',
       'Latíssimo do dorso',
@@ -591,14 +595,6 @@ export function clinicalBody(female = false) {
         0xb74337,
         -d * 0.14,
       );
-      form(
-        'rectus_sheath' + suffix,
-        'Bainha do reto' + side,
-        muscle,
-        pt(47, 1094, 85),
-        [50, 147, 21],
-        0xad4944,
-      );
       for (let j = 0; j < 7; j++)
         link(
           'pectoralis_major_' + j,
@@ -608,14 +604,6 @@ export function clinicalBody(female = false) {
           16,
           muscle,
           1.36,
-        );
-      for (let j = 0; j < 4; j++)
-        form(
-          'rectus_abdominis_' + j,
-          'Reto abdominal' + side,
-          muscle,
-          pt(38, 1194 - j * 65, 101 - j * 4),
-          [37, 37, 16],
         );
     }
     form(
@@ -1374,7 +1362,7 @@ export function clinicalBody(female = false) {
     1.25,
   );
   add('stomach', 'Estômago', gut, foregut('stomach'), 0xdb806c);
-  form('spleen', 'Baço', gut, [117, 1171, -21], [24, 55, 37], 0x863952);
+  form('spleen', 'Baço', gut, [111, 1171, -24], [24, 50, 35], 0x863952, -.24, 'spleen');
   add('pancreas', 'Pâncreas', gut, foregut('pancreas'), 0xe9ac69);
   tract(
     'duodenum',
@@ -1415,22 +1403,23 @@ export function clinicalBody(female = false) {
     12,
     0xe49573,
   );
-  const bowel: Point[] = [
-    [11, 1078, 15],
-    [28, 1094, 28],
+  // An original abdominal loop arrangement, not a segmented exam.
+  // The proximal loops sweep left/up, then the distal loops descend into
+  // the pelvis and return to the right ileocaecal junction.
+  const jejunum:Point[]=[
+    [11,1078,15],[28,1090,38],[62,1081,45],[71,1064,50],[60,1049,53],
+    [38,1052,57],[33,1064,65],[12,1073,69],[-12,1075,64],[-30,1064,49],
+    [-21,1048,43],[4,1048,39],[34,1039,36],[54,1027,45],[47,1013,55],
+    [23,1013,60],[14,1023,65],[-13,1032,68],
   ];
-  for (let j = 0; j <= 50; j++) {
-    const t = j / 10,
-      angle = t * Math.PI;
-    bowel.push([
-      (61 + 6 * Math.cos(2.6 * t)) * Math.cos(angle),
-      1084 - 23 * t + 5 * Math.sin(2 * angle),
-      50 + 17 * Math.sin(angle) + 6 * Math.sin(angle * 2),
-    ]);
-  }
-  bowel.push([-92, 974, 52]);
-  tract('jejunum', 'Jejuno', gut, bowel.slice(0, 25), 11, 0xedaa83);
-  tract('ileum', 'Íleo', gut, bowel.slice(23), 10, 0xd58c69);
+  const ileum:Point[]=[
+    [-13,1032,68],[-41,1032,57],[-61,1018,45],[-53,1006,43],
+    [-27,1002,45],[-10,989,50],[19,986,57],[45,990,59],[50,978,60],
+    [26,970,65],[0,975,67],[-26,981,70],[-48,981,67],[-68,974,63],
+    [-92,974,52],
+  ];
+  tract('jejunum', 'Jejuno', gut, jejunum, 9.7, 0xedaa83);
+  tract('ileum', 'Íleo', gut, ileum, 8.8, 0xd58c69);
   form('cecum', 'Ceco', gut, [-96, 969, 52], [20, 26, 19], 0xbc644f);
   tract(
     'appendix',
@@ -1475,12 +1464,12 @@ export function clinicalBody(female = false) {
     for (let k = 0; k <= radial; k++) {
       const index = j * (radial + 1) + k,
         phi = (k * 2 * Math.PI) / radial;
-      const sulcus =
-        (0.5 +
-          0.5 * Math.cos(2 * Math.PI * t * 28 + 0.48 * Math.sin(3 * phi))) **
-        3;
-      const radius =
-        (20 - 3 * t) * (1 - 0.19 * sulcus + 0.045 * Math.cos(phi * 3));
+      // Broad haustra separated by shallow staggered clefts. The three
+      // narrow longitudinal ridges are subtle, not separate round swellings.
+      const lobe=28*t+.21*Math.sin(t*29)+.12*Math.cos(3*phi+.8*t);
+      const sector=(.5+.5*Math.cos(3*phi+.6*t))**2;
+      const fold=(.5+.5*Math.cos(2*Math.PI*lobe))**4;
+      const radius=(19.4-2.8*t)*(1-(.032+.055*sector)*fold+.024*Math.cos(3*phi));
       pos
         .fromBufferAttribute(rings, index)
         .sub(center)
@@ -1489,6 +1478,7 @@ export function clinicalBody(female = false) {
       rings.setXYZ(index, pos.x, pos.y, pos.z);
     }
   }
+  tube.computeVertexNormals();
   function colon(id: string, label: string, from: number, to: number) {
     const g = new T.BufferGeometry();
     const offset = from * (radial + 1);
@@ -1499,6 +1489,8 @@ export function clinicalBody(female = false) {
         3,
       ),
     );
+    g.setAttribute('normal',new T.Float32BufferAttribute(tube.attributes.normal.array.slice(offset*3,(to+1)*(radial+1)*3),3));
+    g.userData.sharedNormals=true;
     g.setIndex(
       Array.from(
         tube.index!.array.slice(from * radial * 6, to * radial * 6),

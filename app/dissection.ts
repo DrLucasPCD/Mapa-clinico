@@ -1,3 +1,4 @@
+import {abdominalContour,abdominalLayerPoint} from './abdomen';
 import * as T from 'three';
 
 export type Tool = 'orbit' | 'cut' | 'lift' | 'pressure' | 'clear';
@@ -67,6 +68,11 @@ export function wall(field: Field) {
     const geo = new T.PlaneGeometry(half * 2, 0.34, 132, 164),
       p = geo.attributes.position;
     for (let j = 0; j < p.count; j++) {
+      if(field==='abdomen'){
+        const xyz=abdominalLayerPoint((p.getX(j)+half)/(2*half),(p.getY(j)+.17)/.34,i);
+        p.setXYZ(j,xyz[0]*.001,xyz[1]*.001,xyz[2]*.001);
+        continue;
+      }
       const x = p.getX(j),
         dy = p.getY(j),
         f = x / half;
@@ -94,19 +100,20 @@ export function wall(field: Field) {
   for (const sign of [-1, 1])
     for (let i = 0; i < 4; i++) {
       const path = Array.from({ length: 14 }, (_, j) => {
-        const dy = (j / 13 - 0.5) * 0.31,
+        const dy = (j / 13 - 0.5) * (field==='abdomen'?.19+i*.018:.31)+(field==='abdomen'?(i-1.5)*.024:0),
           x = sign * (0.026 + 0.026 * i + 0.011 * Math.sin(j * 0.5 + i));
         return new T.Vector3(
           x,
           y + dy,
-          depth - 0.003 - 0.055 * (x / half) ** 2 - 0.009 * (dy / 0.17) ** 2,
+          field==='abdomen'?(abdominalContour(x*1000,(y+dy)*1000)-10)*.001
+          : depth - 0.003 - 0.055 * (x / half) ** 2 - 0.009 * (dy / 0.17) ** 2,
         );
       });
       make(
         'sub_vessel_' + sign + '_' + i,
         'Vaso superficial · esquema',
-        new T.TubeGeometry(new T.CatmullRomCurve3(path), 56, 0.0015, 9, false),
-        i % 2 ? 0x753239 : 0x415c87,
+        new T.TubeGeometry(new T.CatmullRomCurve3(path), 56, field==='abdomen'?.0007:.0015, 9, false),
+        field==='abdomen'?(i%2?0x64404a:0x565e71):i % 2 ? 0x753239 : 0x415c87,
         'cardiovascular',
       );
     }

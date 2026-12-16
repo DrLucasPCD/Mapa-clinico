@@ -162,7 +162,9 @@ export function useDissection() {
                   ? 'Use Afastar no omento maior para expor as alças.'
                   : detail === 'foregut'
                     ? 'Gire para ver o pâncreas atrás do estômago.'
-                    : 'Arraste para girar. Role para aproximar.',
+                    : field==='abdomen' && !detail
+                      ? 'Campo completo começa pela pele. Use Afastar para ver subcutâneo, fáscia e músculos.'
+                      : 'Arraste para girar. Role para aproximar.',
             cut: 'Arraste sobre a superfície para abrir uma camada.',
             lift: 'Toque na peça que deseja afastar.',
             pressure: 'Toque no início do fluxo para interrompê-lo.',
