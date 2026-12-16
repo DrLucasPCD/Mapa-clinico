@@ -1,10 +1,11 @@
+import { orientAtlas } from './atlas-winding';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { useEffect, useRef, useState } from 'react';
 import { loadDetailedManifest, loadDetailedModel } from './detailed-models';
 import { brainRegions } from './brain-function';
 
-type State = { right: boolean; moving: boolean; region: number };
+type State = { right: boolean; moving: boolean; region: number; leg?: boolean };
 export default function HandBrain(props: State) {
   const host = useRef<HTMLDivElement>(null);
   const [status, note] = useState('Carregando encéfalo 3D…');
@@ -15,9 +16,10 @@ export default function HandBrain(props: State) {
       right: props.right,
       moving: props.moving,
       region: props.region,
+      leg: props.leg,
     };
     draw.current(latest.current);
-  }, [props.right, props.moving, props.region]);
+  }, [props.right, props.moving, props.region, props.leg]);
   useEffect(() => {
     const el = host.current!;
     let dead = false,
@@ -89,13 +91,17 @@ export default function HandBrain(props: State) {
       for (const m of meshes) {
         m.material.color.setHex(0xca9b8c);
         m.material.roughness = 0.73;
+        // Contralateral meshes in this atlas include mirrored winding.
+        orientAtlas(m.geometry);
       }
       draw.current = ({ right, moving, region }) => {
         const motor = right
           ? brainRegions.leftMotor.mesh
           : brainRegions.motor.mesh;
         const keys = [
-          motor.replace('precentral', 'middle-frontal'),
+          latest.current.leg
+            ? ''
+            : motor.replace('precentral', 'middle-frontal'),
           motor,
           motor.replace('precentral', 'postcentral'),
         ];
@@ -116,7 +122,13 @@ export default function HandBrain(props: State) {
               const anterior =
                 (p.getZ(j) - bounds.min.z) / (bounds.max.z - bounds.min.z);
               const weight =
-                Math.exp(-(((lateral - 0.245) / 0.117) ** 2)) *
+                Math.exp(
+                  -(
+                    (latest.current.leg
+                      ? lateral / 0.135
+                      : (lateral - 0.245) / 0.117) ** 2
+                  ),
+                ) *
                 (k === 0
                   ? 1 - T.MathUtils.smoothstep(anterior, 0.09, 0.47)
                   : 1);
@@ -125,7 +137,11 @@ export default function HandBrain(props: State) {
             m.geometry.setAttribute('color', new T.BufferAttribute(colors, 3));
           }
           mat.color.setHex(0xffffff);
-          mat.emissive.copy(ink).multiplyScalar(region === k ? 0.27 : 0.035);
+          mat.emissive
+            .copy(ink)
+            .multiplyScalar(
+              latest.current.leg ? 0 : region === k ? 0.27 : 0.035,
+            );
         }
         for (const m of targets) {
           const use = moving && keys.includes(m.userData.anatomyId);

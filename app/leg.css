@@ -1,0 +1,144 @@
+.leg-lab {
+  background: #0c1827;
+  color: #eff7fa;
+  border-radius: 20px;
+  padding: clamp(10px, 2vw, 26px);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.leg-lab header,
+.leg-buttons,
+.leg-key {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.leg-lab header {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.leg-lab :is(h2, h3) {
+  color: white;
+  margin: 0 0 6px;
+}
+.leg-lab p {
+  font-size: 14px;
+  color: #c1d0dd;
+  margin: 12px 0;
+}
+.leg-lab small,
+.leg-lab a,
+.leg-key {
+  color: #80edd6;
+  font-weight: 600;
+}
+.leg-lab button {
+  color: white;
+  min-height: 44px;
+  border-radius: 11px;
+  background: #1d3045;
+  padding: 8px 12px;
+  border: 1px solid #425669;
+  cursor: pointer;
+  font-size: 14px;
+}
+.leg-lab button:is([aria-pressed='true'], .leg-action) {
+  background: #9df6df;
+  color: #0a2a29;
+  font-weight: 700;
+}
+.leg-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 14px;
+}
+.leg-grid article {
+  background: #122338;
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 0;
+}
+.leg-frame,
+.leg-stage,
+.leg-lab .hand-brain {
+  position: relative;
+}
+.leg-stage {
+  height: min(65vh, 550px);
+  min-height: 310px;
+  background: radial-gradient(#243753, #122338 70%);
+  overflow: hidden;
+}
+.leg-stage canvas,
+.leg-stage svg,
+.leg-lab .hand-brain canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.leg-stage svg {
+  pointer-events: none;
+  fill: white;
+  font: 600 12px system-ui;
+  paint-order: stroke;
+  stroke: #102032;
+  stroke-width: 3px;
+}
+.leg-stage path {
+  stroke-width: 1px;
+}
+.leg-frame video {
+  position: absolute;
+  width: 22%;
+  max-height: 30%;
+  border-radius: 10px;
+  bottom: 6px;
+  right: 0;
+}
+.leg-control button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+.leg-control input {
+  width: 100%;
+  height: 28px;
+  accent-color: #80edd6;
+}
+.leg-lab .hand-brain {
+  height: 210px;
+  overflow: hidden;
+}
+.leg-key {
+  justify-content: space-evenly;
+}
+.leg-key b + b {
+  color: #ffb76a;
+}
+.leg-lab details {
+  padding-top: 12px;
+}
+.leg-lab summary {
+  cursor: pointer;
+}
+@media (max-width: 780px) {
+  .leg-grid {
+    grid-template-columns: 1fr;
+  }
+  .leg-stage {
+    height: min(95vw, 425px);
+  }
+  .leg-grid article {
+    padding: 8px;
+  }
+  .leg-lab button {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+  .leg-stage svg {
+    font-size: 10px;
+  }
+}

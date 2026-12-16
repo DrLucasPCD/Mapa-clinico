@@ -82,3 +82,7 @@ A voz Faber continua sendo a revisão Trelis identificada acima. A adaptação d
 MediaPipe Tasks Vision 0.10.35, Google, Apache 2.0. [Código e licença](https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE). [Hand Landmarker, modelo float16 v1](https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task) sem modificação. SHA-256 `fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1`. [Documentação](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker/web_js).
 
 A geometria é autoral. A simulação usa as médias da tabela 1 de [Moment arms of the human digital flexors](https://pmc.ncbi.nlm.nih.gov/articles/PMC3124620/). O produto de braço médio e rotação é uma aproximação didática e não mede o deslizamento real do tendão.
+
+## Perna ao vivo
+
+Google MediaPipe Tasks Vision 0.10.35 (Apache 2.0, licença em public/tracking/LICENSE). [Pose Landmarker Lite, float16 v1](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task) sem alteração, SHA-256 59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a. [Documentação](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js). Malhas do próprio atlas Z-Anatomy / BodyParts3D (DBCLS), CC BY-SA 4.0, com cores, realces e articulação aproximada em tempo de execução sob a mesma licença. [Representações sensório-motoras sobrepostas](https://pubmed.ncbi.nlm.nih.gov/17405668/).
