@@ -2,9 +2,19 @@ import * as T from 'three';
 
 export type Tool = 'orbit' | 'cut' | 'lift' | 'pressure' | 'clear';
 export type Field = 'abdomen' | 'chest' | 'hand';
-export type Detail = Field | 'bowel' | 'vessels' | 'renal';
+export type Detail =
+  | Field
+  | 'hepatic'
+  | 'peritoneum'
+  | 'foregut'
+  | 'bowel'
+  | 'vessels'
+  | 'renal';
 export type Surgery = {
   detail?: Detail;
+  segment?: number;
+  translucent?: boolean;
+  onSegment?: (n: number) => void;
   deep?: boolean;
   tool: Tool;
   field: Field;
@@ -331,6 +341,29 @@ export function dissection(
 }
 
 export const detailLabels = {
+  hepatic: Array.from({ length: 8 }, (_, i) => 'couinaud_' + (i + 1)),
+  peritoneum: [
+    'fold_greater',
+    'fold_gastrocolic',
+    'fold_lesser',
+    'fold_falciform',
+    'fold_mesentery',
+    'stomach',
+    'transverse_colon',
+    'jejunum',
+    'ileum',
+  ],
+  foregut: [
+    'stomach',
+    'pylorus',
+    'duodenum',
+    'pancreas',
+    'spleen',
+    'splenic_artery',
+    'pancreatic_duct',
+    'common_bile_duct',
+  ],
+
   abdomen: [
     'right_hepatic_duct',
     'left_hepatic_duct',
@@ -393,6 +426,33 @@ export const detailLabels = {
   ],
 };
 export function inDetail(field: Detail, id: string, system: string) {
+  if (field === 'hepatic')
+    return /^(couinaud_|segmental_portal_|hepatic_vein_|portal_vein|right_portal_branch|left_portal_branch)/.test(
+      id,
+    );
+  if (field === 'foregut')
+    return (
+      detailLabels.foregut.includes(id) ||
+      id.includes('gastroepiploic') ||
+      [
+        'celiac_trunk',
+        'left_gastric_artery',
+        'common_hepatic_artery',
+        'gastroduodenal_artery',
+      ].includes(id)
+    );
+  if (field === 'peritoneum')
+    return (
+      detailLabels.peritoneum.includes(id) ||
+      [
+        'liver',
+        'ascending_colon',
+        'descending_colon',
+        'superior_mesenteric_artery',
+        'duodenum',
+      ].includes(id) ||
+      id.includes('intestinal_branch')
+    );
   if (field === 'hand')
     return (
       id.endsWith('_r') &&

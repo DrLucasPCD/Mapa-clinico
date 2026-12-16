@@ -1,3 +1,10 @@
+import {
+  foregut,
+  hepaticVolumes,
+  liverSegments,
+  peritonealFold,
+  portalEnds,
+} from './abdomen';
 import { createHand } from './hand-model';
 import * as T from 'three';
 
@@ -115,21 +122,6 @@ export function clinicalBody(female = false) {
       if (shape === 'heart') {
         x *= 1 + 0.35 * y;
         z *= 1 + 0.29 * y;
-      }
-      if (shape === 'stomach') {
-        x += 0.28 * (1 - y * y);
-        z *= 1 + 0.22 * y;
-        x *= 1 + 0.25 * y;
-      }
-      if (shape === 'pancreas') {
-        s += 0.055 * Math.sin(42 * x + 4 * z) * Math.sin(10 * y);
-        y *= 1 - 0.39 * x;
-      }
-      if (shape === 'liver') {
-        s -= 0.1 * Math.exp(-((x - 0.45) ** 2) * 140) * Math.max(0, z);
-
-        y *= 1 - 0.52 * x;
-        z *= 1 - 0.25 * x;
       }
       if (shape === 'gut') s += 0.038 * Math.cos(24 * y);
       p.setXYZ(i, x * r[0] * s, y * r[1] * s, z * r[2] * s);
@@ -1233,16 +1225,35 @@ export function clinicalBody(female = false) {
     2.8,
     0xf24226,
   );
-  form(
-    'liver',
-    'Fígado',
-    gut,
-    [-43, 1187, 27],
-    [101, 56, 59],
-    0x8a352a,
-    0.07,
-    'liver',
-  );
+  const [whole, ...pieces] = hepaticVolumes();
+  add('liver', 'Fígado', gut, whole, 0x8a352a);
+  pieces.forEach((g, index) => {
+    const [number, region, color] = liverSegments[index];
+    const m = add(
+      'couinaud_' + (index + 1),
+      number + ' · ' + region,
+      gut,
+      g,
+      color,
+    );
+    m.userData.territory = index + 1;
+  });
+  for (const [key, name] of [
+    ['greater', 'Omento maior'],
+    ['gastrocolic', 'Ligamento gastrocólico'],
+    ['lesser', 'Omento menor'],
+    ['mesentery', 'Mesentério'],
+    ['falciform', 'Ligamento falciforme'],
+  ] as const) {
+    add(
+      'fold_' + key,
+      name,
+      gut,
+      peritonealFold(key),
+      key === 'greater' ? 0xe8af59 : 0xf2c989,
+    );
+  }
+
   form(
     'gallbladder',
     'Vesícula biliar',
@@ -1362,27 +1373,9 @@ export function clinicalBody(female = false) {
     ],
     1.25,
   );
-  form(
-    'stomach',
-    'Estômago',
-    gut,
-    [64, 1160, 30],
-    [42, 65, 34],
-    0xe68d72,
-    -0.54,
-    'stomach',
-  );
+  add('stomach', 'Estômago', gut, foregut('stomach'), 0xdb806c);
   form('spleen', 'Baço', gut, [117, 1171, -21], [24, 55, 37], 0x863952);
-  form(
-    'pancreas',
-    'Pâncreas',
-    gut,
-    [27, 1118, -9],
-    [76, 16, 21],
-    0xe6aa59,
-    0.14,
-    'pancreas',
-  );
+  add('pancreas', 'Pâncreas', gut, foregut('pancreas'), 0xe9ac69);
   tract(
     'duodenum',
     'Duodeno',
@@ -1405,6 +1398,7 @@ export function clinicalBody(female = false) {
       [5, 1330, -13],
       [10, 1250, -4],
       [40, 1191, 16],
+      [54, 1190, 23],
     ],
     10,
     0xd88d73,
@@ -1565,7 +1559,7 @@ export function clinicalBody(female = false) {
   vessel(
     'left_gastric_artery',
     'Artéria gástrica esquerda',
-    [celiac, [26, 1198, 5], [39, 1190, 17], [34, 1157, 25]],
+    [celiac, [30, 1198, 5], [50, 1190, 19], [58, 1151, 25]],
     2,
   );
   vessel(
@@ -1601,6 +1595,58 @@ export function clinicalBody(female = false) {
     [porta, [9, 1183, 23], [30, 1197, 18]],
     3.6,
     true,
+  );
+  portalEnds.forEach((end, j) => {
+    const start: Point =
+      j === 0 ? porta : j < 4 ? [9, 1183, 23] : [-39, 1181, 19];
+    const bend: Point = [
+      start[0] * 0.32 + end[0] * 0.68,
+      start[1] * 0.65 + end[1] * 0.35,
+      start[2] * 0.5 + end[2] * 0.5,
+    ];
+    vessel(
+      'segmental_portal_' + (j + 1),
+      'Ramo portal · ' + liverSegments[j][0],
+      [start, bend, end],
+      2.5,
+      true,
+    );
+  });
+  for (const [key, name, origin, bend] of [
+    ['right', 'direita', [-104, 1172, 32], [-73, 1205, 17]],
+    ['middle', 'média', [-42, 1154, 62], [-32, 1207, 22]],
+    ['left', 'esquerda', [35, 1182, 35], [12, 1209, 20]],
+  ] as const) {
+    tract(
+      'hepatic_vein_' + key,
+      'Veia hepática ' + name,
+      blood,
+      [[...origin], [...bend], [-22, 1223, -12]],
+      4.1,
+      0x846ccf,
+    );
+  }
+  vessel(
+    'right_gastroepiploic',
+    'Artéria gastro-omental direita',
+    [
+      [-14, 1124, 4],
+      [14, 1111, 31],
+      [33, 1096, 57],
+      [68, 1092, 57],
+    ],
+    1.8,
+  );
+  vessel(
+    'left_gastroepiploic',
+    'Artéria gastro-omental esquerda',
+    [
+      [110, 1166, -16],
+      [113, 1141, 36],
+      [89, 1102, 56],
+      [68, 1092, 57],
+    ],
+    1.7,
   );
   vessel(
     'splenic_vein',

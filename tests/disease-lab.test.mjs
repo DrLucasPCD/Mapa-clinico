@@ -13,6 +13,7 @@ async function moduleUrl(name) {
   for (const mod of [
     'heart-model',
     'hand-model',
+    'abdomen',
     'anatomy-surface',
     'flow-cell',
     'disease-model',
@@ -218,7 +219,8 @@ test('operative detail layers have named native meshes in both variants', async 
         .map((m) => m.userData.sourceId);
       for (const id of detailLabels[field]) assert.ok(ids.includes(id), id);
       assert.ok(
-        !ids.includes('liver') && !ids.includes('superior_lobe_of_right_lung'),
+        (field === 'peritoneum' || !ids.includes('liver')) &&
+          !ids.includes('superior_lobe_of_right_lung'),
       );
     }
     for (const m of model.children) {
@@ -248,4 +250,53 @@ test('VitalDB summary is aggregate and does not alter the individual balance', a
     if (g.id === 'polyp') assert.deepEqual(g.mae, [36.8, 33.2, 36.4]);
     assert.ok(!('subjectid' in g));
   }
+});
+
+test('hepatic segments are closed shells with matching cut faces and preserve total volume', async () => {
+  const { hepaticVolumes, portalEnds } = await import(
+    await moduleUrl('abdomen')
+  );
+  const [whole, ...segments] = hepaticVolumes();
+  assert.equal(segments.length, 8);
+  function volume(g) {
+    const p = g.attributes.position,
+      idx = g.index.array,
+      edges = new Map();
+    let total = 0;
+    for (let j = 0; j < idx.length; j += 3) {
+      const a = idx[j],
+        b = idx[j + 1],
+        c = idx[j + 2];
+      const point = (n) => new T.Vector3().fromBufferAttribute(p, n);
+      total += point(a).dot(point(b).cross(point(c))) / 6;
+      for (const [from, to] of [
+        [a, b],
+        [b, c],
+        [c, a],
+      ]) {
+        const edge = Math.min(from, to) + '/' + Math.max(from, to);
+        edges.set(edge, (edges.get(edge) ?? 0) + 1);
+      }
+    }
+    assert.ok([...edges.values()].every((v) => v === 2));
+    assert.ok(total > 0);
+    return total;
+  }
+  const sum = segments.map(volume).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(sum - volume(whole)) < 1e-4);
+  segments.forEach((g, i) => {
+    const mat = new T.MeshBasicMaterial({ side: T.DoubleSide });
+    const ray = new T.Raycaster(
+      new T.Vector3(...portalEnds[i]),
+      new T.Vector3(0.53, 0.57, 0.7).normalize(),
+    );
+    assert.equal(
+      ray.intersectObject(new T.Mesh(g, mat)).length % 2,
+      1,
+      'portal branch ' + (i + 1),
+    );
+    mat.dispose();
+    g.dispose();
+  });
+  whole.dispose();
 });
