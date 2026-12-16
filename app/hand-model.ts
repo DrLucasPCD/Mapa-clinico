@@ -33,7 +33,7 @@ export function presentationX(x: number, mirrored: boolean) {
   return mirrored ? -x : x;
 }
 export function createHand() {
-  const root = new T.Group();
+  const root = new T.Bone();
   const skinTone = new T.Color(0xd39a7d);
   function finishSkin(g: T.BufferGeometry, color: number) {
     const pos = g.attributes.position,
@@ -56,11 +56,11 @@ export function createHand() {
     g.setAttribute('color', new T.BufferAttribute(c, 3));
   }
   const parts: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>[] = [];
-  const jointGroups: T.Group[][] = [];
+  const jointGroups: T.Bone[][] = [];
 
   let digit = -1;
   function add(
-    parent: T.Group,
+    parent: T.Object3D,
     id: string,
     label: string,
     system: string,
@@ -84,7 +84,7 @@ export function createHand() {
     return part;
   }
   function oval(
-    parent: T.Group,
+    parent: T.Object3D,
     id: string,
     label: string,
     pos: XYZ,
@@ -99,7 +99,7 @@ export function createHand() {
     return add(parent, id, label, sys, g, color, layer);
   }
   function tube(
-    parent: T.Group,
+    parent: T.Object3D,
     id: string,
     label: string,
     sys: string,
@@ -120,7 +120,7 @@ export function createHand() {
     );
   }
   function shaft(
-    parent: T.Group,
+    parent: T.Object3D,
     id: string,
     label: string,
     len: number,
@@ -354,7 +354,7 @@ export function createHand() {
     digit = i;
     const thumb = i === 0,
       n = ' · ' + digits[i],
-      origin = new T.Group();
+      origin = new T.Bone();
     origin.position.set(
       [23, 12, -1, -13, -23][i],
       thumb ? 20 : 23,
@@ -433,17 +433,43 @@ export function createHand() {
         skin.material.opacity = 0.18;
         skin.material.depthWrite = false;
       }
-      if (last)
-        oval(
+      if (last) {
+        const form = new T.SphereGeometry(1, 28, 16);
+        const pos = form.attributes.position;
+        const color = new Float32Array(pos.count * 3);
+        const nailTint = new T.Color(0xdca6a0),
+          freeEdge = new T.Color(0xe8cbbf);
+        for (let j = 0; j < pos.count; j++) {
+          const x = pos.getX(j),
+            y = pos.getY(j),
+            z = pos.getZ(j);
+          const round = Math.sign(x) * Math.abs(x) ** 0.88;
+          const longitudinal = Math.sign(y) * Math.abs(y) ** 0.82;
+          pos.setXYZ(
+            j,
+            round * r * 0.93,
+            l * (0.67 + longitudinal * 0.31),
+            -(r + 3.14) + z * 0.7 + x * x * 0.82 + y * 0.5,
+          );
+          nailTint
+            .clone()
+            .lerp(freeEdge, T.MathUtils.smoothstep(y, 0.52, 0.98) * 0.58)
+            .toArray(color, j * 3);
+        }
+        form.setAttribute('color', new T.BufferAttribute(color, 3));
+        form.computeVertexNormals();
+        const nail = add(
           parent,
           'nail_' + i,
           'Unha' + n,
-          [0, l * 0.63, -r - 1.8],
-          [r * 0.8, l * 0.32, 1.15],
-          0xeabbaa,
           'skin',
+          form,
+          0xffffff,
           'Pele',
         );
+        nail.material.vertexColors = true;
+        nail.material.roughness = 0.54;
+      }
       const start = s ? -2 : -17,
         end = last ? l * 0.38 : l + 2;
       const tendon = (
@@ -556,7 +582,7 @@ export function createHand() {
         );
       }
       if (!last) {
-        const next = new T.Group();
+        const next = new T.Bone();
         parent.add(next);
         next.position.y = l;
         parent = next;
@@ -631,6 +657,7 @@ export function createHand() {
     world?: Point[],
     anatomicalHand = 1,
     displayed?: T.Quaternion,
+    detailLayers = true,
   ) {
     const facing = world ? palmOrientation(world, anatomicalHand) : null;
     if (world && !facing && displayed) return; // Keep the last coherent 3D pose.
@@ -676,8 +703,10 @@ export function createHand() {
       });
     });
     if (pts && displayed) root.quaternion.copy(displayed);
-    for (const bend of seams) bend();
-    for (const p of skinSurfaces) p.geometry.computeVertexNormals();
+    if (detailLayers) {
+      for (const bend of seams) bend();
+      for (const p of skinSurfaces) p.geometry.computeVertexNormals();
+    }
     root.updateMatrixWorld(true);
   }
   return { root, parts, pose, jointGroups };

@@ -1,8 +1,16 @@
+import { createContinuousSkin } from './hand-skin';
+import { preset } from './hand-motion';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { createHand, palmOrientation, presentationX } from './hand-model';
-import { joints, type Pose, type Point } from './hand-motion';
+import {
+  joints,
+  followWrist,
+  type WristMotion,
+  type Pose,
+  type Point,
+} from './hand-motion';
 
 export type Frame = {
   data: Pose;
@@ -20,6 +28,7 @@ type Props = {
   labels: boolean;
   follow: boolean;
   mirrored?: boolean;
+  translate?: boolean;
   view: number;
   select: (n: number) => void;
 };
@@ -41,6 +50,8 @@ export default function HandView(props: Props) {
       return;
     }
     const { root, parts, pose, jointGroups } = createHand();
+    pose(preset(0));
+    parts.push(createContinuousSkin(root, jointGroups));
     const canvas = renderer.domElement;
     renderer.setPixelRatio(Math.min(1.6, window.devicePixelRatio));
     host.appendChild(canvas);
@@ -72,6 +83,7 @@ export default function HandView(props: Props) {
     };
     controls.addEventListener('change', refresh);
     let start: T.Vector2;
+    let wrist: WristMotion | undefined;
     let mirrored = false,
       facing: T.Quaternion | undefined,
       trackedSide: number | undefined;
@@ -150,11 +162,27 @@ export default function HandView(props: Props) {
         }
         trackedSide = frame.anatomicalHand;
       } else facing = undefined;
+      if (follow && cur.translate && frame.image?.[0]) {
+        if (
+          !last?.follow ||
+          !last?.translate ||
+          last.view !== view ||
+          last.frame.anatomicalHand !== frame.anatomicalHand
+        )
+          wrist = undefined;
+        if (!wrist || last?.frame.image !== frame.image)
+          wrist = followWrist(frame.image[0], wrist);
+        root.position.set(wrist.x * 200, -wrist.y * 170, 0);
+      } else {
+        wrist = undefined;
+        root.position.set(0, 0, 0);
+      }
       pose(
         frame.data,
         follow ? frame.world : undefined,
         frame.anatomicalHand,
         facing,
+        cur.skin < 0.995 || hidden.includes('Pele') || isolated,
       );
       if (!follow) {
         root.scale.x = frame.anatomicalHand ?? 1;
@@ -167,8 +195,8 @@ export default function HandView(props: Props) {
         : new T.Vector3(0, 84, 5);
       const dist = (isolated ? 355 : 405) / Math.min(1, camera.aspect);
       if (follow) {
-        // Keep the origin (wrist) at a fixed screen position. Changes in
-        // detector position/scale should not pan or zoom the lab camera.
+        // The camera stays fixed while the visible wrist moves the model.
+        // Scale jitter does not zoom or resize the viewport.
         const center = isolated ? anchor : new T.Vector3(0, 70, 0);
         camera.position.copy(center).add(new T.Vector3(0, 0, dist));
         camera.up.set(0, 1, 0);
@@ -192,14 +220,20 @@ export default function HandView(props: Props) {
       }
       for (const m of parts) {
         const { digit: d, layer } = m.userData;
+        const solid = cur.skin >= 0.995;
+        const skinId = m.userData.id as string;
+        const outer = skinId === 'continuous_skin';
+        const sectional = skinId === 'palm_skin' || skinId.startsWith('skin_');
         m.visible =
+          (!outer || !isolated) &&
+          (!sectional || isolated) &&
           (!isolated || digit === d) &&
           !hidden.includes(layer) &&
-          (cur.skin < 0.995 || hidden.includes('Pele') || layer === 'Pele');
+          (!solid || hidden.includes('Pele') || layer === 'Pele');
         m.material.emissive.setHex(
           cur.moves[d] && layer === 'Tendão'
             ? 0x733e0a
-            : d === digit && !isolated
+            : d === digit && !isolated && layer !== 'Pele'
               ? 0x411c06
               : 0x000000,
         );
@@ -283,6 +317,7 @@ export default function HandView(props: Props) {
       canvas.removeEventListener('pointerdown', down);
       canvas.removeEventListener('pointerup', tap);
       for (const m of parts) {
+        if (m instanceof T.SkinnedMesh) m.skeleton.dispose();
         m.geometry.dispose();
         m.material.dispose();
       }

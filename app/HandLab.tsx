@@ -18,6 +18,7 @@ import {
   anatomicalSide,
   stabilizeSide,
   stabilizeWorld,
+  alignHandProjection,
   preset,
   joints,
   limits,
@@ -75,6 +76,7 @@ export default function HandLab() {
   const [skin, tint] = useState(1);
   const [labels, toggleLabels] = useState(true);
   const [hidden, hide] = useState<string[]>([]);
+  const [translate, setTranslate] = useState(true);
   const [mirrored, setMirrored] = useState(false);
   const [follow, track] = useState(true);
   const [view, reset] = useState(0);
@@ -153,6 +155,7 @@ export default function HandLab() {
         | Awaited<ReturnType<typeof import('./hand-tracker').tracker>>
         | undefined;
     let lastPoints: Frame['world'];
+    let renderedPoints: Frame['world'];
     let id = 0,
       then = 0,
       previous: Pose | undefined,
@@ -234,7 +237,21 @@ export default function HandLab() {
             lastPoints = world;
             found(true);
             frames++;
-            display({ world, image, data, anatomicalHand: side });
+            const renderWorld = alignHandProjection(
+              world,
+              image,
+              video.videoWidth / video.videoHeight,
+            );
+            renderedPoints = stabilizeWorld(
+              renderWorld,
+              sameTrack ? renderedPoints : undefined,
+            );
+            display({
+              world: renderedPoints,
+              image,
+              data,
+              anatomicalHand: side,
+            });
             note(side === 1 ? 'Direita · rastreando' : 'Esquerda · rastreando');
           } else {
             if (t - seenAt > 360) {
@@ -245,7 +262,7 @@ export default function HandLab() {
             if (t - seenAt > 900) {
               last.current = { data: preset(0) };
               previous = undefined;
-              lastPoints = undefined;
+              lastPoints = renderedPoints = undefined;
               side = candidate = agree = 0;
             }
           }
@@ -476,6 +493,13 @@ export default function HandLab() {
               >
                 Espelhar imagem
               </button>
+              <button
+                aria-pressed={translate}
+                disabled={!follow}
+                onClick={() => setTranslate((v) => !v)}
+              >
+                Seguir o punho
+              </button>
             </div>
           ) : (
             <div className="hand-tools">
@@ -607,6 +631,7 @@ export default function HandLab() {
                 }
                 follow={camera && follow}
                 mirrored={mirrored}
+                translate={translate}
               />
               <p>
                 {camera && follow

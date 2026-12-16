@@ -165,3 +165,67 @@ export function stabilizeWorld(raw: Point[], prior?: Point[]): Point[] {
     };
   });
 }
+
+export type WristMotion = {
+  originX: number;
+  originY: number;
+  x: number;
+  y: number;
+};
+/** Smooth screen-plane movement only; this is not an arm pose estimate. */
+export function followWrist(
+  p: { x: number; y: number },
+  prior?: WristMotion,
+): WristMotion {
+  if (!Number.isFinite(p.x) || !Number.isFinite(p.y))
+    return prior ?? { originX: 0.5, originY: 0.5, x: 0, y: 0 };
+  if (!prior) return { originX: p.x, originY: p.y, x: 0, y: 0 };
+  const target = (value: number, origin: number) => {
+    const delta = clamp(value - origin, -0.32, 0.32);
+    return Math.sign(delta) * Math.max(0, Math.abs(delta) - 0.012);
+  };
+  const dx = target(p.x, prior.originX) - prior.x,
+    dy = target(p.y, prior.originY) - prior.y;
+  if (Math.hypot(dx, dy) < 0.007) return prior;
+  const alpha = clamp(0.19 + 0.92 * Math.hypot(dx, dy), 0.2, 0.48);
+  return { ...prior, x: prior.x + alpha * dx, y: prior.y + alpha * dy };
+}
+
+/** Force the render's projected rays to match visible landmarks, correcting
+ * the camera-space XY estimate from the inferred 3D tensor. Keep inferred Z. */
+export function alignHandProjection(
+  world: Point[],
+  image: Point[],
+  aspect: number,
+): Point[] {
+  if (
+    world.length < 21 ||
+    image.length < 21 ||
+    !Number.isFinite(aspect) ||
+    aspect <= 0
+  )
+    return world;
+  const a = image[0],
+    b = world[0];
+  let imageSize = 0,
+    worldSize = 0;
+  for (const [i, j] of [
+    [0, 9],
+    [5, 17],
+    [0, 5],
+    [0, 17],
+  ]) {
+    imageSize +=
+      ((image[i].x - image[j].x) * aspect) ** 2 +
+      (image[i].y - image[j].y) ** 2;
+    worldSize +=
+      (world[i].x - world[j].x) ** 2 + (world[i].y - world[j].y) ** 2;
+  }
+  if (imageSize < 0.000025 || worldSize < 0.00002) return world;
+  const scale = clamp(Math.sqrt(worldSize / imageSize), 0.05, 2.1);
+  return world.map((p, i) => ({
+    x: (image[i].x - a.x) * aspect * scale,
+    y: (image[i].y - a.y) * scale,
+    z: p.z - b.z,
+  }));
+}

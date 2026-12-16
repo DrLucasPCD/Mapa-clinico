@@ -210,3 +210,85 @@ test('camera follows true palm roll, yaw and dorsal turn without relabeling eith
     );
   }
 });
+
+test('camera movement tracks intentional XY, rejects jitter, and mirror reverses X only', async () => {
+  const { followWrist } = await import('../app/hand-motion.ts');
+  const { presentationX } = await import('../app/hand-model.ts');
+  let s = followWrist({ x: 0.55, y: 0.62 });
+  assert.equal(s.x, 0);
+  assert.deepEqual(followWrist({ x: 0.554, y: 0.615 }, s), s);
+  for (let i = 0; i < 12; i++) s = followWrist({ x: 0.75, y: 0.44 }, s);
+  assert.ok(s.x > 0.15 && s.y < -0.13);
+  assert.equal(presentationX(s.x, true), -s.x);
+  assert.deepEqual(followWrist({ x: NaN, y: NaN }, s), s);
+  assert.equal(followWrist({ x: 0.75, y: 0.44 }).x, 0);
+});
+
+test('model projection uses the preview wrist and finger order at any aspect ratio', async () => {
+  const { alignHandProjection } = await import('../app/hand-motion.ts');
+  const { palmOrientation, presentationX } =
+    await import('../app/hand-model.ts');
+  for (const sign of [-1, 1]) {
+    const img = Array.from({ length: 21 }, () => ({ x: 0.5, y: 0.7, z: 0 }));
+    const raw = Array.from({ length: 21 }, () => ({ x: 0, y: 0, z: 0 }));
+    for (const [k, n] of [
+      [5, 3],
+      [9, 1],
+      [13, -1],
+      [17, -3],
+    ]) {
+      img[k] = { x: 0.5 + sign * n * 0.02, y: 0.49, z: 0 };
+      raw[k] = { x: -sign * n * 0.012, y: -0.07, z: 0 }; // deliberately inverted estimate
+    }
+    const target = alignHandProjection(raw, img, 4 / 3);
+    assert.ok(sign * (target[5].x - target[17].x) > 0);
+    const palm = new T.Vector3(0, 0, 1).applyQuaternion(
+      palmOrientation(target, 1),
+    );
+    assert.ok(palm.z * sign > 0.9); // Volar/dorsal side changes, label does not.
+    assert.ok(presentationX(target[5].x, true) * sign < 0);
+  }
+});
+
+test('organic skin is a closed outward mesh with valid four-bone weights', async () => {
+  const { default: m } = await import('../app/hand-skin-asset.ts');
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const p = new Int16Array(bytes(m.positions).buffer),
+    f = new Uint16Array(bytes(m.triangles).buffer);
+  const w = bytes(m.weights),
+    idx = bytes(m.indices);
+  assert.ok(p.length / 3 < 38000);
+  const edges = new Map();
+  let volume = 0;
+  for (let i = 0; i < f.length; i += 3) {
+    const a = f[i],
+      b = f[i + 1],
+      c = f[i + 2];
+    for (const [u, v] of [
+      [a, b],
+      [b, c],
+      [c, a],
+    ]) {
+      const key = Math.min(u, v) * 65536 + Math.max(u, v);
+      edges.set(key, (edges.get(key) ?? 0) + 1);
+    }
+    const x = a * 3,
+      y = b * 3,
+      z = c * 3;
+    volume +=
+      p[x] * (p[y + 1] * p[z + 2] - p[y + 2] * p[z + 1]) +
+      p[x + 1] * (p[y + 2] * p[z] - p[y] * p[z + 2]) +
+      p[x + 2] * (p[y] * p[z + 1] - p[y + 1] * p[z]);
+  }
+  assert.ok(volume > 0);
+  assert.ok(
+    [...edges.values()].every((n) => n === 2),
+    'every triangle edge has two incident faces',
+  );
+  for (let i = 0; i < w.length; i += 4) {
+    assert.ok(
+      idx[i] < 20 && idx[i + 1] < 20 && idx[i + 2] < 20 && idx[i + 3] < 20,
+    );
+    assert.ok(Math.abs(w[i] + w[i + 1] + w[i + 2] + w[i + 3] - 255) <= 2);
+  }
+});
