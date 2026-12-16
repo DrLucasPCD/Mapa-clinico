@@ -84,6 +84,7 @@ export default function HandView(props: Props) {
     controls.addEventListener('change', refresh);
     let start: T.Vector2;
     let wrist: WristMotion | undefined;
+    let liveCenter: T.Vector3 | undefined;
     let mirrored = false,
       facing: T.Quaternion | undefined,
       trackedSide: number | undefined;
@@ -161,12 +162,15 @@ export default function HandView(props: Props) {
             facing.rotateTowards(target, Math.min(angle * 0.55, Math.PI / 9));
         }
         trackedSide = frame.anatomicalHand;
-      } else facing = undefined;
+      } else {
+        facing = undefined;
+        liveCenter = undefined;
+      }
       if (follow && cur.translate && frame.image?.[0]) {
         if (
           !last?.follow ||
           !last?.translate ||
-          last.view !== view ||
+          last?.view !== view ||
           last.frame.anatomicalHand !== frame.anatomicalHand
         )
           wrist = undefined;
@@ -193,17 +197,66 @@ export default function HandView(props: Props) {
       const anchor = isolated
         ? group[1].getWorldPosition(new T.Vector3())
         : new T.Vector3(0, 84, 5);
-      const dist = (isolated ? 355 : 405) / Math.min(1, camera.aspect);
+      const dist =
+        (isolated ? 355 : follow ? 510 : 405) / Math.min(1, camera.aspect);
       if (follow) {
-        // The camera stays fixed while the visible wrist moves the model.
-        // Scale jitter does not zoom or resize the viewport.
-        const center = isolated ? anchor : new T.Vector3(0, 70, 0);
+        // Center on the first pose, then keep the camera fixed. Bound
+        // subsequent travel only when the model approaches a canvas edge.
+        const limits = new T.Box3().expandByPoint(root.position);
+        for (const [i, groups] of jointGroups.entries()) {
+          for (const g of groups)
+            limits.expandByPoint(g.getWorldPosition(new T.Vector3()));
+          limits.expandByPoint(
+            groups
+              .at(-1)!
+              .localToWorld(new T.Vector3(0, [25, 21, 22, 21, 18][i], 0)),
+          );
+        }
+        if (
+          !liveCenter ||
+          last?.frame.anatomicalHand !== frame.anatomicalHand ||
+          last?.view !== view
+        ) {
+          liveCenter = limits.getCenter(new T.Vector3()).sub(root.position);
+          liveCenter.z = 0;
+        }
+        const center = isolated ? anchor : liveCenter;
+        if (!isolated) {
+          const safe =
+            (dist - limits.max.z) *
+            Math.tan((camera.fov * Math.PI) / 360) *
+            0.91;
+          const shift = (
+            lo: number,
+            hi: number,
+            target: number,
+            extent: number,
+          ) =>
+            lo < target - extent
+              ? target - extent - lo
+              : hi > target + extent
+                ? target + extent - hi
+                : 0;
+          root.position.x += shift(
+            limits.min.x,
+            limits.max.x,
+            center.x,
+            safe * camera.aspect - 12,
+          );
+          root.position.y += shift(
+            limits.min.y,
+            limits.max.y,
+            center.y,
+            safe - 13,
+          );
+          root.updateMatrixWorld(true);
+        }
         camera.position.copy(center).add(new T.Vector3(0, 0, dist));
         camera.up.set(0, 1, 0);
         camera.lookAt(center);
       } else if (
         !last ||
-        last.view !== view ||
+        last?.view !== view ||
         last.isolated !== isolated ||
         (last.digit !== digit && isolated) ||
         (last.follow && last.frame.world) ||
