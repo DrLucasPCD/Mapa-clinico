@@ -29,6 +29,10 @@ export type AtlasProps = {
   plate?: boolean;
   surgery?:Surgery;
   originalBody?: boolean;
+  sourceOverview?: string;
+  studio?: boolean;
+  studioSkin?: boolean;
+  studioSkeleton?: boolean;
   disease?: Effect & {context:string[]; secondary?:string; lateral:boolean; showContext:boolean; onAnchor?:(index:number)=>void};
   wipe?: Wipe;
   onWipe?: (next: Wipe | undefined) => void;
@@ -112,12 +116,14 @@ export default function Atlas(props: AtlasProps) {
     controls.minDistance = props.disease ? .003 : .032;
     if (props.disease) { camera.near = .0001; camera.updateProjectionMatrix(); }
     controls.maxDistance = 500;
-    const ambient = new T.HemisphereLight(0xdff7ff, 0x31404c, 3);
+    const studio=!!props.studio;
+    if(studio) {renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;}
+    const ambient = new T.HemisphereLight(studio?0xfff4e4:0xdff7ff,studio?0xa7b6c0:0x31404c,studio?1.5:3);
     scene.add(ambient);
-    const key = new T.DirectionalLight(0xffffff, 3);
+    const key = new T.DirectionalLight(studio?0xfff5e6:0xffffff,studio?2.2:3);
     key.position.set(2, 3, 4);
     scene.add(key);
-    const rim = new T.DirectionalLight(0x72e1e2, 2);
+    const rim = new T.DirectionalLight(studio?0xe9f1ff:0x72e1e2,studio?1.25:2);
     rim.position.set(-2, 1, -2);
     scene.add(rim);
     const slicePlane = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: 0x32dced, transparent: true, opacity: 0.25, side: T.DoubleSide, depthWrite: false }));
@@ -130,6 +136,7 @@ export default function Atlas(props: AtlasProps) {
       pointer = new T.Vector2();
     let plate:ReturnType<typeof anatomyPlate>|undefined;
     let lastPlate=0;
+    let studioLabel='';
     let operation:ReturnType<typeof dissection>|undefined;
     let lastEmpty: boolean | undefined;
     let lastReset = -1,
@@ -152,11 +159,16 @@ export default function Atlas(props: AtlasProps) {
     let visibleMarkerMeshes: T.Mesh[] = [];
     const match = (m: T.Mesh, id: string) =>
       detailedStructureMatches(m, id);
-    const loading = props.originalBody ? Promise.resolve().then(() => clinicalBody(props.modelVariant === 'female')) : loadDetailedModel(props.modelVariant ?? 'male', (message) => { if (!disposed) setStatus(message); }, props.organs);
+    const loading = props.studioSkin ? Promise.resolve().then(()=>{
+      const [skin,...otherLayers]=wall('abdomen');
+      otherLayers.forEach(m=>{m.geometry.dispose();(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>mat.dispose());});
+      const group=new T.Group();group.add(skin);return group;
+    }) : props.originalBody ? Promise.resolve().then(() => clinicalBody(props.modelVariant === 'female')) : loadDetailedModel(props.modelVariant ?? 'male', (message) => { if (!disposed) setStatus(message); }, props.organs, props.sourceOverview, props.studioSkeleton);
     loading.then(
       (group) => {
         if (disposed) { group.traverse((o) => { if (o instanceof T.Mesh) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); } }); return; }
         model = group;
+        lastReset=-1;
         if(props.surgery){
           for(const layer of wall(props.surgery.field))model.add(layer);
           operation=dissection(renderer.domElement,camera,model,meshes,()=>current.current.surgery);
@@ -451,6 +463,8 @@ export default function Atlas(props: AtlasProps) {
           (!p.isolate || match(m, isolated)) &&
           !p.hidden.some((id) => match(m, id));
         const sourceId=String(m.userData.sourceId);
+        const calmerOverview=studio&&p.originalBody&&p.system==='all'&&!p.wipe&&!p.isolate&&!p.explode;
+        if(calmerOverview&&/^(eye|iris|pupil)-/.test(id)&&!match(m,p.selected))m.visible=false;
         if(p.surgery)m.visible=!m.userData.lifted&&(!p.surgery.deep||inDetail(p.surgery.detail??p.surgery.field,sourceId,sys));
         if(m.userData.territory && p.surgery?.detail!=='hepatic')m.visible=false;
         if(p.surgery?.detail==='hepatic'&&p.surgery.segment){
@@ -522,6 +536,10 @@ export default function Atlas(props: AtlasProps) {
           p.disease && m !== affected && m !== secondary ? .54 : 1 - (Math.min(100, Math.max(0, p.transparency ?? 0)) / 100) * 0.82;
         materials.forEach((mat, index) => {
           mat.color.copy(m.userData.colors[index]);
+          if(calmerOverview){
+            const tone=mat.color.getHSL({h:0,s:0,l:0});
+            mat.color.setHSL(tone.h,tone.s*.58,tone.l*.91);
+          }
           mat.transparent = opacity < 0.999;
           mat.opacity = (m.userData.opacities[index] ?? 1) * opacity;
           mat.depthWrite = opacity > 0.98;
@@ -543,6 +561,16 @@ export default function Atlas(props: AtlasProps) {
         lastReset = p.reset;
         controls.target.set(0, 0.9, 0);
         camera.position.set(0, 0.95, 3.7);
+        if(studio&&meshes.length){
+          const box=new T.Box3(); meshes.filter(m=>!m.userData.isEnvelope).forEach(m=>box.expandByObject(m));
+          if(!box.isEmpty()){
+            const size=box.getSize(new T.Vector3()), center=box.getCenter(new T.Vector3());
+            const halfFov=T.MathUtils.degToRad(camera.fov*0.5);
+            const dist=Math.max(size.y,size.x/camera.aspect)*.57/Math.tan(halfFov)+size.z*.55;
+            controls.target.copy(center);
+            camera.position.copy(center).add(new T.Vector3(dist*.13,dist*.01,dist));
+          }
+        }
         lastFocus = '';
       }
       const focusKey = p.isolate
@@ -591,7 +619,8 @@ export default function Atlas(props: AtlasProps) {
       try {
         renderer.render(scene, camera);
         if((p.plate||p.surgery?.deep&&p.surgery.tool==='orbit')&&labels.current&&meshes.length){
-          const ids=p.surgery?.detail==='hepatic'&&p.surgery.segment?['couinaud_'+p.surgery.segment,'segmental_portal_'+p.surgery.segment,'portal_vein']:p.surgery?.deep?detailLabels[p.surgery.detail??p.surgery.field]:p.disease?[p.disease.target,...p.disease.context]:undefined;
+          const ids=p.surgery?.detail==='hepatic'&&p.surgery.segment?['couinaud_'+p.surgery.segment,'segmental_portal_'+p.surgery.segment,'portal_vein']:p.surgery?.deep?detailLabels[p.surgery.detail??p.surgery.field]:p.disease?[p.disease.target,...p.disease.context]:studio?meshes.filter(m=>m.visible&&(m.userData.anatomyId===p.selected||match(m,p.selected))).slice(0,1).map(m=>m.userData.sourceId):undefined;
+          if(studio&&studioLabel!==p.selected){plate?.dispose();plate=undefined;studioLabel=p.selected;}
           plate??=anatomyPlate(labels.current,camera,meshes,ids,(id,label)=>{
             if(p.surgery?.detail==='hepatic'){
               const part=Number(id.match(/(\d+)$/)?.[1]??0);
@@ -670,7 +699,7 @@ export default function Atlas(props: AtlasProps) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [props.modelVariant, props.organs, props.originalBody, props.surgery?.field, props.disease?.target, props.disease?.secondary, props.disease?.lateral, props.disease?.kind, rendererAttempt]);
+  }, [props.modelVariant, props.organs, props.originalBody, props.sourceOverview, props.studio, props.studioSkin, props.studioSkeleton, props.surgery?.field, props.disease?.target, props.disease?.secondary, props.disease?.lateral, props.disease?.kind, rendererAttempt]);
   const metricSelection = props.isolate ? props.isolateSelection ?? props.selected : props.selected;
   const metricAxis = atlasMetricPlanes[metricPlane];
   const metricAvailable = !props.explode && !props.beating && !props.motion && !props.ankleMotion &&
@@ -693,7 +722,7 @@ export default function Atlas(props: AtlasProps) {
     <AtlasSurface
       surfaceRef={host}
       status={displayedStatus}
-      onRetry={contextUnavailable ? () => setRendererAttempt(attempt => attempt + 1) : undefined}
+      onRetry={(contextUnavailable || displayedStatus.startsWith('Não foi possível carregar')) ? () => setRendererAttempt(attempt => attempt + 1) : undefined}
     >
       <div ref={labels} className="atlas-plate"/>
       {props.wipe && props.onWipe && !displayedStatus && <LayerWipe value={props.wipe} onChange={props.onWipe}
@@ -707,7 +736,7 @@ export default function Atlas(props: AtlasProps) {
         onDetails={props.onDetails && currentPoint ? () => props.onDetails?.(currentPoint.id, currentPoint.name) : undefined}
       />}
     </AtlasSurface>
-    {!props.disease && !props.originalBody && <details className="atlas-metric-panel" open={metric} onToggle={event => setMetric(event.currentTarget.open)}>
+    {!props.disease && !props.originalBody && !props.studioSkin && <details className="atlas-metric-panel" open={metric} onToggle={event => setMetric(event.currentTarget.open)}>
       <summary>Cortes em milímetros · modelo de referência</summary>
       {metric && <div>
         <p>Passo de 1 mm no <strong>modelo genérico</strong>. Essa é a posição do plano de corte na malha, não uma medida do paciente nem a resolução anatômica do modelo.</p>

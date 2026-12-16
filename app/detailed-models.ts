@@ -125,10 +125,12 @@ export async function loadDetailedModel(
   variant: DetailedModelVariant,
   onProgress?: (message: string) => void,
   only?: readonly string[],
+  onlySystem?: string,
+  includeSkeleton=false,
 ): Promise<THREE.Group> {
   onProgress?.('Carregando catálogo anatômico…');
   const manifest = await loadDetailedManifest(variant);
-  const organs = only ? manifest.organs.filter(organ => only.includes(organ.organ_id)) : manifest.organs;
+  const organs = manifest.organs.filter(organ => (!only || only.includes(organ.organ_id) || (includeSkeleton&&organ.system==='skeletal')) && (!onlySystem || (organ.system==='renal'?'urinary':organ.system)===onlySystem));
   const files = [...new Set(organs.map((organ) => organ.mesh_file))].sort();
   const draco = new DRACOLoader();
   draco.setDecoderPath(`${BASE}draco/`);

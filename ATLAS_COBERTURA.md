@@ -101,3 +101,9 @@ pacotes NRRD nem completa estruturas que não foram rotuladas nesse acervo.
 - Casos importados automaticamente ficam didáticos/referenciais até haver
   ligação revisada e dados adequados: não são classificados em regiões
   por palavras isoladas e não recebem coordenadas sintéticas.
+
+## Composição e dissecção no estúdio
+
+- O **Corpo integrado · referência** masculino usa osso, músculo e vísceras do mesmo acervo Z-Anatomy/BodyParts3D, mantendo a posição dos nós originais. O deltoide usa suas três porções de cada lado; o peitoral, as porções clavicular e esternocostal; a coxa, malhas selecionadas, como reto femoral, vastos e sartório. Não inclui todos os músculos. A composição feminina usa apenas estruturas do tronco e pelve NIH HRA; não reaproveita malhas masculinas.
+- O roteiro **Dissecar · abdômen** separa a pele esquemática da parede muscular, vísceras superiores, intestino e retroperitônio. Não há uma malha contínua de pele abdominal nos acervos distribuídos neste app. A janela de pele didática não é uma camada registrada sobre a anatomia de referência. Ela pode ser ocultada para trocar ao plano seguinte. O simulador de incisão continua separado.
+- A posição e a lateralidade vêm dos identificadores bilaterais e coordenadas do acervo. Na vista anterior, o lado direito anatômico fica à esquerda de quem observa. Como referência externa para as relações entre parede, vísceras e vasos, use o [SPL Abdominal Atlas](https://www.openanatomy.org/atlas-pages/atlas-spl-abdomen.html), baseado em TC de outro indivíduo, sem alegar correspondência espacial direta.

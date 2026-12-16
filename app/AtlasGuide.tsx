@@ -98,7 +98,7 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
       {found.length>shown&&<button onClick={()=>setShown(v=>v+24)}>Mostrar mais estruturas</button>}
     </> : <output>{catalog.length?'Sem malhas desta camada no modelo selecionado. Escolha outra camada ou modelo.':'Carregando índice do modelo…'}</output>}
     {folder==='abdome'&&<div className="atlas-guide-actions"><button onClick={onSplImaging}>Explorar TC e órgãos do mesmo exame · SPL</button></div>}
-    {folder==='abdome'&&<details className="atlas-muscle-card"><summary>Dissecar abdome · modelo didático</summary>
+    {folder==='abdome'&&<details className="atlas-muscle-card"><summary>Simulador de incisão · abdômen didático</summary>
       <p>Abra diretamente a camada. Incisões, segmentos e movimentos simulados não fazem parte da malha de referência e não representam um procedimento real.</p>
       <div className="atlas-guide-tabs">{abdominalDissection.map(([id,label])=><button key={id} onClick={()=>onAbdominalDissection(id)}>{label}</button>)}<button onClick={()=>onCase('PMC13855788-tc')}>Ver TC · exemplo do segmento VII</button></div>
     </details>}

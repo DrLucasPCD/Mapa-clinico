@@ -58,6 +58,7 @@ import UltrasoundSimulator from './UltrasoundSimulator';
 import { ultrasoundZones, type UltrasoundCaseId, type UltrasoundZone } from './ultrasound-data';
 import { useWipe } from './LayerWipe';
 import type { AtlasGuide } from './atlas-slice';
+import { atlasStudioIntegrated, atlasStudioViscera, atlasAbdomenLayers, type AtlasAbdomenLayer } from './atlas-studio';
 import { getDetailedCatalog, type DetailedCatalogEntry } from './detailed-catalog';
 import { atlasSliceForSequence } from './image-integration';
 import { heartOrgans } from './heart-model';
@@ -164,6 +165,7 @@ function ClinicalApp() {
   const [atlasPoint, setAtlasPoint] = useState<{ point: number[]; label: string; variant: 'male' | 'female' } | null>(null);
   const openStudy = (tab: typeof studyTab, topic?: string) => { setStudyTopic(topic); setStudyTab(tab); setWorkspaceMode('study'); setMobileNav(false); };
   const changeModel = (variant: typeof modelVariant) => {
+    if(variant==='female'&&atlasAbdomenLayer==='wall')setAtlasAbdomenLayer('viscera');
     setModelVariant(variant); resetAtlas(); setSelected(''); setName(variant === 'female' ? 'Tronco feminino' : 'Corpo masculino');
   };
   const [lessonTab, setLessonTab] = useState<'anatomia' | 'funcao' | 'clinica'>(
@@ -172,13 +174,13 @@ function ClinicalApp() {
   const [ankleInversion, setAnkleInversion] = useState(0);
   const [system, setSystem] = useState('all'),
     [period, setPeriod] = useState('2');
-  const [selected, setSelected] = useState('heart'),
-    [name, setName] = useState('Coração');
+  const [selected, setSelected] = useState(initialRoute.workspace==='case'?'':'heart'),
+    [name, setName] = useState(initialRoute.workspace==='case'?'':'Coração');
   const [isolatedId, setIsolatedId] = useState('');
   const isolate = Boolean(isolatedId);
   const [beating, setBeating] = useState(true);
   const {wipe, set: setWipe} = useWipe();
-  const [atlasMarkers, setAtlasMarkers] = useState(true);
+  const [atlasMarkers, setAtlasMarkers] = useState(false);
   const [explode, setExplode] = useState(0),
     [cut, setCut] = useState(0),
     [transparency, setTransparency] = useState(0);
@@ -191,9 +193,10 @@ function ClinicalApp() {
   const [region, setRegion] = useState<'all' | 'arm' | 'ankle'>('all');
   const [reset, setReset] = useState(0),
     [caseId, setCaseId] = useState('87566');
-  const [atlasMode,setAtlasMode]=useState<'body'|'focus'|'source'>(initialRoute.workspace==='case'?'body':'focus');
+  const [atlasMode,setAtlasMode]=useState<'body'|'focus'|'source'|'overview'|'overview-organs'|'atlas-abdomen'>(initialRoute.workspace==='case'?'overview':'focus');
+  const [atlasAbdomenLayer,setAtlasAbdomenLayer]=useState<AtlasAbdomenLayer>('skin');
   const op=useDissection();
-  const [plate,setPlate]=useState(true);
+  const [plate,setPlate]=useState(false);
   const [fine,setFine]=useState(true);
   const [guided,setGuided]=useState(false);
   const [scenario,setScenario]=useState<Scenario|undefined>(scenarios[0]);
@@ -282,11 +285,20 @@ function ClinicalApp() {
   const linked:ClinicalFocus|undefined=inShift? clinicalFocus(shiftId):clinicalPage ? (guided?custom:step.blind?undefined:clinicalFocus(activeCase.id,step.index)) :undefined;
   const operating=op.enabled&&clinicalPage;
   const finding=!operating&&atlasMode==='focus'?linked:undefined;
-  const builtIn=(clinicalPage||inShift)&&atlasMode!=='source' && !(finding&&(fine||guided&&clinicalPage&&!scenario));
+  const atlasStudio=clinicalPage&&caseView==='atlas'&&!operating;
+  const overviewOrgans=atlasStudio&&atlasMode==='overview-organs';
+  const sourceOverview=atlasStudio&&(atlasMode==='overview'||overviewOrgans);
+  const studioAbdomen=atlasStudio&&atlasMode==='atlas-abdomen';
+  const studioSkin=studioAbdomen&&atlasAbdomenLayer==='skin';
+  const studioIntegrated=atlasStudio&&atlasMode==='body';
+  const builtIn=!studioAbdomen&&!studioIntegrated&&!sourceOverview&&(clinicalPage||inShift)&&atlasMode!=='source' && !(finding&&(fine||guided&&clinicalPage&&!scenario));
   const focusOrgans=useMemo(()=>{
+    if(studioAbdomen&&atlasAbdomenLayer!=='skin')return atlasAbdomenLayers[atlasAbdomenLayer][modelVariant];
+    if(studioIntegrated)return atlasStudioIntegrated[modelVariant];
+    if(overviewOrgans)return atlasStudioViscera[modelVariant];
     if (finding && !builtIn) return Array.from(new Set([finding.target, ...(finding.secondary?[finding.secondary]:[]), ...finding.context]));
     if(atlasMode==='source'&&(clinicalPage||workspaceMode==='ultrasound')&&guideMeshes?.length)return guideMeshes;
-  },[finding?.target,finding?.secondary,finding?.context,builtIn,atlasMode,clinicalPage,workspaceMode,guideMeshes]);
+  },[finding?.target,finding?.secondary,finding?.context,builtIn,atlasMode,clinicalPage,workspaceMode,guideMeshes,overviewOrgans,studioIntegrated,studioAbdomen,atlasAbdomenLayer,modelVariant]);
   const variant=finding?(finding.female?'female':'male'):modelVariant;
   const catalogStructure = modelCatalog.find(entry => entry.id === selected) ??
     modelCatalog.find(entry => entry.aliases.includes(selected));
@@ -478,7 +490,7 @@ function ClinicalApp() {
   }
   function openAtlas(view: typeof caseView = 'atlas') {
     openCase();
-    setAtlasMode(view==='atlas'?'body':'source');setSelected('');setName('Corpo integrado');
+    setAtlasMode(view==='atlas'?'overview':'source');setSelected('');setName('Referência anatômica');
     setCaseView(view);
     if (view === 'publications') {
       requestAnimationFrame(() => document.querySelector('.publication-column')?.scrollIntoView({ behavior: 'smooth' }));
@@ -492,6 +504,11 @@ function ClinicalApp() {
     setGuideMeshes(ids);
     if(window.matchMedia('(max-width:850px)').matches)
       requestAnimationFrame(()=>document.getElementById('atlas-panel')?.scrollIntoView({block:'start'}));
+  }
+  function openAbdomenLayers(layer:AtlasAbdomenLayer = 'skin'){
+    resetAtlas();op.open(false);setGuideMeshes(undefined);setAtlasAbdomenLayer(layer);
+    setAtlasMode('atlas-abdomen');setSelected('');setName(atlasAbdomenLayers[layer].label);
+    requestAnimationFrame(()=>document.getElementById('atlas-abdomen-layers')?.focus({preventScroll:true}));
   }
   function viewAbdominalDissection(detail:Detail, segment=0){
     resetAtlas();setAtlasMode('body');op.open(true,detail,segment);
@@ -699,7 +716,7 @@ function ClinicalApp() {
             </div>
           </details>
         </nav>
-        <main className={`dashboard-stage workspace-${workspaceMode}${trainingWorkspace ? ' workspace-training' : ''}${showAtlas && trainingWorkspace ? ' training-with-atlas' : ''}`}>
+        <main className={`dashboard-stage workspace-${workspaceMode}${atlasStudio ? ' workspace-atlas-studio' : ''}${trainingWorkspace ? ' workspace-training' : ''}${showAtlas && trainingWorkspace ? ' training-with-atlas' : ''}`}>
           {workspaceMode !== 'home' && <div className="study-waypoint" aria-label="Local atual e retorno">
             <button type="button" onClick={returnToStudy}><ArrowLeft size={16} aria-hidden="true" /> {previousWorkspace && previousWorkspace.state.workspaceMode !== 'home' ? `Voltar: ${previousWorkspace.title}` : 'Voltar ao início'}</button>
             <span aria-current="page">{workspaceStop.title}</span>
@@ -713,7 +730,7 @@ function ClinicalApp() {
               </Suspense>
               <div className="atlas-help"><Move3D /> Arraste para girar · clique para selecionar</div>
             </section>
-          ) : <section className={'atlas-column'+(operating?' operating':'')+(clinicalPage||inShift?' has-clinical-mode':'')} id="atlas-panel">
+          ) : <section className={'atlas-column'+(operating?' operating':'')+(clinicalPage||inShift?' has-clinical-mode':'')+(atlasStudio?' atlas-studio':'')} id="atlas-panel">
             <div className="column-tabs">
               <button className="active" onClick={() => setDrawer(null)}>
                 Atlas 3D
@@ -738,19 +755,52 @@ function ClinicalApp() {
               {(selected === 'heart' || selected === 'cerebrum') && <button className="atlas-lab-link"
                 aria-label="Explorar no Laboratório 3D" onClick={() => openImmersive(selected === 'heart' ? 'heart' : 'brain')}><Layers size={14}/> Lab 3D</button>}
             </div>
+            {atlasStudio&&<>
+              <div className="atlas-studio-intro"><small>ACERVO ANATÔMICO</small><h2>{studioAbdomen?'Abdômen por camadas':'Atlas 3D'}</h2>
+                <p>{studioAbdomen?(atlasAbdomenLayer==='skin'?'Pele · modelo didático':variant==='male'?'Z-Anatomy / BodyParts3D · malhas de referência':'NIH HRA · malhas disponíveis do abdômen'):sourceOverview?(variant==='female'?'NIH HRA · tronco e pelve':'Z-Anatomy / BodyParts3D · referência anatômica'):studioIntegrated?(variant==='female'?'NIH HRA · tronco e pelve · sem malhas musculares nesta composição':'Composição do mesmo acervo: ossos, músculos e órgãos selecionados · Z-Anatomy / BodyParts3D'):'Explore as relações anatômicas em 3D.'}</p>
+              </div>
+              <nav className="atlas-studio-layers" aria-label="Camadas do Atlas">
+                {(['skeletal','muscular','viscera'] as const).map(layer=>{
+                  const active=sourceOverview&&(layer==='viscera'?overviewOrgans:!overviewOrgans&&(system==='all'?'skeletal':system)===layer);
+                  return <button type="button" aria-pressed={active} key={layer}
+                    disabled={layer==='muscular'&&modelVariant==='female'} title={layer==='muscular'&&modelVariant==='female'?'Camada muscular disponível no modelo masculino':undefined}
+                    onClick={()=>{resetAtlas();setSelected('');setName('');setSystem(layer==='viscera'?'all':layer==='skeletal'?'all':layer);setAtlasMode(layer==='viscera'?'overview-organs':'overview');}}>
+                    {layer==='skeletal'?'Esqueleto':layer==='muscular'?'Músculos':'Órgãos'}
+                  </button>;
+                })}
+                <button type="button" aria-pressed={studioAbdomen} onClick={()=>openAbdomenLayers()}>Dissecar · abdômen</button>
+              </nav>
+              {studioAbdomen&&<>
+                <nav className="atlas-studio-layers abdominal-layers" aria-label="Camadas do abdômen" id="atlas-abdomen-layers" tabIndex={-1}>
+                  {(Object.keys(atlasAbdomenLayers) as AtlasAbdomenLayer[]).map(layer=><button type="button" key={layer}
+                    disabled={layer!=='skin'&&!atlasAbdomenLayers[layer][modelVariant].length} aria-pressed={atlasAbdomenLayer===layer}
+                    onClick={()=>openAbdomenLayers(layer)}>{atlasAbdomenLayers[layer].label}</button>)}
+                </nav>
+                <p className="atlas-studio-note">{atlasAbdomenLayers[atlasAbdomenLayer].observation} {variant==='female'?'A parede muscular não está disponível neste acervo.':''}</p>
+                {atlasAbdomenLayer==='skin'&&<button className="atlas-reveal" onClick={()=>openAbdomenLayers(variant==='male'?'wall':'viscera')}>{variant==='male'?'Ocultar pele e ver parede muscular':'Ocultar pele e ver vísceras disponíveis'}</button>}
+              </>}
+              {overviewOrgans&&variant==='female'&&<p className="atlas-studio-note">Estruturas abdominais do acervo feminino; o coração e os pulmões não estão nesta coleção.</p>}
+            </>}
+            {studioAbdomen&&<div className="atlas-studio-simulator">
+              <a href="https://www.openanatomy.org/atlas-pages/atlas-spl-abdomen.html" target="_blank" rel="noreferrer">Comparar com atlas abdominal SPL</a>
+              <small>Outro acervo, baseado em TC. Não é o mesmo corpo do modelo em tela.</small>
+            </div>}
+            {studioAbdomen&&<div className="atlas-studio-simulator"><button onClick={()=>viewAbdominalDissection('abdomen')}>Abrir simulador de incisão</button><small>Modelo didático separado das malhas de referência.</small></div>}
             {(clinicalPage||inShift)&&<div className="clinical-mode">
-              {clinicalPage&&<button aria-pressed={operating} onClick={()=>{resetAtlas();setAtlasMode('body');op.open(!operating)}}>Dissecar</button>}
+              {atlasStudio&&<button aria-pressed={sourceOverview&&!overviewOrgans&&system==='all'} onClick={()=>{resetAtlas();setAtlasMode('overview');setSelected('');setName('')}}>Visão inicial</button>}
+              
+              {clinicalPage&&!atlasStudio&&<button aria-pressed={operating} onClick={()=>{resetAtlas();setAtlasMode('body');op.open(!operating)}}>{caseView==='atlas'?'Fechar simulador':'Dissecar'}</button>}
               {clinicalPage&&<button onClick={()=>openLab('hand')}>Mão ao vivo</button>}
               {clinicalPage&&<button onClick={()=>openLab('leg')}>Perna ao vivo</button>}
               {!operating&&<button aria-pressed={plate} onClick={()=>setPlate(v=>!v)}>Legendas</button>}
-              <button aria-pressed={builtIn&&!finding} onClick={()=>{resetAtlas();setAtlasMode('body')}}>Corpo 3D</button>
+              <button aria-pressed={studioIntegrated||(builtIn&&!finding)} onClick={()=>{resetAtlas();setAtlasMode('body')}}>{atlasStudio?'Corpo integrado · referência':'Corpo 3D'}</button>
               {linked&&caseView!=='atlas'&&<button aria-pressed={!!finding} onClick={()=>{resetAtlas();setAtlasMode('focus')}}>Achado do caso</button>}
               <button aria-pressed={atlasMode==='source'} onClick={()=>{resetAtlas();setAtlasMode('source')}}>Referência</button>
             </div>}
             {clinicalPage&&caseView==='atlas'&&!operating&&guideMeshes?.length ? <div className="clinical-mode"><button type="button" onClick={()=>{const section=document.getElementById('atlas-plane-current')??document.getElementById('atlas-guide-title');section?.focus({preventScroll:true});section?.scrollIntoView({block:'start'});}}>Voltar à camada estudada</button></div> : null}
             {operating?op.controls:finding?<div className="clinical-focus-title"><strong>{finding.title||patterns[finding.kind].label}</strong>
             <span>{finding.region}{finding.phase?' · '+finding.phase:''}</span></div>:<>
-            <div className="atlas-search-row">
+            {!studioSkin&&<><div className="atlas-search-row">
               <label>
                 <Search />
                 <input
@@ -767,7 +817,7 @@ function ClinicalApp() {
               <button className={'body-option ' + (modelVariant === 'female' ? 'active' : '')} aria-label="Modelo feminino: tronco" onClick={() => changeModel('female')}>♀</button>
             </div>
             <div className="atlas-system-select">
-              <span>Sistema</span>
+              <span>{sourceOverview?'Trocar sistema em 3D':'Sistema'}</span>
               <Select
                 value={system}
                 onValueChange={(v) => {
@@ -777,18 +827,18 @@ function ClinicalApp() {
               >
                 <SelectTrigger>
                   <SelectValue>
-                    {systems.find((s) => s[0] === system)?.[1]}
+                    {overviewOrgans?'Órgãos · seleção':sourceOverview&&system==='all'?'Esquelético · inicial':systems.find((s) => s[0] === system)?.[1]}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {systems.map(([id, label]) => (
                     <SelectItem value={id} key={id}>
-                      {label}
+                      {sourceOverview&&id==='all'?'Esquelético · inicial':label}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
-            </div>
+            </div></>}
             </>}
             <Suspense
               fallback={
@@ -796,8 +846,12 @@ function ClinicalApp() {
               }
             >
               <Atlas
+                studio={atlasStudio}
+                studioSkin={studioSkin}
+                studioSkeleton={studioIntegrated&&variant==='male'}
+                sourceOverview={sourceOverview&&!overviewOrgans ? (system==='all'?'skeletal':system) : undefined}
                 surgery={operating?op.state:undefined}
-                plate={!operating&&plate&&(clinicalPage||inShift)&&!placing}
+                plate={!operating&&plate&&(clinicalPage||inShift)&&!placing&&(!atlasStudio||!!selected)}
                 originalBody={builtIn}
                 organs={focusOrgans}
                 disease={finding&&{...finding,amount:normal?0:finding.amount,showContext:nearby,
@@ -808,8 +862,8 @@ function ClinicalApp() {
                 selected={selected}
                 isolate={isolate}
                 isolateSelection={isolatedId}
-                markers={!operating&&!finding && atlasMarkers && !wipe}
-                wipe={!finding && wipe ? (isolate || system !== 'all' || region !== 'all' ? {...wipe,mode:'scan'} : wipe) : undefined}
+                markers={!studioSkin&&!operating&&!finding && atlasMarkers && !wipe}
+                wipe={!studioSkin&&!finding && wipe ? (isolate || system !== 'all' || region !== 'all' ? {...wipe,mode:'scan'} : wipe) : undefined}
                 onWipe={setWipe}
                 onDetails={(id, label) => { choose(id, label); setLessonTab('anatomia'); setDrawer('lesson'); }}
                 explode={explode}
@@ -835,9 +889,9 @@ function ClinicalApp() {
               {!!finding.context.length&&<button aria-pressed={nearby} onClick={()=>setNearby(v=>!v)}>{nearby?'Isolar':'Ver vizinhos'}</button>}
               <button onClick={()=>setReset(r=>r+1)}>Recentrar</button></div>
             </div>:<>
-            <div className="atlas-float-tools">
+            {!studioSkin&&<><div className="atlas-float-tools">
               <button type="button" className={wipe ? 'active' : ''} aria-pressed={!!wipe}
-                onClick={() => setWipe(wipe ? undefined : { mode: 'skeleton', percent: 50 })}>
+                onClick={() => {if(sourceOverview&&!wipe) {setAtlasMode('body');setSystem('all');} setWipe(wipe ? undefined : { mode: 'skeleton', percent: 50 });}}>
                 <Columns2 /><span>Comparar</span>
               </button>
               <button type="button" className={atlasMarkers && !wipe ? 'active' : ''} aria-pressed={atlasMarkers && !wipe}
@@ -850,6 +904,7 @@ function ClinicalApp() {
                 <span>Ficha</span>
               </button>}
               <button
+                disabled={!selected}
                 className={isolate ? 'active' : ''}
                 onClick={() => setIsolatedId(isolate ? '' : selected)}
               >
@@ -857,6 +912,7 @@ function ClinicalApp() {
                 <span>Isolar</span>
               </button>
               <button
+                disabled={!selected}
                 onClick={() => {
                   setHidden([...hidden, selected]);
                   setIsolatedId('');
@@ -1021,12 +1077,12 @@ function ClinicalApp() {
                   deformação dos tecidos.
                 </small>
               </div>
-            </details>
-            <div className="atlas-selection" aria-live="polite">{name}<small>{builtIn?'Corpo clínico · modelo didático':modelVariant === 'female' ? 'Modelo feminino real · tronco e pelve' : 'Modelo masculino detalhado'}</small></div>
-            <div className="model-switch">
+            </details></>}
+            <div className="atlas-selection" aria-live="polite">{name||'Toque em uma estrutura para explorar'}<small>{studioSkin?'Pele esquemática · sem vínculo com o acervo':builtIn?'Corpo clínico · modelo didático':modelVariant === 'female' ? 'Modelo feminino real · tronco e pelve' : 'Modelo masculino detalhado'}</small></div>
+            {!atlasStudio&&<div className="model-switch">
               <button className={modelVariant === 'male' ? 'active' : ''} onClick={() => changeModel('male')}>Masculino</button>
               <button className={modelVariant === 'female' ? 'active' : ''} onClick={() => changeModel('female')}>{builtIn?'Feminino':'Feminino · tronco'}</button>
-            </div>
+            </div>}
             </>}
             {workspaceMode === 'paths' && <a className="path-atlas-return" href="#study-paths">Voltar ao percurso</a>}
           </section>)}
