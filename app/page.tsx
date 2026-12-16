@@ -80,7 +80,7 @@ import BloodPanel from './BloodPanel';
 import {clinicalFocus,type Focus as ClinicalFocus} from './clinical-focus';
 import {patterns,scenarios,type Scenario,type SavedModel} from './disease-model';
 import CaseAdjustments,{modelOf} from './CaseAdjustments';
-import { canonicalAtlasId,ultrasoundAtlasReference } from './atlas-guide';
+import { atlasFolders,matchingAtlasGuide,canonicalAtlasId,ultrasoundAtlasReference } from './atlas-guide';
 import type {Detail} from './dissection';
 const AtlasNavigator=lazy(()=>import('./AtlasGuide'));
 const Atlas = lazy(() => import('./Atlas'));
@@ -297,6 +297,14 @@ function ClinicalApp() {
   const atlasStudio=clinicalPage&&caseView==='atlas'&&!operating;
   const regionalStudy=regionStudios[studyAtlasRegion];
   const regionalLayer=regionalStudy.layers[studyAtlasLayer];
+  const regionFocusIds=useMemo(()=>{
+    const folder=guideStart.folder;
+    if(folder==='pelve')return pelvicContext(modelVariant);
+    if(folder==='abdome')return abdominalContext(modelVariant);
+    if(Object.hasOwn(regionStudios,folder))return modelVariant==='male'?regionalLayer.male:[];
+    const group=atlasFolders[folder]?.groups[0];
+    return group?matchingAtlasGuide(modelCatalog,group).slice(0,group.limit??32).flatMap(entry=>entry.sourceId?[entry.sourceId]:[]):[];
+  },[guideStart.folder,modelVariant,regionalLayer,modelCatalog]);
   const builtIn=!atlasStudio&&(clinicalPage||inShift)&&atlasMode!=='source' && !(finding&&(fine||guided&&clinicalPage&&!scenario));
   const focusOrgans=useMemo(()=>{
     if (atlasStudio)return undefined;
@@ -801,15 +809,14 @@ function ClinicalApp() {
                     else {setGuideStart(s=>({folder,key:s.key+1}));if(folder==='pelve')revealAtlasStructures(pelvicContext(variant),'','Pelve e vias urinárias');}
                   }}>
                     <option value="abdome">Abdômen</option><option value="pelve">Pelve e vias urinárias</option>
-                    {(Object.keys(regionStudios) as StudyAtlasRegion[]).map(region=><option key={region} value={region}>{regionStudios[region].label}</option>)}
+                    {Object.entries(atlasFolders).filter(([region])=>region!=='abdome'&&region!=='pelve').map(([region,entry])=><option key={region} value={region}>{entry.label}</option>)}
                   </select>
                 </label>
-                <button type="button" disabled={variant==='female'&&!['abdome','pelve'].includes(guideStart.folder)}
-                  onClick={()=>frameAtlasStructures(guideStart.folder==='pelve'?pelvicContext(variant):guideStart.folder==='abdome'?abdominalContext(variant):regionalLayer.male)}>Focar região</button>
+                <button type="button" disabled={!regionFocusIds.length} onClick={()=>frameAtlasStructures(regionFocusIds)}>Focar região</button>
                 <button type="button" onClick={()=>{setStudioFocus([]);setStudioFrame(n=>n+1);}}>Recentrar</button>
               </div>
               {guideStart.folder==='pelve'&&<p className="atlas-studio-note">{variant==='female'?'Bexiga, útero, reto, sigmoide e partes dos rins no mesmo corpo.':'Bexiga, próstata, sigmoide e rins no mesmo corpo. Sem malha íntegra de reto neste acervo.'}</p>}
-              {variant==='female'&&!['abdome','pelve'].includes(guideStart.folder)&&<p className="atlas-studio-note">Esta região não está disponível no tronco feminino. Selecione o modelo masculino para estudar a região.</p>}
+              {variant==='female'&&!regionFocusIds.length&&<p className="atlas-studio-note">Esta região não está disponível no tronco feminino. Selecione o modelo masculino para estudar a região.</p>}
               {variant==='male'&&Object.hasOwn(regionStudios,guideStart.folder)&&<details className="atlas-unified-study">
                 <summary>{regionalStudy.label} · estruturas e simulações</summary>
                 <div className="atlas-studio-regions" aria-label="Roteiros que revelam estruturas neste corpo">
