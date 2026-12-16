@@ -1,3 +1,4 @@
+import {regionalTracks} from './regional-planes';
 import {useState} from 'react';
 import {atlasFolders, matchingAtlasGuide,abdominalTerms,abdominalNotes,abdominalDissection} from './atlas-guide';
 import type {Detail} from './dissection';
@@ -37,7 +38,7 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
   const query=filter.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
   const found=subset.filter(entry=>!query||[labelFor(entry),entry.name,entry.latin].filter(Boolean).join(' ')
     .normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().includes(query));
-  const track=folder==='abdome'?abdominalTracks[group===1?'biliopancreatico':group===6?'peritoneo':group===8?'parede':'']:undefined;
+  const track=folder==='abdome'?abdominalTracks[group===1?'biliopancreatico':group===6?'peritoneo':group===8?'parede':'']:model==='male'?regionalTracks[folder]?.[group]:undefined;
   const activePlane=track?.planes[Math.min(planeIndex,track.planes.length-1)];
   const planeEntries=presentAbdominalStructures(catalog,activePlane?.structures??[]);
   const unavailable=activePlane?.structures.filter(id=>!catalog.some(entry=>entry.sourceId===id))??[];
@@ -61,6 +62,7 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
       })}
     </div>
     {folder==='abdome'&&<p className="atlas-abdominal-note">{abdominalNotes[group]}</p>}
+    {model==='female'&&regionalTracks[folder]&&<button onClick={()=>onModel('male')}>Abrir roteiro no modelo masculino</button>}
     {track&&activePlane&&<section id="atlas-plane-current" tabIndex={-1} className="atlas-plane" aria-label={track.title}>
       <h3>{track.title}</h3>
       <ol className="atlas-plane-steps" aria-label="Planos do roteiro">
@@ -68,8 +70,8 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
       </ol>
       <p>{activePlane.relation}</p>
       <div className="atlas-guide-actions">
-        {group===1&&<button type="button" onClick={()=>onUltrasound('27525')}>Ver cálculo na vesícula · USG</button>}
-        {group===6&&<button type="button" onClick={()=>onUltrasound('64279')}>Ver janela hepatorrenal · FAST</button>}
+        {folder==='abdome'&&group===1&&<button type="button" onClick={()=>onUltrasound('27525')}>Ver cálculo na vesícula · USG</button>}
+        {folder==='abdome'&&group===6&&<button type="button" onClick={()=>onUltrasound('64279')}>Ver janela hepatorrenal · FAST</button>}
         <button type="button" disabled={!planeEntries.length} onClick={()=>showPlane(planeEntries,activePlane.title)}>{planeEntries.some(entry=>entry.id===selected)?'Voltar ao conjunto':'Ver conjunto deste plano'}</button>
       </div>
       <ul className="atlas-guide-structures" aria-label="Estruturas do plano">
@@ -78,7 +80,7 @@ export default function AtlasGuide({model,catalog,selected,onView,onModel,onCase
       <p className="atlas-plane-availability" aria-live="polite">{planeEntries.length ? `${planeEntries.length} malhas neste plano do modelo escolhido.` : 'Nenhuma malha deste plano no modelo escolhido.'}</p>
       {unavailable.length>0&&<details className="atlas-plane-missing"><summary>Faltam {unavailable.length} neste modelo</summary><ul>{unavailable.map(id=><li key={id}>{abdominalTerms[id]??id.replace(/_/g,' ')}</li>)}</ul><p>Trocar o modelo pode mostrar outras malhas. Os dois acervos nunca são sobrepostos.</p></details>}
       {activePlane.missing&&<p>{activePlane.missing}</p>}
-      <a href={track.source} target="_blank" rel="noreferrer">Referência anatômica · OpenStax</a>
+      <a href={track.source} target="_blank" rel="noreferrer">{folder==='abdome'?'Referência anatômica · OpenStax':'Catálogo de malhas · Z-Anatomy / BodyParts3D'}</a>
     </section>}
     {subset.length ? <>
       <div className="atlas-guide-actions"><button type="button" onClick={()=>onView(subset.slice(0,region.limit??90).map(e=>e.sourceId!), '', region.label)}>Ver grupo em 3D</button>
