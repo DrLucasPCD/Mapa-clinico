@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16T04:30:07+00:00",
+  "checkedAt": "2026-12-16T19:36:04+00:00",
   "items": [
     {
       "id": "PMC13869320-usg",
@@ -67,6 +67,23 @@
       "translation": {
         "title": "Relatório de caso: ultrassonografia de Bedside thoracic como uma pista diagnóstica para osteocondroma costal em pneumothorax persistente",
         "caption": "Achados intraoperatórios e ressecção thoracoscópica da exostose costal. (A) Visão toracoscópica da exostose intratorácica pediculada, decorrente da quinta costela esquerda e projetando-se na cavidade pleural. Nesta projeção a lesão aparece arredondada, seu perfil curvo foi caracterizado na TC (Figuras 1CE). (B) Posicionamento do cortador de costela endoscópico na base da lesão. (C) A aparência do local de ressecção após a exostose tinha sido dividida flush com a superfície parietal."
+      }
+    },
+    {
+      "id": "PMC13866650-rm",
+      "pmcid": "PMC13866650",
+      "title": "Otalgia and syncope- recurrent syncope due to glossopharyngeal neuralgia",
+      "authors": "Kumar D, Choudhary AK, Rao N, Chaudhary D, Kumar R.",
+      "date": "2026-12-14",
+      "modality": "RM",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13866650.1/ytag785f2.webp",
+      "caption": "(Image A): MRI axial 3D T2W SPACE sequence—the red arrow points to the posterior inferior cerebellar artery that abuts the glossopharyngeal nerve closely (labelled with green arrow). (Image B): MRI axial 3D TOF reveals a hyperintense structure next to the brainstem, which is the thickened posterior inferior cerebellar artery (White Arrow).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13866650/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Otalgia e síncope recorrente devido à neuralgia glossofaríngea",
+        "caption": "(Imagem A): RM axial 3D T2W SPACE seqência - a seta vermelha aponta para a artéria cerebelar inferior posterior que se apega ao nervo glossofaríngeo de perto (rotulado com seta verde). (Imagem B): RM axial 3D TOF revela uma estrutura hiperintensa ao lado do tronco cerebral, que é a artéria cefalorregal inferior posterior espessada (Arqueiro Branco)."
       }
     },
     {
@@ -342,6 +359,23 @@
       }
     },
     {
+      "id": "PMC13865099-tc",
+      "pmcid": "PMC13865099",
+      "title": "Ectopic Salivary Gland of the Larynx: A Case Report and Literature Review",
+      "authors": "Aldojan MA, Alkheder A, Al-Ghabra Y, Alfaraj MB.",
+      "date": "2026-12-08",
+      "modality": "TC",
+      "label": "Figure 1.",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13865099.1/10.1177_11795476261516925-fig1.webp",
+      "caption": "Contrast-enhanced CT showing a well-defined, homogeneously enhancing supraglottic mass extending into the retropharyngeal space and causing posterior pharyngeal wall compression",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13865099/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Ectópica Salivary Glândula dos Larynx: Um Relatório de Caso e Revisão de Literatura",
+        "caption": "TC com contrastes que mostram uma massa supraglótica bem definida, que aumenta homogeneamente, se estendendo para o espaço retrofaríngeo e causando compressão posterior da parede faríngea"
+      }
+    },
+    {
       "id": "PMC13849032-rm",
       "pmcid": "PMC13849032",
       "title": "Durable Complete Response in Barcelona Clinic Liver Cancer (BCLC) Stage C Hepatocellular Carcinoma With Portal Vein Tumour Invasion Following Sorafenib and Stereotactic Ablative Radiotherapy: A Case Report",
@@ -444,23 +478,6 @@
       }
     },
     {
-      "id": "PMC13847468-rm",
-      "pmcid": "PMC13847468",
-      "title": "Severe Acute Disseminated Encephalomyelitis Temporally Associated With Group A Streptococcal Pharyngitis in a Young Adult: A Case Report",
-      "authors": "Chopra S, Shahzad MA, Zhang S.",
-      "date": "2026-12-07",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13847468.1/cureus-0018-00000120810-i01.webp",
-      "caption": "Brain MRI on Day 1 showing no abnormalities aside from bulky nasopharyngeal soft tissue attributed to enlarged adenoids indenting the nasopharyngeal airway.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13847468/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Encefalomielite aguda e aguda associada ao grupo A Faringite Str.",
-        "caption": "RM cerebral no Dia 1 não mostrando anormalidades além do tecido mole nasofaringe volumoso atribuído a adenóides aumentados que recuam nas vias aéreas nasofaríngeas."
-      }
-    },
-    {
       "id": "PMC13843550-usg",
       "pmcid": "PMC13843550",
       "title": "Umbilical Endometriosis With a Coexisting Periumbilical Hernia: A Case Report",
@@ -509,23 +526,6 @@
       "translation": {
         "title": "Síndrome de vena cava superior de cisto broncogênico intrapericardial imitando cisto pericardial: recorrência após aspiração e o papel da imagem multimodalidade",
         "caption": "Avaliação ecocardiográfica da massa cística extracardical. Uma ecocardiografia transtorácica demonstrando uma grande lesão cística extracardica (asterisco branco) adjacente ao átrio esquerdo e ao alvoreto ascendente. Ecocardiografia transesofágica confirmando uma massa cística bem circunscrita medindo aproximadamente 6,5  7,2 cm (asterisco branco), com ecogenicidade interna heterogênea consistente com conteúdo cístico complexo. C Ecocardiografia transthoracívica demonstrando efeito de massa no átrio esquerdo (seta branca) e região de entrada venosa adjacente"
-      }
-    },
-    {
-      "id": "PMC13843229-tc",
-      "pmcid": "PMC13843229",
-      "title": "Superior vena cava syndrome from an intrapericardial bronchogenic cyst mimicking a pericardial cyst: recurrence after aspiration and the role of multimodality imaging",
-      "authors": "Alizadeh Asl A, Kaviani R, Eftekhari SS, Fatemeh A, Ariannia A, FarajiAzad H.",
-      "date": "2026-12-07",
-      "modality": "TC",
-      "label": "Fig. 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843229.1/12947_2026_391_Fig2_HTML.webp",
-      "caption": "Contrast-enhanced computed tomography assessment of the paracardiac cystic lesion. A Axial CT image showing a large, well-defined hypodense paracardiac cystic lesion (white asterisk) adjacent to the ascending aorta (white arrowhead) and pulmonary artery (white arrow). B Multiplanar reconstructed CT image demonstrating the superior extension of the lesion (white asterisk) and its close anatomic relationship with the ascending aorta, pulmonary artery, and left atrium",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843229/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Síndrome de vena cava superior de cisto broncogênico intrapericardial imitando cisto pericardial: recorrência após aspiração e o papel da imagem multimodalidade",
-        "caption": "Avaliação computadorizada da lesão cística paracardical. Uma imagem de TC de Axial mostrando uma lesão cística paracardicítica de hipodense grande e bem definida (asterisco branco) adjacente à ponta ascendente (cabeça de flecha branca) e artéria pulmonar (seta branca). B Imagem de TC reconstruída multiplanar demonstrando a extensão superior da lesão (asterisco branco) e sua estreita relação anatômica com a artéria ascendente, artéria pulmonar e átrio esquerdo"
       }
     },
     {
