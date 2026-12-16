@@ -6,7 +6,7 @@ import { loadDetailedManifest, loadDetailedModel } from './detailed-models';
 import { brainRegions } from './brain-function';
 
 type Hemisphere='left'|'right';
-export type CortexLevels={motor:Record<Hemisphere,number>;sensory:Record<Hemisphere,number>};
+export type CortexLevels={motor:Record<Hemisphere,number>;sensory:Record<Hemisphere,number>;face?:Record<Hemisphere,number>};
 type State = { levels?:CortexLevels; right: boolean; moving: boolean; region: number; leg?: boolean; hemispheres?:readonly ('left'|'right')[] };
 export default function HandBrain(props: State) {
   const host = useRef<HTMLDivElement>(null);
@@ -91,7 +91,7 @@ export default function HandBrain(props: State) {
         // Contralateral meshes in this atlas include mirrored winding.
         orientAtlas(m.geometry);
       }
-      const shaderLevels=new Map<T.MeshStandardMaterial,{value:number}>();
+      const shaderLevels=new Map<T.MeshStandardMaterial,{hand:{value:number};face:{value:number}}>();
       const sides=['left','right'] as const;
       draw.current = ({ right, moving, region,hemispheres,levels }) => {
         if(levels){
@@ -101,6 +101,7 @@ export default function HandBrain(props: State) {
           });
           el.dataset.motorHemispheres=sides.filter(s=>levels.motor[s]>.045).join(',');
           el.dataset.sensoryHemispheres=sides.filter(s=>levels.sensory[s]>0).join(',');
+          el.dataset.faceHemispheres=sides.filter(s=>(levels.face?.[s]??0)>0).join(',');
           el.dataset.motorLevels=sides.map(s=>levels.motor[s].toFixed(3)).join(',');
           for(const m of targets){
             const id=m.userData.anatomyId;
@@ -109,27 +110,30 @@ export default function HandBrain(props: State) {
             const motor=id===pair.motor;
             let uniform=shaderLevels.get(m.material);
             if(!uniform){
-              uniform={value:0};
+              uniform={hand:{value:0},face:{value:0}};
               shaderLevels.set(m.material,uniform);
               const intensity=uniform;
               const positions=m.geometry.attributes.position;
-              const weights=new Float32Array(positions.count);
+              const weights=new Float32Array(2*positions.count);
               for(let i=0;i<positions.count;i++){
                 const lateral=Math.abs(positions.getX(i)-center.x)/size.x;
-                weights[i]=Math.exp(-(((lateral-.245)/.095)**2));
+                weights[i*2]=Math.exp(-(((lateral-.245)/.077)**2));
+                weights[i*2+1]=Math.exp(-(((lateral-.395)/.072)**2));
               }
-              m.geometry.setAttribute('cortexWeight',new T.BufferAttribute(weights,1));
+              m.geometry.setAttribute('cortexWeight',new T.BufferAttribute(weights,2));
               const ink=new T.Color(motor?0x42e6cd:0xffb76a);
               m.material.onBeforeCompile=(shader)=>{
-                shader.uniforms.cortexIntensity=intensity;
+                shader.uniforms.cortexIntensity=intensity.hand;
+                shader.uniforms.faceIntensity=intensity.face;
                 shader.uniforms.cortexInk={value:ink};
-                shader.vertexShader='attribute float cortexWeight; varying float vCortexWeight;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCortexWeight=cortexWeight;');
-                shader.fragmentShader='uniform float cortexIntensity; uniform vec3 cortexInk; varying float vCortexWeight;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,cortexInk,clamp(cortexIntensity*vCortexWeight,0.0,1.0));');
+                shader.vertexShader='attribute vec2 cortexWeight; varying vec2 vCortexWeight;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCortexWeight=cortexWeight;');
+                shader.fragmentShader='uniform float cortexIntensity; uniform float faceIntensity; uniform vec3 cortexInk; varying vec2 vCortexWeight;\n'+shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,cortexInk,clamp(max(cortexIntensity*vCortexWeight.x,faceIntensity*vCortexWeight.y),0.0,1.0));');
               };
               m.material.needsUpdate=true;
             }
             const strength=motor?levels.motor[pair.side]:levels.sensory[pair.side];
-            uniform.value=strength>0?(motor ? .22 + .78 * strength : strength):0;
+            uniform.hand.value=strength>0?(motor ? .22 + .78 * strength : strength):0;
+            uniform.face.value=motor?0:levels.face?.[pair.side]??0;
           }
           render();
           return;

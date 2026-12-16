@@ -1,5 +1,6 @@
 import HandCortex from './HandCortex';
 import { handAssociation, type Side } from './hand-association';
+import {facialContacts} from './face-contact';
 import {motorSignal, visualContacts, type MotorSignal, type TouchSignal} from './hand-sensorimotor';
 import { gestureDelta } from './hand-motion';
 import { useEffect, useLayoutEffect, useState, useRef, lazy, Suspense } from 'react';
@@ -207,6 +208,10 @@ export default function HandLab() {
         | undefined;
     const associate=handAssociation(p=>!!readHand(p));
     const contact=visualContacts();
+    const faceContact=facialContacts();
+    let faceModel:Awaited<ReturnType<typeof import('./hand-tracker').faceTracker>>|undefined;
+    let lastFace:NonNullable<ReturnType<NonNullable<typeof faceModel>['detectForVideo']>['faceLandmarks']>[number]|undefined;
+    let faceAt=-Infinity;
     const tracks=new Map<Side,{at:number;motor:MotorSignal;world:NonNullable<Frame['world']>;frame:Frame}>();
     let id=0,then=0,frames=0,start=performance.now(),vtime=-1, frameAt=0, stale=false;
     const video = preview.current!;
@@ -217,6 +222,9 @@ export default function HandLab() {
       video.srcObject = null;
       model?.close();
       model = undefined;
+      faceModel?.close();
+      faceModel=undefined;
+      lastFace=undefined;
     }
     function stop(message: string) {
       if (stopped) return;
@@ -266,7 +274,13 @@ export default function HandLab() {
           const hands=observations.flatMap(o=>{const track=tracks.get(o.side);return track?.at===t?[track.frame]:[]});
           setLiveHands(hands);
           setLiveMotor(observations.flatMap(o=>{const track=tracks.get(o.side);return track?.at===t?[track.motor]:[]}));
-          setTouches(contact(observations,t,aspect));
+          if(faceModel&&observations.length&&t-faceAt>=115){
+            faceAt=t;
+            try{lastFace=faceModel.detectForVideo(video,t).faceLandmarks[0];}
+            catch{lastFace=undefined;}
+          }
+          if(!observations.length)lastFace=undefined;
+          setTouches([...contact(observations,t,aspect),...faceContact(observations,t-faceAt<210?lastFace:undefined,t,aspect)]);
           setObjectTouch(old=>old&&!observations.some(o=>o.side===old.side)?undefined:old);
           const active=hands.find(hand=>hand.anatomicalHand===focusRef.current)??hands[0];
           if(active){
@@ -323,6 +337,10 @@ export default function HandLab() {
           return;
         }
         id = requestAnimationFrame(loop);
+        // Do not delay hands or turn them off if face initialization fails.
+        if(mod.faceTracker)void mod.faceTracker().then(f=>{
+          if(stopped)f.close();else faceModel=f;
+        }).catch(()=>{});
       } catch (e) {
         stop(
           e instanceof DOMException && e.name === 'NotAllowedError'

@@ -57,10 +57,16 @@ export default function HandCortex({
   swap: () => void;
 }) {
   const [region, choose] = useState(1);
-  const levels:CortexLevels={motor:{left:0,right:0},sensory:{left:0,right:0}};
+  const levels:CortexLevels & {face:NonNullable<CortexLevels["face"]>}={motor:{left:0,right:0},sensory:{left:0,right:0},face:{left:0,right:0}};
   if(!paused){
     for(const m of motor)levels.motor[m.side===1?'left':'right']=m.level;
-    for(const touch of touches)levels.sensory[touch.side===1?'left':'right']=1;
+    for(const touch of touches){
+      levels.sensory[touch.side===1?'left':'right']=1;
+      if(touch.kind==='face'||touch.kind==='forehead'){
+        if(touch.faceSide!==-1)levels.face.left=1;
+        if(touch.faceSide!==1)levels.face.right=1;
+      }
+    }
   }
   const active=(['left','right'] as const).filter(side=>levels.motor[side]>.045);
   const moving=active.length>0;
@@ -98,7 +104,7 @@ export default function HandCortex({
         {tactile&&<ul className="cortex-touch" aria-label="Toques representados">
           {touches.map(s=>(
             <li key={s.side+':'+s.kind}>
-              {s.kind==='object'?'Toque em objeto informado':'Possível toque '+(s.kind==='finger'?'entre dedos':'na palma')} · mão {s.side===1?'direita':'esquerda'}
+              {s.kind==='object'?'Toque em objeto informado':'Possível toque '+(s.kind==='forehead'?'na testa':s.kind==='face'?'no rosto':s.kind==='finger'?'entre dedos':'na palma')} · mão {s.side===1?'direita':'esquerda'}
               {s.digits.length?' · '+s.digits.map(i=>names[i]).join(', '):''}{s.palm?' · palma':''}
             </li>
           ))}
@@ -158,7 +164,7 @@ export default function HandCortex({
           >
             redes sobrepostas no córtex sensório-motor
           </a>
-          . Em <a href="https://pubmed.ncbi.nlm.nih.gov/10933447/" target="_blank" rel="noreferrer">estudos de movimento da mão</a>, predomina o hemisfério oposto. O destaque didático indica a região principalmente relacionada a cada lado; não é a única região envolvida. O padrão varia com a tarefa e com a pessoa. A intensidade é visual e não mede força ou atividade cerebral. A câmera estima aproximação entre dedos e palma, mas não confirma contato. Veja o <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8046155/" target="_blank" rel="noreferrer">estudo que mapeou tato nos dedos e palma em S1</a>.
+          . Em <a href="https://pubmed.ncbi.nlm.nih.gov/10933447/" target="_blank" rel="noreferrer">estudos de movimento da mão</a>, predomina o hemisfério oposto. O destaque didático indica a região principalmente relacionada a cada lado; não é a única região envolvida. O padrão varia com a tarefa e com a pessoa. A intensidade é visual e não mede força ou atividade cerebral. A câmera estima aproximação entre mãos e rosto, mas não confirma contato ou pressão. O toque na face tem uma região separada no mapa didático. <a href="https://pubmed.ncbi.nlm.nih.gov/15380330/" target="_blank" rel="noreferrer">Representação sensorial do rosto</a>. Veja o <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8046155/" target="_blank" rel="noreferrer">estudo que mapeou tato nos dedos e palma em S1</a>.
         </p>
         </div>
       </details>

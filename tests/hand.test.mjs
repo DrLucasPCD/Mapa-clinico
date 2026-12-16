@@ -292,3 +292,14 @@ test('organic skin is a closed outward mesh with valid four-bone weights', async
     assert.ok(Math.abs(w[i] + w[i + 1] + w[i + 2] + w[i + 3] - 255) <= 2);
   }
 });
+
+test('the second rendered hand binds its skin to the same neutral pose',async()=>{
+ const {createHandRig,createContinuousSkin}=await import('../app/hand-skin.ts');
+ const a=createHandRig(),b=createHandRig();
+ const values=rig=>rig.skin.skeleton.boneInverses.map(m=>m.toArray());
+ assert.deepEqual(values(a),values(b));
+ assert.notEqual(a.skin.skeleton.bones[1],b.skin.skeleton.bones[1]);
+ const withoutPose=createHand();
+ const old=createContinuousSkin(withoutPose.root,withoutPose.jointGroups);
+ assert.notDeepEqual(values(a),old.skeleton.boneInverses.map(m=>m.toArray()));
+});

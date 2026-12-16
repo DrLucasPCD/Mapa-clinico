@@ -2,7 +2,7 @@ import type {Point, Pose} from './hand-motion';
 import type {Observation, Side} from './hand-association';
 
 export type MotorSignal={side:Side;level:number;digits:number[]};
-export type TouchSignal={side:Side;digits:number[];palm:boolean;kind:'finger'|'palm'|'object'};
+export type TouchSignal={side:Side;digits:number[];palm:boolean;kind:'finger'|'palm'|'object'|'face'|'forehead';faceSide?:Side|0};
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 const dist=(a:Point,b:Point)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const xy=(a:Point,b:Point,aspect:number)=>Math.hypot((a.x-b.x)*aspect,a.y-b.y);

@@ -1,5 +1,16 @@
 import * as T from 'three';
-import asset from './hand-skin-asset';
+import asset from './hand-skin-asset.ts';
+import {createHand} from './hand-model.ts';
+import {preset} from './hand-motion.ts';
+
+export function createHandRig(){
+  const rig=createHand();
+  // Each skeleton needs the inverse bind matrices of the same neutral pose.
+  rig.pose(preset(0));
+  const skin=createContinuousSkin(rig.root,rig.jointGroups);
+  rig.parts.push(skin);
+  return {...rig,skin};
+}
 const decode = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 export function createContinuousSkin(root: T.Bone, groups: T.Bone[][]) {
   const g = new T.BufferGeometry();

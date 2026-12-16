@@ -1,9 +1,8 @@
-import { createContinuousSkin } from './hand-skin';
-import { preset } from './hand-motion';
+import { createHandRig } from './hand-skin';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { createHand, palmOrientation, presentationX } from './hand-model';
+import { palmOrientation, presentationX } from './hand-model';
 import {
   joints,
   followWrist,
@@ -50,12 +49,10 @@ export default function HandView(props: Props) {
       queueMicrotask(() => fail(true));
       return;
     }
-    const { root, parts, pose, jointGroups } = createHand();
-    let second:ReturnType<typeof createHand>|undefined;
+    const { root, parts, pose, jointGroups } = createHandRig();
+    let second:ReturnType<typeof createHandRig>|undefined;
     const paletteParts=()=>second?.root.visible?[...parts,...second.parts]:root.visible?parts:[];
     let secondSide:number|undefined, secondWrist:T.Vector3|undefined, primaryWrist:T.Vector3|undefined;
-    pose(preset(0));
-    parts.push(createContinuousSkin(root, jointGroups));
     const canvas = renderer.domElement;
     renderer.setPixelRatio(Math.min(1.6, window.devicePixelRatio));
     host.appendChild(canvas);
@@ -142,7 +139,7 @@ export default function HandView(props: Props) {
       const other=primary?hands?.find(h=>h!==primary):undefined;
       const dual=!!(primary&&other&&!isolated);
       root.visible=hands===undefined||!!primary;
-      if(dual&&!second){second=createHand();second.parts.push(createContinuousSkin(second.root,second.jointGroups));scene.add(second.root)}
+      if(dual&&!second){second=createHandRig();scene.add(second.root)}
       if(second)second.root.visible=dual;
       host.dataset.renderedHands=String((root.visible?1:0)+(dual?1:0));
       const w = host.clientWidth,

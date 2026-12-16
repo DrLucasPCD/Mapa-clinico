@@ -636,3 +636,17 @@ body:has(.hand-focus:modal) { overflow:hidden; }
 }
 .hand-study-side button { font-size:10px; min-height:24px; padding:1px 5px; margin-top:3px; }
 .hand-workspace .hand-values strong { color:#88eee1; }
+
+/* Readouts can grow or scroll without resizing or moving the cortical view. */
+.hand-workspace { --hand-brain-height:clamp(135px,38dvh,410px); }
+.hand-workspace .cortex-view { flex:0 0 auto; }
+.hand-workspace .hand-brain { flex:none; block-size:var(--hand-brain-height); }
+.hand-workspace .cortex-live { flex:1 1 auto; max-height:none; }
+.hand-workspace .hand-status { position:absolute; bottom:74px; left:16px; right:16px; width:max-content; max-width:calc(100% - 32px); padding:3px 6px; border-radius:6px; background:#112e3b; pointer-events:none; }
+@media (max-width:679px) {
+ .hand-workspace { --hand-brain-height:clamp(76px,18dvh,158px); }
+ .hand-camera-card:not([hidden]) { grid-template-rows:1.15rem minmax(0,1fr) 30px; }
+}
+@media (max-height:470px) and (orientation:landscape) {
+ .hand-workspace { --hand-brain-height:clamp(74px,29dvh,142px); }
+}
