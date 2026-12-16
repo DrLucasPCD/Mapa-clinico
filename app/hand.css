@@ -179,7 +179,6 @@
 }
 .hand-preview video,
 .hand-preview svg {
-  transform: scaleX(-1);
   width: 100%;
   display: block;
 }
@@ -443,4 +442,34 @@
     height: 145px;
   }
 }
-.motor-map>div:nth-child(2){align-self:start;padding-top:10px}
+.motor-map > div:nth-child(2) {
+  align-self: start;
+  padding-top: 10px;
+}
+.hand-motor-moves {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  max-height: 14rem;
+  overflow: auto;
+  margin: 0.65rem 0;
+}
+.hand-motor-moves li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.2rem;
+  background: #102a37;
+  border-radius: 0.55rem;
+  border-left: 3px solid #49e6cd;
+  padding: 0.3rem 0.6rem;
+}
+.hand-motor-moves button {
+  color: #d9ffef;
+  text-align: left;
+  min-height: 40px;
+}
+.hand-motor-moves span {
+  color: #c3dce9;
+  font-size: 0.82rem;
+}

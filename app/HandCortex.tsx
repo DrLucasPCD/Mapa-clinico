@@ -1,9 +1,19 @@
 import HandBrain from './HandBrain';
 import { useState } from 'react';
 import { names, motorSide } from './hand-motion';
+const gestureContext: Record<string, string> = {
+  Flexão:
+    'Dobra as articulações do dedo. Na preensão, combine o comando dos flexores com tato e posição para dosar a força.',
+  Extensão:
+    'Abre as articulações do dedo. O aparelho extensor contribui para estender e liberar a preensão.',
+  'Desvio lateral':
+    'Desloca o dedo para o lado. Nos dedos longos, os interósseos ajudam a afastar ou aproximar os dedos.',
+  'Movimento misto':
+    'Parte do dedo dobra enquanto outra abre. A coordenação envolve vários músculos e articulações.',
+};
 const regions = [
   [
-    'Pré-motor',
+    'Região pré-motora',
     'Preparação',
     'Participa da escolha e preparação dos gestos, como ajustar a mão antes de uma pinça.',
     '#bcabff',
@@ -65,19 +75,26 @@ export default function HandCortex({
                 : 'Mão ' + (right ? 'direita' : 'esquerda')}
             </span>
           )}
-          {moving &&
-            moves.map(
-              (m, i) =>
-                m && (
-                  <button key={i} onClick={() => select(i)}>
-                    {names[i]} · {m}
-                  </button>
-                ),
-            )}
         </div>
         <p>
-          Áreas aproximadas no Atlas 3D. A câmera não mede atividade cerebral.
+          O lado indicado é o da mão da pessoa. O destaque mostra o hemisfério
+          oposto, não o lado da tela.
         </p>
+        {moving && (
+          <ul className="hand-motor-moves" aria-label="Movimentos observados">
+            {moves.map(
+              (m, i) =>
+                m && (
+                  <li key={i}>
+                    <button onClick={() => select(i)}>
+                      {names[i]} · {m}
+                    </button>
+                    <span>{gestureContext[m]}</span>
+                  </li>
+                ),
+            )}
+          </ul>
+        )}
       </div>
       <div>
         <div className="hand-tools">
@@ -96,13 +113,14 @@ export default function HandCortex({
           <strong style={{ color }}>{title}. </strong>
           {desc} Os dedos compartilham{' '}
           <a
-            href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6413921/"
+            href="https://www.nature.com/articles/nn.4038"
             target="_blank"
             rel="noreferrer"
           >
-            áreas sobrepostas
+            redes sobrepostas no córtex sensório-motor
           </a>
-          .
+          . As cores são um esquema de ensino: o padrão varia com a tarefa e com
+          a pessoa. A câmera mede o movimento da mão, não a atividade cerebral.
         </p>
       </div>
     </section>

@@ -9,6 +9,27 @@ const ivory = 0xeac796,
   nerve = 0xf7bd4a;
 export function createHand() {
   const root = new T.Group();
+  const skinTone = new T.Color(0xd39a7d);
+  function finishSkin(g: T.BufferGeometry, color: number) {
+    const pos = g.attributes.position,
+      uv = g.attributes.uv;
+    if (!uv) return;
+    const c = new Float32Array(pos.count * 3),
+      base = new T.Color(color);
+    for (let k = 0; k < pos.count; k++) {
+      const a = uv.getX(k),
+        b = uv.getY(k),
+        z = pos.getZ(k);
+      const fine = Math.cos(41 * a + 8 * b) * Math.sin(37 * b - 9 * a);
+      const warm = Math.max(0, Math.sin(a * Math.PI * 2));
+      base
+        .clone()
+        .lerp(skinTone, 0.12 + 0.18 * warm)
+        .multiplyScalar(0.97 + 0.02 * fine + 0.018 * Math.tanh(z / 10))
+        .toArray(c, k * 3);
+    }
+    g.setAttribute('color', new T.BufferAttribute(c, 3));
+  }
   const parts: T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>[] = [];
   const jointGroups: T.Group[][] = [];
 
@@ -26,6 +47,12 @@ export function createHand() {
       g,
       new T.MeshStandardMaterial({ color, roughness: 0.49 }),
     );
+    if (layer === 'Pele' && !id.startsWith('nail_')) {
+      finishSkin(g, color);
+      part.material.vertexColors = true;
+      part.material.color.setHex(0xffffff);
+      part.material.roughness = 0.66;
+    }
     part.userData = { id, label, system, layer, digit };
     parent.add(part);
     parts.push(part);
@@ -193,7 +220,11 @@ export function createHand() {
         j * 49 + i,
         width * x,
         -11 + 96 * t - 10 * x * x * t * t,
-        3 + z * (15 + Math.max(0, z) * pads) * (1 - 0.36 * t ** 12),
+        3 +
+          z * (15 + Math.max(0, z) * pads) * (1 - 0.22 * t ** 12) -
+          Math.max(0, z) ** 2 *
+            (1.5 * Math.exp(-((t - (0.7 - 0.13 * x)) ** 2) * 1600) +
+              1.1 * Math.exp(-((t - (0.49 - 0.1 * x)) ** 2) * 1400)),
       );
     }
   palm.computeVertexNormals();
@@ -348,14 +379,18 @@ export function createHand() {
               ? Math.sqrt(Math.max(0, 1 - Math.max(0, (t - 0.58) / 0.42) ** 2))
               : 1;
             const crease =
-              volar > 0 ? 0.85 * Math.exp(-((t - 0.13) ** 2) * 440) : 0;
+              volar > 0 ? 1.25 * Math.exp(-((t - 0.13) ** 2) * 440) : 0;
             const radius =
               r + 3.3 + 0.52 * Math.cos(t * 2 * Math.PI) - 0.72 * t - crease;
             points.setXYZ(
               row * 25 + k,
               Math.cos(phi) * radius * tip,
-              t * (l + (last ? 4 : 0)),
-              tip * (volar * (radius + 0.7) + 1.35 + (last ? 1.1 * t : 0)),
+              t * (l + (last ? 4 : 0)) -
+                (s === 1 && !thumb ? 9 * (1 - t) ** 4 : 0),
+              tip *
+                (volar * (radius + 0.7) +
+                  1.35 +
+                  (last ? (volar > 0 ? 2.0 : 0.55) * t : 0)),
             );
           }
         envelope.computeVertexNormals();
@@ -378,9 +413,9 @@ export function createHand() {
           parent,
           'nail_' + i,
           'Unha' + n,
-          [0, l * 0.69, -r - 1.7],
-          [r * 0.91, l * 0.38, 1],
-          0xf6d1bd,
+          [0, l * 0.63, -r - 1.8],
+          [r * 0.8, l * 0.32, 1.15],
+          0xeabbaa,
           'skin',
           'Pele',
         );
@@ -568,7 +603,7 @@ export function createHand() {
   function pose(data: Pose, world?: Point[], mirror = 1) {
     root.quaternion.identity();
     root.scale.set(1, 1, 1);
-    const pts = world?.map((p) => new V(-p.x, -p.y, -p.z));
+    const pts = world?.map((p) => new V(p.x, -p.y, -p.z));
     const ray = (a: number, b: number) =>
       pts![b].clone().sub(pts![a]).normalize();
     if (pts) {

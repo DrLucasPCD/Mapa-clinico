@@ -125,7 +125,7 @@ export default function HandBrain(props: State) {
             m.geometry.setAttribute('color', new T.BufferAttribute(colors, 3));
           }
           mat.color.setHex(0xffffff);
-          mat.emissive.copy(ink).multiplyScalar(region === k ? 0.18 : 0.025);
+          mat.emissive.copy(ink).multiplyScalar(region === k ? 0.27 : 0.035);
         }
         for (const m of targets) {
           const use = moving && keys.includes(m.userData.anatomyId);
@@ -160,7 +160,7 @@ export default function HandBrain(props: State) {
       className="hand-brain"
       ref={host}
       aria-label="Encéfalo do Atlas 3D"
-      title="Arraste para girar. Clique duas vezes para restaurar."
+      title="Vista superior inicial; arraste para girar e clique duas vezes para restaurar."
     >
       <span>{status}</span>
     </div>

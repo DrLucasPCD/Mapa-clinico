@@ -7,6 +7,8 @@ import {
   excursion,
   filteredPose,
   preset,
+  anatomicalSide,
+  stabilizeSide,
 } from '../app/hand-motion.ts';
 import { initialStudyRoute } from '../app/study-home-state.ts';
 test('hand route and all five digit excursion profiles', () => {
@@ -49,6 +51,7 @@ test('each phalanx follows its camera ray after wrist rotations and reflection',
           const observed = input[k]
             .clone()
             .sub(input[k + 1])
+            .multiply(new T.Vector3(-1, 1, 1))
             .normalize();
           const rendered = new T.Vector3(0, 1, 0).transformDirection(
             g.matrixWorld,
@@ -100,4 +103,15 @@ test('cortical cues follow the opposite side and distinguish simultaneous moveme
     'Movimento misto',
   ]);
   assert.ok(!gestureDelta(before, before).some(Boolean));
+});
+
+test('camera handedness is anatomical, not screen side; uncertain predictions do not flip it', () => {
+  assert.equal(anatomicalSide('Right'), 1);
+  assert.equal(anatomicalSide('Left'), -1);
+  assert.equal(anatomicalSide(undefined), 0);
+  assert.equal(stabilizeSide(0, 1, 0.9, 2), 0);
+  assert.equal(stabilizeSide(0, 1, 0.9, 3), 1);
+  assert.equal(stabilizeSide(1, -1, 0.9, 4), 1);
+  assert.equal(stabilizeSide(1, -1, 0.63, 5), 1);
+  assert.equal(stabilizeSide(1, -1, 0.9, 5), -1);
 });

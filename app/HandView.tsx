@@ -41,7 +41,7 @@ export default function HandView(props: Props) {
     }
     const { root, parts, pose, jointGroups } = createHand();
     const canvas = renderer.domElement;
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+    renderer.setPixelRatio(Math.min(1.6, window.devicePixelRatio));
     host.appendChild(canvas);
     const camera = new T.PerspectiveCamera(32, 1, 0.1, 2000);
     const controls = new OrbitControls(camera, canvas);
@@ -49,11 +49,11 @@ export default function HandView(props: Props) {
     controls.minDistance = 115;
     controls.maxDistance = 940;
     const scene = new T.Scene();
-    const key = new T.DirectionalLight(0xfff5e0, 2.45);
+    const key = new T.DirectionalLight(0xffefe5, 2.15);
     key.position.set(5, 7, 5);
-    const rim = new T.DirectionalLight(0x84dcff, 2.6);
+    const rim = new T.DirectionalLight(0xb8daf8, 1.37);
     rim.position.set(-4, 3, -3);
-    scene.add(root, new T.HemisphereLight(0xf0faff, 0xbd8c8a, 1.63), key, rim);
+    scene.add(root, new T.HemisphereLight(0xf2f6ff, 0xaa7c75, 1.2), key, rim);
     const lines = Array.from({ length: 6 }, () => {
       const label = document.createElement('span'),
         line = document.createElement('i');
@@ -137,7 +137,7 @@ export default function HandView(props: Props) {
       const dist = (isolated ? 355 : 405) / Math.min(1, camera.aspect);
       if (follow) {
         const points = frame.image!;
-        // Mirror the preview. Retain palm foreshortening and relative camera distance.
+        // Match the unmirrored preview. Retain palm foreshortening and relative camera distance.
         const mid = points[9],
           wrist = points[0];
         const palm = Math.hypot(
@@ -149,7 +149,7 @@ export default function HandView(props: Props) {
         const center = isolated
           ? anchor
           : new T.Vector3(0, 74, 0).applyMatrix4(root.matrixWorld);
-        const dx = (mid.x - 0.5) * 54,
+        const dx = -(mid.x - 0.5) * 54,
           dy = (mid.y - 0.5) * 60;
         center.x += dx;
         center.y += dy;
@@ -183,10 +183,15 @@ export default function HandView(props: Props) {
               ? 0x411c06
               : 0x000000,
         );
-        if (layer === 'Pele')
-          m.material.opacity = m.userData.id.startsWith('nail_')
-            ? 0.9
-            : cur.skin;
+        if (layer === 'Pele') {
+          m.material.opacity = cur.skin;
+          const alpha = cur.skin < 0.995;
+          if (alpha !== m.material.transparent) {
+            m.material.transparent = alpha;
+            m.material.depthWrite = !alpha;
+            m.material.needsUpdate = true;
+          }
+        }
       }
       renderer.render(scene, camera);
       const ids = [

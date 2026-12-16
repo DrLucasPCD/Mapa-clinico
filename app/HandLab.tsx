@@ -14,6 +14,8 @@ import {
 import HandView, { type Frame } from './HandView';
 import {
   names,
+  anatomicalSide,
+  stabilizeSide,
   preset,
   joints,
   limits,
@@ -67,7 +69,7 @@ export default function HandLab() {
   const [mode, modeTo] = useState<Mode>('demo');
   const [digit, select] = useState(1);
   const [isolated, isolate] = useState(false);
-  const [skin, tint] = useState(0.19);
+  const [skin, tint] = useState(1);
   const [labels, toggleLabels] = useState(true);
   const [hidden, hide] = useState<string[]>([]);
   const [follow, track] = useState(true);
@@ -151,7 +153,9 @@ export default function HandLab() {
       frames = 0,
       start = performance.now(),
       vtime = -1,
-      side = 0;
+      side = 0,
+      candidate = 0,
+      agree = 0;
     const video = preview.current!;
     function close() {
       stopped = true;
@@ -197,9 +201,19 @@ export default function HandLab() {
           });
           const pose = world && readHand(world);
           if (pose && image) {
-            const prediction = result.handedness[0][0];
-            if (!side || prediction.score > 0.8)
-              side = prediction.categoryName === 'Left' ? 1 : -1;
+            const prediction = result.handedness[0]?.[0];
+            const vote =
+              prediction && prediction.score >= 0.65
+                ? anatomicalSide(prediction.categoryName)
+                : 0;
+            agree = vote && vote === candidate ? agree + 1 : 1;
+            candidate = vote;
+            side = stabilizeSide(side, vote, prediction?.score ?? 0, agree);
+            if (!side) {
+              note('Confirmando se a mão é direita ou esquerda…');
+              id = requestAnimationFrame(loop);
+              return;
+            }
             const data = filteredPose(pose, previous);
             previous = data;
             lastPoints = world;
@@ -215,6 +229,8 @@ export default function HandLab() {
             previous = undefined;
             lastPoints = undefined;
             side = 0;
+            candidate = 0;
+            agree = 0;
           }
           if (t - start > 950) {
             speed(Math.round((1000 * frames) / (t - start)));
@@ -400,7 +416,13 @@ export default function HandLab() {
             </p>
           )}
           <div className="hand-preview" hidden={!camera}>
-            <video autoPlay muted playsInline ref={preview} />
+            <video
+              autoPlay
+              muted
+              playsInline
+              ref={preview}
+              aria-label="Câmera sem espelhamento"
+            />
             {live && (
               <svg viewBox="0 0 1 1" preserveAspectRatio="none">
                 {frame.image?.map(({ x, y }, i) => (
@@ -419,6 +441,11 @@ export default function HandLab() {
               </svg>
             )}
           </div>
+          {camera && (
+            <small>
+              Imagem sem espelho · direita/esquerda são os lados do seu corpo.
+            </small>
+          )}
           {status && <output>{status}</output>}
           {camera ? (
             <button aria-pressed={follow} onClick={() => track(!follow)}>

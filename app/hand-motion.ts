@@ -128,3 +128,19 @@ export function gestureDelta(previous: Pose, current: Pose, threshold = 5) {
 export function motorSide(right: boolean) {
   return right ? 'esquerdo' : 'direito';
 }
+
+/** HandLandmarker reads the raw, unmirrored frame. The UI never relabels by screen side. */
+export function anatomicalSide(category?: string): 1 | -1 | 0 {
+  return category === 'Right' ? 1 : category === 'Left' ? -1 : 0;
+}
+export function stabilizeSide(
+  current: number,
+  candidate: number,
+  score: number,
+  consecutive: number,
+) {
+  if (!candidate || score < 0.65) return current;
+  return current === candidate || consecutive >= (current ? 5 : 3)
+    ? candidate
+    : current;
+}
