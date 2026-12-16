@@ -1,6 +1,6 @@
 import type {DetailedCatalogEntry,DetailedModelVariant} from './detailed-catalog';
-import {atlasStudioIntegrated,atlasAbdomenLayers,atlasStudioViscera} from './atlas-studio';
-import {pelvicTracks,urinaryJourney} from './atlas-pelvis';
+import {atlasStudioIntegrated,atlasAbdomenLayers,atlasStudioViscera} from './atlas-studio.ts';
+import {pelvicTracks,urinaryJourney} from './atlas-pelvis.ts';
 
 export type UnifiedLayer='skeletal'|'muscular'|'organs';
 export const studioLayerNames:Record<UnifiedLayer,string>={skeletal:'Esqueleto',muscular:'Músculos',organs:'Órgãos'};

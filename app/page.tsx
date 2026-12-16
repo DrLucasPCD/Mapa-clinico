@@ -198,6 +198,7 @@ function ClinicalApp() {
   const [studioLayers,setStudioLayers]=useState<UnifiedLayer[]>(studioInitialLayers);
   const [studioExtra,setStudioExtra]=useState<string[]>([]);
   const [studioReveal,setStudioReveal]=useState(false);
+  const [studioMotion,setStudioMotion]=useState(false);
   const [studioFocus,setStudioFocus]=useState<string[]>([]);
   const [studioFrame,setStudioFrame]=useState(0);
   const [studyAtlasRegion,setStudyAtlasRegion]=useState<StudyAtlasRegion>('coracao');
@@ -904,7 +905,7 @@ function ClinicalApp() {
                 explode={explode}
                 cut={cut}
                 plane={plane}
-                beating={beating}
+                beating={atlasStudio?studioMotion:beating}
                 motion={motion}
                 pathology={pathology}
                 hidden={hidden}
@@ -957,8 +958,8 @@ function ClinicalApp() {
                 <span>Ocultar</span>
               </button>
               <button
-                className={beating ? 'active' : ''}
-                onClick={() => setBeating(!beating)}
+                className={(atlasStudio?studioMotion:beating) ? 'active' : ''}
+                onClick={() => atlasStudio?setStudioMotion(!studioMotion):setBeating(!beating)}
               >
                 <Heart />
                 <span>Movimento</span>
