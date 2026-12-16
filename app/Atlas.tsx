@@ -163,7 +163,7 @@ export default function Atlas(props: AtlasProps) {
       const [skin,...otherLayers]=wall('abdomen');
       otherLayers.forEach(m=>{m.geometry.dispose();(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>mat.dispose());});
       const group=new T.Group();group.add(skin);return group;
-    }) : props.originalBody ? Promise.resolve().then(() => clinicalBody(props.modelVariant === 'female')) : loadDetailedModel(props.modelVariant ?? 'male', (message) => { if (!disposed) setStatus(message); }, props.organs, props.sourceOverview, props.studioSkeleton);
+    }) : props.originalBody ? Promise.resolve().then(() => clinicalBody(props.modelVariant === 'female')) : loadDetailedModel(props.modelVariant ?? 'male', (message) => { if (!disposed) setStatus(message); }, props.organs, props.sourceOverview, props.studioSkeleton, ()=>disposed);
     loading.then(
       (group) => {
         if (disposed) { group.traverse((o) => { if (o instanceof T.Mesh) { o.geometry.dispose(); (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose()); } }); return; }

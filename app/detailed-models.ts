@@ -127,6 +127,7 @@ export async function loadDetailedModel(
   only?: readonly string[],
   onlySystem?: string,
   includeSkeleton=false,
+  cancelled?:()=>boolean,
 ): Promise<THREE.Group> {
   onProgress?.('Carregando catálogo anatômico…');
   const manifest = await loadDetailedManifest(variant);
@@ -137,11 +138,20 @@ export async function loadDetailedModel(
   draco.preload();
   const loader = new GLTFLoader().setDRACOLoader(draco);
   const scenes: THREE.Group[] = [];
+  const disposeSourceScenes=()=>scenes.forEach(scene=>scene.traverse(object=>{
+    if(!(object instanceof THREE.Mesh))return;
+    object.geometry.dispose();
+    (Array.isArray(object.material)?object.material:[object.material]).forEach(material=>material.dispose());
+  }));
   try {
     for (let index = 0; index < files.length; index += 1) {
+      if(cancelled?.())throw new DOMException('Atlas view replaced','AbortError');
       onProgress?.(`Carregando anatomia detalhada • ${Math.round((index / files.length) * 100)}%`);
       scenes.push(await loadGlb(loader, `${BASE}${files[index]}`));
     }
+    if(cancelled?.())throw new DOMException('Atlas view replaced','AbortError');
+  } catch(error) {
+    disposeSourceScenes();throw error;
   } finally {
     draco.dispose();
   }
@@ -210,12 +220,7 @@ export async function loadDetailedModel(
   if (missing.length) throw new Error(`${variant} detailed atlas is missing ${missing.length} manifest meshes (first: ${missing[0]}).`);
   // GLTFLoader's source scenes are no longer rendered after their geometry and
   // materials have been cloned and baked into the flat group.
-  for (const scene of scenes) scene.traverse((object) => {
-    if (!(object instanceof THREE.Mesh)) return;
-    object.geometry.dispose();
-    const materials = Array.isArray(object.material) ? object.material : [object.material];
-    materials.forEach((material) => material.dispose());
-  });
+  disposeSourceScenes();
   root.updateMatrixWorld(true);
   onProgress?.('');
   return root;
