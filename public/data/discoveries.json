@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-16T19:26:22.503Z",
+  "lastChecked": "2026-12-17T15:47:54.764Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -55,15 +55,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43106884/",
       "authors": "Lataifeh J, Amaireh EA, Lataifeh L",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43141455",
-      "title": "Endovascular management of a giant celiac artery aneurysm with a tapered covered stent and coil embolization.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43141455/",
-      "authors": "Chen C, Hu X, He Y",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
@@ -217,6 +208,15 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43169862/",
       "authors": "Chiueh YH, Chen PY, Cho DY",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43169541",
+      "title": "A rare case of distal femoral metastasis mimicking osteoarticular infection, revealing lung adenocarcinoma: Case report and literature review.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43169541/",
+      "authors": "Chaouche I, Ouazzani H, Akammar A",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
