@@ -1,8 +1,17 @@
 {
-  "lastChecked": "2026-12-17T15:47:54.764Z",
+  "lastChecked": "2026-12-18T15:44:58.545Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43201828",
+      "title": "Recurrent myelin oligodendrocyte glycoprotein antibody-positive optic neuritis in a patient on immunosuppressive therapy for aplastic anemia.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201828/",
+      "authors": "Kanda T, Usui-Ouchi A, Mizota A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43169993",
       "title": "Rare syndromic vitreoretinopathies masquerading as retinopathy of prematurity.",
@@ -58,6 +67,33 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
+      "id": "43204790",
+      "title": "Clinical Reasoning: A 14-Year-Old Male Patient Presenting With Subacute Ataxia and Seizures.",
+      "date": "2027 Feb 9",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43204790/",
+      "authors": "Moss SN, Nelson BD, Rampton JW",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43208142",
+      "title": "Refractory carcinoid syndrome caused by liver metastases of a pulmonary neuroendocrine tumor: A case report.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43208142/",
+      "authors": "Fang X, Huang X, Tu R",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43202082",
+      "title": "Robotic-assisted thoracoscopic thoracic duct ligation for refractory massive bilateral chylothorax secondary to Gorham-Stout disease.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43202082/",
+      "authors": "Luna Vargas L, Munguia Canales DA, Chavez Mondragon E",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
       "id": "43106958",
       "title": "Right axillary artery delivery of an iliac branch endoprosthesis for innominate bifurcation preservation during modified thoracic branch endoprosthesis total arch repair.",
       "date": "2027 Feb",
@@ -85,6 +121,78 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
+      "id": "43202116",
+      "title": "Eosinophilic Pleural Effusion as an Uncommon Presenting Manifestation of Probable Eosinophilic Granulomatosis With Polyangiitis.",
+      "date": "2027 Jan-Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43202116/",
+      "authors": "Andreu Benito MT, Dotor Ruiz IM, Robledo Echarren T",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43201842",
+      "title": "When both cerebellar peduncles light up: Decoding bilateral ischemic infarcts in the posterior circulation.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201842/",
+      "authors": "Mansour MA, Wahid M, El Molla MAS",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43201832",
+      "title": "Parathyroid crisis associated with a hemorrhagic functional parathyroid cyst.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201832/",
+      "authors": "Paguio M, Bashar F, De Mattei L",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43201831",
+      "title": "Post-traumatic myositis ossificans mimicking infection and malignancy: A multimodal imaging case.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201831/",
+      "authors": "Foster M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43201822",
+      "title": "Clinical significance of 18F-choline uptake in thyroid nodules: implications for diagnosis and clinical management.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201822/",
+      "authors": "Sagnella A, Sarti F, Valerio L",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43201814",
+      "title": "When overgrowth limits overgrowth: coexistence of Sotos syndrome and pituitary gigantism.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201814/",
+      "authors": "Mourougavelou V, Detomas M, Le A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43201812",
+      "title": "Sacral Ewing sarcoma presenting as progressive radiculopathy: A case report.",
+      "date": "2027 Jan-Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201812/",
+      "authors": "Al Kiswani S, Zetawi M, Abdalrazeq H",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43201805",
+      "title": "Oncocytic lipoadenoma of the thyroid: expanding the clinicopathologic spectrum of thyroid lipomatous neoplasms.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43201805/",
+      "authors": "Vashchenko M, Marshall D, Treitl D",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
       "id": "43195384",
       "title": "Intrathoracic extramedullary hematopoiesis as the initial presentation of hereditary spherocytosis: A case report.",
       "date": "2027",
@@ -109,114 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43182589/",
       "authors": "Alsharef FK, Alaglan A, Alharbi A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43182556",
-      "title": "Ovarian metastases from appendiceal goblet cell adenocarcinoma with low-T2 ovarian tumors: Imaging-pathologic correlation in two cases.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43182556/",
-      "authors": "Watanabe H, Morisaka H, Fukasawa H",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43182405",
-      "title": "Intramedullary spinal cord metastasis revealing an occult lung adenocarcinoma.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43182405/",
-      "authors": "Chaouche I, Ouazzani H, Akammar A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43179015",
-      "title": "From a Cutaneous Nodule to Presumed Multisystem Sarcoidosis Amid Persistent Tuberculosis Uncertainty.",
-      "date": "2027",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43179015/",
-      "authors": "Qiao GL, Cheng WQ, Zhang WH",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43179012",
-      "title": "Incidental Discovery of Dual Intrauterine Devices With Bladder Perforation Involving One Device.",
-      "date": "2027",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43179012/",
-      "authors": "Al-Khuder A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43178379",
-      "title": "A novel PPP1R12A (c.2530C>T) variant associated with 46,XY atypical genital development.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43178379/",
-      "authors": "Rehman B, Sagri N, Salar H",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169981",
-      "title": "Adult atypical teratoid/rhabdoid tumor of the cerebellopontine angle with internal auditory canal invasion.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169981/",
-      "authors": "Kingsbury C, Dutmers J, Riddle ND",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169941",
-      "title": "A case of germline CDKN2A (p14ARF) mutation-associated thoracic glioma.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169941/",
-      "authors": "Bunn DR, Kiebalo V, Horbinski CM",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169930",
-      "title": "Presumed glioneuronal heterotopia mimicking an anterior skull base tumor in an adolescent: A case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169930/",
-      "authors": "Sudo D, Okuda T, Shimono T",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169926",
-      "title": "Retroperitoneal solitary fibrous tumor mimicking a primary pancreatic tumor.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169926/",
-      "authors": "Gunasekaran G, Mokate K, Kim A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169873",
-      "title": "Phlegmonous gastritis presenting with melena: A case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169873/",
-      "authors": "Jadvani R, Farhan M, Singh M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169862",
-      "title": "Multifocal cranial nerve metastases mimicking benign neuropathy in HER2+ breast cancer: A case report.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169862/",
-      "authors": "Chiueh YH, Chen PY, Cho DY",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169541",
-      "title": "A rare case of distal femoral metastasis mimicking osteoarticular infection, revealing lung adenocarcinoma: Case report and literature review.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169541/",
-      "authors": "Chaouche I, Ouazzani H, Akammar A",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
