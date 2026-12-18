@@ -1,38 +1,174 @@
 {
-  "checkedAt": "2026-12-17T15:59:26+00:00",
+  "checkedAt": "2026-12-18T15:55:19+00:00",
   "items": [
     {
-      "id": "PMC13873715-usg",
-      "pmcid": "PMC13873715",
-      "title": "Case Report: Application of transperineal ultrasound-guided prostate biopsy in patients with anorectal anatomical abnormalities (a report of 2 cases)",
-      "authors": "Shen X, Dong Z, Zhang B, Shi Y, Qu M, Wang Y, Li J, Gao X.",
-      "date": "2026-12-17",
-      "modality": "USG",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13873715.1/fruro-06-1888909-g002.webp",
-      "caption": "Transperineal ultrasound imaging of the prostate and transperineal ultrasound-guided puncture procedure. (A) Real-time transperineal ultrasound visualization of the prostate, urethra, and rectum. (B) Transperineal ultrasound-guided transperineal puncture procedure. a, prostate; b, urethra; c, rectum.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873715/",
+      "id": "PMC13878395-rm",
+      "pmcid": "PMC13878395",
+      "title": "Bilateral Displaced Lateral Meniscal Tears With Suspected Underlying Discoid Morphology: An MRI Case Series",
+      "authors": "Bahauddin R, Al-Taie A, Alam S, Ibrahem Adam R.",
+      "date": "2026-12-18",
+      "modality": "RM",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13878395.1/cureus-0018-00000119805-i01.webp",
+      "caption": "Left knee MRI of Patient 1 during follow-up after one year showing the redemonstration of the bucket-handle tear variant: (A) coronal T2 FS and (B) sagittal PD FSPD: proton density; FS: fat suppression",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13878395/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Caso de Relatório: Aplicação de biópsia de próstata guiada por ultrassom transperineal em pacientes com anormalidades anatômicas anorretais (um relatório de 2 casos)",
-        "caption": "Imagem de ultra-som transperineal da próstata e procedimento de punção guiada por ultrassom transpereneal. (A) visualização transperineal em tempo real da próstata, uretra e reto. (B) procedimento de punção transperineal guiada por ultrassom transperíneo. a, próstata; b, uretra; c, reto."
+        "title": "Lágrimas Meniscais Laterais Deslocadas Bilaterais com Suspeita de Morfologia Discoide Subjacente: Uma Série de Casos de RM",
+        "caption": "RM do joelho esquerdo do paciente 1 durante o seguimento após um ano mostrando a redemonstração da variante de rasgo do bucket-handle: (A) coronal T2 FS e (B) sagital PD FSPD: densidade de prótons; FS: supressão de gordura"
       }
     },
     {
-      "id": "PMC13873715-rm",
-      "pmcid": "PMC13873715",
-      "title": "Case Report: Application of transperineal ultrasound-guided prostate biopsy in patients with anorectal anatomical abnormalities (a report of 2 cases)",
-      "authors": "Shen X, Dong Z, Zhang B, Shi Y, Qu M, Wang Y, Li J, Gao X.",
-      "date": "2026-12-17",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13873715.1/fruro-06-1888909-g001.webp",
-      "caption": "Imaging and pathological features of the two patients. (A) Prebiopsy multiparametric magnetic resonance imaging (mpMRI) of patient 1 showing an abnormal lesion in the central and apical parts of the left peripheral zone of the prostate (Prostate Imaging Reporting and Data System [PI-RADS] score = 5). (B) Prebiopsy mpMRI of patient 2 showing an abnormal signal in the basal part of the left peripheral zone of the prostate (PI-RADS 4). (C) Histopathological image of patient 1 confirming acinar adenocarcinoma of the prostate (Gleason score 4 + 3 = 7, International Society of Urological Pathology [ISUP] grade group 3). (D) Histopathological image of patient 2 confirming acinar adenocarcinoma of the prostate (Gleason score 3 + 3 = 6, ISUP grade group 1).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13873715/",
+      "id": "PMC13876971-tc",
+      "pmcid": "PMC13876971",
+      "title": "Aneurysmal bone cyst of the distal clavicle treated by resection alone: 5-year follow-up",
+      "authors": "Al-Halasa F, Tayyem M, Jafar A, Al-Ajlouni J.",
+      "date": "2026-12-16",
+      "modality": "TC",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876971.1/rjag1160f2.webp",
+      "caption": "Axial CT scan showing a large, expansile lesion of the left distal clavicle.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876971/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Caso de Relatório: Aplicação de biópsia de próstata guiada por ultrassom transperineal em pacientes com anormalidades anatômicas anorretais (um relatório de 2 casos)",
-        "caption": "Imagem e características patológicas dos dois pacientes. (A) A imagem multiparamétrica da ressonância magnética da pré-biopsia (mpMRI) do paciente 1 que mostra uma lesão anormal nas partes centrais e apicais da zona periférica esquerda da próstata (pontuação do PI-RADS  5). (B) mpMRI pré-biópsia do paciente 2 mostrando um sinal anormal na parte basal da zona periférica esquerda da próstata (PI-RADS 4). (C) Imagem histopatológica do paciente 1 confirmando adenocarcinoma acinar da próstata (Gleason pontuação 4 + 3  7, Sociedade Internacional de Patologia Urológica [ISUP] grupo de grau 3). (D) Imagem histopatológica do paciente 2 confirmando adenocarcinoma acinar da próstata (pontuação de Gleason 3 + 3  6, grupo de grau ISUP 1)."
+        "title": "Cisto ósseo neuronal da clavícula distal tratado apenas por ressecção: 5 anos de seguimento",
+        "caption": "Uma tomografia computadorizada com uma lesão grande e expansível da clavícula distal esquerda."
+      }
+    },
+    {
+      "id": "PMC13876971-rx",
+      "pmcid": "PMC13876971",
+      "title": "Aneurysmal bone cyst of the distal clavicle treated by resection alone: 5-year follow-up",
+      "authors": "Al-Halasa F, Tayyem M, Jafar A, Al-Ajlouni J.",
+      "date": "2026-12-16",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876971.1/rjag1160f1.webp",
+      "caption": "Plain radiograph of the left shoulder showing an expansile lytic lesion of the lateral clavicle.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876971/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Cisto ósseo neuronal da clavícula distal tratado apenas por ressecção: 5 anos de seguimento",
+        "caption": "Radiografia simples do ombro esquerdo mostrando lesão lítica expansiva da clavícula lateral."
+      }
+    },
+    {
+      "id": "PMC13876971-rm",
+      "pmcid": "PMC13876971",
+      "title": "Aneurysmal bone cyst of the distal clavicle treated by resection alone: 5-year follow-up",
+      "authors": "Al-Halasa F, Tayyem M, Jafar A, Al-Ajlouni J.",
+      "date": "2026-12-16",
+      "modality": "RM",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876971.1/rjag1160f3.webp",
+      "caption": "MRI of the left clavicle showing a septated lesion with fluid–fluid levels, typical of an aneurysmal bone cyst.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876971/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Cisto ósseo neuronal da clavícula distal tratado apenas por ressecção: 5 anos de seguimento",
+        "caption": "RM da clavícula esquerda mostrando uma lesão septada com níveis fluidos, típico de um cisto ósseo aneurismático."
+      }
+    },
+    {
+      "id": "PMC13876965-usg",
+      "pmcid": "PMC13876965",
+      "title": "Cystic lymphangioma of the shoulder mimicking an organized hematoma in an adult: a case report",
+      "authors": "Dwivedi K, Tairova MIK, Allanazarov IM, Alisherova MAQ, Sejpal J, Siddque F, Siddiqua S.",
+      "date": "2026-12-16",
+      "modality": "USG",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876965.1/rjag1161f1.webp",
+      "caption": "Ultrasonographic appearance of the right shoulder lesion. (A) Well-defined, predominantly anechoic cystic lesion with internal low-level echogenic debris/septations and posterior acoustic enhancement; on-screen caliper measurements in this plane were 8.64 × 4.21 cm. (B) The same lesion in a second imaging plane, again demonstrating internal echogenic septations/debris; the on-screen caliper measurement was 6.35 cm. These individual on-screen measurements are smaller than the maximal three-dimensional lesion dimensions reported on formal ultrasonography (9.6 × 6.3 × 4.2 cm), reflecting differences between measurements obtained in individual imaging planes and the composite dimensions documented in the formal report.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876965/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Linfonggioma cístico do ombro imitando um hematoma organizado em um adulto: um relato de caso",
+        "caption": "Aparência ultrassonográfica da lesão do ombro direito. (A) Lesão cística predominantemente anecoica bem definida, com entulho/septações ecogênicos internos de baixo nível e realce acústico posterior; as medidas de pinça no ecrã neste plano foram de 8,64  4,21 cm. (B) A mesma lesão em um segundo plano de imagem, novamente demonstrando septações/debris ecogênicos internos; a medida do calcador na tela foi de 6,35 cm. Essas medidas individuais na tela são menores que as dimensões máximas da lesão tridimensional relatadas na ultrassonografia formal (9,6  6,3  4,2 cm), refletindo diferenças entre as medidas obtidas em planos de imagem individuais e as dimensões compostas documentadas no relatório formal."
+      }
+    },
+    {
+      "id": "PMC13876965-rm",
+      "pmcid": "PMC13876965",
+      "title": "Cystic lymphangioma of the shoulder mimicking an organized hematoma in an adult: a case report",
+      "authors": "Dwivedi K, Tairova MIK, Allanazarov IM, Alisherova MAQ, Sejpal J, Siddque F, Siddiqua S.",
+      "date": "2026-12-16",
+      "modality": "RM",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876965.1/rjag1161f2.webp",
+      "caption": "MRI of the right shoulder demonstrating a well-defined, multiloculated cystic lesion in the deep subcutaneous plane, without deep intramuscular extension. (A, B) MR images demonstrating the fluid-filled, septated lesion and its relationship to the adjacent shoulder musculature.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876965/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Linfonggioma cístico do ombro imitando um hematoma organizado em um adulto: um relato de caso",
+        "caption": "RM do ombro direito demonstrando lesão cística bem definida e multiloculada no plano subcutâneo profundo, sem extensão intramuscular profunda. (A, B) Imagens de RM demonstrando a lesão septada cheia de líquido e sua relação com a musculatura adjacente do ombro."
+      }
+    },
+    {
+      "id": "PMC13875906-rm",
+      "pmcid": "PMC13875906",
+      "title": "Secondary Trigeminal Neuralgia Associated With Cerebellopontine Angle Meningioma and Incidental Bilateral Elongated Styloid Processes: A Case Report",
+      "authors": "Abdul Rahim NI, Reduwan NH, Yusof K, Kamarudin MF, Nik Mohd Rosdy NMM.",
+      "date": "2026-12-16",
+      "modality": "RM",
+      "label": "Figure 4",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13875906.1/CRID-2026-8564914-g003.webp",
+      "caption": "MRI brain (A, axial and B, coronal views) demonstrating an avidly enhancing extra‐axial lesion (white arrow) in the right cerebellopontine angle extending into Meckel′s cave, compressing the trigeminal nerve.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875906/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Neuralgia Trigeminal Secundária Associada com Cerebellopontine Angle Meningioma e Processos Estiloides Alongados Bilaterais: Um Relatório de Caso",
+        "caption": "Cérebro de ressonância magnética (A, axial e B, vista coronal) demonstrando uma lesão avidamente axial (seta branca) no ângulo cerebellopontina direita que se estende até a caverna de Meckel, comprimindo o nervo trigeminal."
+      }
+    },
+    {
+      "id": "PMC13875078-usg",
+      "pmcid": "PMC13875078",
+      "title": "Clinical significance of 18F-choline uptake in thyroid nodules: implications for diagnosis and clinical management",
+      "authors": "Sagnella A, Sarti F, Valerio L, Orsini F, Granai M, Maino F.",
+      "date": "2026-12-16",
+      "modality": "USG",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13875078.1/luag398f2.webp",
+      "caption": "Neck ultrasound showing the solid, isoechoic thyroid nodule measuring 21 × 24 × 44 mm (11.5 mL) (white arrows); left panel, longitudinal view; right panel, transverse view.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875078/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Importância clínica da captação de 18F-colina em nódulos tireoidianos: implicações para o diagnóstico e o manejo clínico",
+        "caption": "Ultrassonografia do pescoço mostrando o nódulo sólido e isoecómico da tireoide medindo 21  24  44 mm (11,5 mL) (setas brancas); painel esquerdo, visão longitudinal; painel direito, visão transversal."
+      }
+    },
+    {
+      "id": "PMC13875075-usg",
+      "pmcid": "PMC13875075",
+      "title": "Oncocytic lipoadenoma of the thyroid: expanding the clinicopathologic spectrum of thyroid lipomatous neoplasms",
+      "authors": "Vashchenko M, Marshall D, Treitl D.",
+      "date": "2026-12-16",
+      "modality": "USG",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13875075.1/luag393f2.webp",
+      "caption": "Thyroid ultrasound of the left thyroid lobe. (A) Transverse view demonstrating dominant 3.5 × 5.2 × 5.8 cm hypoechoic nodule with solid composition (arrow). (B) Sagittal view demonstrating 1.4 cm hypoechoic nodule (arrow) adjacent to the partially imaged dominant nodule.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875075/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Lipadenoma oncocítico da tireoide: ampliando o espectro clínico-patológico das neoplasias lipomatosas da tireoide",
+        "caption": "Ultrassonografia da tireoide esquerda. (A) Visão transversal demonstrando dominante 3,5  5,2  5.8 cm nódulo hipoecoico com composição sólida (seta). (B) Visão sagital demonstrando nódulo hipoecoico de 1,4 cm (seta) adjacente ao nódulo dominante parcialmente imageado."
+      }
+    },
+    {
+      "id": "PMC13874584-rm",
+      "pmcid": "PMC13874584",
+      "title": "Extra-Osseous Ewing Sarcoma of the Sciatic Nerve, A Rare Peripheral Nerve Tumor: Case Report",
+      "authors": "Khalid S, Khan Z, Ahmed S, Nizam M, Begum T.",
+      "date": "2026-12-15",
+      "modality": "RM",
+      "label": "FIGURE 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13874584.1/CCR3-14-e74131-g001.webp",
+      "caption": "(A) Sagittal T1‐weighted MRI of the right distal thigh showing a well‐defined lobulated lesion along the sciatic nerve just above the lateral femoral condyle. The lesion appears relatively hypointense as compared to muscle with related fatty atrophy of the posterior compartment muscles. (B) STIR T2/Sagittal image of a lobulated mass, heterogeneously hyperintense, originating in the sciatic nerve, with subsequent surrounding edema and definite demarcation of the lesion extent.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13874584/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Sarcoma de Ewing Extra-Ossécio do Nervo Sciático, Um Raro Tumor do Nero Periférico: Relatório de Caso",
+        "caption": "(A) Ressonância magnética ponderada em T1 da coxa distal direita mostrando uma lesão lobulada bem definida ao longo do nervo ciático logo acima do côndilo femoral lateral. A lesão parece relativamente hipointensa em comparação com o músculo com atrofia gordurosa relacionada dos músculos do compartimento posterior. (B) STIR T2/imagem sagital de uma massa lobulada, heterogeneamente hiperintensa, originada no nervo ciático, com subsequente edema circundante e demarcação definitiva da extensão da lesão."
       }
     },
     {
@@ -427,23 +563,6 @@
       }
     },
     {
-      "id": "PMC13850964-rm",
-      "pmcid": "PMC13850964",
-      "title": "Autoamputated wandering ovary after prenatal ovarian torsion in infancy: a report of four new cases and updated literature review",
-      "authors": "Zvizdic Z, Jonuzi A, Redzepagic J, Kamenarevic A, Firdus A, Vranic S.",
-      "date": "2026-12-09",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13850964.1/rjag1132f1.webp",
-      "caption": "(a–c) Representative imaging, intraoperative, and histopathologic findings with autoamputated wandering ovary following prenatal ovarian torsion (patient #4); (a) postnatal MRI, coronal T2-weighted image, revealing a 6.7 × 5.0 cm cystic lesion within the lower abdomen and pelvis; (b) intraoperative photograph demonstrating an autoamputated ovary attached to the omentum by a thin fibrous stalk, with absence of the ipsilateral adnexa; (c) histopathologic examination revealed a mass, composed of connective tissue with calcifications, focal areas of necrosis; no viable ovarian tissue or malignant cells were seen (hematoxylin and eosin stain, 4×).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850964/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Ovary errante auto-amputado após torção ovariana pré-natal na infância: um relatório de quatro novos casos e revisão atualizada da literatura",
-        "caption": "(ac) Imagens representativas, intraoperatórias e histopatológicas com ovario errante auto-amputado após torção ovariana pré-natal (paciente #4); (a) ressonância magnética pós-natal, imagem coronariana ponderada em T2, revelando uma lesão cística de 6,7  5,0 cm no abdômen e pélvis; (b) fotografia intraoperatória demonstrando um ovalo auto-amplificado ligado ao omento (aus) por uma fina ausência de mic."
-      }
-    },
-    {
       "id": "PMC13850956-tc",
       "pmcid": "PMC13850956",
       "title": "Bridge-to-surgery colonic stenting and curative-intent laparoscopic colectomy in a 104-year-old woman: a case report",
@@ -478,23 +597,6 @@
       }
     },
     {
-      "id": "PMC13850728-rm",
-      "pmcid": "PMC13850728",
-      "title": "Weston-Hurst Syndrome: A Case Report and Literature Review",
-      "authors": "Rodrigues M, Ferreira AS, Guimaraes S, Dias C, Monteiro E.",
-      "date": "2026-12-09",
-      "modality": "RM",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13850728.1/cureus-0018-00000120933-i02.webp",
-      "caption": "First brain magnetic resonance imaging demonstrating a hemorrhagic infiltrative lesion in the right pons, extending to the middle cerebellar peduncle and midbrain (arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850728/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Síndrome de Weston-Hurst: um relatório de caso e revisão de literatura",
-        "caption": "Primeira ressonância magnética do encéfalo mostrando uma lesão infiltrativa hemorrágica na ponte direita, com extensão para o pedúnculo cerebelar médio e o mesencéfalo (seta)."
-      }
-    },
-    {
       "id": "PMC13865099-tc",
       "pmcid": "PMC13865099",
       "title": "Ectopic Salivary Gland of the Larynx: A Case Report and Literature Review",
@@ -509,57 +611,6 @@
       "translation": {
         "title": "Ectópica Salivary Glândula dos Larynx: Um Relatório de Caso e Revisão de Literatura",
         "caption": "TC com contrastes que mostram uma massa supraglótica bem definida, que aumenta homogeneamente, se estendendo para o espaço retrofaríngeo e causando compressão posterior da parede faríngea"
-      }
-    },
-    {
-      "id": "PMC13849032-rm",
-      "pmcid": "PMC13849032",
-      "title": "Durable Complete Response in Barcelona Clinic Liver Cancer (BCLC) Stage C Hepatocellular Carcinoma With Portal Vein Tumour Invasion Following Sorafenib and Stereotactic Ablative Radiotherapy: A Case Report",
-      "authors": "Baraka B, Munyal R, Samee A, Arora A, Aznar-García L.",
-      "date": "2026-12-08",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13849032.1/cureus-0018-00000120907-i01.webp",
-      "caption": "Baseline MRI of the liver image.Axial T1-weighted fat-suppressed post-contrast delayed-phase MRI image at diagnosis demonstrates a large tumour burden predominantly within segments VIII and IVa, with radiological features consistent with HCC, including washout and an enhancing capsule. Labels highlight the large HCC and suspected portal vein invasion.HCC, hepatocellular carcinoma; MRI, magnetic resonance imaging",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13849032/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Resposta completa durável no carcinoma hepatocelular de estágio C da clínica de Barcelona com invasão de tumor de veia de portal após a radioterapia ablativa de Sorafenib e estereotáxica: um relatório de caso",
-        "caption": "RM de base da imagem do fígado. Uma imagem de ressonância magnética pós-contraste de fase retardada com peso de gordura T1 no diagnóstico demonstra uma grande carga tumoral predominantemente dentro dos segmentos VIII e IVa, com características radiológicas consistentes com o HCC, incluindo lavagem e uma cápsula de reforço. Os rótulos destacam o grande HCC e suspeita de invasão de veia portal. HCC, carcinoma hepatocelular, ressonância magnética"
-      }
-    },
-    {
-      "id": "PMC13848992-tc",
-      "pmcid": "PMC13848992",
-      "title": "Temporal Bone Metastasis From Cancer of Unknown Primary Presenting With Facial Nerve Palsy and Hearing Loss: A Case Report",
-      "authors": "Bulatović D, Jotic A, Tomanovic N, Tomic AM, Glogovac H, Jovanovic K, Babić S.",
-      "date": "2026-12-08",
-      "modality": "TC",
-      "label": "FIGURE 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13848992.1/CROT-2026-6257858-g004.webp",
-      "caption": "Temporal bone CT, axial view. External auditory canal (∗) as a whole filled with pathological content/change (with postcontrast enhancement of density) extending into the middle ear, as well as caudally into the medial aspect of the mastoid part (<) and partially into the petrous part of the temporal bone (“) (with destruction of bone elements at that level and destruction of the proximal part of the styloid process) and in the soft tissues of the neck on the left side along the anterolateral edge of the shown cervical vertebrae (shown C1 and C2). The change described is paravertebral, with the largest axial diameters around 30 × 18 mm, kk diameter at least 45 mm—note that it is not fully covered by the CT scan, with slight narrowing of the air column of the naso‐ and oropharynx in that volume level.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13848992/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Metastase óssea temporal de câncer de primário desconhecido apresentando paralisia do nervo facial e perda auditiva: um relatório de caso",
-        "caption": "TC de osso temporal, visão axial. Canal auditivo externo () como um todo cheio de conteúdo patológico / mudança (com aumento pós-contraste de densidade) estendendo-se para o ouvido médio, bem como caudalmente para o aspecto medial da parte do mastóide ( ) e parcialmente para a parte petrosa do osso temporal ( \") (com destruição de elementos ósseos nesse nível e destruição da parte proximal do processo estilóide) e nos tecidos moles do pescoço no lado esquerdo). A mudança descrita é paravertebral, com os maiores diâmetros axiais em torno de 30  18 mm, diâmetro kk pelo menos 45 mm - observe que não está totalmente coberto pela tomografia computadorizada, com um ligeiro estreitamento da coluna de ar das naso e orofaringe nesse nível de volume."
-      }
-    },
-    {
-      "id": "PMC13848992-rm",
-      "pmcid": "PMC13848992",
-      "title": "Temporal Bone Metastasis From Cancer of Unknown Primary Presenting With Facial Nerve Palsy and Hearing Loss: A Case Report",
-      "authors": "Bulatović D, Jotic A, Tomanovic N, Tomic AM, Glogovac H, Jovanovic K, Babić S.",
-      "date": "2026-12-08",
-      "modality": "RM",
-      "label": "FIGURE 3",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13848992.1/CROT-2026-6257858-g003.webp",
-      "caption": "Temporal bone MRI, T2‐weighted imaging, axial (a), and coronal (b) view. A massive expansive change is seen on the left side at the level of the petrous and mastoid part of the temporal bone below the MAI, with extension into the cavum tympani and the external auditory canal on the left, the path medially and downward extension into the para and retropharyngeal space (∗) on the left, then pre/paravertebrally with infiltration of the prevertebral musculature on the left (]), at the level of the occipital condyle on the left and C1 vertebra on the left (/) side with minimal erosions of the mentioned bony structures, the path caudal paravertebral to the left to the height of the lower cover plates of the C3 vertebra. The change described narrows the lumen and pushes the ACI (<) to the left at the level of C3, C2, and C1 segments, compresses, and suspiciously infiltrates the sigmoid sinus (+) on the left until the jugular bulb and the initial part of the VJI are not shown. The change has a heterogeneous appearance, hyperintense in the FLAIR sequence, iso to slightly hyperintense in the T2W sequence, and iso/hyointense in the T1W sequence, with slightly restrictive diffusion, with heterogeneous IS enhancement postcontrast, frame dimensions of 47 × 45 × 70 mm (APxLLxCC).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13848992/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Metastase óssea temporal de câncer de primário desconhecido apresentando paralisia do nervo facial e perda auditiva: um relatório de caso",
-        "caption": "RM de osso temporal, T2 - imagem ponderada, axial (a) e coronal (b) vista. Uma enorme mudança expansiva é vista no lado esquerdo, no nível da parte petrosa e mastoide do osso temporal abaixo do MAI, com extensão para as placas do osso cvertebral esquerdo e o canal auditivo externo à esquerda, o caminho medialmente e para baixo para o espaço para e retrofaríngeo () à esquerda e, em seguida, pré/paravertebralmente, com a infiltração da musculatura pré-vertebral esquerda (  ), no nível do para esquerda. A mudança descrita estreita o lúmen e empurra a ACI () para a esquerda no nível de C3, C2 e C1 segmentos, comprime, e suspeita infiltra o sinus sigmoide (+) à esquerda até que a lâmpada jugular e a parte inicial do VJI não são mostrados. A mudança tem uma aparência heterogênea, hiperintensa na sequência FLAIR, iso a ligeiramente hiperintense na sequência T2W, e iso/hiointenso na sequência de T1W, com difusão ligeiramente restritiva, com aumento heterogótico do IS pós-contraste, dimensões de quadro de 47  45  70 mm (APxLLxCC)."
       }
     },
     {
@@ -665,40 +716,6 @@
       }
     },
     {
-      "id": "PMC13870710-usg",
-      "pmcid": "PMC13870710",
-      "title": "Rapidly reversible biventricular dysfunction during septic shock in a patient with systemic lupus erythematosus and subsequent herpes simplex virus type 1 viraemia: sepsis-induced cardiomyopathy or myocarditis: a case report",
-      "authors": "Píza P, Kotrč M, Kieslichová E.",
-      "date": "2026-12-03",
-      "modality": "USG",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13870710.1/ytag893f2.webp",
-      "caption": "Serial echocardiographic evolution of biventricular systolic function. (A) On Day 2, transthoracic echocardiography showed preserved biventricular systolic function (left ventricular ejection fraction 63%, left ventricular end-diastolic volume 120 mL, left ventricular outflow tract velocity-time integral (LVOT VTI) 21 cm, tricuspid annular plane systolic excursion (TAPSE) 19 mm). (B) On Day 5, transoesophageal echocardiography during peak septic shock demonstrated severe global LV systolic dysfunction (left ventricular ejection fraction 31%, left ventricular end-diastolic volume 134 mL) with marked right ventricular systolic impairment (TAPSE 7 mm). (C) By Day 10, transthoracic echocardiography confirmed rapid recovery (left ventricular ejection fraction 66%, left ventricular end-diastolic volume 125 mL, LVOT VTI 18 cm, TAPSE 21 mm). On Days 5 and 10, left ventricular ejection fractions measured from the stored images were 31% and 66%, respectively. The corresponding estimates in the clinical echocardiography reports were 25%-30% and 55%-60%.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870710/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Disfunção biventricular rapidamente reversível durante choque séptico em um paciente com lúpus eritematoso sistêmico e subsequente herpes simplex tipo 1 viraemia: cardiomiopatia induzida por sepse ou miocardite: um relato de caso",
-        "caption": "Evolução ecocardiográfica serial da função sistólica biventricular. (A) No Dia 2, a ecocardiografia transthoracic mostrou função sistólica biventricular preservada (fração de ejeção do ventrículo esquerdo 63%, volume diastólico final do ventrículo esquerda 120 mL, fluxo de saída do ventrículo direito velocidade-tempo integral (LVOT VTI) 21 cm, excursão sistólica do plano anular tricúspide (TAPSE) 19 mm). (B) No Dia 5, a ecocardiografia transoesofágica durante o choque séptico de pico demonstrou disfunção sistólica global grave do VL (fração de ejeção do ventrículo esquerdo 31%, volume diastólico final do ventrículo esquerda 134 mL) com comprometimento sistólico marcado do ventrículo direito (TAPSE 7 mm). (C) No Dia 10, a ecocardiografia transthoroacic confirmou rápida recuperação (fração de ejeção do ventrículo esquerdo 66%, volume diastólico final do ventrículo esquerda 125 mL, VVOT VTI 18 cm, TAPSE 21 mm). Nos dias 5 e 10, as frações de ejeção ventricular esquerda medidas a partir das imagens armazenadas foram de 31% e 66%, respectivamente. As estimativas correspondentes nos relatórios de ecocardiografia clínica foram de 25% a 30% e 55% a 60%."
-      }
-    },
-    {
-      "id": "PMC13838049-usg",
-      "pmcid": "PMC13838049",
-      "title": "ST-Elevation Myocardial Infarction With Non-obstructive Coronary Arteries Complicating Newly Diagnosed Giant Cell Arteritis Despite Glucocorticoid Therapy",
-      "authors": "Whitehead M, Asif S, Lai Chin Kon D.",
-      "date": "2026-12-02",
-      "modality": "USG",
-      "label": "Figure 8",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13838049.1/cureus-0018-00000120631-i08.webp",
-      "caption": "Temporal artery USS - a circumferential, hypoechoic thickening of the intima-media complex on the right and left temporal arteries (arrowed) caused by granulomatous wall inflammation and oedema. It appears as a ‘halo’ around the bright lumen on colour-flow Doppler, representing bilateral temporal arteritis.USS: ultrasound scan",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13838049/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Infarto miocárdico com artérias coronárias não obstrutivas, complicadas, recentemente diagnosticadas, arterite de células gigantes, apesar da terapia com glicocorticoide",
-        "caption": "USS da artéria temporal - um espessamento circunferencial, hipoecoico do complexo íntimo-mídia nas artérias temporais direita e esquerda (selada) causada pela inflamação da parede granulomatosa e edema. Ele aparece como um \"halo\" em torno do lúmen brilhante no Doppler de fluxo de cores, representando a arterite temporal bilateral. USS: ultrassonografia"
-      }
-    },
-    {
       "id": "PMC13844104-rx",
       "pmcid": "PMC13844104",
       "title": "Iatrogenic tracheobronchial foreign body aspiration caused by a fractured endotracheal tube holder during extubation in a neurologic patient: A case report",
@@ -767,6 +784,23 @@
       }
     },
     {
+      "id": "PMC13876289-rx",
+      "pmcid": "PMC13876289",
+      "title": "A Decade After the Trauma: An Incarcerated Chronic Post-traumatic Diaphragmatic Hernia as a Cause of Acute Abdomen",
+      "authors": "Castro Mendoza AM, Zapata Vega JA.",
+      "date": "2026-11-16",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876289.1/cureus-0018-00000119744-i01.webp",
+      "caption": "Chest radiographChest radiograph, anteroposterior view. Both lung fields show no evident consolidations. The cardiomediastinal silhouette appears preserved, with no pneumothorax or significant pleural effusion and no signs of pneumoperitoneum in this projection.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876289/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Uma década após o trauma: uma hérnia pós-traumática crônica encarcerada como causa de abdómen agudo",
+        "caption": "Radiografia de tórax Radiografia do tórax, vista anteroposterior. Ambos os campos pulmonares não mostram consolidações evidentes. A silhueta cardiomediatina parece preservada, sem pneumo-Historax ou derrame pleural significativo e sem sinais de pneumoperitônio nesta projeção."
+      }
+    },
+    {
       "id": "PMC13771844-rx",
       "pmcid": "PMC13771844",
       "title": "Right Upper Lobe Pulmonary Edema Associated With Severe Mitral Regurgitation Mimicking Pneumonia: A Case Report",
@@ -781,40 +815,6 @@
       "translation": {
         "title": "Edema pulmonar de lóbulo superior direito associado a regurgitação mitral grave, com apneumonia latente.",
         "caption": "Radiografia frontal pré-operatória demonstrando opacidade do lobo superior direito."
-      }
-    },
-    {
-      "id": "PMC13872337-rx",
-      "pmcid": "PMC13872337",
-      "title": "Pneumothorax During Laparoscopic Hysterectomy in Steep Trendelenburg Position in a Patient With Morbid Obesity: A Case Report",
-      "authors": "Ul Huda N, Saleem Y, Waheed Z, Khan A, Sadaqat S.",
-      "date": "2026-11-15",
-      "modality": "RX",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13872337.1/cureus-0018-00000119696-i01.webp",
-      "caption": "Chest X-ray.The red arrow shows a right-sided pneumothorax with leftward mediastinal shift.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13872337/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Pneumothorax durante histerectomia laparoscópica em posição Steep Trendelenburg em um paciente com obesidade mórbida: um relatório de caso",
-        "caption": "Raio-X de tórax. A seta vermelha mostra um pneumo-Historax do lado direito com deslocamento mediano para a esquerda."
-      }
-    },
-    {
-      "id": "PMC13812357-rx",
-      "pmcid": "PMC13812357",
-      "title": "Early detection and ultrasound-assisted diagnosis of irrigation fluid extravasation in a conscious patient undergoing arthroscopic rotator cuff repair under interscalene brachial plexus block: a case report",
-      "authors": "Lim JA, Lee YH, Kong M, Kim J.",
-      "date": "2026-11-13",
-      "modality": "RX",
-      "label": "Figure 4",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13812357.1/fmed-13-1931553-g004.webp",
-      "caption": "Longitudinal radiographic changes following irrigation fluid extravasation. (A) Preoperative posteroanterior chest radiograph showing no acute cardiopulmonary abnormalities. (B) Anteroposterior chest radiograph obtained in the semi-Fowler position using a portable x-ray machine 1 h after irrigation fluid extravasation demonstrating newly developed opacity over the right hemithorax involving the chest wall region, which is suggestive of extrathoracic fluid infiltration, with preserved lung parenchyma being observed. (C) Posteroanterior chest radiograph obtained in the upright position 3 h after the incident, which shows partial resolution of the right-sided thoracic opacity. (D) Posteroanterior chest radiograph obtained in the upright position 20 h after the incident demonstrating near-complete resolution of the opacity, which is consistent with resorption of the extravasated irrigation fluid.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13812357/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Detecção precoce e diagnóstico assistido por ultrassom de extravasamento de fluido de irrigação em um paciente consciente submetido a reparo de manguito rotador artroscópico sob bloqueio interescaleno do plexo braquial: um relatório de caso",
-        "caption": "Mudanças radiográficas longas após extravasamento de fluido de irrigação. (A) Radiografia de tórax posteroanterior pré-operatória que não mostra anormalidades cardiopulmonares agudas. (B) Radiografia torácica anteroposterior obtida na posição semi-Fowler usando uma máquina de raios-x portátil 1 h após extravasamento de fluido de irrigação demonstrando opacidade recém-desenvolvida sobre a hemithorax direita envolvendo a região da parede torácica, que é sugestiva de infiltração de fluido extratorácico, com parênquima pulmonar preservada sendo observada. (C) Radiografia torácica posterior obtida na posição vertical 3 h após o incidente, o que mostra resolução parcial da opacidade thoracic do lado direito. (D) Radiografia posterior obtida na posição vertical 20 h após o incidente demonstrando resolução quase completa da opacidade, o que é consistente com a reabsorção do fluido de irrigação extravasado."
       }
     }
   ]
