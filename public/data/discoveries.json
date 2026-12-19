@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-18T15:44:58.545Z",
+  "lastChecked": "2026-12-19T14:58:30.390Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -121,6 +121,15 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
+      "id": "43204815",
+      "title": "Pearls & Oy-sters: Nonarteritic Anterior Ischemic Optic Neuropathy in a Young Woman With Bilateral Optic Disc Hamartomas and Neurofibromatosis Type 1.",
+      "date": "2027 Jan 12",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43204815/",
+      "authors": "Balas M, Felfeli T, Sundaram ANE",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
       "id": "43202116",
       "title": "Eosinophilic Pleural Effusion as an Uncommon Presenting Manifestation of Probable Eosinophilic Granulomatosis With Polyangiitis.",
       "date": "2027 Jan-Mar",
@@ -208,15 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43182611/",
       "authors": "Rivas RP, Paulino S, Díaz-Fuentes G",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43182589",
-      "title": "Calvarial tuberculosis with epidural and subgaleal extension in a patient with previously treated multidrug-resistant pulmonary tuberculosis: A case report.",
-      "date": "2027",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43182589/",
-      "authors": "Alsharef FK, Alaglan A, Alharbi A",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
