@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T15:55:19+00:00",
+  "checkedAt": "2026-12-19T15:08:02+00:00",
   "items": [
     {
       "id": "PMC13878395-rm",
@@ -16,6 +16,23 @@
       "translation": {
         "title": "Lágrimas Meniscais Laterais Deslocadas Bilaterais com Suspeita de Morfologia Discoide Subjacente: Uma Série de Casos de RM",
         "caption": "RM do joelho esquerdo do paciente 1 durante o seguimento após um ano mostrando a redemonstração da variante de rasgo do bucket-handle: (A) coronal T2 FS e (B) sagital PD FSPD: densidade de prótons; FS: supressão de gordura"
+      }
+    },
+    {
+      "id": "PMC13878942-rm",
+      "pmcid": "PMC13878942",
+      "title": "Aortic thrombus in a 60-year-old male caused by Takayasu arteritis: a case report",
+      "authors": "Marahrens B, Petrus D, Patschan D.",
+      "date": "2026-12-17",
+      "modality": "RM",
+      "label": "Fig. 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13878942.1/13256_2026_6921_Fig2_HTML.webp",
+      "caption": "T2-weighted MRI images of the thoracic (A, B) and abdominal (B, C). Aorta (arrow) with contrast agent (B, D) and without (A, C) showing thickening and contrast enhancement suggestive of vasculitis",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13878942/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Trombo aórtico em um homem de 60 anos causado por arterite Takayasu: um relato de caso",
+        "caption": "Imagens de ressonância magnética ponderadas em T2 do thoracic (A, B) e abdominal (B, C). Arta (seta) com agente de contraste (B, D) e sem (A, C) mostrando espessamento e realce de contraste sugestivo de vasculite"
       }
     },
     {
@@ -427,6 +444,23 @@
       }
     },
     {
+      "id": "PMC13885185-rx",
+      "pmcid": "PMC13885185",
+      "title": "Accidental aspiration of a dental object during dental implant placement requiring hospital-based surgical management: a case report",
+      "authors": "Chagas MLL, Silva LEA, Campos BM, Brandão AKL, Godoi DFC, Freires RA, Vianna TC, Sabbá ADCS.",
+      "date": "2026-12-11",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13885185.1/2317-6385-eins-24-eRC2341-gf01.webp",
+      "caption": "Radiographic images showing a foreign body in the right lung",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885185/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Aspiração acidental de um objeto dentário durante a colocação de implantes dentários exigindo tratamento cirúrgico hospitalar: um relatório de caso",
+        "caption": "Imagens radiográficas mostrando um corpo estranho no pulmão direito"
+      }
+    },
+    {
       "id": "PMC13862659-tc",
       "pmcid": "PMC13862659",
       "title": "Multifocal central nervous system lesions in Lyme neuroborreliosis",
@@ -509,23 +543,6 @@
       "translation": {
         "title": "Trombocitopenia provável induzida por teicoplanina após re-exposição em paciente idoso com urosepsia e osteomielite: um relatório de caso",
         "caption": "Radiografia anteroposterior do pé direito mostrando destruição óssea e reação perióstea envolvendo o terceiro metatarsal distal no coto de amputação (seta), levantando suspeita de osteomielite."
-      }
-    },
-    {
-      "id": "PMC13853199-rm",
-      "pmcid": "PMC13853199",
-      "title": "Probable Teicoplanin-Induced Thrombocytopenia Following Re-exposure in an Elderly Patient With Urosepsis and Osteomyelitis: A Case Report",
-      "authors": "Billah MM.",
-      "date": "2026-12-09",
-      "modality": "RM",
-      "label": "Figure 3",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13853199.1/cureus-0018-00000120942-i03.webp",
-      "caption": "Magnetic resonance imaging (MRI) of the right foot (short tau inversion recovery (STIR) sequence) showing post-amputation changes involving the third ray, with ill-defined inflammatory soft tissue and mild adjacent STIR hyperintensity extending into the distal residual third metatarsal shaft (arrow), consistent with early osteomyelitis.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13853199/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Trombocitopenia provável induzida por teicoplanina após re-exposição em paciente idoso com urosepsia e osteomielite: um relatório de caso",
-        "caption": "Ressonância magnética (RM) do pé direito (sequência curta de recuperação de inversão de tau (STIR)) mostrando alterações pós-amputação envolvendo o terceiro raio, com tecido inflamatório mal definido e hiperintensidade de STIR adjacente suave que se estende para o terceiro eixo metatarsal residual distal (seta), consistente com osteomielite precoce."
       }
     },
     {
@@ -798,23 +815,6 @@
       "translation": {
         "title": "Uma década após o trauma: uma hérnia pós-traumática crônica encarcerada como causa de abdómen agudo",
         "caption": "Radiografia de tórax Radiografia do tórax, vista anteroposterior. Ambos os campos pulmonares não mostram consolidações evidentes. A silhueta cardiomediatina parece preservada, sem pneumo-Historax ou derrame pleural significativo e sem sinais de pneumoperitônio nesta projeção."
-      }
-    },
-    {
-      "id": "PMC13771844-rx",
-      "pmcid": "PMC13771844",
-      "title": "Right Upper Lobe Pulmonary Edema Associated With Severe Mitral Regurgitation Mimicking Pneumonia: A Case Report",
-      "authors": "Dhakal S, Adhikari G, Yasmine N, Sharma M, Lamichhane B, Kamrani K.",
-      "date": "2026-11-16",
-      "modality": "RX",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13771844.1/CRRA-2026-2442311-g004.webp",
-      "caption": "Preoperative frontal chest radiograph demonstrating a right upper lobe opacity (arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13771844/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Edema pulmonar de lóbulo superior direito associado a regurgitação mitral grave, com apneumonia latente.",
-        "caption": "Radiografia frontal pré-operatória demonstrando opacidade do lobo superior direito."
       }
     }
   ]
