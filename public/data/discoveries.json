@@ -1,8 +1,17 @@
 {
-  "lastChecked": "2026-12-19T14:58:30.390Z",
+  "lastChecked": "2026-12-20T15:14:20.440Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43217106",
+      "title": "Recurrent catamenial pneumothorax in endometriosis managed without diaphragmatic repair or menopausal hormone therapy: a case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43217106/",
+      "authors": "Xu Y, Yao T, Liu J",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43201828",
       "title": "Recurrent myelin oligodendrocyte glycoprotein antibody-positive optic neuritis in a patient on immunosuppressive therapy for aplastic anemia.",
@@ -76,6 +85,51 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
+      "id": "43217032",
+      "title": "Exploring a common blind spot in trauma care: A case report and literature review of fat embolism syndrome.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43217032/",
+      "authors": "Elkhoury D, Garg R, Ahmed S",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43214650",
+      "title": "Staged hybrid repair of thoracic branch endoprosthesis infection and aortobronchial fistula caused by Coxiella burnetii.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43214650/",
+      "authors": "Yei K, Adler S, Gaffey A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43214637",
+      "title": "Spontaneous regression of popliteal artery cystic adventitial disease.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43214637/",
+      "authors": "Yano K, Hori Y, Sugita Y",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43214448",
+      "title": "Multiple perianal schwannomas complicated by or misdiagnosed as a suspected complex anal fistula: A case report.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43214448/",
+      "authors": "Chen S, Liang J, Liu C",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43214270",
+      "title": "Multiple brown tumors as the initial manifestation of an ectopic parathyroid adenoma: a diagnostic challenge.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43214270/",
+      "authors": "Li L, Xing H",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
       "id": "43208142",
       "title": "Refractory carcinoid syndrome caused by liver metastases of a pulmonary neuroendocrine tumor: A case report.",
       "date": "2027 Feb",
@@ -130,93 +184,39 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
-      "id": "43202116",
-      "title": "Eosinophilic Pleural Effusion as an Uncommon Presenting Manifestation of Probable Eosinophilic Granulomatosis With Polyangiitis.",
-      "date": "2027 Jan-Mar",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43202116/",
-      "authors": "Andreu Benito MT, Dotor Ruiz IM, Robledo Echarren T",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43201842",
-      "title": "When both cerebellar peduncles light up: Decoding bilateral ischemic infarcts in the posterior circulation.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201842/",
-      "authors": "Mansour MA, Wahid M, El Molla MAS",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43201832",
-      "title": "Parathyroid crisis associated with a hemorrhagic functional parathyroid cyst.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201832/",
-      "authors": "Paguio M, Bashar F, De Mattei L",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43201831",
-      "title": "Post-traumatic myositis ossificans mimicking infection and malignancy: A multimodal imaging case.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201831/",
-      "authors": "Foster M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43201822",
-      "title": "Clinical significance of 18F-choline uptake in thyroid nodules: implications for diagnosis and clinical management.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201822/",
-      "authors": "Sagnella A, Sarti F, Valerio L",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43201814",
-      "title": "When overgrowth limits overgrowth: coexistence of Sotos syndrome and pituitary gigantism.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201814/",
-      "authors": "Mourougavelou V, Detomas M, Le A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43201812",
-      "title": "Sacral Ewing sarcoma presenting as progressive radiculopathy: A case report.",
-      "date": "2027 Jan-Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201812/",
-      "authors": "Al Kiswani S, Zetawi M, Abdalrazeq H",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43201805",
-      "title": "Oncocytic lipoadenoma of the thyroid: expanding the clinicopathologic spectrum of thyroid lipomatous neoplasms.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201805/",
-      "authors": "Vashchenko M, Marshall D, Treitl D",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43195384",
-      "title": "Intrathoracic extramedullary hematopoiesis as the initial presentation of hereditary spherocytosis: A case report.",
+      "id": "43217450",
+      "title": "Pleural biphasic synovial sarcoma with myoid differentiation in a 4-year-Old child: A case report and brief review of literature.",
       "date": "2027",
       "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43195384/",
-      "authors": "Murillo-Baquero N, Peña-Pinzón YS, García-Sanabria EJ",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43217450/",
+      "authors": "Berhe BM, Gebremichael FW, Reta BK",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
-      "id": "43182611",
-      "title": "The Heart Under Pressure: A Case of Tuberculous Cardiac Tamponade.",
+      "id": "43217118",
+      "title": "Primary plasmablastic lymphoma of the urinary bladder: A rare case report with literature review and clinical insights.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43217118/",
+      "authors": "Wassie GH, Gebrehiwot FG, Salih MA",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43214809",
+      "title": "Emphysematous osteomyelitis with pelvic septic thrombophlebitis caused by Fusobacterium necrophorum: A case report of an atypical Lemierre-like syndrome.",
       "date": "2027",
       "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43182611/",
-      "authors": "Rivas RP, Paulino S, Díaz-Fuentes G",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43214809/",
+      "authors": "Tsai CH, Chu LP",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43214500",
+      "title": "Bilateral multifocal testicular epidermoid cysts in a prepubertal patient: Imaging, molecular characterization, and testis-sparing management: A case report.",
+      "date": "2027 Jan",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43214500/",
+      "authors": "Perkins M, Li K, Gitlin JS",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
