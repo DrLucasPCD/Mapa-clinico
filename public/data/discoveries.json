@@ -1,8 +1,125 @@
 {
-  "lastChecked": "2026-12-20T15:14:20.440Z",
+  "lastChecked": "2026-12-21T18:55:23.609Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43219755",
+      "title": "Isolated contrast enhancement of the right hypoglossal nerve mimicking brainstem ischemia: An MRI diagnosis of inflammatory hypoglossal neuropathy.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219755/",
+      "authors": "Zufall N, Neun T, Pham M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219732",
+      "title": "Live birth following therapeutic laparoscopic hemihysterectomy for unilateral adenomyosis in a unicervical bicornuate uterus: A case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219732/",
+      "authors": "Sekine M, Hata K, Rai E",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219706",
+      "title": "Delayed-onset traumatic carotid-cavernous fistula: Neurointerventional angiography unmasking a high-flow Barrow type A fistula two years postinjury.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219706/",
+      "authors": "Chauhan A, Laxmi S, Gupta K",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219699",
+      "title": "Pancake kidney with single ureter: A rare incidental diagnosis in an adult.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219699/",
+      "authors": "Adhikari J, Singh A, Baral A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219688",
+      "title": "Complete unilateral cerebellar agenesis in a minimally symptomatic adult: A multimodal imaging case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219688/",
+      "authors": "Wang Y, Xiong F, Wang H",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219684",
+      "title": "Symptomatic tibial tug lesion at the soleus origin in a patient with osteopoikilosis mimicking melorheostosis or parosteal osteosarcoma.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219684/",
+      "authors": "Slowik CP, Brien EW, Balzer BL",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219678",
+      "title": "Atypical distal peroneal tendon anatomy on ankle magnetic resonance imaging: Imaging findings and differential considerations.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219678/",
+      "authors": "Hashmi M, Pokle S, Saha D",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219675",
+      "title": "Invasive mucinous adenocarcinoma evolving from a 2-mm pleural-based solid nodule: A 55-month imaging evolution: A case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219675/",
+      "authors": "Lv P, Wang Q",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219673",
+      "title": "The spectrum of postprocedural CT findings after robotic-assisted bronchoscopic cryobiopsy of peripheral pulmonary nodules: A descriptive imaging series.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219673/",
+      "authors": "Kanchustambham V, Martin-Macintosh E, Panales P",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219646",
+      "title": "Primary angiosarcoma of the breast: A case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219646/",
+      "authors": "Woronko AE, Rahmatullah ZF, McGowan M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219641",
+      "title": "Transhepatic portosystemic shunt creation through a large varix after bypass surgery.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219641/",
+      "authors": "Patel AG, Patel IJ, Ozen M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219633",
+      "title": "A case of metaplastic breast carcinoma with osteosarcomatous differentiation.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219633/",
+      "authors": "Gibbons J, Tran J",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43219623",
+      "title": "Pneumocephalus in neonatal bacterial meningitis: A rare case diagnosed by radiography and mastoid window ultrasonography.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219623/",
+      "authors": "Zahedpasha R, Maghsoudlou F, Ghaemi Amiri A",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43217106",
       "title": "Recurrent catamenial pneumothorax in endometriosis managed without diaphragmatic repair or menopausal hormone therapy: a case report.",
@@ -85,138 +202,21 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
-      "id": "43217032",
-      "title": "Exploring a common blind spot in trauma care: A case report and literature review of fat embolism syndrome.",
+      "id": "43219705",
+      "title": "Major polytrauma after kite-surfing landing accident.",
       "date": "2027 Feb",
       "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43217032/",
-      "authors": "Elkhoury D, Garg R, Ahmed S",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219705/",
+      "authors": "Andresen JR, von Spreckelsen N, Humenberger M",
       "status": "Descoberta automática • ainda não revisada"
     },
     {
-      "id": "43214650",
-      "title": "Staged hybrid repair of thoracic branch endoprosthesis infection and aortobronchial fistula caused by Coxiella burnetii.",
+      "id": "43219682",
+      "title": "External carotid artery ligation for refractory post-tonsillectomy hemorrhage in a child: A case report from a resource-limited setting.",
       "date": "2027 Feb",
       "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43214650/",
-      "authors": "Yei K, Adler S, Gaffey A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43214637",
-      "title": "Spontaneous regression of popliteal artery cystic adventitial disease.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43214637/",
-      "authors": "Yano K, Hori Y, Sugita Y",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43214448",
-      "title": "Multiple perianal schwannomas complicated by or misdiagnosed as a suspected complex anal fistula: A case report.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43214448/",
-      "authors": "Chen S, Liang J, Liu C",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43214270",
-      "title": "Multiple brown tumors as the initial manifestation of an ectopic parathyroid adenoma: a diagnostic challenge.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43214270/",
-      "authors": "Li L, Xing H",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43208142",
-      "title": "Refractory carcinoid syndrome caused by liver metastases of a pulmonary neuroendocrine tumor: A case report.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43208142/",
-      "authors": "Fang X, Huang X, Tu R",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43202082",
-      "title": "Robotic-assisted thoracoscopic thoracic duct ligation for refractory massive bilateral chylothorax secondary to Gorham-Stout disease.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43202082/",
-      "authors": "Luna Vargas L, Munguia Canales DA, Chavez Mondragon E",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43106958",
-      "title": "Right axillary artery delivery of an iliac branch endoprosthesis for innominate bifurcation preservation during modified thoracic branch endoprosthesis total arch repair.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43106958/",
-      "authors": "King RW, Shaw B, Shi R",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43106862",
-      "title": "Spontaneous mycotic popliteal artery pseudoaneurysm following intravesical Bacillus Calmette-Guérin therapy.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43106862/",
-      "authors": "Tabesh A, Wong-On-Wing A, Pak A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43050871",
-      "title": "Granulomatous hepatitis following intravesical BCG: clinical insights from a favorable response to corticosteroid monotherapy.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43050871/",
-      "authors": "Shi W, Qian J, Wang G",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43204815",
-      "title": "Pearls & Oy-sters: Nonarteritic Anterior Ischemic Optic Neuropathy in a Young Woman With Bilateral Optic Disc Hamartomas and Neurofibromatosis Type 1.",
-      "date": "2027 Jan 12",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43204815/",
-      "authors": "Balas M, Felfeli T, Sundaram ANE",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43217450",
-      "title": "Pleural biphasic synovial sarcoma with myoid differentiation in a 4-year-Old child: A case report and brief review of literature.",
-      "date": "2027",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43217450/",
-      "authors": "Berhe BM, Gebremichael FW, Reta BK",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43217118",
-      "title": "Primary plasmablastic lymphoma of the urinary bladder: A rare case report with literature review and clinical insights.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43217118/",
-      "authors": "Wassie GH, Gebrehiwot FG, Salih MA",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43214809",
-      "title": "Emphysematous osteomyelitis with pelvic septic thrombophlebitis caused by Fusobacterium necrophorum: A case report of an atypical Lemierre-like syndrome.",
-      "date": "2027",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43214809/",
-      "authors": "Tsai CH, Chu LP",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43214500",
-      "title": "Bilateral multifocal testicular epidermoid cysts in a prepubertal patient: Imaging, molecular characterization, and testis-sparing management: A case report.",
-      "date": "2027 Jan",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43214500/",
-      "authors": "Perkins M, Li K, Gitlin JS",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43219682/",
+      "authors": "Al-Mahwiti M, Al-Athwari A, Al-Wesabi M",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
