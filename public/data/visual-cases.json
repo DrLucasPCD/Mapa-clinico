@@ -1,6 +1,74 @@
 {
-  "checkedAt": "2026-12-20T15:24:45+00:00",
+  "checkedAt": "2026-12-21T19:21:59+00:00",
   "items": [
+    {
+      "id": "PMC13887093-rx",
+      "pmcid": "PMC13887093",
+      "title": "Nonsurgical Endodontic Management of a Mandibular Second Molar Presenting a Separate Type A Radix Paramolaris and an Independent J-Shaped Lesion: A Case Report",
+      "authors": "Alhomrany RM.",
+      "date": "2026-12-19",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13887093.1/CRID-2026-9034084-g004.webp",
+      "caption": "Preoperative radiographs. (A) Preoperative periapical radiograph demonstrating a double periodontal ligament (PDL) space (yellow arrow), suggestive of the presence of two separate mesial roots. (B) Preoperative bitewing radiograph.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13887093/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Gestão endodôntica não cirúrgica de um segundo Molar Mandibular apresentando um Radix Paramolaris tipo A separado e uma Lesão independente em forma de J: um relatório de caso",
+        "caption": "Radiografias pré-operatórias. (A) Radiografia periapical pré-operatória demonstrando um duplo ligamento periodontal (PDL) espaço (seta amarela), sugestivo da presença de duas raízes mesiais separadas. (B) Radiografia de bitewing pré-operatória."
+      }
+    },
+    {
+      "id": "PMC13885402-tc",
+      "pmcid": "PMC13885402",
+      "title": "Complicated chronic pancreatitis presenting as malignant colonic stricture",
+      "authors": "Brite JE, Deutsch G, Polcino M.",
+      "date": "2026-12-18",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13885402.1/rjag1155f1.webp",
+      "caption": "CT abdomen pelvis 9/27/2024 : infiltrative soft tissue mass at the level of the splenic flexure measuring ~6.9 × 5.0 cm causing luminal narrowing/partial obstruction of the colon.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885402/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Pancreatite crônica complicada apresentando-se como estenose colônica maligna",
+        "caption": "TC pélvis do abdome 27/9/2024: Massa de tecido mole infiltrada no nível da flexão esplênica medindo  6,9  5,0 cm causando estreitamento luminal / obstrução parcial do cólon."
+      }
+    },
+    {
+      "id": "PMC13885193-usg",
+      "pmcid": "PMC13885193",
+      "title": "14-month-old boy with a rapidly enlarging mass in the right buccal space",
+      "authors": "Giacomo GD, Tavares LD, Ribeiro SPP, Filippi RZ, Netto GZ, Vince CSC, Cernea CR, Matos LL.",
+      "date": "2026-12-18",
+      "modality": "USG",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13885193.1/2317-6385-eins-24-eRC3058-gf01.webp",
+      "caption": "Ultrasonography of the right cheek at presentation. An elongated solid nodular lesion (blue arrow) is identified in the soft tissues of the right malar and perimandibular regions, lying close to the skin surface and extending into the parotid parenchyma (orange arrow)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885193/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Menino de 14 meses com uma massa em rápido crescimento no espaço bucal direito",
+        "caption": "Ultrassonografia da bochecha direita na apresentação. Uma lesão nodular sólida alongada (seta azul) é identificada nos tecidos moles das regiões malar e perimandibular direitas, situada perto da superfície da pele e se estendendo para a parótida parótido (setas laranjas)"
+      }
+    },
+    {
+      "id": "PMC13885193-rm",
+      "pmcid": "PMC13885193",
+      "title": "14-month-old boy with a rapidly enlarging mass in the right buccal space",
+      "authors": "Giacomo GD, Tavares LD, Ribeiro SPP, Filippi RZ, Netto GZ, Vince CSC, Cernea CR, Matos LL.",
+      "date": "2026-12-18",
+      "modality": "RM",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13885193.1/2317-6385-eins-24-eRC3058-gf02.webp",
+      "caption": "Magnetic resonance imaging of the face at presentation. The lesion (blue arrows) is centered in the right buccal space. (A) T1-weighted image showing intermediate signal intensity, similar to that of adjacent muscle. (B) Contrast-enhanced T1-weighted image demonstrating intense, homogeneous enhancement, consistent with a solid lesion. (C) T2-weighted image demonstrating intermediate signal intensity, distinct from fat and more closely resembling the parotid parenchyma (orange arrow) than adjacent muscle. (D) Coronal contrast-enhanced T1-weighted image demonstrating the lesion, its relationship to the superficial musculoaponeurotic system (SMAS), and the facial tail sign (yellow arrow)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885193/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Menino de 14 meses com uma massa em rápido crescimento no espaço bucal direito",
+        "caption": "Ressonância magnética do rosto na apresentação. A lesão (setas azuis) está centrada no espaço bucal direito. (A) Imagem ponderada em T1 mostrando intensidade de sinal intermediária, semelhante à do músculo adjacente. (B) Imagem ponderada em T1 demonstrando um realce intenso e homogêneo, consistente com uma lesão sólida. (C) Imagem ponderada em T2 demonstrando intensidade de sinal intermediária, distinta da gordura e mais parecida com a parótida parótido (seta laranja) do que com o músculo adjacente. (D) Imagem de contraste coronal com T1 demonstrando a lesão, sua relação com o sistema músculo-aponeurótico superficial (SMAS) e o sinal facial da cauda (seta amarela)"
+      }
+    },
     {
       "id": "PMC13878395-rm",
       "pmcid": "PMC13878395",
@@ -16,6 +84,74 @@
       "translation": {
         "title": "Lágrimas Meniscais Laterais Deslocadas Bilaterais com Suspeita de Morfologia Discoide Subjacente: Uma Série de Casos de RM",
         "caption": "RM do joelho esquerdo do paciente 1 durante o seguimento após um ano mostrando a redemonstração da variante de rasgo do bucket-handle: (A) coronal T2 FS e (B) sagital PD FSPD: densidade de prótons; FS: supressão de gordura"
+      }
+    },
+    {
+      "id": "PMC13882706-tc",
+      "pmcid": "PMC13882706",
+      "title": "Management of Steroid-Resistant Immune-Related Colitis Requiring Prolonged Interruption of Definitive Chemoradiotherapy for Cervical Cancer: A Case Report",
+      "authors": "Nonokawa Y, Kitai M, Asano K, Morita Y, Morimoto M, Konishi K.",
+      "date": "2026-12-17",
+      "modality": "TC",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13882706.1/CROM-2026-3974980-g002.webp",
+      "caption": "Diagnostic findings of immune‐related colitis during concurrent chemoradiotherapy. (A) Contrast‐enhanced computed tomography obtained at admission showing diffuse small‐bowel edema (arrowheads). (B) Colonoscopic findings showing edematous, friable mucosa without ulceration. (C) Histopathologic findings of the colonic mucosa showing inflammatory cell infiltration and crypt architectural distortion, consistent with immune‐related colitis (arrowheads).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13882706/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Gestão da colite relacionada ao immune resistente ao esteroide que requer interrupção prolongada da quimioterapia definitiva para câncer cervical: um relatório de caso",
+        "caption": "Achados diagnósticos de colite imune durante a quimiorradioterapia concomitante. (A) Tomografia computadorizada contrastante obtida na admissão mostrando edema difuso de pequenas esferas (setas). (B) Achados colonoscópicas mostrando edematomias, mucosa friável sem ulceração. (C) Achados histopatológicos da mucosa colônica mostrando infiltração de células inflamatórias e distorção arquitetônica de criptas, consistentes com colite relacionada ao sistema imunológico (setas)."
+      }
+    },
+    {
+      "id": "PMC13882533-tc",
+      "pmcid": "PMC13882533",
+      "title": "Acute Cerebellar Ataxia Following Anaerobic Bacteremia With Delayed Cerebellar Atrophy: A Case Report",
+      "authors": "Tsunogae M, Terayama K, Takahashi Y, Ueda M.",
+      "date": "2026-12-17",
+      "modality": "TC",
+      "label": "FIGURE 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13882533.1/CRNM-2026-2326664-g002.webp",
+      "caption": "Contrast‐enhanced neck computed tomography performed after intubation on admission (day 3) revealed a right peritonsillar abscess (white arrows) with internal gas formation (yellow arrow), enlargement of the right palatine tonsil (arrowheads), and inflammation extending from the nasopharynx to the larynx.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13882533/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Ataxia Cerebellar Aguda Após Bacteremia Anaeróbica Com Atraso da Atrofia Cerebelar: Um Relatório de Caso",
+        "caption": "A tomografia computadorizada do pescoço, realizada após a intubação na admissão (dia 3), revelou um abscesso peritonsilar direito (setas brancas) com formação interna de gás (seta amarela), aumento da amígdala palatina direita (cabeça de seta) e inflamação que se estende desde as naofaríngeas até as laringe."
+      }
+    },
+    {
+      "id": "PMC13882532-rx",
+      "pmcid": "PMC13882532",
+      "title": "Alveolar Ridge Preservation in a Compromised Extraction Socket Using an Open-Wound Approach and THERAVEX Technology: A Clinical Case Report",
+      "authors": "Alabood O, Alahmad A, Atari F, Alomari B.",
+      "date": "2026-12-17",
+      "modality": "RX",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13882532.1/CRID-2026-6317311-g004.webp",
+      "caption": "Follow‐up 8 months after delivery of the definitive implant‐supported crown, which was placed 3 months after implant placement. (A) Periapical radiograph showing crestal bone support adjacent to the implant. (B) Vestibular view of the definitive restoration and surrounding mucosa. (C) Occlusal view of the restoration. The radiographic comparison is qualitative; no standardized marginal bone change is quantified.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13882532/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Preservação de cume alveolar em um soquete de extração comprometido usando uma abordagem de ferida aberta e tecnologia THERAVEX: um relatório de caso clínico",
+        "caption": "Seguimento 8 meses após a entrega do implante definitivo coroa apoiada, que foi colocado 3 meses após colocação do implante. Radiografia periapical mostrando suporte ósseo crístico adjacente ao implante. (B) Vista vestibular da restauração definitiva e mucosa circundante. (C) Vista ocasional da restauração. A comparação radiográfica é qualitativa, nenhuma mudança de osso marginal padronizada é quantificada."
+      }
+    },
+    {
+      "id": "PMC13882036-tc",
+      "pmcid": "PMC13882036",
+      "title": "Hyperreninemic Hyperaldosteronism Presenting With Hypertension and Hypokalemia in a Woman with Tuberous Sclerosis Complex and Renal Angiomyolipomas: A Case Report and Critical Appraisal of Secondary Hypertension in Tuberous Sclerosis Complex",
+      "authors": "Sabanis N, Magaliou S, Zafeirouli V, Patrikalou E, Paschou E.",
+      "date": "2026-12-17",
+      "modality": "TC",
+      "label": "Figure 4",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13882036.1/cureus-0018-00000121358-i04.webp",
+      "caption": "Chest computed tomographyAxial high-resolution computed tomography of the chest (lung window) showing diffuse, uniformly distributed thin-walled lung cysts consistent with lymphangioleiomyomatosis (red arrows).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13882036/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Hiperaldosteronismo hiperreninêmico Apresentando Hipertensão e Hipocalemia em uma Mulher com Complexo de Esclerose Tuberosa e Angiomiolipomas Renais: Um Relatório de Caso e Avaliação Crítica de Hipertensão Secundária em Complexo de Esclerose tuberosa",
+        "caption": "Tomografia computadorizada do tóraxUma tomografia computadorizada de alta resolução do tórax (janela pulmonar) mostrando cistos pulmonares difusos, uniformemente distribuídos, de paredes finas, consistentes com linfangioleiomiomatose (setas vermelhas)."
       }
     },
     {
@@ -512,23 +648,6 @@
       }
     },
     {
-      "id": "PMC13853408-rm",
-      "pmcid": "PMC13853408",
-      "title": "Aberrant Transobturator Tape Presenting as a Recurrent Fistulised Groin Abscess: A Case Report",
-      "authors": "Sönmez SZ, Özdeş EK, Danacı D.",
-      "date": "2026-12-10",
-      "modality": "RM",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13853408.1/CRIU-2026-3070656-g002.webp",
-      "caption": "(A) Contrast‐enhanced T1‐weighted axial magnetic resonance images acquired in July 2014. An enhancing lesion is seen in the right groin (arrows). (B) T2‐weighted axial magnetic resonance images acquired in August 2014 as a separate examination. A hypointense focus consistent with foreign material is seen in the right proximal thigh (arrow) together with a hyperintense inflammatory tract at the same level (arrowheads).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13853408/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Fita Transobturadora Aberrante Apresentando como um Abscesso de Groin Fistulizado Recorrente: Um Relatório de Caso",
-        "caption": "(A) Contrastenhanced T1imagens de ressonância magnética axial ponderadas adquiridas em julho de 2014. Uma lesão de reforço é vista na virilha direita (setas). (B) T2 - imagens de ressonância magnética axial ponderadas adquiridas em agosto de 2014 como um exame separado. Um foco hipointenso consistente com material estranho é visto na coxa proximal direita (seta) juntamente com um trato inflamatório hiperintensa no mesmo nível (setas)."
-      }
-    },
-    {
       "id": "PMC13853199-rx",
       "pmcid": "PMC13853199",
       "title": "Probable Teicoplanin-Induced Thrombocytopenia Following Re-exposure in an Elderly Patient With Urosepsis and Osteomyelitis: A Case Report",
@@ -543,23 +662,6 @@
       "translation": {
         "title": "Trombocitopenia provável induzida por teicoplanina após re-exposição em paciente idoso com urosepsia e osteomielite: um relatório de caso",
         "caption": "Radiografia anteroposterior do pé direito mostrando destruição óssea e reação perióstea envolvendo o terceiro metatarsal distal no coto de amputação (seta), levantando suspeita de osteomielite."
-      }
-    },
-    {
-      "id": "PMC13852879-tc",
-      "pmcid": "PMC13852879",
-      "title": "Laparoscopic Ureterolysis With Intraperitonealization of the Ureter for Ureterosciatic Hernia Without Mesh: A Case Report",
-      "authors": "Hirao Y, Kobayashi K, Nishikawa Z, Nishida M, Kubota S, Nagasawa M, Wada A, Yamanaka K, Yoshida T, Kageyama S.",
-      "date": "2026-12-09",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13852879.1/CRIU-2026-8513941-g003.webp",
-      "caption": "Noncontrast CT image revealed a left hydronephrosis ([A] axial image, [B] coronal image) and dilated left ureter ([C] axial image, [D] coronal image) with herniation of the ureter into the sciatic foramen (yellow arrowheads).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13852879/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Ureterolise laparoscópica com intraperitonealização do ureter para hérnia ureterosciatica sem malha: um relatório de caso",
-        "caption": "A imagem não contraste do TC revelou uma hidronefrose esquerda (imagem axial, imagem coronal) e um ureter esquerdo dilatado (imagem Axial, Imagem coronal D) com herniação do urete para o marepin ciático (setas amarelas)."
       }
     },
     {
@@ -580,54 +682,20 @@
       }
     },
     {
-      "id": "PMC13850956-tc",
-      "pmcid": "PMC13850956",
-      "title": "Bridge-to-surgery colonic stenting and curative-intent laparoscopic colectomy in a 104-year-old woman: a case report",
-      "authors": "Nishimori H, Hirama T, Sawada T, Miura H, Ohno K, Kashiwagi K, Kihara C, Okada K, Yajima T, Hata F.",
-      "date": "2026-12-09",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13850956.1/rjag1137f1.webp",
-      "caption": "(a) Abdominal CT on admission showing marked dilatation from the small intestine to the descending colon (arrow) and partial pneumatosis intestinalis (arrowhead). No free air, portal venous gas, or poor bowel-wall enhancement suggesting perforation or transmural ischemia was observed. (b) Obstructive sigmoid colon cancer was diagnosed (arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850956/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Antecedentes coltomia colônica de ponte para cirurgia e colectomia laparoscópica de intenção curativa em uma mulher de 104 anos: um relatório de caso",
-        "caption": "(a) TC abdominal na admissão mostrando dilatação marcada do intestino delgado para o cólon descendente (seta) e pneumatose intestinal parcial (sega). Nenhum ar livre, gás venoso portal, ou má melhora da parede intestinal sugerindo perfuração ou isquemia transmural foi observada. (b) O câncer de cólon sigmoide obstrutivo foi diagnosticado (seta)."
-      }
-    },
-    {
-      "id": "PMC13850728-tc",
-      "pmcid": "PMC13850728",
-      "title": "Weston-Hurst Syndrome: A Case Report and Literature Review",
-      "authors": "Rodrigues M, Ferreira AS, Guimaraes S, Dias C, Monteiro E.",
-      "date": "2026-12-09",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13850728.1/cureus-0018-00000120933-i01.webp",
-      "caption": "Brain computed tomography showing an inflammatory versus infiltrative versus infectious lesion in the brainstem (arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850728/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Síndrome de Weston-Hurst: um relatório de caso e revisão de literatura",
-        "caption": "Tomografia computadorizada cerebral mostrando lesão inflamatória versus infiltrativa versus infecciosa no tronco cerebral (seta)."
-      }
-    },
-    {
-      "id": "PMC13865099-tc",
-      "pmcid": "PMC13865099",
-      "title": "Ectopic Salivary Gland of the Larynx: A Case Report and Literature Review",
-      "authors": "Aldojan MA, Alkheder A, Al-Ghabra Y, Alfaraj MB.",
+      "id": "PMC13882982-usg",
+      "pmcid": "PMC13882982",
+      "title": "Human subcutaneous dirofilariasis in Nepal: A case report",
+      "authors": "Shrestha N, Kunwar S, Shrestha ARS, Khadka A, Kc SR, Regmi P, Rai K.",
       "date": "2026-12-08",
-      "modality": "TC",
-      "label": "Figure 1.",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13865099.1/10.1177_11795476261516925-fig1.webp",
-      "caption": "Contrast-enhanced CT showing a well-defined, homogeneously enhancing supraglottic mass extending into the retropharyngeal space and causing posterior pharyngeal wall compression",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13865099/",
+      "modality": "USG",
+      "label": "Fig. 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13882982.1/gr1.webp",
+      "caption": "Ultrasound image depicting anechoic cystic lesion with intracystic parasite (yellow arrow) appearing as 2 tram track parallel linear echogenic structure.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13882982/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Ectópica Salivary Glândula dos Larynx: Um Relatório de Caso e Revisão de Literatura",
-        "caption": "TC com contrastes que mostram uma massa supraglótica bem definida, que aumenta homogeneamente, se estendendo para o espaço retrofaríngeo e causando compressão posterior da parede faríngea"
+        "title": "Dirofilaria subcutâneo humana no Nepal: um relatório de caso",
+        "caption": "Imagem ultra-som representando lesão cística anecoica com parasita intracístico (seta amarela) aparecendo como estrutura ecogênica linear paralela de 2 vias de bonde."
       }
     },
     {
@@ -665,23 +733,6 @@
       }
     },
     {
-      "id": "PMC13840656-usg",
-      "pmcid": "PMC13840656",
-      "title": "Pediatric Soft-Tissue Sarcoma With a Novel NPHP3::BRAF Fusion Mimicking Fibrous Hamartoma of Infancy: A Case Report",
-      "authors": "Alrabah F, Jawadi A, Alamri N, Khdary H, Alogayyel N, Aldakhil M, Almanea AK, Alshammari N.",
-      "date": "2026-12-06",
-      "modality": "USG",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840656.1/cureus-0018-00000120761-i01.webp",
-      "caption": "Ultrasonography of the left leg subcutaneous lesion.⁠ ⁠Longitudinal grayscale image of the anterior aspect of the left leg showing an irregular, heterogeneous subcutaneous lesion (yellow arrows), measuring approximately 4.5 × 0.7 × 2.7 cm and extending along the length of the leg.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840656/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Sarcoma de tecido mole pediátrico com um romance NPHP3::BRAF Fusão mimando Fibrous Hamartoma de Infância: Um relatório de caso",
-        "caption": "Ultrassonografia da lesão subcutânea da perna esquerda. Imagem em escala de cinza longitudinal do aspecto anterior da perna esquerda mostrando uma lesão subcutânea irregular e heterogênea (setas amarelas), medindo aproximadamente 4,5  0,7  2,7 cm e estendendo-se ao longo do comprimento da perna."
-      }
-    },
-    {
       "id": "PMC13839317-rx",
       "pmcid": "PMC13839317",
       "title": "Management of Periodontal Abscess Through the Use of a Collagen Hydrogel: A Case Report",
@@ -696,23 +747,6 @@
       "translation": {
         "title": "Gestão do Abscesso Periodontal através do uso de um Collagen Hydrogel: Um relatório de caso",
         "caption": "Condição radiográfica de 1,6 após 3 meses do início do estudo."
-      }
-    },
-    {
-      "id": "PMC13840296-usg",
-      "pmcid": "PMC13840296",
-      "title": "Pulsed Radiofrequency Neuromodulation of the Anterior Interosseous Nerve for Pain Control in Trapeziometacarpal Osteoarthritis: A Case Report",
-      "authors": "Menezes I, Meixedo S, Cancela B, Dinis C, Carvalho JL.",
-      "date": "2026-12-04",
-      "modality": "USG",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13840296.1/cureus-0018-00000120702-i02.webp",
-      "caption": "Sonographic imaging of the anterior interosseous nerve (AIN) in the left forearm, transverse plane, from its origin in the proximal forearm (A), through the mid-forearm (B), to the distal forearm deep to the PQ muscle (C), coursing along the volar surface of the interosseous membraneMN: Median nerve; FPL: Flexor pollicis longus; FDP: Flexor digitorum profundus; PQ: Pronator quadratus; A: Anterior interosseous artery.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13840296/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Neuromodulação de radiofrequência pulsada do nervo interósseo anterior para controle da dor em Trapeziometacarpal Osteoartrite: Um relatório de caso",
-        "caption": "Imagem ultrassonográfica do nervo interósseo anterior (AIN) no antebraço esquerdo, plano transversal, desde a sua origem no antebraço proximal (A), até o antebraço médio (B), até ao antebraço distal profundo até o músculo PQ (C), coursing ao longo da superfície volar da membrana interóssima (MN): nervo mediano; FPL: flexor pollicis longus; FDP: léxor."
       }
     },
     {
@@ -781,40 +815,6 @@
       "translation": {
         "title": "Instabilidade escafolunada pós-traumática: achados de imagem multimodalidade e correlação cirúrgica - um relatório de caso",
         "caption": "Radiografias convencionais comparativas de ambos os pulsos demonstrando aumento do intervalo escafolunado no lado esquerdo sintomático em relação ao pulso contralateral, consistente com a dicórnia escapholunada."
-      }
-    },
-    {
-      "id": "PMC13784808-rx",
-      "pmcid": "PMC13784808",
-      "title": "An Elusive Diagnosis: Miliary Tuberculosis With Initially Negative Diagnostic Tests",
-      "authors": "Khan MZ, Anwar A.",
-      "date": "2026-11-19",
-      "modality": "RX",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13784808.1/cureus-0018-00000119966-i01.webp",
-      "caption": "Chest radiographHilar prominences visible on the left side of the X-ray.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13784808/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Um diagnóstico elusivo: Tuberculosis miliares com testes diagnósticos inicialmente negativos",
-        "caption": "Radiografia do peitoProeminências de hilar visíveis no lado esquerdo do raio-X."
-      }
-    },
-    {
-      "id": "PMC13876289-rx",
-      "pmcid": "PMC13876289",
-      "title": "A Decade After the Trauma: An Incarcerated Chronic Post-traumatic Diaphragmatic Hernia as a Cause of Acute Abdomen",
-      "authors": "Castro Mendoza AM, Zapata Vega JA.",
-      "date": "2026-11-16",
-      "modality": "RX",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876289.1/cureus-0018-00000119744-i01.webp",
-      "caption": "Chest radiographChest radiograph, anteroposterior view. Both lung fields show no evident consolidations. The cardiomediastinal silhouette appears preserved, with no pneumothorax or significant pleural effusion and no signs of pneumoperitoneum in this projection.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876289/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Uma década após o trauma: uma hérnia pós-traumática crônica encarcerada como causa de abdómen agudo",
-        "caption": "Radiografia de tórax Radiografia do tórax, vista anteroposterior. Ambos os campos pulmonares não mostram consolidações evidentes. A silhueta cardiomediatina parece preservada, sem pneumo-Historax ou derrame pleural significativo e sem sinais de pneumoperitônio nesta projeção."
       }
     }
   ]
