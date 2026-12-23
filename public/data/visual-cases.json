@@ -1,6 +1,74 @@
 {
-  "checkedAt": "2026-12-22T17:07:43+00:00",
+  "checkedAt": "2026-12-23T16:49:30+00:00",
   "items": [
+    {
+      "id": "PMC13893346-usg",
+      "pmcid": "PMC13893346",
+      "title": "Percutaneous Treatment of a Long Thrombotic Right Coronary Artery Aneurysm Presenting With Recurrent ST-Segment Elevation Myocardial Infarction Using a Drug-Eluting Stent Scaffold and Overlapping Covered Stents",
+      "authors": "Rajab M, Jackson M, Muir DF, Jabbar A.",
+      "date": "2026-12-21",
+      "modality": "USG",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13893346.1/cureus-0018-00000121529-i03.webp",
+      "caption": "IVUS assessment of the proximal reference vessel diameterThe yellow measurement line demonstrates an external elastic membrane (EEM-to-EEM) diameter of 6.00 mm.IVUS: intravascular ultrasound; EEM: external elastic membrane.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13893346/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Tratamento percutâneo de um aneurisma coronário de artéria direita trombótica longa apresentando infarto miocárdico de elevação de ST recorrente usando um andaime de stent de eluição de drogas e revestimento de stents cobertos",
+        "caption": "Avaliação IVUS do diâmetro proximal do vaso de referênciaA linha de medição amarela demonstra um diâmetro externo de membrana elástica (EEM-para-EEM) de 6,00 mm. IVUS: ultra-som intravascular; EEM: membrana elástica externa."
+      }
+    },
+    {
+      "id": "PMC13893068-tc",
+      "pmcid": "PMC13893068",
+      "title": "Pulmonary Cryptococcosis Mimicking Malignancy in a Patient With Myelofibrosis Receiving Momelotinib: A Case Report",
+      "authors": "Maruthamuthu VK, Abid M.",
+      "date": "2026-12-21",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13893068.1/cureus-0018-00000121522-i01.webp",
+      "caption": "CT Chest Demonstrating a Right Lower Lobe Pulmonary NoduleContrast-enhanced CT of the chest demonstrated a new 18-mm pulmonary nodule in the right lower lobe (yellow arrow), initially raising suspicion of primary pulmonary malignancy or metastatic disease.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13893068/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Criptococose pulmonar que mimetiza a malignidade em um paciente com mielofibrose que recebe Momelotinib: um relatório de caso",
+        "caption": "O tórax que demostra um nódulo pulmonar do lobo inferior direito, o TC do tórax, mostrou um novo nódulo pulmonar de 18 mm no lobo inferior esquerdo (seta amarela), inicialmente levantando suspeitas de malignidade pulmonar primária ou doença metastática."
+      }
+    },
+    {
+      "id": "PMC13889108-tc",
+      "pmcid": "PMC13889108",
+      "title": "Cone-Beam Computed Tomography-Guided Diagnosis and Surgical Management of a Horizontally Impacted Ectopic Maxillary Second Premolar by the Tooth-Split Odontotomy Technique",
+      "authors": "Chinnakutti S, Rajaram Mohan K, Saravanan S, Sengottaiyan A, Fenn S.",
+      "date": "2026-12-21",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13889108.1/cureus-0018-00000120005-i01.webp",
+      "caption": "A) Cone-beam computed tomography (CBCT) volumetric acquisition image. B) Panoramic mode CBCT image. C) Serial cross-sectional views revealed a horizontally impacted ectopic left maxillary second premolar at a distance of 8 mm from the floor of the left maxillary sinus. The width of the alveolar crest below the ectopic impacted left maxillary second premolar was 8.5 mm, above the ectopic impacted left maxillary second premolar was 8.0 mm, and 9.3 mm from an imaginary line passing perpendicularly to the long axis of the impacted ectopic left maxillary second premolar.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13889108/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Diagnóstico e tratamento cirúrgico de um segundo pré-molar maxilar ectópico com impacto horizontal pela técnica de odontotomia de dentes",
+        "caption": "A) Tomografia computadorizada por feixe de cone (CBCT) imagem de aquisição volumétrica. B) Imagem de CBCT em modo panorâmico. C) As visões transversais em série revelaram um segundo pré-molar maxilar esquerdo ectópico horizontalmente impactado a uma distância de 8 mm do assoalho do seio maxilar direito. A largura da crista alveolar abaixo do segundo pré-molar maxilar esquerdo impactado ectópico foi de 8,5 mm, acima do segundo premolar máximo esquerdo impactada ectópica foi de 8,0 mm, e 9,3 mm de uma linha imaginária que passa perpendicularmente ao eixo longo do segundo prematuro maxilar maxinal esquerdo ecótico impactado."
+      }
+    },
+    {
+      "id": "PMC13888813-tc",
+      "pmcid": "PMC13888813",
+      "title": "Three-Dimensional Radiological Evaluation of Central Ossifying Fibroma in the Mandible by Cone Beam Computed Tomography: A Report of a Rare Case",
+      "authors": "Gowda Venkatesha R, Rajaram Mohan K, Sridharrao V, Fenn S, Rathan R.",
+      "date": "2026-12-21",
+      "modality": "TC",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13888813.1/cureus-0018-00000119982-i03.webp",
+      "caption": "Cone-beam computed tomography (CBCT) Axial section revealed 41.5 mm x 31.6 mm expansile lesion involving anterior mandible containing radiopaque flecks of calcifications (yellow arrow).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13888813/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Avaliação Radiológica Tridimensional de Fibroma Ossificante Central na Mandibula por Tomografia Computada por Feixe de Cone: Um Relatório de um Caso Raro",
+        "caption": "A tomografia computadorizada por feixe de cone (CBCT) A seção de uma coluna revelou lesão expansiva de 41,5 mm x 31,6 mm envolvendo mandíbula anterior contendo flecks radiopacos de calcificações (seta amarela)."
+      }
+    },
     {
       "id": "PMC13887093-rx",
       "pmcid": "PMC13887093",
@@ -169,6 +237,23 @@
       "translation": {
         "title": "Trombo aórtico em um homem de 60 anos causado por arterite Takayasu: um relato de caso",
         "caption": "Imagens de ressonância magnética ponderadas em T2 do thoracic (A, B) e abdominal (B, C). Arta (seta) com agente de contraste (B, D) e sem (A, C) mostrando espessamento e realce de contraste sugestivo de vasculite"
+      }
+    },
+    {
+      "id": "PMC13889504-tc",
+      "pmcid": "PMC13889504",
+      "title": "Severe Deformation of Covered Stents in the Abdominal Aorta and Iliac Arteries due to Self-Abdominal Massage",
+      "authors": "Kaigakura N, Fujimura N, Hayashi H, Hayashi K, Obara H, Matsuda S.",
+      "date": "2026-12-16",
+      "modality": "TC",
+      "label": "Fig. 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13889504.1/avd-19-1-26-00155-g001.webp",
+      "caption": "(A) CTA revealed dissecting stenosis of the abdominal aorta. (B) CTA revealed occlusion of the right CIA, and stenosis of the left CIA. (C) Final angiography showed good stent expansion and satisfactory blood flow with covered endovascular reconstruction of the aortic bifurcation technique using Viabahn VBX stent-grafts (W. L. Gore & Associates, Flagstaff, AZ, USA). CTA, computed tomography angiography; CIA, common iliac artery",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13889504/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Deformação severa de stents cobertos na artéria abdominal e na artéria ilíaca devido à massagem auto-abdominal",
+        "caption": "(A) CTA revelou dissecação estenose da ponta abdominal. (B) CTA revelou oclusão da CIA direita, e estenose da CIA esquerda. (C) A angiografia final mostrou boa expansão do stent e fluxo sanguíneo satisfatório com reconstrução endovascular coberta da técnica de bifurcação aórtica utilizando stent-enxerto Viabahn VBX (W. L. Gore & Associates, Flagstaff, AZ, EUA. CTA, tomografia computadorizada, CIA, artéria ilíaca comum"
       }
     },
     {
@@ -444,23 +529,6 @@
       }
     },
     {
-      "id": "PMC13864810-tc",
-      "pmcid": "PMC13864810",
-      "title": "Case Report: Bedside thoracic ultrasound as a diagnostic clue to costal osteochondroma in persistent pneumothorax",
-      "authors": "Ferrara A, Polistina G, Annunziata A, Cauteruccio R, Cicalese M, Rega R, Valentino M, Di Somma C, Gaglione G, Gaglione P, Fiorentino G.",
-      "date": "2026-12-15",
-      "modality": "TC",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13864810.1/fmed-13-1980671-g002.webp",
-      "caption": "Intraoperative findings and thoracoscopic resection of the costal exostosis. (A) Thoracoscopic view of the pedunculated intrathoracic exostosis arising from the left fifth rib and projecting into the pleural cavity. In this projection the lesion appears rounded; its curved profile was characterized on CT (Figures 1C–E). (B) Positioning of the endoscopic rib cutter at the base of the lesion. (C) Appearance of the resection site after the exostosis had been divided flush with the parietal surface.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13864810/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Relatório de caso: ultrassonografia de Bedside thoracic como uma pista diagnóstica para osteocondroma costal em pneumothorax persistente",
-        "caption": "Achados intraoperatórios e ressecção thoracoscópica da exostose costal. (A) Visão toracoscópica da exostose intratorácica pediculada, decorrente da quinta costela esquerda e projetando-se na cavidade pleural. Nesta projeção a lesão aparece arredondada, seu perfil curvo foi caracterizado na TC (Figuras 1CE). (B) Posicionamento do cortador de costela endoscópico na base da lesão. (C) A aparência do local de ressecção após a exostose tinha sido dividida flush com a superfície parietal."
-      }
-    },
-    {
       "id": "PMC13870649-usg",
       "pmcid": "PMC13870649",
       "title": "Breakthrough Neuropathic Pain After Median Nerve Release: Management With Ultrasound-Guided Stellate Ganglion Block and Opioid-Sparing Multimodal Analgesia (Dexmedetomidine-Ketamine-Lidocaine): A Case Report",
@@ -475,23 +543,6 @@
       "translation": {
         "title": "A dor neuropática revolucionária após liberação do nervo mediano: Gestão com bloqueio de gânglios estelares guiados por ultrassom e analgesia multimodal poupadora de opioides (Dexmedetomidina-Ketamina-Lidocaína): um relatório de caso",
         "caption": "Ultra-som guiado pela direita, bloqueio de gânglios através da aproximação lateral do avião. V: veia jugular direita, artéria carótida, lobo da tireoide direita, ponta da agulha visualizada no avião, sob bainha carócida em direção a longus colli. Lc: músculo longo da colli."
-      }
-    },
-    {
-      "id": "PMC13870536-tc",
-      "pmcid": "PMC13870536",
-      "title": "Long-Term Disease Control Following Moderately Hypofractionated Thoracic Radiotherapy and Chemoimmunotherapy in Metastatic Nonsmall Cell Lung Cancer With Bulky Mediastinal Disease: A Case Report",
-      "authors": "Honda M, Abe E, Kihara R, Yamamoto S, Kaidu M, Ishikawa H.",
-      "date": "2026-12-14",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13870536.1/CROM-2026-8554536-g005.webp",
-      "caption": "Clinical and radiologic findings at presentation. (A) Dilated superficial veins over the chest and abdomen caused by collateral venous circulation secondary to complete superior vena cava occlusion (SVCO). (B) Contrast‐enhanced computed tomography (CT) demonstrating a right upper lobe tumor and bulky mediastinal lymphadenopathy forming a confluent mass (arrow). Direct invasion of the mediastinum by the primary tumor could not be reliably distinguished from mediastinal nodal involvement. (C) Severe narrowing of the right main bronchus caused by the adjacent mediastinal mass (arrow), with concomitant complete superior vena cava occlusion. (D) Extensive collateral venous circulation through the vertebral venous plexus, internal thoracic veins, and abdominal venous pathways (arrows). (E) Left adrenal lesion considered clinically metastatic (arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870536/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Controle de Doenças a Longo Prazo Seguindo Radioterapia Thoracic Moderadamente Hipofracionada e Quimioimunoterapia em Câncer de Pulmão de Células Não Pequenas Metastáticas com Doença Mediastinal Bulky: Um Relatório de Caso",
-        "caption": "Achados clínicos e radiológicos na apresentação. (A) veias superficiais dilatadas sobre o peito e o abdômen causadas por circulação venosa colateral secundária à oclusão completa superior de vena cava (SVCO). (B) tomografia computadorizada (TC) demonstrando um tumor do lobo superior direito e linfadenopatia mediastinal volumosa formando uma massa confluente (seta). A invasão direta do mediastino pelo tumor primário não pode ser distinguida de forma confiável do envolvimento nodal mediastinal. (C) O estreitamento severo do brônquio principal direito causado pela massa mediastinal adjacente (seta), com a oclusão concomitante de vena superior. (D) extensa circulação venosa colateral através do plexo venoso da coluna vertebral, veias thoracic internas e vias venosas abdominais (setas). (E) Lesão adrenal esquerda considerada clinicamente metastática (seta)."
       }
     },
     {
@@ -529,6 +580,57 @@
       }
     },
     {
+      "id": "PMC13889411-usg",
+      "pmcid": "PMC13889411",
+      "title": "Clockwise whirlpool sign in a preterm neonate: Real-time color Doppler diagnosis of a three-turn midgut volvulus-A case report",
+      "authors": "Belharty A, Daouad K, Nouali HE, Boui M.",
+      "date": "2026-12-12",
+      "modality": "USG",
+      "label": "Fig. 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13889411.1/gr1.webp",
+      "caption": "Transverse color Doppler ultrasonography demonstrates reversal an abnormal SMA–SMV relationship, with the superior mesenteric artery (orange arrow) located to the right of the superior mesenteric vein (blue arrow). The abdominal aorta is indicated by the red arrow.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13889411/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Sinal de redemoinho no sentido horário em um recém-nascido prematuro: diagnóstico de Doppler colorido em tempo real de um relatório de caso de volulus de três voltas.",
+        "caption": "A ultrassonografia Doppler de cor transversal demonstra reversão de uma relação SMA-SMV anormal, com a artéria mesentérica superior (seta laranja) localizada à direita da veia mesentária superior ( seta azul). A narda abdominal é indicada pela seta vermelha."
+      }
+    },
+    {
+      "id": "PMC13889400-rx",
+      "pmcid": "PMC13889400",
+      "title": "Post-traumatic left diaphragmatic hernia following blunt trauma: A case report",
+      "authors": "El Azouzi M, Messaoud O, Labbi Z, Allioui S, Badda I, Houssaini ZI, Jroundi L, El Aoufir O.",
+      "date": "2026-12-12",
+      "modality": "RX",
+      "label": "Fig. 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13889400.1/gr1.webp",
+      "caption": "Chest X-ray in frontal view showing a left basal air-filled structure consistent with an intrathoracic gastric bubble (yellow arrow).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13889400/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Hernia diafragmática esquerda pós-traumática após traumatismos graves: um relatório de caso",
+        "caption": "Raio-X do tórax em vista frontal mostrando uma estrutura de ar basal esquerda consistente com uma bolha gástrica intratóracica (seta amarela)."
+      }
+    },
+    {
+      "id": "PMC13889388-usg",
+      "pmcid": "PMC13889388",
+      "title": "Pneumocephalus in neonatal bacterial meningitis: A rare case diagnosed by radiography and mastoid window ultrasonography",
+      "authors": "Zahedpasha R, Maghsoudlou F, Ghaemi Amiri A, Alaee E, Shahali Ramsheh M.",
+      "date": "2026-12-12",
+      "modality": "USG",
+      "label": "Fig. 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13889388.1/gr3.webp",
+      "caption": "(A-C) Cranial ultrasonography was performed using a small-footprint probe positioned posteriorly, utilizing the mastoid window. The orange arrows indicate multiple diffusely distributed hyperechoic foci within the intracranial space. Some foci show posterior reverberation artifact (comet-tail appearance), best seen in B. The findings are consistent with the presence of intracranial air collection, compatible with pneumocephalus.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13889388/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Pneumocephalus em meningite bacteriana neonatal: um caso raro diagnosticado por radiografia e ultrassonografia de janela de mastóide",
+        "caption": "A ultrassonografia craniana foi realizada usando uma sonda de pequeno diâmetro posicionada posteriormente, utilizando a janela do mastóide. As setas laranjas indicam múltiplos focos hiperecoicos distribuídos difusamente dentro do espaço intracraniano. Alguns focos mostram artefato de retroversão (aparência de cauda de cometa), melhor visto em B. Os resultados são consistentes com a presença de coleta de ar intracraniana, compatível com pneumocephalus."
+      }
+    },
+    {
       "id": "PMC13863446-rm",
       "pmcid": "PMC13863446",
       "title": "Ovarian Torsion at 20 Weeks of Gestation Mistaken for a Pedunculated Fibroid and Polycystic Ovary With Re-torsion After Laparoscopic Detorsion: A Case Report",
@@ -543,23 +645,6 @@
       "translation": {
         "title": "Torção Ovariana em 20 semanas de gestação, confundida com um ovario de fibrose e policística com retorsão após detorção laparoscópica: um relatório de caso",
         "caption": "Uma ressonância magnética de T2 com 20 semanas de gestação mostrando ovary direito aumentado e edematous O ovario direito (seta) está na fossa ilíaca direita, lateral ao útero órvico (U) e acima da borda pélvica. É alargada (caliptas, 29,4 mm neste plano; 5,5  2,9  4,2 cm no total) com estroma difuso hiperintenso, edemaso. Nenhum leiomioma foi identificado. Ressonância magnética"
-      }
-    },
-    {
-      "id": "PMC13855788-tc",
-      "pmcid": "PMC13855788",
-      "title": "Hepatic pregnancy treated with ultrasound-guided microwave ablation after suboptimal methotrexate response, followed by two spontaneous pregnancies and term deliveries: a case report with 8-year follow-up",
-      "authors": "Xiye W.",
-      "date": "2026-12-12",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13855788.1/fmed-13-2024712-g001.webp",
-      "caption": "CT findings of hepatic pregnancy in the patient (red arrows). (A) Before microwave ablation, a round-like hypodense lesion was visible in segment VII of the right hepatic lobe, with ill-defined margins and mild heterogeneous enhancement, and the degree of enhancement was lower than that of the surrounding normal hepatic parenchyma. (B) Before microwave ablation, the lesion appeared as a slightly hypodense area on unenhanced CT. (C) After microwave ablation, the ablation zone showed a relatively large area of hypodensity, with mild edema of the surrounding hepatic tissue. (D) At 3-year follow-up after microwave ablation, the ablation zone of the original lesion was markedly reduced in size, with only a small patchy hypodense area visible locally.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13855788/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Gravidez hepática tratada com ablação por micro-ondas guiada por ultrassom após resposta subótima ao metotrexato, seguida de duas gravidezes espontâneas e partos a termo: um relatório de caso com acompanhamento de 8 anos",
-        "caption": "Achados de TC de gravidez hepática no paciente (setas vermelhas). (A) Antes da ablação por microondas, uma lesão hipodense redonda era visível no segmento VII do lobo hepático direito, com margens mal definidas e leve aumento heterogêneo, e o grau de aprimoramento era menor do que o da parênquima hepática normal circundante. (B) Antes da ablação por microondas, a lesão apareceu como uma área ligeiramente hipodensa na TC não-anancenciada. (C) Após a ablação por microondas, a zona de ablações mostrou uma área relativamente grande de hipodensidade, com edema leve do tecido hepático circundante. (D) No seguimento de 3 anos após a ablação por microondas, a zona de ablações da lesão original foi marcadamente reduzida em tamanho, com apenas uma pequena área de hipodense irregular visível localmente."
       }
     },
     {
@@ -594,23 +679,6 @@
       "translation": {
         "title": "Aspiração acidental de um objeto dentário durante a colocação de implantes dentários exigindo tratamento cirúrgico hospitalar: um relatório de caso",
         "caption": "Imagens radiográficas mostrando um corpo estranho no pulmão direito"
-      }
-    },
-    {
-      "id": "PMC13862659-tc",
-      "pmcid": "PMC13862659",
-      "title": "Multifocal central nervous system lesions in Lyme neuroborreliosis",
-      "authors": "Han E, Nierobisch N, Otto F, Togni C, Herwerth M, Capecchi F, Weller D, Kana V, Schmick A.",
-      "date": "2026-12-11",
-      "modality": "TC",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13862659.1/415_2026_14303_Fig1_HTML.webp",
-      "caption": "Non-contrast head CT, showing hypodense areas in the right subfrontoinsular white matter, internal capsule, and external capsule (arrows)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13862659/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Lesões do sistema nervoso central multifocais na neuroborreliose de Lyme",
-        "caption": "TC de cabeça sem contraste, mostrando áreas hipodensas na substância branca subfrontoinsular direita, cápsula interna e cápsula externa (setas)"
       }
     },
     {
@@ -682,57 +750,6 @@
       }
     },
     {
-      "id": "PMC13882982-usg",
-      "pmcid": "PMC13882982",
-      "title": "Human subcutaneous dirofilariasis in Nepal: A case report",
-      "authors": "Shrestha N, Kunwar S, Shrestha ARS, Khadka A, Kc SR, Regmi P, Rai K.",
-      "date": "2026-12-08",
-      "modality": "USG",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13882982.1/gr1.webp",
-      "caption": "Ultrasound image depicting anechoic cystic lesion with intracystic parasite (yellow arrow) appearing as 2 tram track parallel linear echogenic structure.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13882982/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Dirofilaria subcutâneo humana no Nepal: um relatório de caso",
-        "caption": "Imagem ultra-som representando lesão cística anecoica com parasita intracístico (seta amarela) aparecendo como estrutura ecogênica linear paralela de 2 vias de bonde."
-      }
-    },
-    {
-      "id": "PMC13843550-usg",
-      "pmcid": "PMC13843550",
-      "title": "Umbilical Endometriosis With a Coexisting Periumbilical Hernia: A Case Report",
-      "authors": "Singh H, Garg A, Garg S.",
-      "date": "2026-12-07",
-      "modality": "USG",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843550.1/cureus-0018-00000120820-i01.webp",
-      "caption": "Ultrasound image of umbilical swelling consistent with periumbilical hernia containing fatUltrasonography of the umbilical region demonstrates a 1.4 cm fat-containing periumbilical hernia. A separate soft tissue lesion suggestive of endometriosis was not identified on ultrasonography. The diagnosis of umbilical endometriosis was subsequently established by histopathological examination of the surgically excised inflammatory tissue.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843550/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Endometriose Umbilical com uma hérnia periumbilical coexistente: um relatório de caso",
-        "caption": "Imagem ultrassonográfica de inchaço umbilical consistente com hérnia periumbilical contendo gorduraUltrassonografia da região umbilial demonstra uma hérnia periumbilical de 1,4 cm de gordura. Uma lesão separada de tecido mole sugestiva de endometriose não foi identificada na ultrassonografia. O diagnóstico de endometriose umbilical foi posteriormente estabelecido pelo exame histopatológico do tecido inflamatório excisado cirurgicamente."
-      }
-    },
-    {
-      "id": "PMC13843229-usg",
-      "pmcid": "PMC13843229",
-      "title": "Superior vena cava syndrome from an intrapericardial bronchogenic cyst mimicking a pericardial cyst: recurrence after aspiration and the role of multimodality imaging",
-      "authors": "Alizadeh Asl A, Kaviani R, Eftekhari SS, Fatemeh A, Ariannia A, FarajiAzad H.",
-      "date": "2026-12-07",
-      "modality": "USG",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13843229.1/12947_2026_391_Fig1_HTML.webp",
-      "caption": "Echocardiographic evaluation of the extracardiac cystic mass. A Transthoracic echocardiography demonstrating a large extracardiac cystic lesion (white asterisk) adjacent to the left atrium and ascending aorta. B Transesophageal echocardiography confirming a well-circumscribed cystic mass measuring approximately 6.5 × 7.2 cm (white asterisk), with heterogeneous internal echogenicity consistent with complex cystic content. C Transthoracic echocardiography demonstrating mass effect on the left atrium (white arrow) and adjacent venous inflow region",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13843229/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Síndrome de vena cava superior de cisto broncogênico intrapericardial imitando cisto pericardial: recorrência após aspiração e o papel da imagem multimodalidade",
-        "caption": "Avaliação ecocardiográfica da massa cística extracardical. Uma ecocardiografia transtorácica demonstrando uma grande lesão cística extracardica (asterisco branco) adjacente ao átrio esquerdo e ao alvoreto ascendente. Ecocardiografia transesofágica confirmando uma massa cística bem circunscrita medindo aproximadamente 6,5  7,2 cm (asterisco branco), com ecogenicidade interna heterogênea consistente com conteúdo cístico complexo. C Ecocardiografia transthoracívica demonstrando efeito de massa no átrio esquerdo (seta branca) e região de entrada venosa adjacente"
-      }
-    },
-    {
       "id": "PMC13839317-rx",
       "pmcid": "PMC13839317",
       "title": "Management of Periodontal Abscess Through the Use of a Collagen Hydrogel: A Case Report",
@@ -798,23 +815,6 @@
       "translation": {
         "title": "Além da Queda: Espondilodiscite com Abscesso Intradiscal em uma Criança Neurologicamente Intata",
         "caption": "Radiografia lombar lateral mostrando alinhamento preservado, carga fecal marcada, e nenhuma anormalidade aguda asséptica ou intestinal Radiografia vertebral lombar lateral que mostra alinhamento normal da coluna vertebral e alturas de disco preservadas sem anormalidade assídua aguda. O gás do intestino é distribuído aleatoriamente, com carga fecal marcada consistente com constipação. Nenhuma dilatação intestinal anormal ou pneumoperitônio é identificada."
-      }
-    },
-    {
-      "id": "PMC13815377-rx",
-      "pmcid": "PMC13815377",
-      "title": "Post-traumatic scapholunate instability: Multimodality imaging findings and surgical correlation-A case report",
-      "authors": "Rifaai S, Margoum H, Zeryouh B, Tebbaa A, Najib A, Yacoubi H.",
-      "date": "2026-11-21",
-      "modality": "RX",
-      "label": "Fig. 4",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13815377.1/gr4.webp",
-      "caption": "Comparative conventional radiographs of both wrists demonstrating widening of the scapholunate interval on the symptomatic left side relative to the contralateral wrist, consistent with scapholunate dissociation.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13815377/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Instabilidade escafolunada pós-traumática: achados de imagem multimodalidade e correlação cirúrgica - um relatório de caso",
-        "caption": "Radiografias convencionais comparativas de ambos os pulsos demonstrando aumento do intervalo escafolunado no lado esquerdo sintomático em relação ao pulso contralateral, consistente com a dicórnia escapholunada."
       }
     }
   ]
