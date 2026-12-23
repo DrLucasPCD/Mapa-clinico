@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026-12-22T16:44:01.935Z",
+  "lastChecked": "2026-12-23T16:36:19.212Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
@@ -202,21 +202,21 @@
       "status": "Descoberta automática • ainda não revisada"
     },
     {
+      "id": "43229905",
+      "title": "A rare case of panhypopituitarism secondary to suprasellar metastases of cervical adenocarcinoma.",
+      "date": "2027 Feb",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43229905/",
+      "authors": "Jalal E, Agarwal A, Umphlett M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
       "id": "43225595",
       "title": "Rapidly expanding infected distal aortic arch aneurysm secondary to cervical pyogenic spondylitis treated with hybrid arch repair.",
       "date": "2027 Feb",
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43225595/",
       "authors": "Otsuka H, Tahara N, Imai S",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43225584",
-      "title": "Serial computed tomography demonstration of de novo peripancreatic arterial arcade aneurysm formation after celiac artery revascularization.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43225584/",
-      "authors": "Maeno R, Matsuura S, Sakurai Y",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
