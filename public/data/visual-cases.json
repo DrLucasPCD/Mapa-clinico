@@ -1,6 +1,57 @@
 {
-  "checkedAt": "2026-12-23T16:49:30+00:00",
+  "checkedAt": "2026-12-24T16:45:50+00:00",
   "items": [
+    {
+      "id": "PMC13897576-rx",
+      "pmcid": "PMC13897576",
+      "title": "Cone-Beam Computed Tomography (CBCT)-Assisted Non-surgical Endodontic Management of a Fused Maxillary Anterior Tooth With a Supernumerary Tooth: A Report of Two Cases",
+      "authors": "Nangia D, Dinkar S, Anthrayose P, Nawal R, Talwar S.",
+      "date": "2026-12-24",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13897576.1/cureus-0018-00000120119-i01.webp",
+      "caption": "Case 1. (A) Intraoral preoperative photograph shows anomalous crown anatomy with a deep incisal groove in teeth #11 and #21. (B) Preoperative radiograph reveals an anomalous tooth anatomy in teeth #11 and #21 with periapical radiolucency in #21 suggestive of apical periodontitis. (C) Access cavity under operating microscope (10X) shows the two canal orifices. (D) Working length radiograph. (E) Postoperative radiograph. (F) Three-month follow-up radiograph. (G) Six-month follow-up radiograph reveals progressive periapical healing.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13897576/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Tomografia computadorizada de feixe de cones (CBCT) - Gestão endodôntica não cirúrgica assistida de um dente maxilar fundido com um dental supernumerário: um relatório de dois casos",
+        "caption": "Caso 1. (A) A fotografia pré-operatória intraoral mostra anatomia da coroa com uma ranhura incisiva profunda nos dentes #11 e #21. (B) A radiografia pré-operatória revela uma anatomia dentária anomalosa nos dentes #11 e #21 com radioluência periapical em # 21 sugestiva de periodontite apical. (C) A cavidade de acesso sob microscópio operacional (10X) mostra os dois orifícios do canal. (D) Radiografia de comprimento de trabalho. (E) Radiografia pós-operatória. (F) Radiografia de acompanhamento de três meses. (G) A radiografia de 6 meses de acompanhamento revela cura periapica progressiva."
+      }
+    },
+    {
+      "id": "PMC13894077-usg",
+      "pmcid": "PMC13894077",
+      "title": "\"Dancing Kidney\" With Preserved Doppler Flow: Late Graft Migration With Isolated Ureteral Obstruction 5 Years After Simultaneous Pancreas-Kidney Transplantation: A Case Report and Literature Review",
+      "authors": "Prikis M, Akselrod D, Haq K, Montejo C, Matar A, Pineda J.",
+      "date": "2026-12-21",
+      "modality": "USG",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13894077.1/CRIT-2026-CRIT-26-00059-g006.webp",
+      "caption": "Baseline renal ultrasound (Day 1 post‐SPK transplantation). (A) Gray‐scale image demonstrating the transplant kidney in the left lower quadrant with normal cortical echogenicity and echotexture. (B) Color Doppler image demonstrating patent renal artery and vein (the color scale bar indicates direction of flow, distinguishing artery from vein). (C) Spectral Doppler waveform demonstrating normal renal artery velocity, with a mild tardus parvus pattern suggesting edema at the anastomosis. Reference images for comparison with subsequent studies.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13894077/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "\"Dançando o Rins\" com Fluxo de Doppler Preservado: Migração de Enxerto Tardio com Obstrução Ureteral Isolada 5 Anos Depois de Transplante de Pancreas-Kidney Simultâneo: Um Relatório de Caso e Revisão de Literatura",
+        "caption": "Ultrassonografia renal basal (Dia 1 após o transplante de SPK). Imagem em escala de cinza demonstrando o rim transplantado no quadrante inferior esquerdo com ecogenicidade cortical normal e ecotextura. (B) Imagem de Doppler de Cor demonstrando artéria renal e veia patentes (a barra de escala de cor indica direção de fluxo, distinguindo artéria da veia). (C) Forma de onda Doppler espectral demonstrando velocidade normal da artéria renal, com um padrão leve de tardus parvus sugerindo edema na anastomose. Imagens de referência para comparação com estudos subsequentes."
+      }
+    },
+    {
+      "id": "PMC13894077-tc",
+      "pmcid": "PMC13894077",
+      "title": "\"Dancing Kidney\" With Preserved Doppler Flow: Late Graft Migration With Isolated Ureteral Obstruction 5 Years After Simultaneous Pancreas-Kidney Transplantation: A Case Report and Literature Review",
+      "authors": "Prikis M, Akselrod D, Haq K, Montejo C, Matar A, Pineda J.",
+      "date": "2026-12-21",
+      "modality": "TC",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13894077.1/CRIT-2026-CRIT-26-00059-g004.webp",
+      "caption": "Noncontrast computed tomography (CT) abdomen and pelvis, early postoperative period, within days of transplantation. (A) Coronal and (B) axial images. Reference imaging demonstrating normal allograft position in the left lower quadrant. White arrows: kidney allograft; blue arrows: double‐J ureteral stent placed at transplantation (removed at 5 weeks); arrowhead: urinary bladder. No abnormality identified.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13894077/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "\"Dançando o Rins\" com Fluxo de Doppler Preservado: Migração de Enxerto Tardio com Obstrução Ureteral Isolada 5 Anos Depois de Transplante de Pancreas-Kidney Simultâneo: Um Relatório de Caso e Revisão de Literatura",
+        "caption": "Abdome e pélvis não contrastantes, pós-operatório, dias após o transplante. (A) imagens axiais coronais e (B). Imagem de referência demonstrando posição normal de aloenxerto no quadrante inferior esquerdo. Setas brancas: aloenxerto renal; setas azuis: stent ureteral duplo-J colocado no transplante (removido em 5 semanas); cabeça de flecha: bexiga urinária. Nenhuma anormalidade identificada."
+      }
+    },
     {
       "id": "PMC13893346-usg",
       "pmcid": "PMC13893346",
@@ -495,23 +546,6 @@
       }
     },
     {
-      "id": "PMC13869320-tc",
-      "pmcid": "PMC13869320",
-      "title": "Left Atrial Myxoma Mimicking Thrombus on Computed Tomography With Multiterritorial Systemic Embolization in an Elderly Woman: A Case Report",
-      "authors": "Rueda Góez S, Zapata Naranjo M, Suárez Poveda T, Roldán Pérez M.",
-      "date": "2026-12-15",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13869320.1/cureus-0018-00000119666-i01.webp",
-      "caption": "Contrast-enhanced CT of the chest (arterial phase) and abdomen (portal venous phase)CT: computed tomography(A) Axial image at the level of the heart showing an oval, lobulated intraluminal mass in the left atrium (white arrow). (B) Sagittal reconstruction showing the intracavitary left atrial mass with heterogeneous enhancement (black arrow). (C) Axial abdominal image showing wedge-shaped hypodense areas in the renal parenchyma, consistent with established infarcts (blue arrows). (D) Coronal abdominal reconstruction showing the multifocal distribution of bilateral splenic and renal infarcts (red arrows)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13869320/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Míxoma Atrial esquerdo que mimetiza o trombo na tomografia computadorizada com embolização sistêmica multiterritorial em uma mulher idosa: um relatório de caso",
-        "caption": "TC de contraste do tórax (fase arterial) e abdômen (faso venoso portal) TC: tomografia computadorizada (A) Imagem axial no nível do coração mostrando uma massa intraluminal oval e lobulada no átrio esquerdo (seta branca). (B) reconstrução sagital mostrando a massa atrial esquerda intracavitary com realce heterogêneo (seta preta). (C) Uma imagem abdominal de forma axial mostrando áreas hipodensas em forma de cunha na parênquima renal, consistente com infartos estabelecidos (setas azuis). (D) Reconstrução abdominal coronal mostrando a distribuição multifocal de infartos esplênicos e renais bilaterais (setas vermelhas)"
-      }
-    },
-    {
       "id": "PMC13869320-rm",
       "pmcid": "PMC13869320",
       "title": "Left Atrial Myxoma Mimicking Thrombus on Computed Tomography With Multiterritorial Systemic Embolization in an Elderly Woman: A Case Report",
@@ -733,23 +767,6 @@
       }
     },
     {
-      "id": "PMC13852875-usg",
-      "pmcid": "PMC13852875",
-      "title": "Deep Vein Thrombosis After Knee Arthroplasty for Hemophilia A: A Case Report and Review of the Literature",
-      "authors": "Han L, Feng X, Jiang J, Xu H, Zhu H.",
-      "date": "2026-12-09",
-      "modality": "USG",
-      "label": "FIGURE 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13852875.1/CRH-2026-1747828-g001.webp",
-      "caption": "Vascular Doppler ultrasound image of the right popliteal vein. The vein is dilated, containing intraluminal flocculent echogenic thrombus. Only a small area of residual blood flow (red signal) can be identified within the lumen, consistent with partial occlusion due to popliteal vein thrombosis.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13852875/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Trombose venosa profunda após artroplastia do joelho para hemofilia A: um relato de caso e revisão da literatura",
-        "caption": "Imagem de ultrassom do Doppler vascular da veia poplítea direita. A veia está dilatada, contendo trombo echogênico floculento intraluminal. Apenas uma pequena área de fluxo sanguíneo residual (sinal vermelho) pode ser identificada dentro do lúmen, consistente com oclusão parcial devido à trombose da veia poplítea."
-      }
-    },
-    {
       "id": "PMC13839317-rx",
       "pmcid": "PMC13839317",
       "title": "Management of Periodontal Abscess Through the Use of a Collagen Hydrogel: A Case Report",
@@ -798,23 +815,6 @@
       "translation": {
         "title": "Aspiração de corpo estranho traqueobrônquica ionizante causada por um suporte de tubo endotraqueal fraturado durante a extubação em um paciente neurológico: Um relatório de caso",
         "caption": "Radiografia do tórax obtida na admissão mostrando opacidades aumentadas nos lobos superior e inferior direito."
-      }
-    },
-    {
-      "id": "PMC13817709-rx",
-      "pmcid": "PMC13817709",
-      "title": "Beyond The Fall: Spondylodiscitis With Intradiscal Abscess in a Neurologically Intact Child",
-      "authors": "Altamimi AI, Alareefy A.",
-      "date": "2026-11-29",
-      "modality": "RX",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13817709.1/cureus-0018-00000120435-i02.webp",
-      "caption": "Lateral lumbar radiograph showing preserved alignment, marked fecal loading, and no acute osseous or bowel abnormalityLateral lumbar spine radiograph showing normal vertebral alignment and preserved disc heights without acute osseous abnormality. Bowel gas is randomly distributed, with marked fecal loading consistent with constipation. No abnormal bowel dilatation or pneumoperitoneum is identified",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13817709/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Além da Queda: Espondilodiscite com Abscesso Intradiscal em uma Criança Neurologicamente Intata",
-        "caption": "Radiografia lombar lateral mostrando alinhamento preservado, carga fecal marcada, e nenhuma anormalidade aguda asséptica ou intestinal Radiografia vertebral lombar lateral que mostra alinhamento normal da coluna vertebral e alturas de disco preservadas sem anormalidade assídua aguda. O gás do intestino é distribuído aleatoriamente, com carga fecal marcada consistente com constipação. Nenhuma dilatação intestinal anormal ou pneumoperitônio é identificada."
       }
     }
   ]
