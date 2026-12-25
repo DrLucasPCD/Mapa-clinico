@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T16:45:50+00:00",
+  "checkedAt": "2026-12-25T16:47:11+00:00",
   "items": [
     {
       "id": "PMC13897576-rx",
@@ -16,6 +16,108 @@
       "translation": {
         "title": "Tomografia computadorizada de feixe de cones (CBCT) - Gestão endodôntica não cirúrgica assistida de um dente maxilar fundido com um dental supernumerário: um relatório de dois casos",
         "caption": "Caso 1. (A) A fotografia pré-operatória intraoral mostra anatomia da coroa com uma ranhura incisiva profunda nos dentes #11 e #21. (B) A radiografia pré-operatória revela uma anatomia dentária anomalosa nos dentes #11 e #21 com radioluência periapical em # 21 sugestiva de periodontite apical. (C) A cavidade de acesso sob microscópio operacional (10X) mostra os dois orifícios do canal. (D) Radiografia de comprimento de trabalho. (E) Radiografia pós-operatória. (F) Radiografia de acompanhamento de três meses. (G) A radiografia de 6 meses de acompanhamento revela cura periapica progressiva."
+      }
+    },
+    {
+      "id": "PMC13899283-tc",
+      "pmcid": "PMC13899283",
+      "title": "Catamenial Pneumothorax With Histologically Confirmed Pulmonary and Diaphragmatic Endometriosis",
+      "authors": "Diaz Alvarez D, Rostro Rivera R, Guggiari BA.",
+      "date": "2026-12-23",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13899283.1/cureus-0018-00000121631-i01.webp",
+      "caption": "Chest computed tomography findings during two episodes of right-sided spontaneous pneumothorax(A) Axial chest computed tomography obtained during the first episode, demonstrating right-sided pneumothorax (yellow arrow). (B) Coronal chest computed tomography obtained during the second episode, demonstrating recurrent right-sided pneumothorax with basal predominance (yellow arrow).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899283/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Pneumothorax Catamenial com Endometriose Diafragmática e Pulmonar Confirmada Histologicamente",
+        "caption": "A tomografia computadorizada do tórax foi obtida durante dois episódios de pneumo-Historax espontâneo do lado direito (A) Uma tomografia computadorizado do tórax obtida durante o primeiro episódio, demonstrando pneumoHistoax do lado certo (seta amarela). (B) Tomografia computadorizada do tórax coronal obtida durante o segundo episódio, demonstrando pneumo-Historax recorrente do lado direito com predominância basal (seta amarela)."
+      }
+    },
+    {
+      "id": "PMC13899283-rx",
+      "pmcid": "PMC13899283",
+      "title": "Catamenial Pneumothorax With Histologically Confirmed Pulmonary and Diaphragmatic Endometriosis",
+      "authors": "Diaz Alvarez D, Rostro Rivera R, Guggiari BA.",
+      "date": "2026-12-23",
+      "modality": "RX",
+      "label": "Figure 4",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13899283.1/cureus-0018-00000121631-i04.webp",
+      "caption": "Postoperative chest radiograph following pleural drain removalPostoperative chest radiograph obtained after pleural drain removal, demonstrating satisfactory right lung re-expansion without evidence of residual pneumothorax.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899283/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Pneumothorax Catamenial com Endometriose Diafragmática e Pulmonar Confirmada Histologicamente",
+        "caption": "Radiografia torácica pós-operatória após remoção do dreno pleural Radiografia pulmonar pós-operatório obtida após remoção pleural, demonstrando reexpansão pulmonar direita satisfatória sem evidência de pneumo-Historax residual."
+      }
+    },
+    {
+      "id": "PMC13899295-rm",
+      "pmcid": "PMC13899295",
+      "title": "A Surgical Case Report of &lt;i&gt;SMARCA4&lt;/i&gt;-Deficient Undifferentiated Tumor in the Rectum",
+      "authors": "So N, Tominaga T, Shiraishi T, Wakata K, Nishimuta M, Utsugi M, Kurohama Y, Sato S, Yamamoto H, Fukuoka H.",
+      "date": "2026-12-22",
+      "modality": "RM",
+      "label": "Fig. 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13899295.1/scr-12-01-26-0784-g002.webp",
+      "caption": "MRI revealed circumferential irregular wall thickening at the site of the overlapping components.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899295/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Um relatório de caso cirúrgico de tumor não diferenciado de SMARCA4-Deficient no reto",
+        "caption": "A ressonância magnética revelou espessamento irregular circunferencial da parede no local dos componentes sobrepostos."
+      }
+    },
+    {
+      "id": "PMC13896892-tc",
+      "pmcid": "PMC13896892",
+      "title": "Synchronous Brain and Gingival Metastases From Small Cell Lung Carcinoma Presenting as a Rapidly Growing Gingival Mass: A Case Report",
+      "authors": "Doğan A, Naralan ME, Akın M, Doğan DS, Okcu O.",
+      "date": "2026-12-22",
+      "modality": "TC",
+      "label": "Figure 5",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13896892.1/CRID-2026-9957222-g001.webp",
+      "caption": "(A–C) Axial fused 18F‐fluorodeoxyglucose positron emission tomography/computed tomography images at the thoracic level demonstrate an intensely hypermetabolic pulmonary mass within the lung parenchyma, with markedly increased FDG uptake.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13896892/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Metastases sincrônicas do cérebro e do ginsival do carcinoma pulmonar de pequenas células apresentando-se como uma massa ginscival em rápido crescimento: um relatório de caso",
+        "caption": "(AC) Uma tomografia de emissão de positron de 18Ffluorodeoxiglucose fundida axial/tomografia computadorizada no nível thoracic demonstra uma massa pulmonar intensamente hipermetabólica dentro da parênquima pulmonar, com aumento acentuado da captação de FDG."
+      }
+    },
+    {
+      "id": "PMC13896891-tc",
+      "pmcid": "PMC13896891",
+      "title": "Pelvic and Acetabular Fractures Following Radiation Therapy for Cervical Cancer: A Report of Two Cases",
+      "authors": "Kurita T, Yanagisawa Y, Shikama A, Goto M.",
+      "date": "2026-12-22",
+      "modality": "TC",
+      "label": "Figure 7",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13896891.1/CRO-2026-5538765-g005.webp",
+      "caption": "Contrast‐enhanced CT performed after chemoradiotherapy showed disappearance of the tumor.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13896891/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Fragrâncias pélvicas e acetabulares após radioterapia para câncer cervical: um relatório de dois casos",
+        "caption": "A TC de contraste realizada após quimiorradioterapia mostrou desaparecimento do tumor."
+      }
+    },
+    {
+      "id": "PMC13896891-rx",
+      "pmcid": "PMC13896891",
+      "title": "Pelvic and Acetabular Fractures Following Radiation Therapy for Cervical Cancer: A Report of Two Cases",
+      "authors": "Kurita T, Yanagisawa Y, Shikama A, Goto M.",
+      "date": "2026-12-22",
+      "modality": "RX",
+      "label": "Figure 4",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13896891.1/CRO-2026-5538765-g008.webp",
+      "caption": "(a) Radiograph obtained at the time of injury. (b) Postoperative anteroposterior radiograph of the pelvis. (c) Postoperative anteroposterior radiograph of the femur.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13896891/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Fragrâncias pélvicas e acetabulares após radioterapia para câncer cervical: um relatório de dois casos",
+        "caption": "(a) Radiografia obtida no momento da lesão. (b) Radiologia anteroposterior pós-operatória da pelve. (c) Radioografia anteropotorior pós operatória do fêmur."
       }
     },
     {
@@ -308,23 +410,6 @@
       }
     },
     {
-      "id": "PMC13876971-tc",
-      "pmcid": "PMC13876971",
-      "title": "Aneurysmal bone cyst of the distal clavicle treated by resection alone: 5-year follow-up",
-      "authors": "Al-Halasa F, Tayyem M, Jafar A, Al-Ajlouni J.",
-      "date": "2026-12-16",
-      "modality": "TC",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876971.1/rjag1160f2.webp",
-      "caption": "Axial CT scan showing a large, expansile lesion of the left distal clavicle.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876971/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Cisto ósseo neuronal da clavícula distal tratado apenas por ressecção: 5 anos de seguimento",
-        "caption": "Uma tomografia computadorizada com uma lesão grande e expansível da clavícula distal esquerda."
-      }
-    },
-    {
       "id": "PMC13876971-rx",
       "pmcid": "PMC13876971",
       "title": "Aneurysmal bone cyst of the distal clavicle treated by resection alone: 5-year follow-up",
@@ -478,23 +563,6 @@
       }
     },
     {
-      "id": "PMC13871484-tc",
-      "pmcid": "PMC13871484",
-      "title": "Primary Aldosteronism Diagnosed After Approximately 40 Years of Hypertension Treatment in an Elderly Woman: A Case Report",
-      "authors": "Tanie T, Yahata T, Kanda K, Fujikawa H.",
-      "date": "2026-12-15",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13871484.1/CRIE-2026-9425891-g002.webp",
-      "caption": "(a) Abdominal enhanced computed tomography results in July 2025 showed a left adrenal tumor (arrow). (b) Abdominal computed tomography results in June 2026 showed a left adrenal tumor, which remained stable in size compared to a year ago (arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13871484/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Aldosteronismo primário diagnosticado após aproximadamente 40 anos de tratamento de hipertensão em uma mulher idosa: um relatório de caso",
-        "caption": "(a) Os resultados da tomografia computadorizada aumentada abdominal em julho de 2025 mostraram um tumor adrenal esquerdo (seta). (b) Os exames de tomografia computadora abdominal em junho de 2026 mostraram um câncer adretal esquerdo, que permaneceu estável em tamanho em comparação com um ano atrás (seita)."
-      }
-    },
-    {
       "id": "PMC13871334-usg",
       "pmcid": "PMC13871334",
       "title": "Benign Struma Ovarii Presenting as a Large Multicystic Ovarian Mass: Case Report",
@@ -509,23 +577,6 @@
       "translation": {
         "title": "Struma Ovari Apresentando como uma grande massa de ovarianos multicísticos: Relatório de caso",
         "caption": "Ultrassonografia de lesão cística."
-      }
-    },
-    {
-      "id": "PMC13871055-tc",
-      "pmcid": "PMC13871055",
-      "title": "Concurrent Inner and Outer Ear Anomalies Managed With Cochlear Implantation: A Case Report",
-      "authors": "Alhussinan K, Alsalamah Y, Alkhaldi R, Alshathry A, Alanzi O, Alyousef M, Alsubaie N, Almuhawas F.",
-      "date": "2026-12-15",
-      "modality": "TC",
-      "label": "FIGURE 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13871055.1/CROT-2026-2505322-g002.webp",
-      "caption": "Axial high‐resolution CT of the temporal bones. (A) Red arrow: rudimentary otocyst of the right inner ear, with no internal auditory canal. (B, C) Magnified views of the left temporal bone at two levels. Orange arrows: narrow left internal auditory canal. Green arrow: basal turn of the left cochlea (cochlear hypoplasia type IV).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13871055/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Anomalias internas e externas simultâneas gerenciadas com Implantação Coclear: um relatório de caso",
-        "caption": "Uma TC de alta resolução dos ossos temporais. (A) Seta vermelha: otocisto rudimentar do ouvido interno direito, sem canal auditivo interno. (B, C) Vistas magníficas do osso temporal esquerdo em dois níveis. Setas laranjas: canal auditivo interno estreito esquerdo. Seta verde: curva basal da cóclea esquerda (hipoplasia coclear tipo IV)."
       }
     },
     {
@@ -716,23 +767,6 @@
       }
     },
     {
-      "id": "PMC13862659-rm",
-      "pmcid": "PMC13862659",
-      "title": "Multifocal central nervous system lesions in Lyme neuroborreliosis",
-      "authors": "Han E, Nierobisch N, Otto F, Togni C, Herwerth M, Capecchi F, Weller D, Kana V, Schmick A.",
-      "date": "2026-12-11",
-      "modality": "RM",
-      "label": "Fig. 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13862659.1/415_2026_14303_Fig2_HTML.webp",
-      "caption": "a Brain MRI, FLAIR sequence (axial, sagittal, coronal): FLAIR-weighted hyperintensities in the posterior limb of the internal capsule bilaterally, right thalamus, subcortical temporal regions bilaterally, and subfrontoinsular regions bilaterally (acute presentation). b Brain MRI, FLAIR sequence: regression of FLAIR-weighted hyperintensities after treatment, 3-month follow-up",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13862659/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Lesões do sistema nervoso central multifocais na neuroborreliose de Lyme",
-        "caption": "a RM cerebral, sequência de FLAIR (axial, sagital, coronal): hiperintensidades ponderadas por FLAY no membro posterior da cápsula interna bilateralmente, tálamo direito, regiões temporais subcorticais bilateralmente e regiões subfronto-insulares bilateralmente (apresentação acuda). b RM do cérebro, sequência FLAI: regressão de hiperintensões ponderadas pelo FLAH após o tratamento, seguimento de 3 meses"
-      }
-    },
-    {
       "id": "PMC13853618-rx",
       "pmcid": "PMC13853618",
       "title": "A Hybrid Digital Workflow Integrating Lab-Side Design and Chairside 3D Printing for Immediate Loading of a Three-Unit Implant-Supported Fixed Dental Prosthesis in the Esthetic Zone: A Case Report",
@@ -750,6 +784,23 @@
       }
     },
     {
+      "id": "PMC13896504-rx",
+      "pmcid": "PMC13896504",
+      "title": "Interscalene brachial plexus block-induced diaphragmatic paralysis and acute asthma exacerbation leading to severe CO&lt;sub&gt;2&lt;/sub&gt; retention: a case report",
+      "authors": "Chen D, Li H, Li G, Song B.",
+      "date": "2026-12-09",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13896504.1/fmed-13-2006350-g001.webp",
+      "caption": "Postoperative bedside chest x-ray showing elevation of the right hemidiaphragm.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13896504/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Paralisia diafragmática induzida por bloqueios braquial e exacerbação aguda da asma levando a retenção severa de CO&lt;sub&gt;2&lt/sub& gt: um relatório de caso",
+        "caption": "Raios-X no tórax, mostrando elevação do hemidiafragma direito."
+      }
+    },
+    {
       "id": "PMC13853199-rx",
       "pmcid": "PMC13853199",
       "title": "Probable Teicoplanin-Induced Thrombocytopenia Following Re-exposure in an Elderly Patient With Urosepsis and Osteomyelitis: A Case Report",
@@ -764,57 +815,6 @@
       "translation": {
         "title": "Trombocitopenia provável induzida por teicoplanina após re-exposição em paciente idoso com urosepsia e osteomielite: um relatório de caso",
         "caption": "Radiografia anteroposterior do pé direito mostrando destruição óssea e reação perióstea envolvendo o terceiro metatarsal distal no coto de amputação (seta), levantando suspeita de osteomielite."
-      }
-    },
-    {
-      "id": "PMC13839317-rx",
-      "pmcid": "PMC13839317",
-      "title": "Management of Periodontal Abscess Through the Use of a Collagen Hydrogel: A Case Report",
-      "authors": "Curcio J, Lanzetti J, Crupi A, Gibello U, Pera F.",
-      "date": "2026-12-05",
-      "modality": "RX",
-      "label": "Figure 6",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13839317.1/CRID-2026-6526442-g001.webp",
-      "caption": "Radiographic condition of 1.6 after 3 months from baseline.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13839317/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Gestão do Abscesso Periodontal através do uso de um Collagen Hydrogel: Um relatório de caso",
-        "caption": "Condição radiográfica de 1,6 após 3 meses do início do estudo."
-      }
-    },
-    {
-      "id": "PMC13833722-rx",
-      "pmcid": "PMC13833722",
-      "title": "Rapid femoral head destruction after mild radiographic hip osteoarthritis: a case report",
-      "authors": "Gioitta Iachino S, Festini Capello MP, Schaller S, Schaller C.",
-      "date": "2026-12-04",
-      "modality": "RX",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13833722.1/rjag1099f1.webp",
-      "caption": "Initial anteroposterior radiograph of the right hip showing mild-to-moderate degenerative changes without visible subchondral fracture, crescent sign, loss of femoral head sphericity, or collapse.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13833722/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Destruição rápida da cabeça femoral após osteoartrite leve do quadril radiográfico: um relatório de caso",
-        "caption": "Radiografia inicial anteroposterior do quadril direito mostrando alterações degenerativas leves a moderadas sem fratura subcondral visível, sinal crescente, perda de esfericidade da cabeça femoral ou colapso."
-      }
-    },
-    {
-      "id": "PMC13844104-rx",
-      "pmcid": "PMC13844104",
-      "title": "Iatrogenic tracheobronchial foreign body aspiration caused by a fractured endotracheal tube holder during extubation in a neurologic patient: A case report",
-      "authors": "Kho BG, Yoon CS, Yoon JY, Kim TO, Kwon YS, Kim YI, Lim SC, Shin HJ.",
-      "date": "2026-12-01",
-      "modality": "RX",
-      "label": "Figure 2.",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13844104.1/medi-105-e51776-g002.webp",
-      "caption": "Chest radiograph obtained on admission showing increased opacities in the right upper and lower lobes.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13844104/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Aspiração de corpo estranho traqueobrônquica ionizante causada por um suporte de tubo endotraqueal fraturado durante a extubação em um paciente neurológico: Um relatório de caso",
-        "caption": "Radiografia do tórax obtida na admissão mostrando opacidades aumentadas nos lobos superior e inferior direito."
       }
     }
   ]
