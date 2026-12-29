@@ -1,8 +1,71 @@
 {
-  "lastChecked": "2026-12-28T19:59:35.426Z",
+  "lastChecked": "2026-12-29T17:14:06.348Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43249173",
+      "title": "Ultrasound imaging of parotid oncocytoma with clinical correlates.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43249173/",
+      "authors": "Corman SN, Becker NE, Alvi S",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43249162",
+      "title": "Complete excision of a massive sacrococcygeal neurofibroma in a patient with neurofibromatosis type 1 (NF1): A case report and literature review.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43249162/",
+      "authors": "Le MHN, Do HPT, Ho TL",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43249033",
+      "title": "Primary fallopian tube carcinoma presenting as a non-umbilical abdominal wall metastasis without macroscopic peritoneal dissemination: A case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43249033/",
+      "authors": "Sugiura K, Sugihara T, Kishimoto E",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43249013",
+      "title": "Two rare vertebral artery pathologies in one case: Incidental left vertebral artery agenesis in a young patient with right vertebral artery dissection: A case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43249013/",
+      "authors": "Al-Haidari HN, Al Tahat RY, Sabah M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43248892",
+      "title": "Late pelvic mass after uterine PEComa: Diagnostic pitfalls and histopathological surprise in a patient with tuberous sclerosis complex.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43248892/",
+      "authors": "D'Amone G, Cirimele V, Cesari F",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43248882",
+      "title": "Ovarian metastasis from a large-cell neuroendocrine carcinoma of the pancreas mimicking a primary ovarian malignancy: An imaging pitfall resolved by histopathology.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43248882/",
+      "authors": "Tsioukaka DG, Moukagni KJM, Njocke H",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43248863",
+      "title": "Mechanical aspiration thrombectomy for suspected Surgiflo-associated pulmonary embolism: A case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43248863/",
+      "authors": "Haefeli E, Villard N, Penet N",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43219755",
       "title": "Isolated contrast enhancement of the right hypoglossal nerve mimicking brainstem ischemia: An MRI diagnosis of inflammatory hypoglossal neuropathy.",
@@ -154,69 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43156436/",
       "authors": "Massanga E, Solanki MV, Mwagobele L",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43141380",
-      "title": "Delayed vulvo-vaginal haematoma and post-partum haemorrhage from vaginal birth-related rupture of the obturator artery successfully treated by arterial embolization: a case report.",
-      "date": "2027 Mar",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43141380/",
-      "authors": "Forster S, Gardner H, Foley E",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43116133",
-      "title": "Biomarker-negative necrotizing pancreatitis during severe influenza B infection in pregnancy: a case report.",
-      "date": "2027 Mar",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43116133/",
-      "authors": "Lajtman E, Galková K, Bakoš M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43115541",
-      "title": "Severe uterine necrosis following postpartum uterine artery embolization requiring hysterectomy: two case reports.",
-      "date": "2027 Mar",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43115541/",
-      "authors": "van Welie N, Kastelein AW, de Boer B",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43106884",
-      "title": "Bizarre parasitic leiomyoma mimicking ovarian malignancy with severe hydroureteronephrosis in an 84-year-old woman: a case report.",
-      "date": "2027 Mar",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43106884/",
-      "authors": "Lataifeh J, Amaireh EA, Lataifeh L",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43204790",
-      "title": "Clinical Reasoning: A 14-Year-Old Male Patient Presenting With Subacute Ataxia and Seizures.",
-      "date": "2027 Feb 9",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43204790/",
-      "authors": "Moss SN, Nelson BD, Rampton JW",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43229905",
-      "title": "A rare case of panhypopituitarism secondary to suprasellar metastases of cervical adenocarcinoma.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43229905/",
-      "authors": "Jalal E, Agarwal A, Umphlett M",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43225595",
-      "title": "Rapidly expanding infected distal aortic arch aneurysm secondary to cervical pyogenic spondylitis treated with hybrid arch repair.",
-      "date": "2027 Feb",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43225595/",
-      "authors": "Otsuka H, Tahara N, Imai S",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
