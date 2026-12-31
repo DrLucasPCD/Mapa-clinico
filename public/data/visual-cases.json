@@ -1,12 +1,97 @@
 {
-  "checkedAt": "2026-12-30T19:18:32+00:00",
+  "checkedAt": "2026-12-31T17:28:00+00:00",
   "items": [
+    {
+      "id": "PMC13926918-rx",
+      "pmcid": "PMC13926918",
+      "title": "Magnetic Resonance Imaging (MRI) Improvement Following TenJet Minimally Invasive Tenotomy and Platelet-Rich Plasma for Lateral Epicondylitis in an Esports Gamer: A Case Report",
+      "authors": "Celebi T, Nguyen D, Biehl S.",
+      "date": "2026-12-31",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13926918.1/cureus-0018-00000120521-i01.webp",
+      "caption": "Initial left elbow radiographsAnteroposterior (A) and lateral (B) views showed preserved alignment without an acute osseous abnormality or significant degenerative change.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13926918/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Melhoramento da Ressonância Magnética (RM) após Tenotomia Minimamente Invasiva de Tenotomy e Plasma Rico em Plaquetas para Epicondilite Lateral em um Gamer de Esports: Um Relatório de Caso",
+        "caption": "As radiografias iniciais do cotovelo esquerdo, vistas de A e B mostraram alinhamento preservado sem uma anormalidade asséptica aguda ou mudança degenerativa significativa."
+      }
+    },
+    {
+      "id": "PMC13926918-rm",
+      "pmcid": "PMC13926918",
+      "title": "Magnetic Resonance Imaging (MRI) Improvement Following TenJet Minimally Invasive Tenotomy and Platelet-Rich Plasma for Lateral Epicondylitis in an Esports Gamer: A Case Report",
+      "authors": "Celebi T, Nguyen D, Biehl S.",
+      "date": "2026-12-31",
+      "modality": "RM",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13926918.1/cureus-0018-00000120521-i02.webp",
+      "caption": "Initial magnetic resonance imaging (MRI) demonstrating a partial undersurface common extensor tendon tear at the humeral insertion and adjacent lateral epicondylar marrow edema(A) T2-weighted axial image of the left elbow, annotated with red A (anterior), M (medial), L (lateral), and P (posterior), with arrow pointing at the location of the tear. (B) T2-weighted coronal view of the left elbow, annotated with proximal, distal, and L (lateral) and M (medial), with arrow pointing at the location of the tear.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13926918/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Melhoramento da Ressonância Magnética (RM) após Tenotomia Minimamente Invasiva de Tenotomy e Plasma Rico em Plaquetas para Epicondilite Lateral em um Gamer de Esports: Um Relatório de Caso",
+        "caption": "A ressonância magnética inicial (RM) demonstrando uma ruptura parcial do tendão do extensor comum na superfície inferior na inserção do úmero e edema lateral adjacente da medula epicondilar (A) imagem axial ponderada em T2 do cotovelo esquerdo, anotada com vermelho A (anterior), M (medial), L (lateral) e P (posterior), com seta apontando para a localização da lágrima. (B) T2-pondeu a visão coronal do cotovelo esquerdo, anotado com proximal, distal, e L (lateral) e M (medial), com seta apontando para a localização da lágrima."
+      }
+    },
+    {
+      "id": "PMC13926575-rm",
+      "pmcid": "PMC13926575",
+      "title": "Missed Cause of Posterior Hip Pain: Bilateral Ischiofemoral Impingement Diagnosed on MRI",
+      "authors": "Benkhadra I, Reguadi I, Oulad amar A, Lamri H, Alaoui Rachidi S.",
+      "date": "2026-12-31",
+      "modality": "RM",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13926575.1/cureus-0018-00000120478-i01.webp",
+      "caption": "MRI imagingA) Proton density (PD)-weighted sequence axial section of a 67-year-old patient suffering from chronic hip, showing a narrowed ischiofemoral space measuring 11 mm on the right and 10 mm on the left; B) Red arrow showing osteophytic spur of the right lateral ischium responsible for further narrowing the ischiofemoral space.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13926575/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Falta de causa de dor no quadril póstero: Impingimento isquiofemoral bilateral diagnosticado em ressonância magnética",
+        "caption": "A densidade de prótons (DP) é a seção axial de uma paciente de 67 anos que sofre de quadril crônico, mostrando um espaço isquiofemoral estreito medindo 11 mm à direita e 10 mm à esquerda; B) Seta vermelha mostrando esporão osteofítico do isquium lateral direito responsável por estreitar ainda mais o espaço ischiofemoral."
+      }
+    },
+    {
+      "id": "PMC13920087-usg",
+      "pmcid": "PMC13920087",
+      "title": "Early second-trimester ultrasound characterization of a fetal cranial vault defect (acrania with exencephaly) in an adolescent pregnancy: a case report",
+      "authors": "Ochoa-Andrade M, García M, Arellano M, Samaniego J, Banda K, Espinosa E, Rivera-Álvarez J, Coral D, Granizo L, Romero-Aguilar R, Vergara-Pacheco D.",
+      "date": "2026-12-31",
+      "modality": "USG",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13920087.1/fmed-13-1951653-g001.webp",
+      "caption": "Transabdominal two-dimensional ultrasound images at 15.3 weeks of gestation. (A) Sagittal plane of the whole fetus showing the head, face, body and back; the cranial vault is absent and a disorganized brain tissue mass is exposed to the amniotic fluid (acrania with exencephaly). (B) Sagittal view of the head and body showing an irregular cephalic contour without an ossified cranial vault. (C) Coronal section of the fetal head and face, without annotations. (D) The same coronal section annotated, showing the exposed brain tissue above the facial bones. Patient identifiers and equipment data were cropped from the original images.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13920087/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Caracterização de ultrassom do segundo trimestre precoce de um defeito de abóbada craniana fetal (acrânia com exencefalia) em uma gravidez na adolescência: um relatório de caso",
+        "caption": "Imagens transabdominais de ultrassom bidimensional com 15,3 semanas de gestação. (A) O plano sagital de todo o feto mostrando a cabeça, rosto, corpo e costas; a abóbada craniana está ausente e uma massa de tecido cerebral desorganizada é exposta ao líquido amniótico (acrânia com exencefalia). (B) Vista sagital da cabeça e do corpo mostrando um contorno cefálico irregular sem uma abóbada craniana assificada. (C) Seção coronal da cabeça e rosto fetal, sem anotações. (D) A mesma seção coronal anotada, mostrando o tecido cerebral exposto acima dos ossos faciais. Identificadores de pacientes e dados de equipamentos foram recortados das imagens originais."
+      }
+    },
+    {
+      "id": "PMC13919931-usg",
+      "pmcid": "PMC13919931",
+      "title": "Ultrasound-guided stellate ganglion block combined with cervical myofascial hydrodissection for breast cancer-related lymphedema: a case report and literature review",
+      "authors": "Huang H, Ying K.",
+      "date": "2026-12-31",
+      "modality": "USG",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13919931.1/fmed-13-1962960-g003.webp",
+      "caption": "(a) ultrasound image of stellate ganglion block (SCM: sternocleidomastoid muscle; IJV: internal jugular vein; ica: internal carotid artery; LC: longus colli muscle; VN: vagus nerve). The white triangle indicates the needle path, the red star indicates the stellate ganglion and needle tip, and the white arrow denotes the distribution of the injectate. (b) Ultrasound image of ultrasound-guided myofascial hydrodissection (AS: anterior scalene muscle; MS: middle scalene muscle; BP: brachial plexus). The white triangle indicates the needle path, and the white arrow shows injectate spread for blunt lysis of fibrotic fascial adhesions within the interscalene compartment.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13919931/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Bloqueio de gânglio de estelato guiado por ultrassom combinado com hidrodissecção miofascial cervical para linfedema relacionado ao câncer de mama: um relatório de caso e revisão da literatura",
+        "caption": "(a) imagem ultrassonográfica do bloqueio do gânglio estelato (SCM: músculo esternocleidomastoideo; IJV: veia jugular interna; ica: artéria carátida interna; LC: músculo longo da colli; VN: nervo vago). O triângulo branco indica o caminho da agulha, a estrela vermelha indica o gânglio estelato e a ponta da agulha e a seta branca indica a distribuição do injetado. (b) Imagem ultrassonográfica da hidrodissecção miofascial guiada por ultrassom (AS: músculo escaleno anterior; MS: músculo scaleno médio; BP: plexo braquial). O triângulo branco indica o caminho da agulha, e a seta branca mostra a propagação injetada para lise direta de aderências fasciais fibrosas dentro do compartimento interescalênico."
+      }
+    },
     {
       "id": "PMC13918757-rm",
       "pmcid": "PMC13918757",
       "title": "Role of Cardiac Magnetic Resonance Imaging in Revealing Occult Pheochromocytoma in a Patient With Myocardial Injury",
-      "authors": "Ali M, Pai Baidebettu G, Hetherington S, Elmorshidy M, El-din M.",
-      "date": "2026-12-30",
+      "authors": "Ali M, Pai Baidebettu G, Hetherington S, Elmorshidy M, El-Din M.",
+      "date": "2026-12-29",
       "modality": "RM",
       "label": "Figure 4",
       "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13918757.1/cureus-0018-00000121888-i04.webp",
@@ -16,6 +101,40 @@
       "translation": {
         "title": "Papel da ressonância magnética cardíaca em revelar feocromocitoma oculto em um paciente com lesão miocárdica",
         "caption": "Mapa T1 nativo de ressonância magnética cardíaca de quatro câmaras mostrando valores T1 normais de origem miocárdica."
+      }
+    },
+    {
+      "id": "PMC13918320-rm",
+      "pmcid": "PMC13918320",
+      "title": "Anterior Neck Pain Presentation in Cervicomedullary Pilocytic Astrocytoma: A Pediatric Case Report",
+      "authors": "Takashima N, Crawford J, Sato M, Navalkele P.",
+      "date": "2026-12-29",
+      "modality": "RM",
+      "label": "FIGURE 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13918320.1/CRPE-2026-7851577-g001.webp",
+      "caption": "MRI cervical spine scan done prior to biopsy: both STIR sagittal sequence (A) and post contrast sequence (B) show the cervicomedullary PA extending from medulla down to the C7 level.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918320/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Apresentação de dor no pescoço em Astrocytoma pilocytic Cervicomedullary: um relatório de caso pediátrico",
+        "caption": "A ressonância magnética da coluna cervical feita antes da biópsia: tanto a sequência sagital STIR (A) quanto a sequência pós-contraste (B) mostram a PA cervicomedular estendendo-se de medulla até o nível C7."
+      }
+    },
+    {
+      "id": "PMC13918319-rx",
+      "pmcid": "PMC13918319",
+      "title": "Full-Arch Implant Rehabilitation Using a Bone-Supported Stackable Surgical Guide: A Case Report",
+      "authors": "Alrmeela Y, Heshmeh O, Shehada A.",
+      "date": "2026-12-29",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13918319.1/CRID-2026-CRID-26-00664-g001.webp",
+      "caption": "Preoperative records. (A) Intraoral view. (B) Panoramic radiograph.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13918319/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Reabilitação de Implantação de Arquivamento Usando um Guia Cirúrgico Empilhável Suportado por Ossos: Um Relatório de Caso",
+        "caption": "Registros pré-operatórios. (A) Visão intraoral. (B) Radiografia panorâmica."
       }
     },
     {
@@ -597,40 +716,6 @@
       }
     },
     {
-      "id": "PMC13878395-rm",
-      "pmcid": "PMC13878395",
-      "title": "Bilateral Displaced Lateral Meniscal Tears With Suspected Underlying Discoid Morphology: An MRI Case Series",
-      "authors": "Bahauddin R, Al-Taie A, Alam S, Ibrahem Adam R.",
-      "date": "2026-12-18",
-      "modality": "RM",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13878395.1/cureus-0018-00000119805-i01.webp",
-      "caption": "Left knee MRI of Patient 1 during follow-up after one year showing the redemonstration of the bucket-handle tear variant: (A) coronal T2 FS and (B) sagittal PD FSPD: proton density; FS: fat suppression",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13878395/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Lágrimas Meniscais Laterais Deslocadas Bilaterais com Suspeita de Morfologia Discoide Subjacente: Uma Série de Casos de RM",
-        "caption": "RM do joelho esquerdo do paciente 1 durante o seguimento após um ano mostrando a redemonstração da variante de rasgo do bucket-handle: (A) coronal T2 FS e (B) sagital PD FSPD: densidade de prótons; FS: supressão de gordura"
-      }
-    },
-    {
-      "id": "PMC13915038-rm",
-      "pmcid": "PMC13915038",
-      "title": "Acute stroke secondary to cerebral air embolism following ultrasound-guided pleural drain insertion",
-      "authors": "Thornton C, Kennedy O, Kirwan J, Crowley N, Doyle P, Harbison J, Ntlholang O.",
-      "date": "2026-12-17",
-      "modality": "RM",
-      "label": "Fig. 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13915038.1/gr2.webp",
-      "caption": "MRI brain at 20 hours postsymptom onset, axial plane; panels labelled by sequence—(A) FLAIR, (B) gradient echo (T2*), (C) DWI, and (D) zoomed DWI. Findings show diffusion restriction and FLAIR hyperintensity in the superior left parietal lobe and posterior left frontal lobe in a middle cerebral artery distribution, consistent with acute cortical infarction; gradient echo (B) assesses for residual air at the original site.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13915038/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "AVE agudo secundário à embolia cerebral após inserção de dreno pleural guiado por ultrassom",
-        "caption": "Cérebro de ressonância magnética às 20 horas de início do pós-sintoma, plano axial; painéis marcados por sequência (A) FLAIR, (B) eco gradiente (T2 *), (C) DWI e (D) DIT com zoom. Os achados mostram restrição de difusão e hiperintensidade FLAIR no lobo parietal superior esquerdo e lobo frontal posterior esquerdo em uma distribuição de artéria cerebral média, consistente com infarto cortical agudo; eco gradiente (B) avalia o ar residual no local original."
-      }
-    },
-    {
       "id": "PMC13882532-rx",
       "pmcid": "PMC13882532",
       "title": "Alveolar Ridge Preservation in a Compromised Extraction Socket Using an Open-Wound Approach and THERAVEX Technology: A Clinical Case Report",
@@ -645,23 +730,6 @@
       "translation": {
         "title": "Preservação de cume alveolar em um soquete de extração comprometido usando uma abordagem de ferida aberta e tecnologia THERAVEX: um relatório de caso clínico",
         "caption": "Seguimento 8 meses após a entrega do implante definitivo coroa apoiada, que foi colocado 3 meses após colocação do implante. Radiografia periapical mostrando suporte ósseo crístico adjacente ao implante. (B) Vista vestibular da restauração definitiva e mucosa circundante. (C) Vista ocasional da restauração. A comparação radiográfica é qualitativa, nenhuma mudança de osso marginal padronizada é quantificada."
-      }
-    },
-    {
-      "id": "PMC13878942-rm",
-      "pmcid": "PMC13878942",
-      "title": "Aortic thrombus in a 60-year-old male caused by Takayasu arteritis: a case report",
-      "authors": "Marahrens B, Petrus D, Patschan D.",
-      "date": "2026-12-17",
-      "modality": "RM",
-      "label": "Fig. 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13878942.1/13256_2026_6921_Fig2_HTML.webp",
-      "caption": "T2-weighted MRI images of the thoracic (A, B) and abdominal (B, C). Aorta (arrow) with contrast agent (B, D) and without (A, C) showing thickening and contrast enhancement suggestive of vasculitis",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13878942/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Trombo aórtico em um homem de 60 anos causado por arterite Takayasu: um relato de caso",
-        "caption": "Imagens de ressonância magnética ponderadas em T2 do thoracic (A, B) e abdominal (B, C). Arta (seta) com agente de contraste (B, D) e sem (A, C) mostrando espessamento e realce de contraste sugestivo de vasculite"
       }
     },
     {
@@ -733,40 +801,6 @@
       }
     },
     {
-      "id": "PMC13871484-usg",
-      "pmcid": "PMC13871484",
-      "title": "Primary Aldosteronism Diagnosed After Approximately 40 Years of Hypertension Treatment in an Elderly Woman: A Case Report",
-      "authors": "Tanie T, Yahata T, Kanda K, Fujikawa H.",
-      "date": "2026-12-15",
-      "modality": "USG",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13871484.1/CRIE-2026-9425891-g001.webp",
-      "caption": "Echocardiography selected images showing increased interventricular septal wall thickness (arrow head), and left ventricular posterior wall thickness (arrows).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13871484/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Aldosteronismo primário diagnosticado após aproximadamente 40 anos de tratamento de hipertensão em uma mulher idosa: um relatório de caso",
-        "caption": "Echocardiografia seleccionou imagens que mostram aumento da espessura da parede septal interventricular (cabeça de seta) e espessura da paredes posterior do ventrículo esquerdo (setas)."
-      }
-    },
-    {
-      "id": "PMC13871334-usg",
-      "pmcid": "PMC13871334",
-      "title": "Benign Struma Ovarii Presenting as a Large Multicystic Ovarian Mass: Case Report",
-      "authors": "Ngman-Wara GM, Sunkari JM, Zielley TM, Avogo S, Biidobi P, Mustapha M, Akpeloo E.",
-      "date": "2026-12-15",
-      "modality": "USG",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13871334.1/CROG-2026-7672646-g007.webp",
-      "caption": "Bedside ultrasound of cystic lesion.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13871334/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Struma Ovari Apresentando como uma grande massa de ovarianos multicísticos: Relatório de caso",
-        "caption": "Ultrassonografia de lesão cística."
-      }
-    },
-    {
       "id": "PMC13864595-rx",
       "pmcid": "PMC13864595",
       "title": "Aggressive metastatic squamous cell carcinoma in a thoroughbred mare during gestation and the postpartum period: case report",
@@ -781,40 +815,6 @@
       "translation": {
         "title": "Carcinoma de células escamosas metastáticas agressivas em uma égua de sangue puro durante a gestação e o período pós-parto: relatório de caso",
         "caption": "Aparência clínica e radiográfica da região de nódulos de égua de 10 anos de idade. (A) Nódulo craniano (2,6 cm de diâmetro); (B) nódulo caudal (10,3 cm de comprimento); (C) nódulo Caudal (6,9 cm de largura); (D) região temporal direita, projeção radiográfica lateral. Nódulo delineado por um marcador metálico (seta preta). Não foram observadas anormalidades ósseas adjacentes"
-      }
-    },
-    {
-      "id": "PMC13889400-rx",
-      "pmcid": "PMC13889400",
-      "title": "Post-traumatic left diaphragmatic hernia following blunt trauma: A case report",
-      "authors": "El Azouzi M, Messaoud O, Labbi Z, Allioui S, Badda I, Houssaini ZI, Jroundi L, El Aoufir O.",
-      "date": "2026-12-12",
-      "modality": "RX",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13889400.1/gr1.webp",
-      "caption": "Chest X-ray in frontal view showing a left basal air-filled structure consistent with an intrathoracic gastric bubble (yellow arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13889400/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Hernia diafragmática esquerda pós-traumática após traumatismos graves: um relatório de caso",
-        "caption": "Raio-X do tórax em vista frontal mostrando uma estrutura de ar basal esquerda consistente com uma bolha gástrica intratóracica (seta amarela)."
-      }
-    },
-    {
-      "id": "PMC13885185-rx",
-      "pmcid": "PMC13885185",
-      "title": "Accidental aspiration of a dental object during dental implant placement requiring hospital-based surgical management: a case report",
-      "authors": "Chagas MLL, Silva LEA, Campos BM, Brandão AKL, Godoi DFC, Freires RA, Vianna TC, Sabbá ADCS.",
-      "date": "2026-12-11",
-      "modality": "RX",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13885185.1/2317-6385-eins-24-eRC2341-gf01.webp",
-      "caption": "Radiographic images showing a foreign body in the right lung",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885185/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Aspiração acidental de um objeto dentário durante a colocação de implantes dentários exigindo tratamento cirúrgico hospitalar: um relatório de caso",
-        "caption": "Imagens radiográficas mostrando um corpo estranho no pulmão direito"
       }
     }
   ]
