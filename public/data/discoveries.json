@@ -1,8 +1,26 @@
 {
-  "lastChecked": "2026-12-30T19:18:36.372Z",
+  "lastChecked": "2026-12-31T17:09:51.295Z",
   "query": "(\"Case Reports\"[Publication Type]) AND (radiology[Title/Abstract] OR imaging[Title/Abstract])",
   "provider": "NCBI E-utilities",
   "items": [
+    {
+      "id": "43261002",
+      "title": "Imaging challenges in suspected primary synovial chondromatosis of the glenohumeral joint with advanced osteoarthritis: A radiologic case report.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43261002/",
+      "authors": "Sequr BY, Adaye MG, Yimam EW",
+      "status": "Descoberta automática • ainda não revisada"
+    },
+    {
+      "id": "43260967",
+      "title": "Reverse gunsight percutaneous biliary reconstruction of an isolated hepatic duct in a postoperative patient with a persistent biloma.",
+      "date": "2027 Mar",
+      "source": "PubMed / NCBI",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43260967/",
+      "authors": "Jacobs B, Miller R, Sagatelian M",
+      "status": "Descoberta automática • ainda não revisada"
+    },
     {
       "id": "43257004",
       "title": "Sonographic Appearance of Furuncular Myiasis.",
@@ -199,24 +217,6 @@
       "source": "PubMed / NCBI",
       "url": "https://pubmed.ncbi.nlm.nih.gov/43217106/",
       "authors": "Xu Y, Yao T, Liu J",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43201828",
-      "title": "Recurrent myelin oligodendrocyte glycoprotein antibody-positive optic neuritis in a patient on immunosuppressive therapy for aplastic anemia.",
-      "date": "2027 Mar",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43201828/",
-      "authors": "Kanda T, Usui-Ouchi A, Mizota A",
-      "status": "Descoberta automática • ainda não revisada"
-    },
-    {
-      "id": "43169993",
-      "title": "Rare syndromic vitreoretinopathies masquerading as retinopathy of prematurity.",
-      "date": "2027 Mar",
-      "source": "PubMed / NCBI",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43169993/",
-      "authors": "Sun D, Long VW, Dzulova D",
       "status": "Descoberta automática • ainda não revisada"
     }
   ]
