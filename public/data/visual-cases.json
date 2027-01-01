@@ -1,6 +1,108 @@
 {
-  "checkedAt": "2026-12-31T17:28:00+00:00",
+  "checkedAt": "2027-01-01T17:39:49+00:00",
   "items": [
+    {
+      "id": "PMC13932028-tc",
+      "pmcid": "PMC13932028",
+      "title": "Computed Tomography and Endoscopic Correlation of a Kuhn Type 1 Frontal Cell: Anatomical Insights and Implications for Endoscopic Sinus Surgery From a Late Roman Skull",
+      "authors": "Guglielmi S, Di Pierro F, Murro G, Varricchio A, Villone G.",
+      "date": "2027-01-01",
+      "modality": "TC",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13932028.1/cureus-0018-00000120575-i03.webp",
+      "caption": "CT scanCoronal (a), axial (b), and sagittal (c) CT scans showing a Kuhn type 1 frontoethmoidal cell, indicated by the circle and the arrow, measuring 3.5 mm in height, 3.6 mm in width, and 2.3 mm in anteroposterior diameter",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13932028/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Tomografia computadorizada e Correlação endoscópica de uma célula frontal de Kuhn tipo 1: insights anatômicos e implicações para a cirurgia endoscópico sinusal de um crânio romano tardio",
+        "caption": "TC ScanCoronal (a), axial (b) e sagital (c) TC mostra uma célula fronto-etmoidal do tipo 1 de Kuhn, indicada pelo círculo e pela seta, medindo 3,5 mm de altura, 3,6 mm de largura e 2,3 mm de diâmetro anteroposterior"
+      }
+    },
+    {
+      "id": "PMC13928160-usg",
+      "pmcid": "PMC13928160",
+      "title": "Intermittent fetal anal “target sign” on prenatal ultrasound: anorectal malformation with perineal fistula—a case report",
+      "authors": "Zhou Y, Liu H, Jia J.",
+      "date": "2027-01-01",
+      "modality": "USG",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13928160.1/fmed-13-2033621-g001.webp",
+      "caption": "targeted ultrasound images of the fetal anus (axial perineal plane, convex transabdominal probe) at (A) 25 + 2, (B) 30 + 6, and (C) 33 weeks of gestation.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13928160/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Intermitente anal fetal \"sinal de alvo\" na ultrassonografia pré-natal: malformação anorretal com fístula perineal - um relatório de caso",
+        "caption": "imagens de ultrassom direcionadas do ânus fetal (plano perineal axial, sonda transabdominal convexa) em (A) 25 + 2, (B) 30 + 6, e (C) 33 semanas de gestação."
+      }
+    },
+    {
+      "id": "PMC13882681-usg",
+      "pmcid": "PMC13882681",
+      "title": "Corneal Stromal Abscess in a Broad-Snouted Caiman (Caiman latirostris): Clinical, Ultrasonographic and Histopathological Correlation",
+      "authors": "Junior RG, de Holleben Camozzato Fadrique F, Cavalcanti EANLD, Barwaldt ET, Rieffel ES, Sogari MIP, de Vargas Arigony Braga F, França RT.",
+      "date": "2027-01-01",
+      "modality": "USG",
+      "label": "FIGURE 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13882681.1/VOP-30-0-g002.webp",
+      "caption": "Macroscopic and ultrasonographic comparison of the eyes of a Caiman latirostris . (A) White‐yellow intracorneal opacity in the superotemporal quadrant of the right eye; (B) Left eye without visible abnormalities; (C) Right eye showing focal corneal thickening and a central anechoic area (yellow arrow); (D) Left eye showing increased thickness of the anterior lens capsule (yellow arrow).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13882681/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Abscesso estromal corneal em um Caiman de Snout Broad (Caiman latirostris): Correlação clínica, ultrassonográfica e histopatológica",
+        "caption": "Comparação macroscópica e ultrassonográfica dos olhos de um latirostri Caiman. (A) Opacidade intracorneal branco-amarelo no quadrante superotemporal do olho direito; (B) Olho esquerdo sem anormalidades visíveis; (C) O olho direito mostrando espessamento corneano focal e uma área anecoica central (seta amarela); (D) Olhos esquerdo mostrando aumento da espessura da cápsula da lente anterior (setas amarelas)."
+      }
+    },
+    {
+      "id": "PMC13871706-usg",
+      "pmcid": "PMC13871706",
+      "title": "Peritoneal dialysis catheter implantation in a patient with cardiac ascites and cardiorenal syndrome",
+      "authors": "Guimarães MG, Seara T, Mota Í, Tapioca FM, Rocha PN.",
+      "date": "2027-01-01",
+      "modality": "USG",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13871706.1/2175-8239-jbn-49-1-e20260155-gf01.webp",
+      "caption": "Ultrasound-guided peritoneal dialysis (PD) catheter implantation procedure. (A) Point-of-care ultrasound image with a linear probe showing the abdominal wall structures, ascitic fluid, and bowel walls from top to bottom. (B) Initial ascitic fluid drained for analysis immediately after ultrasound-guided needle insertion. (C) Post-procedure abdominal appearance with marked reduction in ascitic fluid volume following controlled decompression.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13871706/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Implante de cateter de diálise peritoneal em um paciente com ascite cardíaca e síndrome cardiorrenal",
+        "caption": "Procedimento de implante de cateter de diálise peritoneal guiada por ultrassom. (A) Imagem de ultra-som de ponto de atendimento com uma sonda linear mostrando as estruturas da parede abdominal, fluido ascítico e paredes intestinais de cima para baixo. (B) fluido ascítico inicial drenado para análise imediatamente após a inserção da agulha guiada por ultrassom. (C) Aparecimento abdominal pós-procedimento com redução acentuada no volume de líquido ascítico após descompressão controlada."
+      }
+    },
+    {
+      "id": "PMC13852665-usg",
+      "pmcid": "PMC13852665",
+      "title": "Radiographic and Ultrasonographic Findings in Boa constrictor occidentalis With Bacterial Pneumonia: Case Report",
+      "authors": "Giustina RD, Santos KAD, Ferreira AB, da Cruz ICK, Carneiro RK.",
+      "date": "2027-01-01",
+      "modality": "USG",
+      "label": "FIGURE 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13852665.1/VRU-68-0-g002.webp",
+      "caption": "Ultrasonographic evaluation of the lung of an Argentine boa (Boa constrictor occidentalis), demonstrating a marked presence of B‐lines, vertical, equidistant artifacts originating from the interface between the lung and the snake's body wall, indicating fluid‐filled pulmonary regions (yellow arrows). In part (A), the more cranial pulmonary region shows B‐lines (red arrows). In part (B), the more caudal pulmonary region shows B‐lines (white arrows). For the ultrasonographic examination, a multifrequency linear transducer (4–14 MHz) was used, operating at a frequency of 14 MHz and an approximate depth of 4 cm. The transducer was positioned on the right lateral region of the snake's coelomic cavity, in the cranial third, immediately caudal to the heart.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13852665/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Achados radiográficos e ultrassonográficos em Boa constritor occidentalis com Pneumonia bacteriana: Relatório de caso",
+        "caption": "Avaliação ultrassonográfica do pulmão de um boate argentino (Boa constrictor occidentalis), demonstrando uma presença marcada de Blines, artefatos verticais, equidistantes originários da interface entre o pulmão e a parede do corpo da cobra, indicando regiões pulmonares cheias de líquido (setas amarelas). Na parte A, a região pulmonar mais cranial mostra Blines (setas vermelhas). Em parte (B), a região pulmonar mais caudal mostra Blines (setas brancas). Para o exame ultrassonográfico, foi utilizado um transdutor linear de multifreqência (414 MHz), operando a uma freqência de 14 MHz e uma profundidade aproximada de 4 cm. O transdutor foi posicionado na região lateral direita da cavidade coelomica da cobra, na terceira cranial, imediatamente caudal ao coração."
+      }
+    },
+    {
+      "id": "PMC13852665-rx",
+      "pmcid": "PMC13852665",
+      "title": "Radiographic and Ultrasonographic Findings in Boa constrictor occidentalis With Bacterial Pneumonia: Case Report",
+      "authors": "Giustina RD, Santos KAD, Ferreira AB, da Cruz ICK, Carneiro RK.",
+      "date": "2027-01-01",
+      "modality": "RX",
+      "label": "FIGURE 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13852665.1/VRU-68-0-g003.webp",
+      "caption": "Radiographs of the coelomic cavity in laterolateral (A) and dorsoventral (B) projections of an Argentine Boa (Boa constrictor occidentalis). In the laterolateral projection, an increase in soft tissue radiopacity can be observed in the ventral region corresponding to the pulmonary area (white arrows). In the dorsoventral projection (B), however, this alteration is not visible due to superimposition of structures.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13852665/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Achados radiográficos e ultrassonográficos em Boa constritor occidentalis com Pneumonia bacteriana: Relatório de caso",
+        "caption": "Radiografias da cavidade coelomica em projeções lateral (A) e dorsoventral (B) de uma Boa Argentina (Boa constrictor occidentalis). Na projeção lateral, um aumento na radiopacidade dos tecidos moles pode ser observado na região ventral correspondente à área pulmonar (setas brancas). Na projeção dorsoventral (B), no entanto, essa alteração não é visível devido à superposição de estruturas."
+      }
+    },
     {
       "id": "PMC13926918-rx",
       "pmcid": "PMC13926918",
@@ -53,37 +155,156 @@
       }
     },
     {
-      "id": "PMC13920087-usg",
-      "pmcid": "PMC13920087",
-      "title": "Early second-trimester ultrasound characterization of a fetal cranial vault defect (acrania with exencephaly) in an adolescent pregnancy: a case report",
-      "authors": "Ochoa-Andrade M, García M, Arellano M, Samaniego J, Banda K, Espinosa E, Rivera-Álvarez J, Coral D, Granizo L, Romero-Aguilar R, Vergara-Pacheco D.",
-      "date": "2026-12-31",
+      "id": "PMC13926861-usg",
+      "pmcid": "PMC13926861",
+      "title": "Multifocal Ischemic Stroke and an Aortic Valve Lesion With Negative Blood Cultures: Infective or Sterile?",
+      "authors": "Levy R, Hatamipour A.",
+      "date": "2026-12-30",
       "modality": "USG",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13920087.1/fmed-13-1951653-g001.webp",
-      "caption": "Transabdominal two-dimensional ultrasound images at 15.3 weeks of gestation. (A) Sagittal plane of the whole fetus showing the head, face, body and back; the cranial vault is absent and a disorganized brain tissue mass is exposed to the amniotic fluid (acrania with exencephaly). (B) Sagittal view of the head and body showing an irregular cephalic contour without an ossified cranial vault. (C) Coronal section of the fetal head and face, without annotations. (D) The same coronal section annotated, showing the exposed brain tissue above the facial bones. Patient identifiers and equipment data were cropped from the original images.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13920087/",
+      "label": "Figure 5",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13926861.1/cureus-0018-00000121971-i05.webp",
+      "caption": "Aortic valve echodensity on transthoracic echocardiogramIn the parasternal long-axis view, the white arrow indicates a small, round echodensity at the tip of an aortic valve (AoV) leaflet. The finding may represent a vegetation or thrombus.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13926861/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Caracterização de ultrassom do segundo trimestre precoce de um defeito de abóbada craniana fetal (acrânia com exencefalia) em uma gravidez na adolescência: um relatório de caso",
-        "caption": "Imagens transabdominais de ultrassom bidimensional com 15,3 semanas de gestação. (A) O plano sagital de todo o feto mostrando a cabeça, rosto, corpo e costas; a abóbada craniana está ausente e uma massa de tecido cerebral desorganizada é exposta ao líquido amniótico (acrânia com exencefalia). (B) Vista sagital da cabeça e do corpo mostrando um contorno cefálico irregular sem uma abóbada craniana assificada. (C) Seção coronal da cabeça e rosto fetal, sem anotações. (D) A mesma seção coronal anotada, mostrando o tecido cerebral exposto acima dos ossos faciais. Identificadores de pacientes e dados de equipamentos foram recortados das imagens originais."
+        "title": "AVC isquêmico multifocal e uma lesão da válvula aórtica com culturas sanguíneas negativas: infecciosas ou estéreis?",
+        "caption": "A ecodensidade da válvula aórtica no ecocardiograma transthoracic Na visão paraesternal do eixo longo, a seta branca indica uma ecodensão pequena e redonda na ponta de um folheto de válvula artótica (V.A.A). A descoberta pode representar uma vegetação ou trombo."
       }
     },
     {
-      "id": "PMC13919931-usg",
-      "pmcid": "PMC13919931",
-      "title": "Ultrasound-guided stellate ganglion block combined with cervical myofascial hydrodissection for breast cancer-related lymphedema: a case report and literature review",
-      "authors": "Huang H, Ying K.",
-      "date": "2026-12-31",
-      "modality": "USG",
-      "label": "Figure 3",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13919931.1/fmed-13-1962960-g003.webp",
-      "caption": "(a) ultrasound image of stellate ganglion block (SCM: sternocleidomastoid muscle; IJV: internal jugular vein; ica: internal carotid artery; LC: longus colli muscle; VN: vagus nerve). The white triangle indicates the needle path, the red star indicates the stellate ganglion and needle tip, and the white arrow denotes the distribution of the injectate. (b) Ultrasound image of ultrasound-guided myofascial hydrodissection (AS: anterior scalene muscle; MS: middle scalene muscle; BP: brachial plexus). The white triangle indicates the needle path, and the white arrow shows injectate spread for blunt lysis of fibrotic fascial adhesions within the interscalene compartment.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13919931/",
+      "id": "PMC13926861-tc",
+      "pmcid": "PMC13926861",
+      "title": "Multifocal Ischemic Stroke and an Aortic Valve Lesion With Negative Blood Cultures: Infective or Sterile?",
+      "authors": "Levy R, Hatamipour A.",
+      "date": "2026-12-30",
+      "modality": "TC",
+      "label": "Figure 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13926861.1/cureus-0018-00000121971-i02.webp",
+      "caption": "Focal hyperdensity on noncontrast head CTThe white arrow indicates a focal hyperdensity in the left temporal region on this axial noncontrast computed tomography (CT) image.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13926861/",
       "licence": "https://creativecommons.org/licenses/by/4.0/",
       "translation": {
-        "title": "Bloqueio de gânglio de estelato guiado por ultrassom combinado com hidrodissecção miofascial cervical para linfedema relacionado ao câncer de mama: um relatório de caso e revisão da literatura",
-        "caption": "(a) imagem ultrassonográfica do bloqueio do gânglio estelato (SCM: músculo esternocleidomastoideo; IJV: veia jugular interna; ica: artéria carátida interna; LC: músculo longo da colli; VN: nervo vago). O triângulo branco indica o caminho da agulha, a estrela vermelha indica o gânglio estelato e a ponta da agulha e a seta branca indica a distribuição do injetado. (b) Imagem ultrassonográfica da hidrodissecção miofascial guiada por ultrassom (AS: músculo escaleno anterior; MS: músculo scaleno médio; BP: plexo braquial). O triângulo branco indica o caminho da agulha, e a seta branca mostra a propagação injetada para lise direta de aderências fasciais fibrosas dentro do compartimento interescalênico."
+        "title": "AVC isquêmico multifocal e uma lesão da válvula aórtica com culturas sanguíneas negativas: infecciosas ou estéreis?",
+        "caption": "A seta branca indica uma hiperdensidade focal na região temporal esquerda nesta imagem de tomografia computadorizada axial não-contraste."
+      }
+    },
+    {
+      "id": "PMC13926861-rx",
+      "pmcid": "PMC13926861",
+      "title": "Multifocal Ischemic Stroke and an Aortic Valve Lesion With Negative Blood Cultures: Infective or Sterile?",
+      "authors": "Levy R, Hatamipour A.",
+      "date": "2026-12-30",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13926861.1/cureus-0018-00000121971-i01.webp",
+      "caption": "Enlarged cardiac silhouette and pulmonary vascular congestion on admissionThe admission chest radiograph shows pulmonary vascular congestion and an enlarged cardiac silhouette. The transverse cardiac diameter (white bar) measured 19.74 cm, and the maximal internal thoracic diameter measured 27.38 cm, yielding a cardiothoracic ratio of 0.721 (72.1%). In adults, a ratio >0.50 on an upright posteroanterior radiograph suggests cardiomegaly. On anteroposterior views, a higher threshold (>0.60) has been proposed because projectional magnification can exaggerate heart size.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13926861/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "AVC isquêmico multifocal e uma lesão da válvula aórtica com culturas sanguíneas negativas: infecciosas ou estéreis?",
+        "caption": "A radiografia de tórax mostra congestão vascular pulmonar e uma silhueta cardíaca aumentada. O diâmetro cardíaco transversal (barra branca) mediu 19,74 cm, e o diâmetro máximo interno de thoracic mediu 27,38 cm, produzindo uma relação cardiothoracic de 0,721 (72,1%). Em adultos, uma proporção > 0,50 em uma radiografia posteroanterior vertical sugere cardiomegalia. Em vistas anteroposterior, um limiar mais alto (>0,60) foi proposto porque a magnificação projecional pode exaggerar o tamanho do coração."
+      }
+    },
+    {
+      "id": "PMC13926861-rm",
+      "pmcid": "PMC13926861",
+      "title": "Multifocal Ischemic Stroke and an Aortic Valve Lesion With Negative Blood Cultures: Infective or Sterile?",
+      "authors": "Levy R, Hatamipour A.",
+      "date": "2026-12-30",
+      "modality": "RM",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13926861.1/cureus-0018-00000121971-i03.webp",
+      "caption": "Multifocal acute ischemic infarcts on diffusion-weighted brain MRIWhite arrows indicate representative punctate foci of high signal in both cerebral hemispheres, corresponding to acute infarcts on the clinical MRI. The bilateral distribution across vascular territories suggested an embolic source.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13926861/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "AVC isquêmico multifocal e uma lesão da válvula aórtica com culturas sanguíneas negativas: infecciosas ou estéreis?",
+        "caption": "Infartos isquêmicos agudos multifocais em ressonância magnética cerebral ponderada por difusãoAs setas brancas indicam focos punctatos representativos de sinal alto em ambos os hemisférios cerebrais, correspondendo a infartos agudo na ressonância magnética clínica. A distribuição bilateral através de territórios vasculares sugeriu uma fonte embólica."
+      }
+    },
+    {
+      "id": "PMC13923866-tc",
+      "pmcid": "PMC13923866",
+      "title": "Trust the Appendiceal Orifice: Colonoscopic Evidence of Suppurative Appendicitis Despite Nondiagnostic CT Imaging-A Case Report",
+      "authors": "Al-Hindawi A, Offiong Q, Aslam MN, Siegel A, Jude Miranda C, Shah AR.",
+      "date": "2026-12-30",
+      "modality": "TC",
+      "label": "FIGURE 2",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13923866.1/CRGM-2026-9501214-g002.webp",
+      "caption": "Computed tomography of the abdomen showing nonvisualization of the appendix and constipation with a heavy stool burden.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13923866/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Confie no orifício do apêndice: evidência colonoscópica de apendicite supurativa, apesar do diagnóstico de tomografia computadorizada nordicântica.",
+        "caption": "Tomografia computadorizada do abdômen mostrando não visualização do apêndice e constipação com uma carga pesada de fezes."
+      }
+    },
+    {
+      "id": "PMC13926578-tc",
+      "pmcid": "PMC13926578",
+      "title": "Traumatic Suprapubic Abdominal Wall Hernia With Penile Extension: A Case Report",
+      "authors": "Braga VAB, Ozaki MY, Silvestre ME, Batista AA, Pereira TS.",
+      "date": "2026-12-29",
+      "modality": "TC",
+      "label": "Figure 3",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13926578.1/cureus-0018-00000121891-i03.webp",
+      "caption": "Axial non-contrast CT demonstrating the suprapubic abdominal wall hernia and herniated small bowel. Yellow arrow: hernia sac; red arrow: bowel loops.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13926578/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Hernia da parede abdominal com extensão peniana: um relatório de caso",
+        "caption": "Uma TC não-contraste que demonstra a hérnia da parede abdominal suprapúbica e o intestino delgado herniado. Seta amarela: saco de hérnia; seta vermelha: laços intestinais."
+      }
+    },
+    {
+      "id": "PMC13922889-tc",
+      "pmcid": "PMC13922889",
+      "title": "Closed-Loop Small Bowel Obstruction Due to Internal Herniation Beneath the Right Common Iliac Artery After Radical Cystoprostatectomy: A Case Report",
+      "authors": "Causí T, Lopes AS, Rodrigues P, Felício C, Figueira A, Alves N, Girão J.",
+      "date": "2026-12-29",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13922889.1/cureus-0018-00000121937-i01.webp",
+      "caption": "Preoperative contrast-enhanced CT.Preoperative contrast-enhanced CT (single post-contrast acquisition). Sagittal (A), coronal (B), and axial (C) views. The circles, as marked by the reporting radiologist, indicate the region of the hernial orifice, where the closed-loop ileal segment lies immediately superior and anterior to the right common iliac artery, with an abrupt caliber transition.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13922889/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Obstrução de arco curto devido à herniação interna sob a artéria ilíaca comum direita após cistoprostatectomia radical: um relatório de caso",
+        "caption": "TC de contraste pré-operatório. TC de comparação pré-operatória (compra única pós-contraste). Sagital (A), coronal (B) e axial (C) visualizações. Os círculos, marcados pelo radiologista que relata, indicam a região do orifício herniário, onde o segmento ileal de circuito fechado fica imediatamente superior e anterior à artéria ilíaca comum direita, com uma transição abrupta de calibre."
+      }
+    },
+    {
+      "id": "PMC13920589-rx",
+      "pmcid": "PMC13920589",
+      "title": "Outer-Cup Varus Malorientation Preceding Bipolar Hemiarthroplasty Dissociation: Radiographic Documentation in Two Hasegawa Types-A Case Report",
+      "authors": "Arabi H, Akbari M, Abbaszadeh A, Mortazavi SMJ.",
+      "date": "2026-12-29",
+      "modality": "RX",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13920589.1/CRO-2026-4872811-g006.webp",
+      "caption": "Anteroposterior pelvic radiograph obtained at the referring emergency department 3 days after the acute click and loss of walking ability; it records an intermediate state, not the configuration before failure. The bipolar outer cup lies in marked varus (α 75°; cup–neck deviation 31°) with mild superior acetabular erosion; the inner head remains within the outer cup. The overlaid lines indicate the plane of the outer‐cup opening and the mid‐axis of the prosthetic neck.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13920589/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Mal-orientação de Varus de Cup Exterior Precedendo Hemiartroplastia Bipolar Dissociação: Documentação Radiográfica em Dois Tipos Hasegawa-A Relatório de Caso",
+        "caption": "Radiografia pélvica anteroposterior obtida no departamento de emergência 3 dias após o clique agudo e perda da capacidade de andar; registra um estado intermediário, não a configuração antes da falha. O copo externo bipolar está em varus marcado ( 7,5; desvio de gole de copo 3,1) com erosão acetabular superior leve; a cabeça interna permanece dentro do copo externo. As linhas sobrepostas indicam o plano da abertura da xícara externa e o eixo médio do pescoço protético."
+      }
+    },
+    {
+      "id": "PMC13919705-tc",
+      "pmcid": "PMC13919705",
+      "title": "Laparoscopic Treatment of Median Arcuate Ligament Syndrome Without Advanced Energy Devices: A Case Report",
+      "authors": "Oliveira FO, Tufi OB, Ferreira FG.",
+      "date": "2026-12-29",
+      "modality": "TC",
+      "label": "Figure 1",
+      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13919705.1/cureus-0018-00000121927-i01.webp",
+      "caption": "Preoperative abdominal computed tomography angiography showing the vascular anatomy and focal narrowing at the origin of the hepatic artery (arrow).",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13919705/",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "translation": {
+        "title": "Tratamento laparoscópico da síndrome do ligamento arqueado mediano sem dispositivos avançados de energia: um relatório de caso",
+        "caption": "A angiografia computadorizada abdominal pré-operatória mostra a anatomia vascular e o estreitamento focal na origem da artéria hepática (seta)."
       }
     },
     {
@@ -376,23 +597,6 @@
       }
     },
     {
-      "id": "PMC13913850-tc",
-      "pmcid": "PMC13913850",
-      "title": "Marked and Durable Response of Non-Small Cell Lung Cancer Suggestive of Pulmonary Pleomorphic Carcinoma to a Single Cycle of Pembrolizumab-Containing Chemotherapy: A Case Report",
-      "authors": "Fukaya T, Yanagisawa A, Kojima H, Shimizu H.",
-      "date": "2026-12-25",
-      "modality": "TC",
-      "label": "FIGURE 4",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13913850.1/RCR2-14-e70877-g001.webp",
-      "caption": "Follow‐up chest computed tomography (CT) findings. CT obtained on Day 358, 287 days after treatment initiation, demonstrated a left lower lobe tumour measuring 26 mm in its longest diameter, representing a 52.7% reduction from 55 mm on the pretreatment CT obtained on Day 1 (Figure 1B).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13913850/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Resposta Marcada e Durável de Câncer de Pulmão de Células Não Pequenas Sugestivo de Carcinoma Pleomórfico Pulmonar a um nico Ciclo de Quimioterapia em Contaminação com Pembrolizumabe: Um Relatório de Caso",
-        "caption": "Seguimento de tomografia computadorizada (TC) do tórax. A TC obtida no Dia 358, 287 dias após o início do tratamento, demonstrou um tumor do lobo inferior esquerdo medindo 26 mm em seu diâmetro mais longo, representando uma redução de 52,7% de 55 mm na TC pré-tratamento obtida no dia 1 (Figura 1B)."
-      }
-    },
-    {
       "id": "PMC13913850-rx",
       "pmcid": "PMC13913850",
       "title": "Marked and Durable Response of Non-Small Cell Lung Cancer Suggestive of Pulmonary Pleomorphic Carcinoma to a Single Cycle of Pembrolizumab-Containing Chemotherapy: A Case Report",
@@ -424,40 +628,6 @@
       "translation": {
         "title": "Glioblastoma primário do tipo espiral IDH-Wildtype Mimicking Longitudinalmente extenso mielite transversal e tuberculosa: um relatório de caso e revisão de literatura",
         "caption": "Serial ressonância magnética espinhal demonstrando evolução radiológica da lesão intramedular. Exames anteriores mostrando (a) contraste sagital e (b) axial - com T1 - imagens ponderadas da medula espinhal cervicotóracica. Exame de acompanhamento demonstrando (c) imagens axiais de gordura axial T1 e (d) axial de gordura, após administração intravenosa de contraste. No nível dos corpos T1 e T2, observa-se uma lesão de massa intramedultária ligeiramente heterogênea e intensamente contrastante (setas), associada ao edema circundante, proximal mais pronunciado e distal à lesão."
-      }
-    },
-    {
-      "id": "PMC13905789-tc",
-      "pmcid": "PMC13905789",
-      "title": "Necrotizing Soft Tissue Infection of the Breast With Isolation of Enterococcus avium: A Case Report",
-      "authors": "Bulbin B, McGreevy C.",
-      "date": "2026-12-24",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13905789.1/cureus-0018-00000121667-i01.webp",
-      "caption": "Axial computed tomography of the chest demonstrating soft tissue gas within the left breastAxial contrast-enhanced computed tomography of the chest in lung window obtained following bedside incision and drainage, demonstrating medial soft tissue gas within the left breast (red arrow), remote from the inferolateral drainage site (yellow arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13905789/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Necrotização de infecção de tecidos moles do peito com isolamento de Enterococcus avium: um relatório de caso",
-        "caption": "Uma tomografia computadorizada do tórax demonstrando gás de tecido mole dentro do peito esquerdoA tomografia computadorada do tórax em janela pulmonar obtida após incisão e drenagem do leito, demonstrando gás medial de tecido macio dentro do seio esquerdo (seta vermelha), distante do local de drenagem inferolateral (setas amarelas)."
-      }
-    },
-    {
-      "id": "PMC13899969-tc",
-      "pmcid": "PMC13899969",
-      "title": "Cerebral air embolism following pleural irrigation: a rare but important complication",
-      "authors": "Murray S, Shakir SS, Pippard BJ.",
-      "date": "2026-12-24",
-      "modality": "TC",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13899969.1/omag251f2.webp",
-      "caption": "Representative thoracic CT scan slices in axial (A) and coronal (B) views, demonstrating a smooth-walled, gas-filled fluid collection (arrows), consistent with an empyema.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899969/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Embolia cerebral após irrigação pleural: uma complicação rara, mas importante",
-        "caption": "Representativo thoracic TC scan fatias em axial (A) e coronal (B) visualizações, demonstrando uma suave-parede, cheio de gás fluido coleção (setas), consistente com um empiema."
       }
     },
     {
@@ -495,23 +665,6 @@
       }
     },
     {
-      "id": "PMC13899968-tc",
-      "pmcid": "PMC13899968",
-      "title": "Marked early response to first-line Lorlatinib in a never-smoker with metastatic ALK-rearranged lung adenocarcinoma: a case report",
-      "authors": "Chaanoun K, Maaroufi M, Harraz H, Jalloul W, Laklaai Z, Benjelloun H, Zaghba N.",
-      "date": "2026-12-24",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13899968.1/omag249f1.webp",
-      "caption": "Initial thoracic computed tomography findings. Axial thoracic computed tomography images. (A, B) mediastinal-window images showing enlarged subcarinal and bilateral hilar lymph nodes, highlighted by red circles, associated with circumferential pericardial effusion, indicated by the blue arrow, and a spiculated non-calcified nodule in the left lower lobe, highlighted by the green circle. (C) Lung-window images better delineating the same spiculated left lower lobe pulmonary nodule, highlighted by the green circle.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899968/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Resposta precoce ao Lorlatinib de primeira linha em um nunca-alergênico com adenocarcinoma pulmonar metastático reajustado por ALK: um relatório de caso",
-        "caption": "Os primeiros achados de tomografia computadorizada. Imagens de tomografia computadorizada de um thoracic. (A, B) imagens de janela mediastinal mostrando linfonodos subcarinal e bilateral hilares aumentados, destacados por círculos vermelhos, associados à efusão pericárdica circunferencial, indicados pela seta azul, e um nódulo não calcificado espicilado no lobo inferior esquerdo, destacado pelo círculo verde. (C) Imagens de janela pulmonar melhor delineando o mesmo nódulo pulmonar do lobo inferior esquerdo espiculado, destacado pelo círculo verde."
-      }
-    },
-    {
       "id": "PMC13899968-rm",
       "pmcid": "PMC13899968",
       "title": "Marked early response to first-line Lorlatinib in a never-smoker with metastatic ALK-rearranged lung adenocarcinoma: a case report",
@@ -546,23 +699,6 @@
       }
     },
     {
-      "id": "PMC13899283-tc",
-      "pmcid": "PMC13899283",
-      "title": "Catamenial Pneumothorax With Histologically Confirmed Pulmonary and Diaphragmatic Endometriosis",
-      "authors": "Diaz Alvarez D, Rostro Rivera R, Guggiari BA.",
-      "date": "2026-12-23",
-      "modality": "TC",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13899283.1/cureus-0018-00000121631-i01.webp",
-      "caption": "Chest computed tomography findings during two episodes of right-sided spontaneous pneumothorax(A) Axial chest computed tomography obtained during the first episode, demonstrating right-sided pneumothorax (yellow arrow). (B) Coronal chest computed tomography obtained during the second episode, demonstrating recurrent right-sided pneumothorax with basal predominance (yellow arrow).",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13899283/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Pneumothorax Catamenial com Endometriose Diafragmática e Pulmonar Confirmada Histologicamente",
-        "caption": "A tomografia computadorizada do tórax foi obtida durante dois episódios de pneumo-Historax espontâneo do lado direito (A) Uma tomografia computadorizado do tórax obtida durante o primeiro episódio, demonstrando pneumoHistoax do lado certo (seta amarela). (B) Tomografia computadorizada do tórax coronal obtida durante o segundo episódio, demonstrando pneumo-Historax recorrente do lado direito com predominância basal (seta amarela)."
-      }
-    },
-    {
       "id": "PMC13899283-rx",
       "pmcid": "PMC13899283",
       "title": "Catamenial Pneumothorax With Histologically Confirmed Pulmonary and Diaphragmatic Endometriosis",
@@ -594,23 +730,6 @@
       "translation": {
         "title": "Um relatório de caso cirúrgico de tumor não diferenciado de SMARCA4-Deficient no reto",
         "caption": "A ressonância magnética revelou espessamento irregular circunferencial da parede no local dos componentes sobrepostos."
-      }
-    },
-    {
-      "id": "PMC13896892-tc",
-      "pmcid": "PMC13896892",
-      "title": "Synchronous Brain and Gingival Metastases From Small Cell Lung Carcinoma Presenting as a Rapidly Growing Gingival Mass: A Case Report",
-      "authors": "Doğan A, Naralan ME, Akın M, Doğan DS, Okcu O.",
-      "date": "2026-12-22",
-      "modality": "TC",
-      "label": "Figure 5",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13896892.1/CRID-2026-9957222-g001.webp",
-      "caption": "(A–C) Axial fused 18F‐fluorodeoxyglucose positron emission tomography/computed tomography images at the thoracic level demonstrate an intensely hypermetabolic pulmonary mass within the lung parenchyma, with markedly increased FDG uptake.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13896892/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Metastases sincrônicas do cérebro e do ginsival do carcinoma pulmonar de pequenas células apresentando-se como uma massa ginscival em rápido crescimento: um relatório de caso",
-        "caption": "(AC) Uma tomografia de emissão de positron de 18Ffluorodeoxiglucose fundida axial/tomografia computadorizada no nível thoracic demonstra uma massa pulmonar intensamente hipermetabólica dentro da parênquima pulmonar, com aumento acentuado da captação de FDG."
       }
     },
     {
@@ -696,125 +815,6 @@
       "translation": {
         "title": "Menino de 14 meses com uma massa em rápido crescimento no espaço bucal direito",
         "caption": "Ultrassonografia da bochecha direita na apresentação. Uma lesão nodular sólida alongada (seta azul) é identificada nos tecidos moles das regiões malar e perimandibular direitas, situada perto da superfície da pele e se estendendo para a parótida parótido (setas laranjas)"
-      }
-    },
-    {
-      "id": "PMC13885193-rm",
-      "pmcid": "PMC13885193",
-      "title": "14-month-old boy with a rapidly enlarging mass in the right buccal space",
-      "authors": "Giacomo GD, Tavares LD, Ribeiro SPP, Filippi RZ, Netto GZ, Vince CSC, Cernea CR, Matos LL.",
-      "date": "2026-12-18",
-      "modality": "RM",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13885193.1/2317-6385-eins-24-eRC3058-gf02.webp",
-      "caption": "Magnetic resonance imaging of the face at presentation. The lesion (blue arrows) is centered in the right buccal space. (A) T1-weighted image showing intermediate signal intensity, similar to that of adjacent muscle. (B) Contrast-enhanced T1-weighted image demonstrating intense, homogeneous enhancement, consistent with a solid lesion. (C) T2-weighted image demonstrating intermediate signal intensity, distinct from fat and more closely resembling the parotid parenchyma (orange arrow) than adjacent muscle. (D) Coronal contrast-enhanced T1-weighted image demonstrating the lesion, its relationship to the superficial musculoaponeurotic system (SMAS), and the facial tail sign (yellow arrow)",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13885193/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Menino de 14 meses com uma massa em rápido crescimento no espaço bucal direito",
-        "caption": "Ressonância magnética do rosto na apresentação. A lesão (setas azuis) está centrada no espaço bucal direito. (A) Imagem ponderada em T1 mostrando intensidade de sinal intermediária, semelhante à do músculo adjacente. (B) Imagem ponderada em T1 demonstrando um realce intenso e homogêneo, consistente com uma lesão sólida. (C) Imagem ponderada em T2 demonstrando intensidade de sinal intermediária, distinta da gordura e mais parecida com a parótida parótido (seta laranja) do que com o músculo adjacente. (D) Imagem de contraste coronal com T1 demonstrando a lesão, sua relação com o sistema músculo-aponeurótico superficial (SMAS) e o sinal facial da cauda (seta amarela)"
-      }
-    },
-    {
-      "id": "PMC13882532-rx",
-      "pmcid": "PMC13882532",
-      "title": "Alveolar Ridge Preservation in a Compromised Extraction Socket Using an Open-Wound Approach and THERAVEX Technology: A Clinical Case Report",
-      "authors": "Alabood O, Alahmad A, Atari F, Alomari B.",
-      "date": "2026-12-17",
-      "modality": "RX",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13882532.1/CRID-2026-6317311-g004.webp",
-      "caption": "Follow‐up 8 months after delivery of the definitive implant‐supported crown, which was placed 3 months after implant placement. (A) Periapical radiograph showing crestal bone support adjacent to the implant. (B) Vestibular view of the definitive restoration and surrounding mucosa. (C) Occlusal view of the restoration. The radiographic comparison is qualitative; no standardized marginal bone change is quantified.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13882532/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Preservação de cume alveolar em um soquete de extração comprometido usando uma abordagem de ferida aberta e tecnologia THERAVEX: um relatório de caso clínico",
-        "caption": "Seguimento 8 meses após a entrega do implante definitivo coroa apoiada, que foi colocado 3 meses após colocação do implante. Radiografia periapical mostrando suporte ósseo crístico adjacente ao implante. (B) Vista vestibular da restauração definitiva e mucosa circundante. (C) Vista ocasional da restauração. A comparação radiográfica é qualitativa, nenhuma mudança de osso marginal padronizada é quantificada."
-      }
-    },
-    {
-      "id": "PMC13876971-rx",
-      "pmcid": "PMC13876971",
-      "title": "Aneurysmal bone cyst of the distal clavicle treated by resection alone: 5-year follow-up",
-      "authors": "Al-Halasa F, Tayyem M, Jafar A, Al-Ajlouni J.",
-      "date": "2026-12-16",
-      "modality": "RX",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876971.1/rjag1160f1.webp",
-      "caption": "Plain radiograph of the left shoulder showing an expansile lytic lesion of the lateral clavicle.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876971/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Cisto ósseo neuronal da clavícula distal tratado apenas por ressecção: 5 anos de seguimento",
-        "caption": "Radiografia simples do ombro esquerdo mostrando lesão lítica expansiva da clavícula lateral."
-      }
-    },
-    {
-      "id": "PMC13876965-usg",
-      "pmcid": "PMC13876965",
-      "title": "Cystic lymphangioma of the shoulder mimicking an organized hematoma in an adult: a case report",
-      "authors": "Dwivedi K, Tairova MIK, Allanazarov IM, Alisherova MAQ, Sejpal J, Siddque F, Siddiqua S.",
-      "date": "2026-12-16",
-      "modality": "USG",
-      "label": "Figure 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13876965.1/rjag1161f1.webp",
-      "caption": "Ultrasonographic appearance of the right shoulder lesion. (A) Well-defined, predominantly anechoic cystic lesion with internal low-level echogenic debris/septations and posterior acoustic enhancement; on-screen caliper measurements in this plane were 8.64 × 4.21 cm. (B) The same lesion in a second imaging plane, again demonstrating internal echogenic septations/debris; the on-screen caliper measurement was 6.35 cm. These individual on-screen measurements are smaller than the maximal three-dimensional lesion dimensions reported on formal ultrasonography (9.6 × 6.3 × 4.2 cm), reflecting differences between measurements obtained in individual imaging planes and the composite dimensions documented in the formal report.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13876965/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Linfonggioma cístico do ombro imitando um hematoma organizado em um adulto: um relato de caso",
-        "caption": "Aparência ultrassonográfica da lesão do ombro direito. (A) Lesão cística predominantemente anecoica bem definida, com entulho/septações ecogênicos internos de baixo nível e realce acústico posterior; as medidas de pinça no ecrã neste plano foram de 8,64  4,21 cm. (B) A mesma lesão em um segundo plano de imagem, novamente demonstrando septações/debris ecogênicos internos; a medida do calcador na tela foi de 6,35 cm. Essas medidas individuais na tela são menores que as dimensões máximas da lesão tridimensional relatadas na ultrassonografia formal (9,6  6,3  4,2 cm), refletindo diferenças entre as medidas obtidas em planos de imagem individuais e as dimensões compostas documentadas no relatório formal."
-      }
-    },
-    {
-      "id": "PMC13875078-usg",
-      "pmcid": "PMC13875078",
-      "title": "Clinical significance of 18F-choline uptake in thyroid nodules: implications for diagnosis and clinical management",
-      "authors": "Sagnella A, Sarti F, Valerio L, Orsini F, Granai M, Maino F.",
-      "date": "2026-12-16",
-      "modality": "USG",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13875078.1/luag398f2.webp",
-      "caption": "Neck ultrasound showing the solid, isoechoic thyroid nodule measuring 21 × 24 × 44 mm (11.5 mL) (white arrows); left panel, longitudinal view; right panel, transverse view.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875078/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Importância clínica da captação de 18F-colina em nódulos tireoidianos: implicações para o diagnóstico e o manejo clínico",
-        "caption": "Ultrassonografia do pescoço mostrando o nódulo sólido e isoecómico da tireoide medindo 21  24  44 mm (11,5 mL) (setas brancas); painel esquerdo, visão longitudinal; painel direito, visão transversal."
-      }
-    },
-    {
-      "id": "PMC13875075-usg",
-      "pmcid": "PMC13875075",
-      "title": "Oncocytic lipoadenoma of the thyroid: expanding the clinicopathologic spectrum of thyroid lipomatous neoplasms",
-      "authors": "Vashchenko M, Marshall D, Treitl D.",
-      "date": "2026-12-16",
-      "modality": "USG",
-      "label": "Figure 2",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13875075.1/luag393f2.webp",
-      "caption": "Thyroid ultrasound of the left thyroid lobe. (A) Transverse view demonstrating dominant 3.5 × 5.2 × 5.8 cm hypoechoic nodule with solid composition (arrow). (B) Sagittal view demonstrating 1.4 cm hypoechoic nodule (arrow) adjacent to the partially imaged dominant nodule.",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13875075/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Lipadenoma oncocítico da tireoide: ampliando o espectro clínico-patológico das neoplasias lipomatosas da tireoide",
-        "caption": "Ultrassonografia da tireoide esquerda. (A) Visão transversal demonstrando dominante 3,5  5,2  5.8 cm nódulo hipoecoico com composição sólida (seta). (B) Visão sagital demonstrando nódulo hipoecoico de 1,4 cm (seta) adjacente ao nódulo dominante parcialmente imageado."
-      }
-    },
-    {
-      "id": "PMC13864595-rx",
-      "pmcid": "PMC13864595",
-      "title": "Aggressive metastatic squamous cell carcinoma in a thoroughbred mare during gestation and the postpartum period: case report",
-      "authors": "de Moura Alonso J, de Moraes Muhlbauer AC, Medeiros GC, Ramos AT, Piccoli RJ, Zimermann FC, Costa FA, Goetten ALF, Ortlieb IF, de Souza IA, Barreta MH, Teixeira L.",
-      "date": "2026-12-14",
-      "modality": "RX",
-      "label": "Fig. 1",
-      "image": "https://pmc-oa-opendata.s3.amazonaws.com/PMC13864595.1/11259_2026_11671_Fig1_HTML.webp",
-      "caption": "Clinical and radiographic appearance of the 10-year-old chestnut Thoroughbred mare nodules region. (A) Cranial nodule (2.6 cm in diameter); (B) Caudal nodule (10.3 cm in length); (C) Caudal nodule (6.9 cm in width); (D) Right temporal region, laterolateral radiographic projection. Nodule outlined by a metallic marker (black arrow). No adjacent bone abnormalities were observed",
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13864595/",
-      "licence": "https://creativecommons.org/licenses/by/4.0/",
-      "translation": {
-        "title": "Carcinoma de células escamosas metastáticas agressivas em uma égua de sangue puro durante a gestação e o período pós-parto: relatório de caso",
-        "caption": "Aparência clínica e radiográfica da região de nódulos de égua de 10 anos de idade. (A) Nódulo craniano (2,6 cm de diâmetro); (B) nódulo caudal (10,3 cm de comprimento); (C) nódulo Caudal (6,9 cm de largura); (D) região temporal direita, projeção radiográfica lateral. Nódulo delineado por um marcador metálico (seta preta). Não foram observadas anormalidades ósseas adjacentes"
       }
     }
   ]
