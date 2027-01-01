@@ -8,6 +8,7 @@ import {
   filteredPose,
   preset,
   anatomicalSide,
+  mirrorHandCamera,
   stabilizeSide,
 } from '../app/hand-motion.ts';
 import { initialStudyRoute } from '../app/study-home-state.ts';
@@ -302,4 +303,20 @@ test('the second rendered hand binds its skin to the same neutral pose',async()=
  const withoutPose=createHand();
  const old=createContinuousSkin(withoutPose.root,withoutPose.jointGroups);
  assert.notDeepEqual(values(a),old.skeleton.boneInverses.map(m=>m.toArray()));
+});
+
+test('movimento na câmera frontal acompanha o usuário sem trocar a mão anatômica', async () => {
+  const { followWrist } = await import('../app/hand-motion.ts');
+  const { presentationX } = await import('../app/hand-model.ts');
+  const start = followWrist({ x: 0.5, y: 0.5 });
+  for (const facing of ['user', undefined]) {
+    const mirror = mirrorHandCamera(facing);
+    for (const direction of [-1, 1]) {
+      const wrist = followWrist({ x: 0.5 - direction * 0.2, y: 0.5 }, start);
+      assert.equal(Math.sign(presentationX(wrist.x, mirror)), direction);
+      assert.equal(Math.sign(presentationX(wrist.x, !mirror)), -direction);
+      assert.equal(wrist.y, 0);
+    }
+  }
+  assert.equal(mirrorHandCamera('environment'), false);
 });

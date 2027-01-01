@@ -129,6 +129,11 @@ export function motorSide(right: boolean) {
   return right ? 'esquerdo' : 'direito';
 }
 
+// The requested camera faces the user. Desktop webcams may omit facingMode.
+export function mirrorHandCamera(facingMode?: string) {
+  return facingMode !== 'environment';
+}
+
 /** HandLandmarker reads the raw, unmirrored frame. The UI never relabels by screen side. */
 export function anatomicalSide(category?: string): 1 | -1 | 0 {
   return category === 'Right' ? 1 : category === 'Left' ? -1 : 0;

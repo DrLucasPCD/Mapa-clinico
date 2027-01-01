@@ -23,6 +23,7 @@ import {
   names,
   stabilizeWorld,
   alignHandProjection,
+  mirrorHandCamera,
   preset,
   joints,
   limits,
@@ -92,7 +93,9 @@ export default function HandLab({guided, setGuided}: {guided:boolean; setGuided:
   const [labels, toggleLabels] = useState(true);
   const [hidden, hide] = useState<string[]>([]);
   const [translate, setTranslate] = useState(true);
-  const [mirrored, setMirrored] = useState(false);
+  const [cameraMirror, setCameraMirror] = useState(() => mirrorHandCamera());
+  const [mirrorChoice, setMirrorChoice] = useState<boolean>();
+  const mirrored = mirrorChoice ?? cameraMirror;
   const [follow, track] = useState(true);
   const [view, reset] = useState(0);
   const [frame, set] = useState<Frame>({ data: preset(0.18) });
@@ -324,7 +327,9 @@ export default function HandLab({guided, setGuided}: {guided:boolean; setGuided:
           stream.getTracks().forEach((t) => t.stop());
           return;
         }
-        stream.getVideoTracks()[0].onended = () =>
+        const videoTrack = stream.getVideoTracks()[0];
+        setCameraMirror(mirrorHandCamera(videoTrack.getSettings?.().facingMode));
+        videoTrack.onended = () =>
           stop('A câmera foi desconectada.');
         video.srcObject = stream;
         await video.play();
@@ -525,7 +530,9 @@ export default function HandLab({guided, setGuided}: {guided:boolean; setGuided:
             )}
           </div>
           {status && <output aria-live="polite">{status}</output>}
-          <button aria-pressed={mirrored} onClick={()=>setMirrored(v=>!v)}>Espelhar imagem</button>
+          <button aria-pressed={mirrored} onClick={() => setMirrorChoice(!mirrored)}>
+            {mirrored ? 'Espelho ligado' : 'Espelho desligado'}
+          </button>
         </section>
       </div>
       {!camera&&status&&<output className="hand-status" aria-live="polite">{status}</output>}
