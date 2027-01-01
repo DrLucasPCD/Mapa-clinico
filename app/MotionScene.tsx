@@ -5,12 +5,23 @@ import { loadDetailedManifest, loadDetailedModel } from './detailed-models';
 import { heartChambers, coronaryArteries } from './heart-model';
 import { vesselPaths } from './heart-vessel-path';
 import { lessons, type Lesson } from './movement-guide';
-import { arteries, obstruction, type Artery } from './coronary-study';
+import {
+  arteries,
+  obstruction,
+  flowSegments,
+  perfusion,
+  type PerfusionStage,
+  type Artery,
+} from './coronary-study';
 type Props = {
   scene: Lesson | 'heart';
   artery?: Artery;
   level?: number;
-  blocked?: boolean;
+  stage?: PerfusionStage;
+  collaterals?: boolean;
+  paused?: boolean;
+  tissueColor?: string;
+  onReady?: (ready: boolean) => void;
   left?: boolean;
   phase?: number;
   labels?: boolean;
@@ -28,6 +39,7 @@ type Piece = T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>;
 function clean(group: T.Object3D) {
   group.traverse((m) => {
     if (m instanceof T.Mesh || m instanceof T.Line) {
+      if (m instanceof T.InstancedMesh) m.dispose();
       m.geometry.dispose();
       m.material.dispose();
     }
@@ -37,9 +49,13 @@ function clean(group: T.Object3D) {
 function drawCoronary(
   group: T.Group,
   meshes: Piece[],
-  { artery = 'DA', level = 0, blocked, left }: Props,
+  { artery = 'DA', level = 0, stage, left, collaterals }: Props,
 ) {
   clean(group);
+  const { blocked, indirect, wallColor } = perfusion(
+    stage ?? 'normal',
+    !!collaterals,
+  );
   const find = (id: string) => meshes.find((m) => m.userData.sourceId === id)!;
   const vessel = find(arteries[artery].id);
   const start = find(
@@ -52,16 +68,70 @@ function drawCoronary(
   if (!curve) return;
   const route = curve.getSpacedPoints(100),
     stop = blocked ? Math.round(100 * obstruction[level]) : 100;
+  // Reuse geometry for all particles on a segment. No allocation during playback.
+  const pulses: ((t: number) => void)[] = [];
+  function addFlow(
+    path: T.Vector3[],
+    from: number,
+    to: number,
+    right: boolean,
+    selected: boolean,
+  ) {
+    const reverse = to < from;
+    const count = Math.max(2, Math.round(15 * Math.abs(to - from)));
+    const particles = new T.InstancedMesh(
+      new T.SphereGeometry(selected ? 0.00155 : 0.0011, 8, 6),
+      new T.MeshBasicMaterial({
+        color: reverse ? 0x27f5e4 : selected ? 0xfff7ce : 0xffac8a,
+        depthTest: !selected,
+      }),
+      count,
+    );
+    particles.renderOrder = selected ? 7 : 3;
+    particles.frustumCulled = false;
+    particles.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    group.add(particles);
+    const point = new V(),
+      matrix = new T.Matrix4();
+    pulses.push((t) => {
+      const beats = t / 0.8;
+      const travel =
+        beats - (right ? 0.018 : 0.105) * Math.sin((beats - 0.2) * Math.PI * 2);
+      for (let i = 0; i < count; i++) {
+        const u = ((i + travel * (reverse ? 0.54 : 1.8)) % count) / count;
+        const k = (from + u * (to - from)) * (path.length - 1);
+        const j = Math.min(path.length - 2, Math.floor(k));
+        point.lerpVectors(path[j], path[j + 1], k - j);
+        particles.setMatrixAt(
+          i,
+          matrix.makeTranslation(point.x, point.y, point.z),
+        );
+      }
+      particles.instanceMatrix.needsUpdate = true;
+    });
+  }
+  for (const { from, to } of flowSegments(level, blocked, indirect))
+    addFlow(route, from, to, artery === 'CD', true);
+  for (const id of Object.keys(arteries) as Artery[]) {
+    if (id === artery) continue;
+    const parent = find(
+      id === 'CD' ? 'ascending_aorta' : 'left_coronary_artery',
+    );
+    const other = vesselPaths(find(arteries[id].id), [
+      parent.geometry.boundingBox!.getCenter(new V()),
+    ]).sort((a, b) => b.getLength() - a.getLength())[0];
+    if (other) addFlow(other.getSpacedPoints(100), 0, 1, id === 'CD', false);
+  }
   const line = new T.TubeGeometry(
     new T.CatmullRomCurve3(route.slice(0, stop + 1)),
     80,
-    0.00185,
+    0.00172,
     10,
     false,
   );
   const proximal = new T.Mesh(
     line,
-    new T.MeshBasicMaterial({ color: 0xffb81f, depthTest: false }),
+    new T.MeshBasicMaterial({ color: 0xd7701b, depthTest: false }),
   );
   proximal.renderOrder = 4;
   group.add(proximal);
@@ -82,22 +152,26 @@ function drawCoronary(
       new T.SphereGeometry(0.005, 20, 16),
       new T.MeshBasicMaterial({ color: 0xffe736, depthTest: false }),
     );
-    spot.renderOrder = 6;
+    spot.renderOrder = 8;
     spot.position.copy(route[stop]);
     group.add(spot);
   }
   // An approximate zone of interest along the vessel, not a perfusion calculation.
+  const paints: ((hex: string) => void)[] = [];
   const posterior = left ? artery === 'Cx' : artery === 'CD';
   for (const id of ['left_ventricle', 'right_ventricle']) {
     const mesh = find(id),
       g = mesh.geometry,
       pos = g.attributes.position;
+    const weights = new Float32Array(pos.count);
     const colors = new Float32Array(pos.count * 3),
       p = new V(),
       base = new T.Color(0x9d5349),
-      risk = new T.Color(0xff222c);
+      risk = new T.Color(
+        !stage ? '#ff3535' : stage === 'normal' ? '#9d5349' : wallColor,
+      );
     const region = route
-      .slice(blocked ? stop : 0)
+      .slice(stage ? Math.round(100 * obstruction[level]) : 0)
       .filter((_, i) => i % 4 === 0);
     const box = g.boundingBox!;
     for (let j = 0; j < pos.count; j++) {
@@ -114,8 +188,9 @@ function drawCoronary(
         w = Math.max(
           w,
           (1 - T.MathUtils.smoothstep(p.y - box.min.y, 0.005, 0.04)) *
-            (blocked ? 1 - level * 0.28 : 1),
+            (stage ? 1 - level * 0.28 : 1),
         );
+      weights[j] = w;
       base
         .clone()
         .lerp(risk, w)
@@ -129,10 +204,29 @@ function drawCoronary(
       attr.array.set(colors);
       attr.needsUpdate = true;
     }
+    const shade = new T.Color();
+    paints.push((hex) => {
+      risk.set(hex);
+      for (let j = 0; j < pos.count; j++)
+        if (weights[j] > 0)
+          shade
+            .copy(base)
+            .lerp(risk, weights[j])
+            .toArray(attr.array, 3 * j);
+      attr.needsUpdate = true;
+    });
     mesh.material.color.set(0xffffff);
     mesh.material.vertexColors = true;
     mesh.material.needsUpdate = true;
   }
+  let prior: string | undefined;
+  return (t: number, hex?: string) => {
+    if (hex && prior !== hex) {
+      paints.forEach((paint) => paint(hex));
+      prior = hex;
+    }
+    pulses.forEach((move) => move(t));
+  };
 }
 export default function MotionScene(props: Props) {
   const { scene } = props,
@@ -404,6 +498,9 @@ export default function MotionScene(props: Props) {
           tag.style.setProperty('--from', right ? '0%' : '100%');
         };
       });
+      let flow: ((t: number, hex?: string) => void) | undefined,
+        elapsed = 0,
+        prev = 0;
       let last = -1,
         old: Props | undefined;
       function tick() {
@@ -411,7 +508,15 @@ export default function MotionScene(props: Props) {
         const state = latest.current,
           phase = state.phase ?? 0;
         frame = requestAnimationFrame(tick);
-        if (!dirty && state === old) return;
+        const now = performance.now();
+        const running = scene === 'heart' && !state.paused && !document.hidden;
+        if (!running) prev = 0;
+        if (!dirty && state === old && (!running || now - prev < 1000 / 32))
+          return;
+        if (running) {
+          if (prev) elapsed += Math.min(80, now - prev) / 1000;
+          prev = now;
+        }
         dirty = false;
         if (scene === 'heart') {
           if (old?.artery !== state.artery) orient(state.artery);
@@ -419,9 +524,11 @@ export default function MotionScene(props: Props) {
             old?.artery !== state.artery ||
             old?.level !== state.level ||
             old?.left !== state.left ||
-            old?.blocked !== state.blocked
+            old?.stage !== state.stage ||
+            old?.collaterals !== state.collaterals
           )
-            drawCoronary(overlay, meshes, state);
+            flow = drawCoronary(overlay, meshes, state);
+          flow?.(elapsed, state.tissueColor);
         } else {
           rot.setFromAxisAngle(
             axis,
@@ -435,6 +542,7 @@ export default function MotionScene(props: Props) {
       }
       tick();
       report('');
+      latest.current.onReady?.(true);
     }
     void setup().catch(() => {
       if (!dead) dispose();
@@ -443,6 +551,7 @@ export default function MotionScene(props: Props) {
     });
     return () => {
       dead = true;
+      latest.current.onReady?.(false);
       dispose();
     };
   }, [scene]);

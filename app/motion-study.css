@@ -268,3 +268,118 @@
   box-shadow: 0 0 2px #003c41;
   transform: translate(var(--dx), var(--dy)) translate(-50%, -50%);
 }
+.cs-wall {
+  border-top: 1px solid #31515e;
+  margin: 13px 0;
+  padding-top: 10px;
+}
+.cs-wall svg {
+  width: 100%;
+  display: block;
+  margin: 10px auto 2px;
+  max-width: 460px;
+  background: #041722;
+  border-radius: 12px;
+}
+.cs-wall svg text {
+  font-size: 10px;
+  fill: #d5e8ee;
+}
+.cs-wall svg g {
+  animation-play-state: inherit;
+}
+.cs-wall svg .cs-contract,
+.cs-wall svg .cs-weak {
+  animation: cs-systole 0.8s ease-in-out infinite;
+  animation-play-state: inherit;
+}
+.cs-wall svg .cs-weak {
+  --wall-scale: 1.045;
+}
+@keyframes cs-systole {
+  0%,
+  45%,
+  100% {
+    transform: scaleY(1);
+  }
+  21% {
+    transform: scaleY(var(--wall-scale, 1.18));
+  }
+}
+.cs-readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(102px, 1fr));
+  gap: 5px;
+  font-size: 11px;
+  color: #abc6d1;
+}
+.cs-readings div {
+  background: #113242;
+  padding: 8px;
+  border-radius: 8px;
+}
+.cs-readings b {
+  display: block;
+  color: white;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.cs-key {
+  font-size: 12px;
+  display: flex;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.cs-wall small {
+  color: #b2c6cf;
+  display: block;
+  font-size: 12px;
+}
+.cs-left .cs-control {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.cs-left .cs-control button {
+  font-size: 13px;
+  padding: 6px 9px;
+}
+.cs-left .cs-control .cs-reopen {
+  background: #007973;
+  border-color: #12bcae;
+}
+.cs-time {
+  margin: 10px 0;
+  padding: 9px 10px;
+  background: #103344;
+  border-radius: 10px;
+}
+.cs-time > div {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c2dce3;
+}
+.cs-time strong {
+  font-size: 13px;
+  color: white;
+}
+.cs-time select {
+  font-size: 12px;
+  padding: 3px 6px;
+  min-height: 27px;
+}
+.cs-time input {
+  display: block;
+  width: 100%;
+  margin: 8px 0 3px;
+}
+.cs-wall > button {
+  margin-top: 10px;
+}
+.cs-control button {
+  flex: 1 1 42%;
+}

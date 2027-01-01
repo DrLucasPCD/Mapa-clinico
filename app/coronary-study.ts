@@ -88,3 +88,123 @@ export function coronaryCase(artery: Artery, level: number, left: boolean) {
   for (const id in st) st[id] *= scale;
   return { st, note, inferior };
 }
+
+// Discrete teaching scenarios. No conversion from time or ST amplitude to infarct size.
+export type PerfusionStage =
+  | 'normal'
+  | 'early'
+  | 'late'
+  | 'rescued'
+  | 'residual';
+export function perfusion(stage: PerfusionStage, collaterals: boolean) {
+  const blocked = stage === 'early' || stage === 'late';
+  const injury = stage === 'late' || stage === 'residual';
+  const reopened = stage === 'rescued' || stage === 'residual';
+  const indirect = blocked && collaterals;
+  return {
+    blocked,
+    injury,
+    reopened,
+    indirect,
+    title: {
+      normal: 'Perfusão preservada',
+      early: 'Isquemia inicial',
+      late: 'Isquemia prolongada',
+      rescued: 'Reperfusão precoce',
+      residual: 'Reperfusão após necrose',
+    }[stage],
+    oxygen: blocked
+      ? indirect
+        ? 'Parcial'
+        : 'Muito baixo'
+      : reopened
+        ? 'Restabelecido'
+        : 'Preservado',
+    contraction: injury
+      ? 'Perda regional'
+      : reopened
+        ? 'Atordoamento'
+        : blocked
+          ? 'Reduzida'
+          : 'Preservada',
+    // These factors only drive graphics in a sample ECG, never clinical measurements.
+    stExample:
+      stage === 'normal'
+        ? 0
+        : reopened
+          ? injury
+            ? 0.45
+            : 0.15
+          : indirect
+            ? 0.68
+            : 1,
+    wallColor: blocked
+      ? indirect
+        ? '#a887ee'
+        : '#8362d8'
+      : reopened
+        ? '#2cbdaa'
+        : '#de7564',
+    text: {
+      normal:
+        'O sangue chega ao miocárdio pelas coronárias. No ventrículo esquerdo, a perfusão predomina na diástole, quando o músculo relaxa.',
+      early:
+        'Com menos oxigênio, cai a produção de ATP nas mitocôndrias. A glicólise anaeróbia sustenta parte da demanda, o meio se acidifica e o músculo perde força. A lesão ainda pode ser reversível.',
+      late: 'Se a isquemia grave persiste, falham as bombas iônicas, há sobrecarga de cálcio e dano às membranas. Neste exemplo, a necrose começa junto à cavidade e avança em direção ao epicárdio.',
+      rescued:
+        'O oxigênio volta a chegar ao tecido viável. Mesmo com a artéria aberta, a contração pode continuar reduzida por algum tempo. É o chamado atordoamento miocárdico.',
+      residual:
+        'O fluxo retorna à artéria e pode preservar a borda viável. As células já necrosadas não voltam a contrair. A microcirculação também pode permanecer comprometida mesmo após a reabertura.',
+    }[stage],
+  };
+}
+export function flowSegments(
+  level: number,
+  blocked: boolean,
+  indirect: boolean,
+) {
+  const end = obstruction[level];
+  const direct = { from: 0, to: blocked ? end : 1 };
+  return blocked && indirect ? [direct, { from: 1, to: end }] : [direct];
+}
+
+// Teaching clock for one complete, sustained occlusion. The illustrative landmark
+// is based on PMC6932424, not a cutoff for diagnosing necrosis or deciding care.
+export function timeline(
+  minutes: number,
+  reopened: boolean,
+  collaterals: boolean,
+) {
+  const time = Math.min(240, Math.max(0, minutes));
+  const late = time >= 30;
+  const stage: PerfusionStage = reopened
+    ? late
+      ? 'residual'
+      : 'rescued'
+    : late
+      ? 'late'
+      : 'early';
+  const damage = late
+    ? (0.12 + (0.88 * (time - 30)) / 210) * (collaterals ? 0.55 : 1)
+    : 0;
+  const mixing = (a: string, b: string, k: number) =>
+    '#' +
+    [1, 3, 5]
+      .map((i) => {
+        const start = parseInt(a.slice(i, i + 2), 16),
+          end = parseInt(b.slice(i, i + 2), 16);
+        return Math.round(start + (end - start) * k)
+          .toString(16)
+          .padStart(2, '0');
+      })
+      .join('');
+  const violet = perfusion(stage, collaterals).wallColor;
+  const color = reopened
+    ? violet
+    : mixing(
+        mixing('#bc6456', violet, Math.min(1, time / 30)),
+        '#423653',
+        damage,
+      );
+  return { stage, damage, color };
+}

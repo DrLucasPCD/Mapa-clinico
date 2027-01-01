@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, memo } from 'react';
 import { arteries, coronaryCase, levels, type Artery } from './coronary-study';
 import {
   ecgBeats,
@@ -10,6 +10,8 @@ import {
   posteriorLeads,
   type LeadId,
 } from './ecg-model';
+import PerfusionWall from './PerfusionWall';
+import { perfusion, timeline } from './coronary-study';
 import MotionScene from './MotionScene';
 import './motion-study.css';
 
@@ -56,7 +58,7 @@ function wave(lead: LeadId, offset: number, mode: number) {
   }
   return path.join('');
 }
-function Strip({
+function StripChart({
   lead,
   offset,
   mode,
@@ -125,6 +127,7 @@ function Strip({
     </svg>
   );
 }
+const Strip = memo(StripChart);
 export default function CoronaryLab() {
   const [mode, setMode] = useState(1),
     [artery, setArtery] = useState<Artery>('DA'),
@@ -133,8 +136,38 @@ export default function CoronaryLab() {
     [lead, pick] = useState<LeadId>('V3'),
     [view, compare] = useState(2),
     [extras, more] = useState(false);
+  const [minutes, seek] = useState(0);
+  const [reopened, reopen] = useState(false);
+  const [speed, rate] = useState(3);
+  const [ready, setReady] = useState(false);
+  const [collaterals, toggleCollaterals] = useState(false);
+  const [paused, pause] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const {
+    stage: scenario,
+    damage,
+    color,
+  } = timeline(minutes, reopened, collaterals);
+  const stage = mode === 1 && view !== 0 ? scenario : 'normal';
+  const tissue = perfusion(stage, collaterals);
+  function configure() {
+    seek(0);
+    reopen(false);
+    compare(2);
+  }
+  const advancing = ready && tissue.blocked && !paused && minutes < 240;
+  useEffect(() => {
+    if (!advancing) return;
+    const id = window.setInterval(() => {
+      if (!document.hidden)
+        seek((previous) => Math.min(240, previous + speed / 4));
+    }, 250);
+    return () => clearInterval(id);
+  }, [advancing, speed]);
   const { st, note } = coronaryCase(artery, level, left);
-  const delta = (id: LeadId) => (mode === 1 ? (st[id] ?? 0) : 0);
+  const delta = (id: LeadId) =>
+    mode === 1 ? (st[id] ?? 0) * tissue.stExample : 0;
   const label = (id: LeadId) => {
     const x = delta(id);
     return x
@@ -161,7 +194,7 @@ export default function CoronaryLab() {
             aria-pressed={mode === i}
             onClick={() => {
               setMode(i);
-              compare(2);
+              configure();
               pick(i >= 2 ? 'II' : arteries[artery].lead);
             }}
           >
@@ -179,6 +212,7 @@ export default function CoronaryLab() {
                   aria-pressed={artery === id}
                   onClick={() => {
                     setArtery(id);
+                    configure();
                     pick(arteries[id].lead);
                   }}
                 >
@@ -188,7 +222,10 @@ export default function CoronaryLab() {
               <select
                 aria-label="Dominância"
                 value={+left}
-                onChange={(e) => dominance(e.target.value === '1')}
+                onChange={(e) => {
+                  dominance(e.target.value === '1');
+                  configure();
+                }}
               >
                 <option value="0">Dominância direita</option>
                 <option value="1">Dominância esquerda</option>
@@ -201,7 +238,10 @@ export default function CoronaryLab() {
                   <button
                     key={n}
                     aria-pressed={level === i}
-                    onClick={() => setLevel(i)}
+                    onClick={() => {
+                      setLevel(i);
+                      configure();
+                    }}
                   >
                     {n}
                   </button>
@@ -210,21 +250,124 @@ export default function CoronaryLab() {
             )}
             <MotionScene
               scene="heart"
+              onReady={setReady}
+              tissueColor={stage !== 'normal' ? color : undefined}
               artery={artery}
               level={level}
-              blocked={mode === 1 && view !== 0}
+              stage={mode === 1 ? stage : undefined}
+              collaterals={collaterals}
+              paused={paused}
               left={left}
             />
+            {mode === 1 && (
+              <div className="cs-time">
+                <div>
+                  <strong>
+                    {tissue.reopened ? 'Reabertura após' : 'Tempo simulado'} ·{' '}
+                    {Math.floor((view ? minutes : 0) / 60)} h{' '}
+                    {Math.floor((view ? minutes : 0) % 60)} min
+                  </strong>
+                  <select
+                    aria-label="Velocidade do tempo simulado"
+                    disabled={!tissue.blocked}
+                    value={speed}
+                    onChange={(e) => rate(+e.target.value)}
+                  >
+                    {[1, 3, 10].map((n) => (
+                      <option key={n} value={n}>
+                        {n} min/s
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <input
+                  aria-label="Minutos de oclusão simulada"
+                  type="range"
+                  min="0"
+                  max="240"
+                  step="1"
+                  value={view ? Math.floor(minutes) : 0}
+                  disabled={!tissue.blocked}
+                  onChange={(e) => {
+                    seek(+e.target.value);
+                    pause(true);
+                  }}
+                />
+                <div>
+                  <span>Início</span>
+                  <span>1 h</span>
+                  <span>2 h</span>
+                  <span>3 h</span>
+                  <span>4 h</span>
+                </div>
+                {minutes === 240 && tissue.blocked && (
+                  <small>
+                    Fim da animação. O limite de 4 h é apenas gráfico.
+                  </small>
+                )}
+              </div>
+            )}
+            <div className="cs-control">
+              <button onClick={() => pause(!paused)}>
+                {paused ? 'Retomar simulação' : 'Pausar simulação'}
+              </button>
+              {mode === 1 &&
+                (view === 0 ? (
+                  <button onClick={configure}>Simular oclusão</button>
+                ) : tissue.blocked ? (
+                  <>
+                    <button
+                      aria-pressed={collaterals}
+                      onClick={() => toggleCollaterals(!collaterals)}
+                    >
+                      Colaterais {collaterals ? 'ativas' : 'inativas'}
+                    </button>
+                    {stage === 'early' && (
+                      <button onClick={() => seek(60)}>
+                        Prolongar isquemia
+                      </button>
+                    )}
+                    <button className="cs-reopen" onClick={() => reopen(true)}>
+                      Reabrir artéria
+                    </button>
+                  </>
+                ) : null)}
+              {mode === 1 && view !== 0 && (
+                <button
+                  onClick={() => {
+                    configure();
+                    toggleCollaterals(false);
+                  }}
+                >
+                  Reiniciar oclusão
+                </button>
+              )}
+            </div>
             <p>
-              {mode === 1 && view !== 0
-                ? 'Amarelo indica a oclusão. O trecho tracejado fica sem fluxo direto.'
-                : 'O trajeto dourado mostra a artéria selecionada.'}{' '}
-              A região em vermelho é uma aproximação didática.
+              {tissue.blocked
+                ? 'As partículas claras param no bloqueio amarelo. O trecho tracejado perde o fluxo direto.'
+                : 'As partículas claras indicam o sentido do fluxo na artéria destacada.'}{' '}
+              {mode === 0
+                ? 'Vermelho indica o território aproximado.'
+                : stage !== 'normal'
+                  ? tissue.reopened
+                    ? 'Verde indica o território reperfundido.'
+                    : 'Violeta indica o território em risco.'
+                  : ''}
             </p>
+            {mode === 1 && (
+              <PerfusionWall
+                damage={damage}
+                color={color}
+                stage={stage}
+                collaterals={collaterals}
+                paused={paused}
+              />
+            )}
             <button
               onClick={() => {
                 setMode(mode ? 0 : 1);
-                compare(2);
+                configure();
               }}
             >
               {mode ? 'Ver territórios' : 'Simular oclusão'}
@@ -237,17 +380,23 @@ export default function CoronaryLab() {
           </h3>
           {mode !== 0 && (
             <nav>
-              {['Antes', rhythm ? 'Alterado' : 'Oclusão', 'Comparar'].map(
-                (n, i) => (
-                  <button
-                    key={n}
-                    aria-pressed={view === i}
-                    onClick={() => compare(i)}
-                  >
-                    {n}
-                  </button>
-                ),
-              )}
+              {[
+                'Antes',
+                rhythm
+                  ? 'Alterado'
+                  : scenario === 'rescued' || scenario === 'residual'
+                    ? 'Após reabertura'
+                    : 'Oclusão',
+                'Comparar',
+              ].map((n, i) => (
+                <button
+                  key={n}
+                  aria-pressed={view === i}
+                  onClick={() => compare(i)}
+                >
+                  {n}
+                </button>
+              ))}
             </nav>
           )}
           <p>
@@ -257,11 +406,19 @@ export default function CoronaryLab() {
                 ? 'Compare a frequência e a largura dos complexos QRS, que mantêm morfologia semelhante neste exemplo de TV.'
                 : mode === 0
                   ? 'Selecione uma artéria para ver o território e as derivações destacadas com • neste exemplo.'
-                  : note}
+                  : tissue.reopened
+                    ? 'Neste exemplo o desvio de ST diminui após a reabertura. A mudança do ST isolada não confirma recuperação do músculo.'
+                    : view === 0
+                      ? 'Compare o traçado de referência com a oclusão da artéria selecionada.'
+                      : note}
           </p>
           <strong>
             {view === 2 && mode === 1 ? 'Referência tracejada · ' : ''}
-            {view === 1 && mode !== 0 ? modes[mode] : 'Sinusal 75 bpm'}{' '}
+            {view === 1 && mode !== 0
+              ? mode === 1
+                ? tissue.title
+                : modes[mode]
+              : 'Sinusal 75 bpm'}{' '}
             {mode === 1 && view !== 0
               ? ' · ΔST em J ' + label(lead)
               : mode === 3 && view === 1
@@ -317,7 +474,30 @@ export default function CoronaryLab() {
         </div>
       </div>
       <p>
-        Traçados sintéticos. Os deslocamentos de ST são exemplos, sem previsão
+        <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5966026/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Fluxo coronariano
+        </a>{' '}
+        ·{' '}
+        <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7560937/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Isquemia
+        </a>{' '}
+        ·{' '}
+        <a
+          href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3533275/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Reperfusão
+        </a>
+        . Traçados sintéticos. Os deslocamentos de ST são exemplos, sem previsão
         individual. Anatomia, colaterais e tempo de isquemia podem mudar o
         padrão.{' '}
         <a

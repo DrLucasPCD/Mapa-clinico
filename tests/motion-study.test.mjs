@@ -57,3 +57,54 @@ test('Oclusão, dominância e coerência das derivações frontais', () => {
       coronaryCase('DA', 0, false).st.III < 0,
   );
 });
+
+import { perfusion, flowSegments } from '../app/coronary-study.ts';
+test('A obstrução total interrompe o fluxo direto mesmo com circulação colateral', () => {
+  for (const level of obstruction.keys()) {
+    const stop = obstruction[level];
+    assert.deepEqual(flowSegments(level, false, false), [{ from: 0, to: 1 }]);
+    assert.deepEqual(flowSegments(level, true, false), [{ from: 0, to: stop }]);
+    assert.deepEqual(flowSegments(level, true, true), [
+      { from: 0, to: stop },
+      { from: 1, to: stop },
+    ]);
+  }
+});
+test('Reabrir a artéria permite fluxo sem apagar a necrose já simulada', () => {
+  for (const collaterals of [false, true]) {
+    const early = perfusion('early', collaterals),
+      late = perfusion('late', collaterals);
+    assert.ok(early.blocked && late.blocked && !early.injury && late.injury);
+    assert.equal(early.indirect, collaterals);
+    const saved = perfusion('rescued', collaterals),
+      residual = perfusion('residual', collaterals);
+    assert.ok(
+      !saved.blocked && !saved.injury && saved.reopened && !saved.indirect,
+    );
+    assert.ok(
+      !residual.blocked &&
+        residual.injury &&
+        residual.reopened &&
+        !residual.indirect,
+    );
+    assert.equal(perfusion('normal', collaterals).stExample, 0);
+  }
+});
+
+import { timeline } from '../app/coronary-study.ts';
+test('O relógio modifica a cor e a reabertura preserva a lesão simulada', () => {
+  const samples = [0, 10, 30, 60, 120, 240].map((t) =>
+    timeline(t, false, false),
+  );
+  assert.equal(new Set(samples.map((s) => s.color)).size, samples.length);
+  assert.equal(samples[1].damage, 0);
+  assert.equal(timeline(10, true, false).stage, 'rescued');
+  for (const t of [30, 60, 120, 240]) {
+    const stage = timeline(t, false, false),
+      open = timeline(t, true, false);
+    assert.equal(open.stage, 'residual');
+    assert.equal(stage.damage, open.damage);
+    assert.ok(stage.damage > timeline(t, false, true).damage);
+    assert.ok(stage.damage > timeline(t - 1, false, false).damage);
+  }
+});
