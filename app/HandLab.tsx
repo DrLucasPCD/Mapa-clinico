@@ -72,7 +72,8 @@ function Trace({
     </svg>
   );
 }
-export default function HandLab() {
+const GuidedMotion = lazy(() => import('./GuidedMotion'));
+export default function HandLab({guided, setGuided}: {guided:boolean; setGuided:(value:boolean)=>void}) {
   const shell=useRef<HTMLDialogElement>(null);
   const [focus,setFocus]=useState(true);
   const [settings,setSettings]=useState(false);
@@ -82,8 +83,8 @@ export default function HandLab() {
     if(el.open)el.close();
     if(focus)el.showModal();
     else el.show();
-  },[focus]);
-  const [mode, modeTo] = useState<Mode>('demo');
+  },[focus, guided]);
+  const [mode, modeTo] = useState<Mode>(guided ? 'manual' : 'demo');
   const [atlas, setAtlas] = useState(false);
   const [digit, select] = useState(1);
   const [isolated, isolate] = useState(false);
@@ -374,6 +375,9 @@ export default function HandLab() {
       ),
     });
   }
+  if (guided) return <Suspense fallback={<p>Preparando movimentos…</p>}>
+    <GuidedMotion initial="elbow" onBack={() => setGuided(false)} />
+  </Suspense>;
   return (
     <dialog ref={shell} className={'hand-lab hand-workspace'+(focus?' hand-focus':'')} aria-labelledby="hand-workspace-title" onCancel={e=>{e.preventDefault();if(settings)setSettings(false);else setFocus(false);}}>
       <div className="hand-head">
@@ -389,6 +393,7 @@ export default function HandLab() {
           <button onClick={()=>setFocus(v=>!v)}>{focus?<ChevronsUp size={16}/>:<Maximize size={16}/>} {focus?'Menu principal':'Tela inteira'}</button>
         </div>
         <div className="hand-tools hand-mode-buttons">
+          <button onClick={() => {change('manual');setSettings(false);setGuided(true);}}>Animações guiadas</button>
           <button
             aria-pressed={camera}
             onClick={() => change(camera ? 'manual' : 'camera')}

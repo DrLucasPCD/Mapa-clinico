@@ -140,6 +140,7 @@ function ClinicalApp() {
   const [semesterEntry, setSemesterEntry] = useState<{ id: string; practice: boolean } | undefined>(initialRoute.semesterId ? { id: initialRoute.semesterId, practice: false } : undefined);
   const [integratedReviewStep, setIntegratedReviewStep] = useState<IntegratedReviewStep | undefined>(initialRoute.reviewStep);
   const [ecgExercise, setEcgExercise] = useState(initialRoute.ecgExercise);
+  const [guidedMotion, setGuidedMotion] = useState(initialRoute.guidedMotion ?? false);
   const [labMode, setLabMode] = useState<'ecg' | '3d' | 'hand' | 'leg'>(initialRoute.leg?'leg':initialRoute.hand?'hand':initialRoute.brainPreset ? '3d' : 'ecg');
   const [labScope, setLabScope] = useState<LabScale>(initialRoute.brainPreset ? 'brain' : 'heart');
   const [brainPreset, setBrainPreset] = useState<BrainScenarioId | undefined>(initialRoute.brainPreset);
@@ -235,7 +236,7 @@ function ClinicalApp() {
   // Preserve the opening context across areas. The trail is a breadcrumb, not
   // a repository for imported DICOM data or a promise to preserve every widget.
   const workspaceState = { atlasMode, guided,shiftId, workspaceMode, caseId, caseView, studyTab, studyTopic, pathEntry, semesterEntry, integratedReviewStep,
-    labMode, labScope, ecgExercise, brainPreset, plantaoReview, plantaoStart, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
+    labMode, guidedMotion, labScope, ecgExercise, brainPreset, plantaoReview, plantaoStart, plantaoAtlas, visualTask, visualSelection, ultrasoundMode, ultrasoundCase,
     selected, name, isolatedId, modelVariant, system, cut, plane, explode, motion, ankleMotion, ankleInversion, layoutMode,
     transparency, hidden, region, pathology, beating };
   type StudyStop = WorkspaceStop<typeof workspaceState>;
@@ -266,7 +267,7 @@ function ClinicalApp() {
     setAtlasMode(point.atlasMode);setGuided(point.guided);setShiftId(point.shiftId);setNormal(false);setPlacing(false);
     setWorkspaceMode(point.workspaceMode);
     setCaseId(point.caseId); setCaseView(point.caseView); setStudyTab(point.studyTab); setStudyTopic(point.studyTopic);
-    setPathEntry(point.pathEntry); setSemesterEntry(point.semesterEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setLabScope(point.labScope); setEcgExercise(point.ecgExercise);
+    setPathEntry(point.pathEntry); setSemesterEntry(point.semesterEntry); setIntegratedReviewStep(point.integratedReviewStep); setLabMode(point.labMode); setGuidedMotion(point.guidedMotion); setLabScope(point.labScope); setEcgExercise(point.ecgExercise);
     setBrainPreset(point.brainPreset); setPlantaoReview(point.plantaoReview); setPlantaoStart(point.plantaoStart); setPlantaoAtlas(point.plantaoAtlas);
     setVisualTask(point.visualTask); setVisualSelection(point.visualSelection); setUltrasoundMode(point.ultrasoundMode); setUltrasoundCase(point.ultrasoundCase);
     setSelected(point.selected); setName(point.name); setIsolatedId(point.isolatedId); setModelVariant(point.modelVariant); setSystem(point.system);
@@ -489,7 +490,8 @@ function ClinicalApp() {
   function openFunctionalBrain(preset: BrainScenarioId = 'normal') {
     setBrainPreset(preset); setLabScope('brain'); setLabMode('3d'); openTraining('lab');
   }
-  function openLab(mode = labMode) {
+  function openLab(mode = labMode, guided = false) {
+    setGuidedMotion(guided);
     setBrainPreset(undefined);
     setLabMode(mode);
     openTraining('lab');
@@ -986,6 +988,7 @@ function ClinicalApp() {
                 <SlidersHorizontal /> Dissecação e movimentos
               </summary>
               <div>
+                <button type="button" onClick={() => openLab(region === 'ankle' ? 'leg' : 'hand', true)}>Animações guiadas e esforço muscular</button>
                 <label>
                   Região
                   <Select
@@ -1159,13 +1162,13 @@ function ClinicalApp() {
                 <nav aria-label="Ferramentas do laboratório">
                   <button type="button" aria-pressed={labMode === 'ecg'} onClick={() => setLabMode('ecg')}><Activity size={16} /> ECG e Holter</button>
                   <button type="button" aria-pressed={labMode === '3d'} onClick={() => setLabMode('3d')}><Layers size={16} /> Anatomia 3D</button>
-                  <button type="button" aria-pressed={labMode==='hand'} onClick={()=>setLabMode('hand')}><Hand size={16}/> Mão ao vivo</button>
-                  <button type="button" aria-pressed={labMode==='leg'} onClick={()=>setLabMode('leg')}><Footprints size={16}/> Perna ao vivo</button>
+                  <button type="button" aria-pressed={labMode==='hand'} onClick={()=>{setGuidedMotion(false);setLabMode('hand')}}><Hand size={16}/> Mão ao vivo</button>
+                  <button type="button" aria-pressed={labMode==='leg'} onClick={()=>{setGuidedMotion(false);setLabMode('leg')}}><Footprints size={16}/> Perna ao vivo</button>
                   <button type="button" onClick={openEcho}><Activity size={16} /> Ecocardiografia</button>
                 </nav>
               </header>
               <Suspense fallback={<p className="training-screen" role="status">Carregando laboratório…</p>}>
-                {labMode==='leg'?<LegLab/>:labMode === 'hand'?<HandLab/>:labMode === 'ecg' ? <EcgLab key={ecgExercise ?? 'learn'} initialExercise={ecgExercise} onAnatomy={() => openImmersive('heart')} />
+                {labMode==='leg'?<LegLab guided={guidedMotion} setGuided={setGuidedMotion}/>:labMode === 'hand'?<HandLab guided={guidedMotion} setGuided={setGuidedMotion}/>:labMode === 'ecg' ? <EcgLab key={ecgExercise ?? 'learn'} initialExercise={ecgExercise} onAnatomy={() => openImmersive('heart')} />
                 : <Lab3D key={brainPreset ?? 'anatomy'} initialBrainScenario={brainPreset} scope={labScope} setScope={setLabScope} period={n} onImaging={openImaging} onEcg={() => openEcg()}
                     onStroke={() => openIntegrated(integratedReviewStep)}
                     onAtlas={scope => focusPathStructure(scope === 'heart' ? 'heart' : 'cerebrum', scope === 'heart' ? 'Coração' : 'Encéfalo', true)} />}

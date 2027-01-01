@@ -1,0 +1,270 @@
+.motion-study {
+  container-type: inline-size;
+  min-width: 0;
+  padding: 10px 12px;
+  color: #102d41;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.motion-study nav,
+.ms-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.motion-study > nav {
+  margin: 0 0 12px;
+}
+.motion-study button,
+.motion-study select {
+  cursor: pointer;
+  font: inherit;
+  color: #114456;
+  background: #f3f9fb;
+  border: 1px solid #cddfe6;
+  border-radius: 9px;
+  padding: 7px 12px;
+  min-height: 34px;
+  max-width: 100%;
+  transition: background 0.15s;
+}
+.motion-study button:hover {
+  border-color: #00948f;
+}
+.motion-study button[aria-pressed='true'] {
+  background: #007d79;
+  color: white;
+  border-color: #007d79;
+}
+.motion-study input[type='range'] {
+  flex: 1;
+  min-width: 94px;
+  accent-color: #28ddd0;
+}
+.motion-study h3 {
+  font-size: 18px;
+  line-height: 1.25;
+  color: inherit;
+  margin: 7px 0 12px;
+}
+.motion-study p,
+.ms-hint {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 10px 0;
+  color: #4d6676;
+}
+.motion-study a {
+  color: #007571;
+}
+.ms-layout,
+.cs-layout {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.cs-layout {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+}
+.cs-left,
+.cs-paper {
+  border-radius: 16px;
+  padding: 16px;
+  min-width: 0;
+  background: white;
+  border: 1px solid #d5e4ee;
+  box-shadow: 0 5px 18px #092b410a;
+}
+.cs-left {
+  background: #051c29;
+  border-color: #143844;
+  color: white;
+}
+.cs-left p,
+.ms-hint {
+  color: #bcd5de;
+}
+.cs-left button,
+.cs-left select {
+  color: #e3f6fa;
+  background: #123443;
+  border-color: #33525f;
+}
+.cs-left button[aria-pressed='true'] {
+  border-color: #3bcdc2;
+  background: #08726e;
+}
+.cs-left nav + h3 {
+  margin-top: 15px;
+}
+.ms-scene {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse, #234758, #061c29 76%);
+  height: clamp(320px, 44vh, 510px);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+.ms-layout .ms-scene {
+  height: clamp(375px, 55vh, 570px);
+}
+.ms-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+.ms-scene canvas:active {
+  cursor: grabbing;
+}
+.ms-scene span {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  font-size: clamp(10px, 1.3cqw, 13px);
+  line-height: 1.3;
+  padding: 4px 6px;
+  background: #06212bea;
+  color: #fff;
+  border: 1px solid #8cccd1a1;
+  border-radius: 6px;
+  transform: translateY(-50%);
+}
+.ms-scene span::before {
+  content: '';
+  position: absolute;
+  left: var(--from);
+  top: 50%;
+  width: var(--width);
+  height: 1px;
+  background: #aeecebdd;
+  transform-origin: 0 0;
+  transform: rotate(var(--angle));
+  box-shadow: 0 1px 2px #0625336e;
+}
+.ms-hint {
+  justify-content: space-between;
+}
+.motion-study .ms-step {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  width: 100%;
+  margin-bottom: 7px;
+}
+.motion-study .ms-step[aria-pressed='true'] {
+  background: #dcf7f4;
+  color: #045957;
+}
+.ms-step + h3 {
+  margin-top: 18px;
+}
+.ms-effort {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+.ms-effort svg {
+  display: block;
+  width: 100%;
+  background: linear-gradient(#f7faff, #edf6f8);
+  border-radius: 6px;
+}
+.cs-paper strong {
+  font-size: 13px;
+}
+.cs-main {
+  max-width: 590px;
+  margin: 5px auto;
+}
+.cs-strip {
+  display: block;
+  width: 100%;
+  background-color: #fffdfd;
+  background-image:
+    linear-gradient(#ec909457 1px, transparent 1px),
+    linear-gradient(90deg, #ec909457 1px, transparent 1px),
+    linear-gradient(#ec90942e 1px, transparent 1px),
+    linear-gradient(90deg, #ec90942e 1px, transparent 1px);
+  background-size:
+    6.66667% 16.66667%,
+    6.66667% 16.66667%,
+    1.33333% 3.33333%,
+    1.33333% 3.33333%;
+  border: 1px solid #f0cbca;
+}
+.cs-strip path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.cs-strip text {
+  fill: #95362d;
+  font-size: 17px;
+  font-weight: 700;
+}
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 0;
+}
+.cs-grid button {
+  padding: 3px;
+  font-size: 12px;
+}
+.cs-grid .cs-strip {
+  background-image: none;
+  border: 0;
+  border-radius: 4px;
+}
+.cs-grid .cs-strip path {
+  stroke-width: 5;
+}
+@container (max-width:780px) {
+  .ms-layout,
+  .cs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cs-left,
+  .cs-paper {
+    padding: 11px;
+  }
+  .ms-scene,
+  .ms-layout .ms-scene {
+    height: clamp(320px, 80cqw, 460px);
+  }
+}
+@container (max-width:430px) {
+  .cs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .motion-study nav button,
+  .motion-study select {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .ms-hint {
+    font-size: 11px;
+  }
+  .cs-grid button {
+    font-size: 10px;
+  }
+}
+.ms-scene span::after {
+  content: '';
+  position: absolute;
+  left: var(--from);
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  background: #bcfffa;
+  border-radius: 50%;
+  box-shadow: 0 0 2px #003c41;
+  transform: translate(var(--dx), var(--dy)) translate(-50%, -50%);
+}

@@ -22,6 +22,7 @@ export function initialStudyRoute(hash: string): {
   workspace: 'case' | 'semester5' | 'home' | 'plantao' | 'integrated' | 'lab';
   hand?: boolean;
   leg?: boolean;
+  guidedMotion?: boolean;
   brainPreset?: BrainScenarioId;
   reviewStep?: IntegratedReviewStep;
   ecgExercise?: string;
@@ -36,6 +37,8 @@ export function initialStudyRoute(hash: string): {
       workspace: 'semester5',
       semesterId: new URLSearchParams(query).get('topico') ?? undefined,
     };
+  if ((route === '#perna' || route === '#mao') && new URLSearchParams(query).get('modo') === 'guiado')
+    return route === '#perna' ? { workspace: 'lab', leg: true, guidedMotion: true } : { workspace: 'lab', hand: true, guidedMotion: true };
   if (route === '#perna') return {workspace:'lab',leg:true};
   if (route === '#mao') return {workspace:'lab',hand:true};
   if (route === '#ecg-holter')

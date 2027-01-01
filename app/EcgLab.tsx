@@ -8,6 +8,7 @@ import EcgPlacement from './EcgPlacement';
 import EcgStudy from './EcgStudy';
 import './ecg-dashboard.css';
 
+const CoronaryLab = lazy(() => import('./CoronaryLab'));
 const EcgHeart = lazy(() => import('./EcgHeart'));
 const groups = {
   '12 derivações': [...frontalLeads, ...chestLeads],
@@ -89,7 +90,7 @@ export default function EcgLab({ onAnatomy, initialExercise }: { onAnatomy: () =
   const [playing, setPlaying] = useState(false);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
   const [expanded, setExpanded] = useState<'heart' | 'trace' | null>(null);
-  const [tab, setTab] = useState<'learn' | 'sim' | 'axis' | 'placement'>('learn');
+  const [tab, setTab] = useState<'learn' | 'sim' | 'axis' | 'placement' | 'coronary'>(initialExercise === 'coronarias' ? 'coronary' : 'learn');
   const [showConduction, setShowConduction] = useState(true);
   const [placementLead, setPlacementLead] = useState<LeadId>();
   const [leadView, setLeadView] = useState<'group' | 'single' | 'all' | 'none'>('none');
@@ -192,9 +193,11 @@ export default function EcgLab({ onAnatomy, initialExercise }: { onAnatomy: () =
       <nav className="ecg-learning-path" aria-label="Percurso de ECG e Holter">
         <button aria-current={tab === 'learn' ? 'page' : undefined} onClick={() => openTab('learn')}><ClipboardList size={20} /> Leitura e exercícios</button>
         <button aria-current={tab === 'sim' ? 'page' : undefined} onClick={() => openTab('sim')}><Heart size={20} /> Coração 3D e traçado</button>
+        <button aria-current={tab === 'coronary' ? 'page' : undefined} onClick={() => openTab('coronary')}><Activity size={20} /> Coronárias e comparação</button>
       </nav>
+      {tab === 'coronary' && <Suspense fallback={<p>Preparando traçados…</p>}><CoronaryLab /></Suspense>}
       <div hidden={tab !== 'learn'}>
-        <EcgStudy initialId={initialExercise} onSim={next => {
+        <EcgStudy initialId={initialExercise === 'coronarias' ? undefined : initialExercise} onSim={next => {
           choosePattern(next); setGroup('12 derivações'); setLead('II'); openTab('sim');
         }} />
       </div>

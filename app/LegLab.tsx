@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import HandBrain from './HandBrain';
 import LegView from './LegView';
 import {
@@ -18,7 +18,8 @@ const guides = {
   ankle:
     'Na dorsiflexão a ponta do pé se aproxima da canela. O tibial anterior participa desse movimento. Na flexão plantar, participam o gastrocnêmio e o sóleo.',
 };
-export default function LegLab() {
+const GuidedMotion = lazy(() => import('./GuidedMotion'));
+export default function LegLab({guided, setGuided}: {guided:boolean; setGuided:(value:boolean)=>void}) {
   const [right, setRight] = useState(true),
     [layer, setLayer] = useState(0),
     [labels, setLabels] = useState(true),
@@ -156,6 +157,9 @@ export default function LegLab() {
       close();
     };
   }, [live, rear, right]);
+  if (guided) return <Suspense fallback={<p>Preparando movimentos…</p>}>
+    <GuidedMotion initial="ankle" onBack={() => setGuided(false)} />
+  </Suspense>;
   const ready = !live || visible;
   const name = right ? 'direita' : 'esquerda';
   return (
@@ -177,6 +181,7 @@ export default function LegLab() {
         </button>
       </header>
       <div className="leg-buttons">
+        <button onClick={() => {start(false);show(false);setGuided(true);}}>Animações guiadas</button>
         {[true, false].map((r) => (
           <button
             key={String(r)}
